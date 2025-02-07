@@ -35,7 +35,7 @@ estados.
 Por ejemplo, este es el diagrama de estados UML de la entidad
 **Convocatoria**, generado a partir de su definición en el modelo.
 
-![](./complementos/media/image1.png)
+![](complementos/media/image1.png)
 
 Como se puede apreciar en este ejemplo, el diagrama de estados UML es un
 [grafo dirigido](https://es.wikipedia.org/wiki/Grafo_dirigido) en el que
