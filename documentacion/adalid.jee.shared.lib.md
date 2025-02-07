@@ -1,14 +1,13 @@
-# Proyecto Adalid, Plataforma jee2, versión 5.3 Módulo adalid.jee2.shared.lib
+# Proyecto Adalid, Plataforma jee2
+# Módulo adalid.jee2.shared.lib
 
-# Tabla de Contenido
+## Tabla de Contenido
 
-[Archivo module.xml 2](#archivo-module.xml)
+[Archivo module.xml](#archivo-module.xml)
 
-[Configuración del proyecto Maestro para utilizar el módulo
-3](#configuración-del-proyecto-maestro-para-utilizar-el-módulo)
+[Configuración del proyecto Maestro para utilizar el módulo](#configuración-del-proyecto-maestro-para-utilizar-el-módulo)
 
-[Configuración de WildFly para utilizar el módulo
-3](#configuración-de-wildfly-para-utilizar-el-módulo)
+[Configuración de WildFly para utilizar el módulo](#configuración-de-wildfly-para-utilizar-el-módulo)
 
 # Archivo module.xml
 

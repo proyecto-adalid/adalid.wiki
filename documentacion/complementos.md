@@ -1,25 +1,21 @@
-# Proyecto Adalid Guía de Complementos Extraoficiales
+# Proyecto Adalid, Plataforma jee2
+# Guía de Complementos Extraoficiales
 
-# Tabla de Contenido
+## Tabla de Contenido
 
-[Definición y generación de máquinas de estado
-2](#definición-y-generación-de-máquinas-de-estado)
+[Definición y generación de máquinas de estado](#definición-y-generación-de-máquinas-de-estado)
 
-[Máquinas de estados UML 2](#máquinas-de-estados-uml)
+[Máquinas de estados UML](#máquinas-de-estados-uml)
 
-[Definición de estados, transiciones y disparadores
-7](#definición-de-estados-transiciones-y-disparadores)
+[Definición de estados, transiciones y disparadores](#definición-de-estados-transiciones-y-disparadores)
 
-[Generación diagramas de estado UML
-8](#generación-diagramas-de-estado-uml)
+[Generación diagramas de estado UML](#generación-diagramas-de-estado-uml)
 
-[Generación de meta‑java de máquinas de estado
-8](#generación-de-metajava-de-máquinas-de-estado)
+[Generación de meta‑java de máquinas de estado](#generación-de-metajava-de-máquinas-de-estado)
 
-[Generación de diagramas UML 11](#generación-de-diagramas-uml)
+[Generación de diagramas UML](#generación-de-diagramas-uml)
 
-[Generación de archivos de ayuda en-línea
-13](#generación-de-archivos-de-ayuda-en-línea)
+[Generación de archivos de ayuda en-línea](#generación-de-archivos-de-ayuda-en-línea)
 
 # Definición y generación de máquinas de estado
 

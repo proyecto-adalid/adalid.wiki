@@ -1,64 +1,47 @@
-# Proyecto Adalid, Plataforma jee2, versión 6.0 Guía de Instalación y Configuración en ambientes Linux
+# Proyecto Adalid, Plataforma jee2, versión 6.0
+# Guía de Instalación y Configuración en ambientes Linux
 
-# Tabla de Contenido
+## Tabla de Contenido
 
-[Archivos necesarios para la instalación de Adalid y jee2
-2](#archivos-necesarios-para-la-instalación-de-adalid-y-jee2)
+[Archivos necesarios para la instalación de Adalid y jee2](#archivos-necesarios-para-la-instalación-de-adalid-y-jee2)
 
-[Requisitos para la instalación 2](#requisitos-para-la-instalación)
+[Requisitos para la instalación](#requisitos-para-la-instalación)
 
-[Instalación de librerías de terceras partes
-3](#instalación-de-librerías-de-terceras-partes)
+[Instalación de librerías de terceras partes](#instalación-de-librerías-de-terceras-partes)
 
-[Instalación de la librería HttpComponents Client
-3](#instalación-de-la-librería-httpcomponents-client)
+[Instalación de la librería HttpComponents Client](#instalación-de-la-librería-httpcomponents-client)
 
-[Instalación de Adalid 4](#instalación-de-adalid)
+[Instalación de Adalid](#instalación-de-adalid)
 
-[Instalación de complementos para NetBeans
-5](#instalación-de-complementos-para-netbeans)
+[Instalación de complementos para NetBeans](#instalación-de-complementos-para-netbeans)
 
-[Creación de meta-proyectos con meta-jee2-archetype
-7](#creación-de-meta-proyectos-con-meta-jee2-archetype)
+[Creación de meta-proyectos con meta-jee2-archetype](#creación-de-meta-proyectos-con-meta-jee2-archetype)
 
-[Configuración de NetBeans para meta-proyectos
-11](#configuración-de-netbeans-para-meta-proyectos)
+[Configuración de NetBeans para meta-proyectos](#configuración-de-netbeans-para-meta-proyectos)
 
-[Actualización de meta-proyectos creados con la versión anterior
-12](#actualización-de-meta-proyectos-creados-con-la-versión-anterior)
+[Actualización de meta-proyectos creados con la versión anterior](#actualización-de-meta-proyectos-creados-con-la-versión-anterior)
 
-[Extensión de meta-proyectos creados con meta-jee2-archetype
-12](#extensión-de-meta-proyectos-creados-con-meta-jee2-archetype)
+[Extensión de meta-proyectos creados con meta-jee2-archetype](#extensión-de-meta-proyectos-creados-con-meta-jee2-archetype)
 
-[Configuración de NetBeans para proyectos generados con jee2
-13](#configuración-de-netbeans-para-proyectos-generados-con-jee2)
+[Configuración de NetBeans para proyectos generados con jee2](#configuración-de-netbeans-para-proyectos-generados-con-jee2)
 
-[Configuración de eclipse para proyectos generados con la plataforma
-jee2
-14](#configuración-de-eclipse-para-proyectos-generados-con-la-plataforma-jee2)
+[Configuración de eclipse para proyectos generados con la plataforma jee2](#configuración-de-eclipse-para-proyectos-generados-con-la-plataforma-jee2)
 
-[Generación de proyectos con la plataforma jee2
-14](#generación-de-proyectos-con-la-plataforma-jee2)
+[Generación de proyectos con la plataforma jee2](#generación-de-proyectos-con-la-plataforma-jee2)
 
-[Configuración de proyectos generados con la plataforma jee2
-16](#configuración-de-proyectos-generados-con-la-plataforma-jee2)
+[Configuración de proyectos generados con la plataforma jee2](#configuración-de-proyectos-generados-con-la-plataforma-jee2)
 
-[Configuración de PostgreSQL para proyectos generados con jee2
-18](#configuración-de-postgresql-para-proyectos-generados-con-jee2)
+[Configuración de PostgreSQL para proyectos generados con jee2](#configuración-de-postgresql-para-proyectos-generados-con-jee2)
 
-[Configuración de Oracle para proyectos generados con jee2
-18](#configuración-de-oracle-para-proyectos-generados-con-jee2)
+[Configuración de Oracle para proyectos generados con jee2](#configuración-de-oracle-para-proyectos-generados-con-jee2)
 
-[Configuración de GlassFish para proyectos generados con jee2
-19](#configuración-de-glassfish-para-proyectos-generados-con-jee2)
+[Configuración de GlassFish para proyectos generados con jee2](#configuración-de-glassfish-para-proyectos-generados-con-jee2)
 
-[Configuración de WildFly para proyectos generados con jee2
-21](#configuración-de-wildfly-para-proyectos-generados-con-jee2)
+[Configuración de WildFly para proyectos generados con jee2](#configuración-de-wildfly-para-proyectos-generados-con-jee2)
 
-[Ejecución de proyectos generados con jee2
-23](#ejecución-de-proyectos-generados-con-jee2)
+[Ejecución de proyectos generados con jee2](#ejecución-de-proyectos-generados-con-jee2)
 
-[Biblioteca 24](#biblioteca)
+[Biblioteca](#biblioteca)
 
 # Archivos necesarios para la instalación de Adalid y jee2
 

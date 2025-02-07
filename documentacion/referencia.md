@@ -1,17 +1,15 @@
-# Proyecto Adalid, Plataforma jee2, versión 6.0 Manual de Referencia
+# Proyecto Adalid, Plataforma jee2, versión 6.0
+# Manual de Referencia
 
-# Tabla de Contenido
+## Tabla de Contenido
 
-[Archivos de propiedades 2](#archivos-de-propiedades)
+[Archivos de propiedades](#archivos-de-propiedades)
 
-[Archivos bootstrapping.properties
-2](#archivos-bootstrapping.properties)
+[Archivos bootstrapping.properties](#archivos-bootstrapping.properties)
 
-[Archivos de propiedades de plataformas
-8](#archivos-de-propiedades-de-plataformas)
+[Archivos de propiedades de plataformas](#archivos-de-propiedades-de-plataformas)
 
-[Archivos de propiedades de plantillas
-12](#archivos-de-propiedades-de-plantillas)
+[Archivos de propiedades de plantillas](#archivos-de-propiedades-de-plantillas)
 
 # Archivos de propiedades
 

@@ -1,46 +1,43 @@
-# Proyecto Adalid, Plataforma jee2, versión 6.0 Guía de Operación
+# Proyecto Adalid, Plataforma jee2, versión 6.0
+# Guía de Operación
 
-# Tabla de Contenido
+## Tabla de Contenido
 
-[Interfaz de Usuario 2](#interfaz-de-usuario)
+[Interfaz de Usuario](#interfaz-de-usuario)
 
-[Componentes comunes 3](#componentes-comunes)
+[Componentes comunes](#componentes-comunes)
 
-[Páginas especiales 10](#páginas-especiales)
+[Páginas especiales](#páginas-especiales)
 
-[Páginas para gestión de entidades
-10](#páginas-para-gestión-de-entidades)
+[Páginas para gestión de entidades](#páginas-para-gestión-de-entidades)
 
-[Servicios básicos de la plataforma jee2
-26](#servicios-básicos-de-la-plataforma-jee2)
+[Servicios básicos de la plataforma jee2](#servicios-básicos-de-la-plataforma-jee2)
 
-[Inicio de Sesión 26](#inicio-de-sesión)
+[Inicio de Sesión](#inicio-de-sesión)
 
-[Menú de Inicio 29](#menú-de-inicio)
+[Menú de Inicio](#menú-de-inicio)
 
-[Mapa del Sitio 30](#mapa-del-sitio)
+[Mapa del Sitio](#mapa-del-sitio)
 
-[Favoritos 31](#favoritos)
+[Favoritos](#favoritos)
 
-[Gestión de Tareas 32](#gestión-de-tareas)
+[Gestión de Tareas](#gestión-de-tareas)
 
-[Personalización 37](#personalización)
+[Personalización](#personalización)
 
-[Final de Sesión 44](#final-de-sesión)
+[Final de Sesión](#final-de-sesión)
 
-[Servicios complementarios de la plataforma jee2
-45](#servicios-complementarios-de-la-plataforma-jee2)
+[Servicios complementarios de la plataforma jee2](#servicios-complementarios-de-la-plataforma-jee2)
 
-[Gestión de Vistas 45](#gestión-de-vistas)
+[Gestión de Vistas](#gestión-de-vistas)
 
-[Gestión de Filtros de Búsqueda 53](#gestión-de-filtros-de-búsqueda)
+[Gestión de Filtros de Búsqueda](#gestión-de-filtros-de-búsqueda)
 
-[Módulos genéricos de la plataforma jee2
-59](#módulos-genéricos-de-la-plataforma-jee2)
+[Módulos genéricos de la plataforma jee2](#módulos-genéricos-de-la-plataforma-jee2)
 
-[Control de Acceso 59](#control-de-acceso)
+[Control de Acceso](#control-de-acceso)
 
-[Auditoría 90](#auditoría)
+[Auditoría](#auditoría)
 
 # Interfaz de Usuario
 

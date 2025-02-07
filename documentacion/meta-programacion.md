@@ -1,97 +1,79 @@
-# Proyecto Adalid, Plataforma jee2, versión 6.0 Guía de Meta‑Programación
+# Proyecto Adalid, Plataforma jee2, versión 6.0
+# Guía de Meta‑Programación
 
-# Tabla de Contenido
+## Tabla de Contenido
 
-[¿Qué es Adalid? 2](#qué-es-adalid)
+[¿Qué es Adalid?](#qué-es-adalid)
 
-[¿Qué es jee2? 3](#qué-es-jee2)
+[¿Qué es jee2?](#qué-es-jee2)
 
-[¿Qué hay de nuevo en la versión 6?
-7](#qué-hay-de-nuevo-en-la-versión-6)
+[¿Qué hay de nuevo en la versión 6?](#qué-hay-de-nuevo-en-la-versión-6)
 
-[Meta‑programación 9](#metaprogramación)
+[Meta‑programación](#metaprogramación)
 
-[Meta‑programación de entidades 10](#metaprogramación-de-entidades)
+[Meta‑programación de entidades](#metaprogramación-de-entidades)
 
-[Definición de atributos de entidades
-11](#definición-de-atributos-de-entidades)
+[Definición de atributos de entidades](#definición-de-atributos-de-entidades)
 
-[Definición de propiedades 57](#definición-de-propiedades)
+[Definición de propiedades](#definición-de-propiedades)
 
-[Definición de colecciones 128](#definición-de-colecciones)
+[Definición de colecciones](#definición-de-colecciones)
 
-[Definición de grupos de propiedades
-139](#definición-de-grupos-de-propiedades)
+[Definición de grupos de propiedades](#definición-de-grupos-de-propiedades)
 
-[Definición de vistas 149](#definición-de-vistas)
+[Definición de vistas](#definición-de-vistas)
 
-[Definición de claves de acceso 160](#definición-de-claves-de-acceso)
+[Definición de claves de acceso](#definición-de-claves-de-acceso)
 
-[Definición de instancias 163](#definición-de-instancias)
+[Definición de instancias](#definición-de-instancias)
 
-[Definición de expresiones 168](#definición-de-expresiones)
+[Definición de expresiones](#definición-de-expresiones)
 
-[Definición de transiciones 186](#definición-de-transiciones)
+[Definición de transiciones](#definición-de-transiciones)
 
-[Definición de operaciones de negocio
-188](#definición-de-operaciones-de-negocio)
+[Definición de operaciones de negocio](#definición-de-operaciones-de-negocio)
 
-[Definición de disparadores (triggers)
-190](#definición-de-disparadores-triggers)
+[Definición de disparadores (triggers)](#definición-de-disparadores-triggers)
 
-[Meta‑programación de operaciones de negocio
-193](#metaprogramación-de-operaciones-de-negocio)
+[Meta‑programación de operaciones de negocio](#metaprogramación-de-operaciones-de-negocio)
 
-[Definición de atributos de operaciones
-193](#definición-de-atributos-de-operaciones)
+[Definición de atributos de operaciones](#definición-de-atributos-de-operaciones)
 
-[Definición de parámetros 208](#definición-de-parámetros)
+[Definición de parámetros](#definición-de-parámetros)
 
-[Definición de expresiones 247](#definición-de-expresiones-1)
+[Definición de expresiones](#definición-de-expresiones-1)
 
-[Meta‑programación de proyectos 251](#metaprogramación-de-proyectos)
+[Meta‑programación de proyectos](#metaprogramación-de-proyectos)
 
-[Definición de módulos 251](#definición-de-módulos)
+[Definición de módulos](#definición-de-módulos)
 
-[Definición de proyectos maestros
-251](#definición-de-proyectos-maestros)
+[Definición de proyectos maestros](#definición-de-proyectos-maestros)
 
-[Definición de atributos de proyectos
-253](#definición-de-atributos-de-proyectos)
+[Definición de atributos de proyectos](#definición-de-atributos-de-proyectos)
 
-[Generación de datos 328](#generación-de-datos)
+[Generación de datos](#generación-de-datos)
 
-[Definición de opciones para generar datos
-328](#definición-de-opciones-para-generar-datos)
+[Definición de opciones para generar datos](#definición-de-opciones-para-generar-datos)
 
-[Biblioteca 334](#biblioteca)
+[Biblioteca](#biblioteca)
 
-[Apéndice 1: Meta-entidades predefinidas de jee2
-336](#apéndice-1-meta-entidades-predefinidas-de-jee2)
+[Apéndice 1: Meta-entidades predefinidas de jee2](#apéndice-1-meta-entidades-predefinidas-de-jee2)
 
-[Apéndice 2: Comparaciones con StandardRelationalOp
-338](#apéndice-2-comparaciones-con-standardrelationalop)
+[Apéndice 2: Comparaciones con StandardRelationalOp](#apéndice-2-comparaciones-con-standardrelationalop)
 
-[Apéndice 3: Creación y administración de la base de datos
-339](#apéndice-3-creación-y-administración-de-la-base-de-datos)
+[Apéndice 3: Creación y administración de la base de datos](#apéndice-3-creación-y-administración-de-la-base-de-datos)
 
-[Apéndice 4: Configuración y administración del servidor Java EE
-348](#apéndice-4-configuración-y-administración-del-servidor-java-ee)
+[Apéndice 4: Configuración y administración del servidor Java EE](#apéndice-4-configuración-y-administración-del-servidor-java-ee)
 
-[Apéndice 5: Refinación de aplicaciones jee2
-350](#apéndice-5-refinación-de-aplicaciones-jee2)
+[Apéndice 5: Refinación de aplicaciones jee2](#apéndice-5-refinación-de-aplicaciones-jee2)
 
-[Apéndice 6: Uso de los servicios Web generados
-403](#apéndice-6-uso-de-los-servicios-web-generados)
+[Apéndice 6: Uso de los servicios Web generados](#apéndice-6-uso-de-los-servicios-web-generados)
 
-[Apéndice 7: Generación de meta-java a partir de una base de datos
-410](#apéndice-7-generación-de-meta-java-a-partir-de-una-base-de-datos)
+[Apéndice 7: Generación de meta-java a partir de una base de datos](#apéndice-7-generación-de-meta-java-a-partir-de-una-base-de-datos)
 
-[Apéndice 8: Generación del archivo zip de instalación
-411](#apéndice-8-generación-del-archivo-zip-de-instalación)
+[Apéndice 8: Generación del archivo zip de instalación](#apéndice-8-generación-del-archivo-zip-de-instalación)
 
-[Apéndice 9: Resumen de novedades de versiones anteriores
-412](#apéndice-9-resumen-de-novedades-de-versiones-anteriores)
+[Apéndice 9: Resumen de novedades de versiones anteriores](#apéndice-9-resumen-de-novedades-de-versiones-anteriores)
 
 # ¿Qué es Adalid?
 
