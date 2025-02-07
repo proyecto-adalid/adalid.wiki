@@ -5,9 +5,11 @@
 
 [Archivo module.xml](#archivo-module.xml)
 
-[Configuración del proyecto Maestro para utilizar el módulo](#configuración-del-proyecto-maestro-para-utilizar-el-módulo)
+[Configuración del proyecto Maestro para utilizar el
+módulo](#configuración-del-proyecto-maestro-para-utilizar-el-módulo)
 
-[Configuración de WildFly para utilizar el módulo](#configuración-de-wildfly-para-utilizar-el-módulo)
+[Configuración de WildFly para utilizar el
+módulo](#configuración-de-wildfly-para-utilizar-el-módulo)
 
 # Archivo module.xml
 

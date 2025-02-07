@@ -13,7 +13,8 @@
 
 [Definición de instancias](#definición-de-instancias)
 
-[Definición de operaciones de negocio](#definición-de-operaciones-de-negocio)
+[Definición de operaciones de
+negocio](#definición-de-operaciones-de-negocio)
 
 [Definición de atributos](#definición-de-atributos-1)
 
@@ -21,11 +22,14 @@
 
 [Definición de máquinas de estado](#definición-de-máquinas-de-estado)
 
-[Definición de estados de la entidad](#definición-de-estados-de-la-entidad)
+[Definición de estados de la
+entidad](#definición-de-estados-de-la-entidad)
 
-[Definición de transiciones de operaciones](#definición-de-transiciones-de-operaciones)
+[Definición de transiciones de
+operaciones](#definición-de-transiciones-de-operaciones)
 
-[Definición de disparadores de operaciones](#definición-de-disparadores-de-operaciones)
+[Definición de disparadores de
+operaciones](#definición-de-disparadores-de-operaciones)
 
 [Definición de módulos](#definición-de-módulos)
 

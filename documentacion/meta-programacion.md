@@ -13,13 +13,15 @@
 
 [Meta‑programación de entidades](#metaprogramación-de-entidades)
 
-[Definición de atributos de entidades](#definición-de-atributos-de-entidades)
+[Definición de atributos de
+entidades](#definición-de-atributos-de-entidades)
 
 [Definición de propiedades](#definición-de-propiedades)
 
 [Definición de colecciones](#definición-de-colecciones)
 
-[Definición de grupos de propiedades](#definición-de-grupos-de-propiedades)
+[Definición de grupos de
+propiedades](#definición-de-grupos-de-propiedades)
 
 [Definición de vistas](#definición-de-vistas)
 
@@ -31,13 +33,17 @@
 
 [Definición de transiciones](#definición-de-transiciones)
 
-[Definición de operaciones de negocio](#definición-de-operaciones-de-negocio)
+[Definición de operaciones de
+negocio](#definición-de-operaciones-de-negocio)
 
-[Definición de disparadores (triggers)](#definición-de-disparadores-triggers)
+[Definición de disparadores
+(triggers)](#definición-de-disparadores-triggers)
 
-[Meta‑programación de operaciones de negocio](#metaprogramación-de-operaciones-de-negocio)
+[Meta‑programación de operaciones de
+negocio](#metaprogramación-de-operaciones-de-negocio)
 
-[Definición de atributos de operaciones](#definición-de-atributos-de-operaciones)
+[Definición de atributos de
+operaciones](#definición-de-atributos-de-operaciones)
 
 [Definición de parámetros](#definición-de-parámetros)
 
@@ -49,31 +55,42 @@
 
 [Definición de proyectos maestros](#definición-de-proyectos-maestros)
 
-[Definición de atributos de proyectos](#definición-de-atributos-de-proyectos)
+[Definición de atributos de
+proyectos](#definición-de-atributos-de-proyectos)
 
 [Generación de datos](#generación-de-datos)
 
-[Definición de opciones para generar datos](#definición-de-opciones-para-generar-datos)
+[Definición de opciones para generar
+datos](#definición-de-opciones-para-generar-datos)
 
 [Biblioteca](#biblioteca)
 
-[Apéndice 1: Meta-entidades predefinidas de jee2](#apéndice-1-meta-entidades-predefinidas-de-jee2)
+[Apéndice 1: Meta-entidades predefinidas de
+jee2](#apéndice-1-meta-entidades-predefinidas-de-jee2)
 
-[Apéndice 2: Comparaciones con StandardRelationalOp](#apéndice-2-comparaciones-con-standardrelationalop)
+[Apéndice 2: Comparaciones con
+StandardRelationalOp](#apéndice-2-comparaciones-con-standardrelationalop)
 
-[Apéndice 3: Creación y administración de la base de datos](#apéndice-3-creación-y-administración-de-la-base-de-datos)
+[Apéndice 3: Creación y administración de la base de
+datos](#apéndice-3-creación-y-administración-de-la-base-de-datos)
 
-[Apéndice 4: Configuración y administración del servidor Java EE](#apéndice-4-configuración-y-administración-del-servidor-java-ee)
+[Apéndice 4: Configuración y administración del servidor Java
+EE](#apéndice-4-configuración-y-administración-del-servidor-java-ee)
 
-[Apéndice 5: Refinación de aplicaciones jee2](#apéndice-5-refinación-de-aplicaciones-jee2)
+[Apéndice 5: Refinación de aplicaciones
+jee2](#apéndice-5-refinación-de-aplicaciones-jee2)
 
-[Apéndice 6: Uso de los servicios Web generados](#apéndice-6-uso-de-los-servicios-web-generados)
+[Apéndice 6: Uso de los servicios Web
+generados](#apéndice-6-uso-de-los-servicios-web-generados)
 
-[Apéndice 7: Generación de meta-java a partir de una base de datos](#apéndice-7-generación-de-meta-java-a-partir-de-una-base-de-datos)
+[Apéndice 7: Generación de meta-java a partir de una base de
+datos](#apéndice-7-generación-de-meta-java-a-partir-de-una-base-de-datos)
 
-[Apéndice 8: Generación del archivo zip de instalación](#apéndice-8-generación-del-archivo-zip-de-instalación)
+[Apéndice 8: Generación del archivo zip de
+instalación](#apéndice-8-generación-del-archivo-zip-de-instalación)
 
-[Apéndice 9: Resumen de novedades de versiones anteriores](#apéndice-9-resumen-de-novedades-de-versiones-anteriores)
+[Apéndice 9: Resumen de novedades de versiones
+anteriores](#apéndice-9-resumen-de-novedades-de-versiones-anteriores)
 
 # ¿Qué es Adalid?
 
@@ -702,7 +719,7 @@ en los siguientes grupos:
 
 -   Anotaciones básicas:
 
-    -   
+    -
 
     -   [EntityClass](#anotación-entityclass)[EntityCodeGen](#anotación-entitycodegen)
 
@@ -2850,7 +2867,7 @@ los siguientes grupos:
 
 -   Métodos relacionados con las operaciones:
 
-    -   
+    -
 
     -   [addSelectSegment](#método-addselectsegment)[setSelectFilter](#método-setselectfilter)
 
@@ -2858,7 +2875,7 @@ los siguientes grupos:
 
     -   [setDeleteFilter](#método-setdeletefilter)
 
-    -   
+    -
 
     -   [setInsertFilter](#método-setinsertfilter)[setMasterDetailFilter](#método-setmasterdetailfilter)
 
@@ -4684,7 +4701,7 @@ en los siguientes grupos:
 
     -   [PropertyField](#anotación-propertyfield)
 
-    -   
+    -
 
     -   [BigDecimalField](#anotación-bigdecimalfield)[BigIntegerField](#anotación-bigintegerfield)
 
@@ -4698,7 +4715,7 @@ en los siguientes grupos:
 
     -   [DateField](#anotación-datefield)
 
-    -   
+    -
 
     -   [TimeField](#anotación-timefield)
 
@@ -4706,11 +4723,11 @@ en los siguientes grupos:
 
 -   Anotaciones para establecer el rol de la propiedad en la entidad:
 
-    -   
+    -
 
     -   [BusinessKey](#anotación-businesskey)[NameProperty](#anotación-nameproperty)
 
-    -   
+    -
 
     -   [DescriptionProperty](#anotación-descriptionproperty)[ImageProperty](#anotación-imageproperty)
 
@@ -4722,11 +4739,11 @@ en los siguientes grupos:
 
     -   [OwnerProperty](#anotación-ownerproperty)
 
-    -   
+    -
 
     -   [SegmentProperty](#anotación-segmentproperty)[SequenceProperty](#anotación-sequenceproperty)
 
-    -   
+    -
 
 [InactiveIndicator](#anotación-inactiveindicator)
 
@@ -4736,7 +4753,7 @@ en los siguientes grupos:
 
     -   [ManyToOne](#anotación-manytoone)
 
-    -   
+    -
 
     -   [OneToOne](#anotación-onetoone)[EntityReferenceConversionValidation](#anotación-entityreferenceconversionvalidation)
 
@@ -4746,7 +4763,7 @@ en los siguientes grupos:
 
     -   [QueryMapping](#anotación-querymapping)
 
-    -   
+    -
 
 [Filter](#anotación-filter)
 
@@ -4754,7 +4771,7 @@ en los siguientes grupos:
 
     -   [PrimaryKey](#anotación-primarykey)
 
-    -   
+    -
 
     -   [UniqueKey](#anotación-uniquekey)
 
@@ -7637,7 +7654,7 @@ anotación son:
     valor de este elemento también se puede especificar mediante el
     método **setSearchURL**.
 
-#### Anotación UniformResourceLocator 
+#### Anotación UniformResourceLocator
 
 La anotación **UniformResourceLocator** se utiliza para especificar
 atributos de una propiedad **StringProperty** que contiene una URL, pero
@@ -7809,7 +7826,7 @@ los siguientes grupos:
 
     -   [setLocalizedAnchorLabel](#método-setlocalizedanchorlabel)
 
-    -   
+    -
 
     -   [setLocalizedAnchoredLabel](#método-setlocalizedanchoredlabel)[setLocalizedLabel](#método-setlocalizedlabel-1)
 
@@ -7881,7 +7898,7 @@ los siguientes grupos:
 
     -   [setSearchQueryFilter](#método-setsearchqueryfilter)
 
-    -   
+    -
 
     -   [setSearchValueFilterFromSearchQueryFilter](#método-setsearchvaluefilterfromsearchqueryfilter)[addSearchValueFilterProperty](#método-addsearchvaluefilterproperty)
 
@@ -8158,23 +8175,23 @@ clase de meta‑propiedad (una para cada tipo de dato del parámetro
   BooleanProperty              BooleanExpression
 
   CharacterProperty\           CharacterExpression
-  StringProperty               
+  StringProperty
 
   BigDecimalProperty\          NumericExpression
-  BigIntegerProperty\          
-  ByteProperty\                
-  DoubleProperty\              
-  FloatProperty\               
-  IntegerProperty\             
-  LongProperty\                
-  ShortProperty                
+  BigIntegerProperty\
+  ByteProperty\
+  DoubleProperty\
+  FloatProperty\
+  IntegerProperty\
+  LongProperty\
+  ShortProperty
 
   DateProperty\                TemporalExpression
-  TimeProperty\                
-  TimestampProperty            
+  TimeProperty\
+  TimestampProperty
 
   Entity (referencia a         EntityExpression
-  entidad)                     
+  entidad)
   -----------------------------------------------------------------------
 
 setCalculableValueExpression(\<T\> expression)
@@ -8532,11 +8549,11 @@ clase de meta‑propiedad (una para cada tipo de dato del parámetro
   BigDecimalProperty\          java.lang.Number\
   BigIntegerProperty\          SpecialNumericValue\
   ByteProperty\                NumericExpression
-  DoubleProperty\              
-  FloatProperty\               
-  IntegerProperty\             
-  LongProperty\                
-  ShortProperty                
+  DoubleProperty\
+  FloatProperty\
+  IntegerProperty\
+  LongProperty\
+  ShortProperty
 
   DateProperty\                java.util.Date\
   TimeProperty\                java.lang.String\
@@ -8675,11 +8692,11 @@ clase de meta‑propiedad (una para cada tipo de dato del parámetro
   BigDecimalProperty\          java.lang.Number\
   BigIntegerProperty\          SpecialNumericValue\
   ByteProperty\                NumericExpression
-  DoubleProperty\              
-  FloatProperty\               
-  IntegerProperty\             
-  LongProperty\                
-  ShortProperty                
+  DoubleProperty\
+  FloatProperty\
+  IntegerProperty\
+  LongProperty\
+  ShortProperty
 
   DateProperty\                java.util.Date\
   TimeProperty\                java.lang.String\
@@ -9394,11 +9411,11 @@ clase de meta‑propiedad (una para cada tipo de dato del parámetro
   BigDecimalProperty\          Number\
   BigIntegerProperty\          SpecialNumericValue\
   ByteProperty\                NumericExpression
-  DoubleProperty\              
-  FloatProperty\               
-  IntegerProperty\             
-  LongProperty\                
-  ShortProperty                
+  DoubleProperty\
+  FloatProperty\
+  IntegerProperty\
+  LongProperty\
+  ShortProperty
 
   DateProperty\                java.util.Date\
   TimeProperty\                java.lang.String\
@@ -9450,11 +9467,11 @@ clase de meta‑propiedad (una para cada tipo de dato del parámetro
   BigDecimalProperty\          Number\
   BigIntegerProperty\          SpecialNumericValue\
   ByteProperty\                NumericExpression
-  DoubleProperty\              
-  FloatProperty\               
-  IntegerProperty\             
-  LongProperty\                
-  ShortProperty                
+  DoubleProperty\
+  FloatProperty\
+  IntegerProperty\
+  LongProperty\
+  ShortProperty
 
   DateProperty\                java.util.Date\
   TimeProperty\                java.lang.String\
@@ -9652,20 +9669,20 @@ cada clase de meta‑propiedad, como se muestra en la siguiente tabla.
   BooleanProperty              boolean
 
   CharacterProperty\           java.lang.String
-  StringProperty               
+  StringProperty
 
   BigDecimalProperty\          java.lang.Number
-  BigIntegerProperty\          
-  ByteProperty\                
-  DoubleProperty\              
-  FloatProperty\               
-  IntegerProperty\             
-  LongProperty\                
-  ShortProperty                
+  BigIntegerProperty\
+  ByteProperty\
+  DoubleProperty\
+  FloatProperty\
+  IntegerProperty\
+  LongProperty\
+  ShortProperty
 
   DateProperty\                java.util.Date
-  TimeProperty\                
-  TimestampProperty            
+  TimeProperty\
+  TimestampProperty
   -----------------------------------------------------------------------
 
 setPrimalDefaultValue(\<T\> value)
@@ -9693,20 +9710,20 @@ cada clase de meta‑propiedad, como se muestra en la siguiente tabla.
   BooleanProperty              boolean
 
   CharacterProperty\           java.lang.String
-  StringProperty               
+  StringProperty
 
   BigDecimalProperty\          java.lang.Number
-  BigIntegerProperty\          
-  ByteProperty\                
-  DoubleProperty\              
-  FloatProperty\               
-  IntegerProperty\             
-  LongProperty\                
-  ShortProperty                
+  BigIntegerProperty\
+  ByteProperty\
+  DoubleProperty\
+  FloatProperty\
+  IntegerProperty\
+  LongProperty\
+  ShortProperty
 
   DateProperty\                java.util.Date
-  TimeProperty\                
-  TimestampProperty            
+  TimeProperty\
+  TimestampProperty
   -----------------------------------------------------------------------
 
 setPrimalInitialValue(\<T\> value)
@@ -9733,17 +9750,17 @@ cada clase de meta‑propiedad, como se muestra en la siguiente tabla.
   meta‑propiedad**             (\<T\>)**
   ---------------------------- ------------------------------------------
   BigDecimalProperty\          java.lang.Number
-  BigIntegerProperty\          
-  ByteProperty\                
-  DoubleProperty\              
-  FloatProperty\               
-  IntegerProperty\             
-  LongProperty\                
-  ShortProperty                
+  BigIntegerProperty\
+  ByteProperty\
+  DoubleProperty\
+  FloatProperty\
+  IntegerProperty\
+  LongProperty\
+  ShortProperty
 
   DateProperty\                java.util.Date
-  TimeProperty\                
-  TimestampProperty            
+  TimeProperty\
+  TimestampProperty
   -----------------------------------------------------------------------
 
 setPrimalMaxValue(\<T\> value)
@@ -9770,17 +9787,17 @@ cada clase de meta‑propiedad, como se muestra en la siguiente tabla.
   meta‑propiedad**             (\<T\>)**
   ---------------------------- ------------------------------------------
   BigDecimalProperty\          java.lang.Number
-  BigIntegerProperty\          
-  ByteProperty\                
-  DoubleProperty\              
-  FloatProperty\               
-  IntegerProperty\             
-  LongProperty\                
-  ShortProperty                
+  BigIntegerProperty\
+  ByteProperty\
+  DoubleProperty\
+  FloatProperty\
+  IntegerProperty\
+  LongProperty\
+  ShortProperty
 
   DateProperty\                java.util.Date
-  TimeProperty\                
-  TimestampProperty            
+  TimeProperty\
+  TimestampProperty
   -----------------------------------------------------------------------
 
 setPrimalMinValue(\<T\> value)
@@ -12502,7 +12519,7 @@ correspondiente meta‑propiedad, como se ilustra en la siguiente tabla.
 
   ---------------------------------------------------------------------------
   **Clase de la                **Longitud**   **Tamaño del campo en pixeles**
-  meta‑propiedad**                            
+  meta‑propiedad**
   ---------------------------- -------------- -------------------------------
   BinaryProperty               No aplica                     0
 
@@ -13338,7 +13355,7 @@ o con el modificador **protected**.
 
     -   [setDeleteFilter](#método-setdeletefilter)
 
-    -   
+    -
 
     -   [setInsertFilter](#método-setinsertfilter)[setMasterDetailFilter](#método-setmasterdetailfilter)
 
@@ -13354,7 +13371,7 @@ o con el modificador **protected**.
 
     -   [setSearchQueryFilter](#método-setsearchqueryfilter)
 
-    -   
+    -
 
     -   [setSearchValueFilterFromSearchQueryFilter](#método-setsearchvaluefilterfromsearchqueryfilter)[addSearchValueFilterProperty](#método-addsearchvaluefilterproperty)
 
@@ -13508,20 +13525,20 @@ tabla.
   BooleanProperty              BooleanExpression
 
   CharacterProperty\           CharacterExpression
-  StringProperty               
+  StringProperty
 
   BigDecimalProperty\          NumericExpression
-  BigIntegerProperty\          
-  ByteProperty\                
-  DoubleProperty\              
-  FloatProperty\               
-  IntegerProperty\             
-  LongProperty\                
-  ShortProperty                
+  BigIntegerProperty\
+  ByteProperty\
+  DoubleProperty\
+  FloatProperty\
+  IntegerProperty\
+  LongProperty\
+  ShortProperty
 
   DateProperty\                TemporalExpression
-  TimeProperty\                
-  TimestampProperty            
+  TimeProperty\
+  TimestampProperty
 
   Entity (meta‑entidad)        EntityExpression
   -----------------------------------------------------------------------
@@ -16567,7 +16584,7 @@ en los siguientes grupos:
 
 -   Anotaciones básicas:
 
-    -   
+    -
 
     -   [ParameterField](#anotación-parameterfield)
 
@@ -16581,7 +16598,7 @@ en los siguientes grupos:
 
     -   [DateField](#anotación-datefield-1)
 
-    -   
+    -
 
     -   [TimeField](#anotación-timefield-1)
 
@@ -16593,7 +16610,7 @@ en los siguientes grupos:
 
 -   Anotaciones para meta‑parámetros referenciales:
 
-    -   
+    -
 
     -   [Allocation](#_Anotación_Allocation_2)[EntityReferenceConversionValidation](#anotación-entityreferenceconversionvalidation-1)
 
@@ -16601,13 +16618,13 @@ en los siguientes grupos:
 
     -   [EntityReferenceSearch](#anotación-entityreferencesearch-1)
 
-    -   
+    -
 
 [Filter](#anotación-filter-1)
 
 -   Otras anotaciones:
 
-    -   
+    -
 
 #### [FileReference](#anotación-filereference-1)Anotación Allocation
 
@@ -17777,7 +17794,7 @@ los siguientes grupos:
 
 -   Métodos relacionados con la interfaz de la aplicación:
 
-    -   
+    -
 
     -   [setDefaultAnchorLabel](#método-setdefaultanchorlabel-1)[setDefaultAnchoredLabel](#método-setdefaultanchoredlabel-1)
 
@@ -17819,7 +17836,7 @@ los siguientes grupos:
 
     -   [setLocalizedAnchorLabel](#método-setlocalizedanchorlabel-1)
 
-    -   
+    -
 
     -   [setLocalizedAnchoredLabel](#método-setlocalizedanchoredlabel-1)[setLocalizedLabel](#método-setlocalizedlabel-7)
 
@@ -17883,19 +17900,19 @@ los siguientes grupos:
 
     -   [setCurrentValue](#método-setcurrentvalue)
 
-    -   
+    -
 
     -   [setDefaultValue](#método-setdefaultvalue-1)[setInitialValue](#método-setinitialvalue-1)
 
-    -   
+    -
 
     -   [setMaxValue](#método-setmaxvalue-1)[setMinValue](#método-setminvalue-1)
 
-    -   
+    -
 
     -   [setPrimalDefaultValue](#método-setprimaldefaultvalue-1)[setPrimalInitialValue](#método-setprimalinitialvalue-1)
 
-    -   
+    -
 
     -   [setPrimalMaxValue](#método-setprimalmaxvalue-1)[setPrimalMinValue](#método-setprimalminvalue-1)
 
@@ -18084,11 +18101,11 @@ cada clase de meta‑parámetro (una para cada tipo de dato del parámetro
   BigDecimalParameter\         java.lang.Number\
   BigIntegerParameter\         SpecialNumericValue\
   ByteParameter\               NumericExpression
-  DoubleParameter\             
-  FloatParameter\              
-  IntegerParameter\            
-  LongParameter\               
-  ShortParameter               
+  DoubleParameter\
+  FloatParameter\
+  IntegerParameter\
+  LongParameter\
+  ShortParameter
 
   DateParameter\               java.util.Date\
   TimeParameter\               java.lang.String\
@@ -18365,11 +18382,11 @@ cada clase de meta‑parámetro (una para cada tipo de dato del parámetro
   BigDecimalParameter\         java.lang.Number\
   BigIntegerParameter\         SpecialNumericValue\
   ByteParameter\               NumericExpression
-  DoubleParameter\             
-  FloatParameter\              
-  IntegerParameter\            
-  LongParameter\               
-  ShortParameter               
+  DoubleParameter\
+  FloatParameter\
+  IntegerParameter\
+  LongParameter\
+  ShortParameter
 
   DateParameter\               java.util.Date\
   TimeParameter\               java.lang.String\
@@ -18436,11 +18453,11 @@ cada clase de meta‑parámetro (una para cada tipo de dato del parámetro
   BigDecimalParameter\         java.lang.Number\
   BigIntegerParameter\         SpecialNumericValue\
   ByteParameter\               NumericExpression
-  DoubleParameter\             
-  FloatParameter\              
-  IntegerParameter\            
-  LongParameter\               
-  ShortParameter               
+  DoubleParameter\
+  FloatParameter\
+  IntegerParameter\
+  LongParameter\
+  ShortParameter
 
   DateParameter\               java.util.Date\
   TimeParameter\               java.lang.String\
@@ -18958,11 +18975,11 @@ cada clase de meta‑parámetro (una para cada tipo de dato del parámetro
   BigDecimalParameter\         Number\
   BigIntegerParameter\         SpecialNumericValue\
   ByteParameter\               NumericExpression
-  DoubleParameter\             
-  FloatParameter\              
-  IntegerParameter\            
-  LongParameter\               
-  ShortParameter               
+  DoubleParameter\
+  FloatParameter\
+  IntegerParameter\
+  LongParameter\
+  ShortParameter
 
   DateParameter\               java.util.Date\
   TimeParameter\               java.lang.String\
@@ -19014,11 +19031,11 @@ cada clase de meta‑parámetro (una para cada tipo de dato del parámetro
   BigDecimalParameter\         Number\
   BigIntegerParameter\         SpecialNumericValue\
   ByteParameter\               NumericExpression
-  DoubleParameter\             
-  FloatParameter\              
-  IntegerParameter\            
-  LongParameter\               
-  ShortParameter               
+  DoubleParameter\
+  FloatParameter\
+  IntegerParameter\
+  LongParameter\
+  ShortParameter
 
   DateParameter\               java.util.Date\
   TimeParameter\               java.lang.String\
@@ -19151,20 +19168,20 @@ tabla.
   BooleanProperty              boolean
 
   CharacterProperty\           java.lang.String
-  StringProperty               
+  StringProperty
 
   BigDecimalProperty\          java.lang.Number
-  BigIntegerProperty\          
-  ByteProperty\                
-  DoubleProperty\              
-  FloatProperty\               
-  IntegerProperty\             
-  LongProperty\                
-  ShortProperty                
+  BigIntegerProperty\
+  ByteProperty\
+  DoubleProperty\
+  FloatProperty\
+  IntegerProperty\
+  LongProperty\
+  ShortProperty
 
   DateProperty\                java.util.Date
-  TimeProperty\                
-  TimestampProperty            
+  TimeProperty\
+  TimestampProperty
   -----------------------------------------------------------------------
 
 setPrimalDefaultValue(\<T\> value)
@@ -19193,20 +19210,20 @@ tabla.
   BooleanProperty              boolean
 
   CharacterProperty\           java.lang.String
-  StringProperty               
+  StringProperty
 
   BigDecimalProperty\          java.lang.Number
-  BigIntegerProperty\          
-  ByteProperty\                
-  DoubleProperty\              
-  FloatProperty\               
-  IntegerProperty\             
-  LongProperty\                
-  ShortProperty                
+  BigIntegerProperty\
+  ByteProperty\
+  DoubleProperty\
+  FloatProperty\
+  IntegerProperty\
+  LongProperty\
+  ShortProperty
 
   DateProperty\                java.util.Date
-  TimeProperty\                
-  TimestampProperty            
+  TimeProperty\
+  TimestampProperty
   -----------------------------------------------------------------------
 
 setPrimalInitialValue(\<T\> value)
@@ -19234,17 +19251,17 @@ tabla.
                                (\<T\>)**
   ---------------------------- ------------------------------------------
   BigDecimalProperty\          java.lang.Number
-  BigIntegerProperty\          
-  ByteProperty\                
-  DoubleProperty\              
-  FloatProperty\               
-  IntegerProperty\             
-  LongProperty\                
-  ShortProperty                
+  BigIntegerProperty\
+  ByteProperty\
+  DoubleProperty\
+  FloatProperty\
+  IntegerProperty\
+  LongProperty\
+  ShortProperty
 
   DateProperty\                java.util.Date
-  TimeProperty\                
-  TimestampProperty            
+  TimeProperty\
+  TimestampProperty
   -----------------------------------------------------------------------
 
 setPrimalMaxValue(\<T\> value)
@@ -19272,17 +19289,17 @@ tabla.
                                (\<T\>)**
   ---------------------------- ------------------------------------------
   BigDecimalProperty\          java.lang.Number
-  BigIntegerProperty\          
-  ByteProperty\                
-  DoubleProperty\              
-  FloatProperty\               
-  IntegerProperty\             
-  LongProperty\                
-  ShortProperty                
+  BigIntegerProperty\
+  ByteProperty\
+  DoubleProperty\
+  FloatProperty\
+  IntegerProperty\
+  LongProperty\
+  ShortProperty
 
   DateProperty\                java.util.Date
-  TimeProperty\                
-  TimestampProperty            
+  TimeProperty\
+  TimestampProperty
   -----------------------------------------------------------------------
 
 setPrimalMinValue(\<T\> value)
@@ -19569,7 +19586,7 @@ o con el modificador **protected**.
 
 -   Métodos para definir valores de parámetros:
 
-    -   
+    -
 
     -   [setDefaultValue](#método-setdefaultvalue-1)[setInitialValue](#método-setinitialvalue-1)
 
@@ -22171,7 +22188,7 @@ muestra en la siguiente tabla:
   [Cygwin](https://www.cygwin.com/)                            /cygdrive/c
 
   Linux ejecutando en [Subsistema de Windows para              /mnt/c
-  Linux](https://docs.microsoft.com/es-es/windows/wsl/about)   
+  Linux](https://docs.microsoft.com/es-es/windows/wsl/about)
 
   Otros ambientes                                              /opt
   --------------------------------------------------------------------------------------------
@@ -26223,7 +26240,7 @@ servicios complementarios y los módulos genéricos de Auditoría y Control
 de Acceso; por lo tanto, siempre forman parte de las aplicaciones
 generadas.
 
-1.  
+1.
 
 2.  AccionArchivoCargado
 
@@ -26387,7 +26404,7 @@ Las siguientes entidades son utilizadas solo por el módulo de Control de
 Pruebas; por lo tanto, solo forman parte de las aplicaciones generadas
 que incluyen ese módulo.
 
-80. 
+80.
 
 <!-- -->
 
@@ -28074,7 +28091,7 @@ campo corresponde a un elemento de la anotación
                                                          predeterminado**
   ------------ ----------------------------------------- ------------------
   second       Especifica uno o más segundos en un       \"0\"
-               minuto                                    
+               minuto
 
   minute       Especifica uno o más minutos en una hora  \"0\"
 
@@ -28089,13 +28106,13 @@ campo corresponde a un elemento de la anotación
   year         Especifica uno o más años                 \"\*\"
 
   timezone     Especifica la zona horaria para evaluar   \"\"
-               la programación                           
+               la programación
 
   info         Especifica información asociada al        \"\"
-               temporizador                              
+               temporizador
 
   persistent   Especifica si el temporizador que se crea false
-               es persistente                            
+               es persistente
   -------------------------------------------------------------------------
 
 A continuación, se muestra el código utilizado para definir los horarios
@@ -28892,7 +28909,7 @@ campo corresponde a un elemento de la anotación
                                                          predeterminado**
   ------------ ----------------------------------------- ------------------
   second       Especifica uno o más segundos en un       \"0\"
-               minuto                                    
+               minuto
 
   minute       Especifica uno o más minutos en una hora  \"0\"
 
@@ -28907,13 +28924,13 @@ campo corresponde a un elemento de la anotación
   year         Especifica uno o más años                 \"\*\"
 
   timezone     Especifica la zona horaria para evaluar   \"\"
-               la programación                           
+               la programación
 
   info         Especifica información asociada al        \"\"
-               temporizador                              
+               temporizador
 
   persistent   Especifica si el temporizador que se crea false
-               es persistente                            
+               es persistente
   -------------------------------------------------------------------------
 
 A continuación, se muestra el código utilizado para definir el horario
@@ -30112,10 +30129,10 @@ instancias de las páginas especiales generadas.
   paginaCalendarioProcesos   Procesos calendarizados     CalendarioProcesos
 
   paginaDistribucionTareas   Gráficos de distribución de DistribucionTareas
-                             tareas                      
+                             tareas
 
   paginaIndicadoresGestion   Tablero de indicadores de   IndicadoresGestion
-                             gestión                     
+                             gestión
 
   paginaMapaSitio            Mapa del Sitio              Mapa
   ---------------------------------------------------------------------------
@@ -31211,7 +31228,7 @@ NO.
   **Evento**    **Condiciones para retornar IF**
   ------------- -----------------------------------------------------------
   Al            Ninguna, siempre retorna IF.
-  Inicializar   
+  Inicializar
 
   Al Restaurar  Ninguna, siempre retorna IF.
 

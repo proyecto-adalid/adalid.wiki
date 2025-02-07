@@ -7,9 +7,11 @@
 
 [Archivos bootstrapping.properties](#archivos-bootstrapping.properties)
 
-[Archivos de propiedades de plataformas](#archivos-de-propiedades-de-plataformas)
+[Archivos de propiedades de
+plataformas](#archivos-de-propiedades-de-plataformas)
 
-[Archivos de propiedades de plantillas](#archivos-de-propiedades-de-plantillas)
+[Archivos de propiedades de
+plantillas](#archivos-de-propiedades-de-plantillas)
 
 # Archivos de propiedades
 
@@ -55,7 +57,7 @@ Velocity, consulte la sección "***Velocity Configuration Keys and
 Values***" de la [Guía del Desarrollador de
 Velocity](http://velocity.apache.org/engine/releases/velocity-1.7/developer-guide.html).
 
-### Propiedad velocity.supplementary.properties.file 
+### Propiedad velocity.supplementary.properties.file
 
 Ruta absoluta del archivo de propiedades complementarias de
 configuración de Velocity. El valor por omisión de esta propiedad es
@@ -744,13 +746,13 @@ muestra las clases envolventes predeterminadas.
   Entidades Persistentes          adalid.core.wrappers.PersistentEntityReferenceWrapper
 
   Todas las demás clases de       adalid.core.wrappers.EntityWrapper
-  entidades                       
+  entidades
 
   Propiedades y Parámetros de     adalid.core.wrappers.DataArtifactWrapper
-  tipo primitivo                  
+  tipo primitivo
 
   Todas las demás clases de       adalid.core.wrappers.ArtifactWrapper
-  artefactos                      
+  artefactos
   ---------------------------------------------------------------------------------------
 
 ### Propiedades do.isolated.delete
@@ -1229,10 +1231,10 @@ envolventes predeterminadas.
   Entidades Persistentes          adalid.core.wrappers.PersistentEntityReferenceWrapper
 
   Propiedades y Parámetros de     adalid.core.wrappers.DataArtifactWrapper
-  tipo primitivo                  
+  tipo primitivo
 
   Todas las demás clases de       adalid.core.wrappers.ArtifactWrapper
-  artefactos                      
+  artefactos
   ---------------------------------------------------------------------------------------
 
 ### Variables

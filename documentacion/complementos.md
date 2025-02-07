@@ -3,19 +3,24 @@
 
 ## Tabla de Contenido
 
-[Definición y generación de máquinas de estado](#definición-y-generación-de-máquinas-de-estado)
+[Definición y generación de máquinas de
+estado](#definición-y-generación-de-máquinas-de-estado)
 
 [Máquinas de estados UML](#máquinas-de-estados-uml)
 
-[Definición de estados, transiciones y disparadores](#definición-de-estados-transiciones-y-disparadores)
+[Definición de estados, transiciones y
+disparadores](#definición-de-estados-transiciones-y-disparadores)
 
-[Generación diagramas de estado UML](#generación-diagramas-de-estado-uml)
+[Generación diagramas de estado
+UML](#generación-diagramas-de-estado-uml)
 
-[Generación de meta‑java de máquinas de estado](#generación-de-metajava-de-máquinas-de-estado)
+[Generación de meta‑java de máquinas de
+estado](#generación-de-metajava-de-máquinas-de-estado)
 
 [Generación de diagramas UML](#generación-de-diagramas-uml)
 
-[Generación de archivos de ayuda en-línea](#generación-de-archivos-de-ayuda-en-línea)
+[Generación de archivos de ayuda
+en-línea](#generación-de-archivos-de-ayuda-en-línea)
 
 # Definición y generación de máquinas de estado
 
@@ -374,26 +379,26 @@ correspondientes operaciones, transiciones y disparadores. Estos son:
 
   -----------------------------------------------------------------------
   **Participio pasado incluido en el nombre del     **Significado**
-  estado**                                          
+  estado**
   ------------------------------------------------- ---------------------
   ACEPTADA, ACEPTADAS, ACEPTADO, ACEPTADOS          Aceptación
 
-  APROBADA, APROBADAS, APROBADO, APROBADOS          
+  APROBADA, APROBADAS, APROBADO, APROBADOS
 
-  OTORGADA, OTORGADAS, OTORGADO, OTORGADOS          
+  OTORGADA, OTORGADAS, OTORGADO, OTORGADOS
 
   RECHAZADA, RECHAZADAS, RECHAZADO, RECHAZADOS      Rechazo
 
-  DENEGADA, DENEGADAS, DENEGADO, DENEGADOS          
+  DENEGADA, DENEGADAS, DENEGADO, DENEGADOS
 
-  NEGADA, NEGADAS, NEGADO, NEGADOS                  
+  NEGADA, NEGADAS, NEGADO, NEGADOS
 
   CORREGIDA, CORREGIDAS, CORREGIDO, CORREGIDOS      Corrección
 
-  ENMENDADA, ENMENDADAS, ENMENDADO, ENMENDADOS      
+  ENMENDADA, ENMENDADAS, ENMENDADO, ENMENDADOS
 
-  RECTIFICADA, RECTIFICADAS, RECTIFICADO,           
-  RECTIFICADOS                                      
+  RECTIFICADA, RECTIFICADAS, RECTIFICADO,
+  RECTIFICADOS
   -----------------------------------------------------------------------
 
 Si los estados son los mencionados en el ejemplo anterior, se generan
