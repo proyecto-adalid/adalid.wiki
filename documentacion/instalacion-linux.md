@@ -171,7 +171,7 @@ NetBeans. Para instalar estos complementos siga los siguientes pasos:
     De regreso en la ventana **Plugins**, haga clic en el botón
     **Install**.\
     \
-    ![](./instalacion-linux/media/image1.png)
+    [[/documentacion/instalacion-linux/media/image1.png]]
 
 -   Agregar las plantillas de archivos.\
     \
@@ -209,7 +209,7 @@ NetBeans. Para instalar estos complementos siga los siguientes pasos:
     que se encuentran en **\$HOME/
     workspace/adalid/source/development/resources/freemarker/file-templates/entities**.\
     \
-    ![](./instalacion-linux/media/image2.png)
+    [[/documentacion/instalacion-linux/media/image2.png]]
 
 -   Agregar la plantilla de licencia.\
     \
@@ -223,7 +223,7 @@ NetBeans. Para instalar estos complementos siga los siguientes pasos:
     seleccione el archivo **license‑GNU.txt** y haga clic en el botón
     **Add**.\
     \
-    ![](./instalacion-linux/media/image3.png)
+    [[/documentacion/instalacion-linux/media/image3.png]]
 
 -   Reiniciar NetBeans.
 
@@ -266,7 +266,7 @@ Por ejemplo, utilizando NetBeans se deben ejecutar los siguientes pasos:
 
     -   Haga clic en el botón **Next**.
 
-![](./instalacion-linux/media/image4.png)
+[[/documentacion/instalacion-linux/media/image4.png]]
 
 -   En el paso 2, **Maven Archetype**
 
@@ -285,7 +285,7 @@ Por ejemplo, utilizando NetBeans se deben ejecutar los siguientes pasos:
 
     -   Haga clic en el botón **Next**.
 
-![](./instalacion-linux/media/image5.png)
+[[/documentacion/instalacion-linux/media/image5.png]]
 
 -   En el paso 3, **Name and Location**
 
@@ -318,7 +318,7 @@ Por ejemplo, utilizando NetBeans se deben ejecutar los siguientes pasos:
     -   Haga clic en el botón **Finish**; esta acción genera el meta
         proyecto en el directorio **workspace**.
 
-![](./instalacion-linux/media/image6.png)
+[[/documentacion/instalacion-linux/media/image6.png]]
 
 # Configuración de NetBeans para meta-proyectos
 
@@ -334,9 +334,9 @@ archivo nb‑configuration.xml; el valor de netbeans.hint.jdkPlatform es
 el nombre de la plataforma, con un guion bajo en lugar del espacio en
 blanco; es decir, JDK_21.
 
-![](./instalacion-linux/media/image7.png)
+[[/documentacion/instalacion-linux/media/image7.png]]
 
-![](./instalacion-linux/media/image8.png)
+[[/documentacion/instalacion-linux/media/image8.png]]
 
 La clase *root‑package*.meta.util.config.CopyNetBeansFiles, en donde
 *root‑package* corresponde al nombre del paquete raíz que se especificó
@@ -405,7 +405,7 @@ Note también que, para utilizar la plataforma predeterminada de
 NetBeans, JDK 21 (Default) en la siguiente imagen, se debe eliminar la
 propiedad netbeans.hint.jdkPlatform de nb‑configuration.xml.
 
-![](./instalacion-linux/media/image7.png)
+[[/documentacion/instalacion-linux/media/image7.png]]
 
 ***Servidor de aplicaciones***
 
@@ -426,7 +426,7 @@ generados con la plataforma **jee2** necesitan utilizar la configuración
 completa y, por lo tanto, al agregar el servidor a NetBeans es necesario
 especificar el archivo de configuración **standalone‑full.xml**.
 
-![](./instalacion-linux/media/image9.png)
+[[/documentacion/instalacion-linux/media/image9.png]]
 
 # Configuración de eclipse para proyectos generados con la plataforma jee2
 
@@ -678,7 +678,7 @@ Para configurar GlassFish para los proyectos generados con la plataforma
     desplegaría la aplicación, respectivamente; el subdirectorio del
     dominio predeterminado es **domain1**.\
     \
-    ![](./instalacion-linux/media/image10.png)
+    [[/documentacion/instalacion-linux/media/image10.png]]
 
 <!-- -->
 
@@ -849,14 +849,14 @@ los siguientes pasos:
     de Sesión** de la aplicación. Si esto no sucede, inicie el navegador
     y abra la página **http://localhost:8080/xyz2ap101‑web/**.\
     \
-    ![](./instalacion-linux/media/image11.png)
+    [[/documentacion/instalacion-linux/media/image11.png]]
 
 -   Iniciar sesión en la aplicación\
     \
     Utilice el usuario **admin** y la contraseña **sesamo**. Al comenzar
     la sesión de trabajo se abre la página **Menú Principal**.\
     \
-    ![](./instalacion-linux/media/image12.png)
+    [[/documentacion/instalacion-linux/media/image12.png]]
 
 # Biblioteca
 

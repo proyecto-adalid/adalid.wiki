@@ -664,7 +664,7 @@ del **Template Manager** de NetBeans. Ambas incluyen una guía de
 referencia rápida de las plantillas de código en el *editor-fold*
 denominado *code templates*.
 
-![](./meta-programacion/media/image1.png)
+[[/documentacion/meta-programacion/media/image1.png]]
 
 Para obtener información detallada sobre la instalación de estas
 plantillas, consulte la sección **Instalación de complementos para
@@ -13003,7 +13003,7 @@ InstanceTag.PURPLISH.copy()
 La siguiente imagen muestra posibles combinaciones de letras y formas de
 las etiquetas predefinidas.
 
-![](./meta-programacion/media/image2.png)
+[[/documentacion/meta-programacion/media/image2.png]]
 
 Finalmente, dado que las etiquetas predefinidas son campos estáticos de
 la clase **InstanceTag**, es muy sencillo modificar sus atributos

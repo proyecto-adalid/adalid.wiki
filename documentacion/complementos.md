@@ -115,9 +115,9 @@ entidad **Convocatoria**.
 El ejemplo anterior muestra una máquina de estados particularmente
 simple. El siguiente, una mucho más compleja.
 
-![](./complementos/media/image2.png)
+[[/documentacion/complementos/media/image2.png]]
 
-![](./complementos/media/image3.png)
+[[/documentacion/complementos/media/image3.png]]
 
 A pesar de su complejidad, la máquina de estados de la entidad
 **GrupoInscripcion** también está completamente definida con los mismos
@@ -446,7 +446,7 @@ entre ellos del que se puede escapar al estado de **Aceptación**.
 
 La siguiente figura muestra el correspondiente Diagrama de Estados.
 
-> ![](./complementos/media/image4.png)
+> [[/documentacion/complementos/media/image4.png]]
 
 # Generación de diagramas UML
 
