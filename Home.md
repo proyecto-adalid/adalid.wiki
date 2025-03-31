@@ -294,4 +294,3 @@ Por último, pero no menos importante, el módulo de Auditoría mantiene un
 registro detallado de la ejecución de todas las funciones, procesos e
 informes de la aplicación y de todos los archivos cargados (*uploaded*)
 al servidor.
-
