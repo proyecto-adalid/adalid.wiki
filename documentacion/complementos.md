@@ -1,26 +1,25 @@
-# Proyecto Adalid, Plataforma jee2
-# Guía de Complementos Extraoficiales
+# Proyecto Adalid Guía de Complementos Extraoficiales
 
-## Tabla de Contenido
+# Tabla de Contenido
 
-[Definición y generación de máquinas de
-estado](#definición-y-generación-de-máquinas-de-estado)
+[Definición y generación de máquinas de estado
+2](#definición-y-generación-de-máquinas-de-estado)
 
-[Máquinas de estados UML](#máquinas-de-estados-uml)
+[Máquinas de estados UML 2](#máquinas-de-estados-uml)
 
-[Definición de estados, transiciones y
-disparadores](#definición-de-estados-transiciones-y-disparadores)
+[Definición de estados, transiciones y disparadores
+7](#definición-de-estados-transiciones-y-disparadores)
 
-[Generación diagramas de estado
-UML](#generación-diagramas-de-estado-uml)
+[Generación diagramas de estado UML
+8](#generación-diagramas-de-estado-uml)
 
-[Generación de meta‑java de máquinas de
-estado](#generación-de-metajava-de-máquinas-de-estado)
+[Generación de meta‑java de máquinas de estado
+8](#generación-de-metajava-de-máquinas-de-estado)
 
-[Generación de diagramas UML](#generación-de-diagramas-uml)
+[Generación de diagramas UML 11](#generación-de-diagramas-uml)
 
-[Generación de archivos de ayuda
-en-línea](#generación-de-archivos-de-ayuda-en-línea)
+[Generación de archivos de ayuda en-línea
+13](#generación-de-archivos-de-ayuda-en-línea)
 
 # Definición y generación de máquinas de estado
 
@@ -40,7 +39,7 @@ estados.
 Por ejemplo, este es el diagrama de estados UML de la entidad
 **Convocatoria**, generado a partir de su definición en el modelo.
 
-[[/documentacion/complementos/media/image1.png]]
+![](./complementos/media/image1.png)
 
 Como se puede apreciar en este ejemplo, el diagrama de estados UML es un
 [grafo dirigido](https://es.wikipedia.org/wiki/Grafo_dirigido) en el que
@@ -120,9 +119,9 @@ entidad **Convocatoria**.
 El ejemplo anterior muestra una máquina de estados particularmente
 simple. El siguiente, una mucho más compleja.
 
-[[/documentacion/complementos/media/image2.png]]
+![](./complementos/media/image2.png)
 
-[[/documentacion/complementos/media/image3.png]]
+![](./complementos/media/image3.png)
 
 A pesar de su complejidad, la máquina de estados de la entidad
 **GrupoInscripcion** también está completamente definida con los mismos
@@ -379,26 +378,26 @@ correspondientes operaciones, transiciones y disparadores. Estos son:
 
   -----------------------------------------------------------------------
   **Participio pasado incluido en el nombre del     **Significado**
-  estado**
+  estado**                                          
   ------------------------------------------------- ---------------------
   ACEPTADA, ACEPTADAS, ACEPTADO, ACEPTADOS          Aceptación
 
-  APROBADA, APROBADAS, APROBADO, APROBADOS
+  APROBADA, APROBADAS, APROBADO, APROBADOS          
 
-  OTORGADA, OTORGADAS, OTORGADO, OTORGADOS
+  OTORGADA, OTORGADAS, OTORGADO, OTORGADOS          
 
   RECHAZADA, RECHAZADAS, RECHAZADO, RECHAZADOS      Rechazo
 
-  DENEGADA, DENEGADAS, DENEGADO, DENEGADOS
+  DENEGADA, DENEGADAS, DENEGADO, DENEGADOS          
 
-  NEGADA, NEGADAS, NEGADO, NEGADOS
+  NEGADA, NEGADAS, NEGADO, NEGADOS                  
 
   CORREGIDA, CORREGIDAS, CORREGIDO, CORREGIDOS      Corrección
 
-  ENMENDADA, ENMENDADAS, ENMENDADO, ENMENDADOS
+  ENMENDADA, ENMENDADAS, ENMENDADO, ENMENDADOS      
 
-  RECTIFICADA, RECTIFICADAS, RECTIFICADO,
-  RECTIFICADOS
+  RECTIFICADA, RECTIFICADAS, RECTIFICADO,           
+  RECTIFICADOS                                      
   -----------------------------------------------------------------------
 
 Si los estados son los mencionados en el ejemplo anterior, se generan
@@ -451,7 +450,7 @@ entre ellos del que se puede escapar al estado de **Aceptación**.
 
 La siguiente figura muestra el correspondiente Diagrama de Estados.
 
-> [[/documentacion/complementos/media/image4.png]]
+> ![](./complementos/media/image4.png)
 
 # Generación de diagramas UML
 

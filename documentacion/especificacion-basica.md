@@ -1,37 +1,36 @@
-# Proyecto Adalid, Plataforma jee2
-# Especificación de requisitos para el prototipo
+# Proyecto Adalid, Plataforma jee2 Especificación de requisitos para el prototipo
 
-## Tabla de Contenido
+# Tabla de Contenido
 
-[Introducción](#introducción)
+[Introducción 2](#introducción)
 
-[Definición de entidades](#definición-de-entidades)
+[Definición de entidades 3](#definición-de-entidades)
 
-[Definición de atributos](#definición-de-atributos)
+[Definición de atributos 3](#definición-de-atributos)
 
-[Definición de propiedades](#definición-de-propiedades)
+[Definición de propiedades 3](#definición-de-propiedades)
 
-[Definición de instancias](#definición-de-instancias)
+[Definición de instancias 4](#definición-de-instancias)
 
-[Definición de operaciones de
-negocio](#definición-de-operaciones-de-negocio)
+[Definición de operaciones de negocio
+6](#definición-de-operaciones-de-negocio)
 
-[Definición de atributos](#definición-de-atributos-1)
+[Definición de atributos 6](#definición-de-atributos-1)
 
-[Definición de parámetros](#definición-de-parámetros)
+[Definición de parámetros 6](#definición-de-parámetros)
 
-[Definición de máquinas de estado](#definición-de-máquinas-de-estado)
+[Definición de máquinas de estado 8](#definición-de-máquinas-de-estado)
 
-[Definición de estados de la
-entidad](#definición-de-estados-de-la-entidad)
+[Definición de estados de la entidad
+8](#definición-de-estados-de-la-entidad)
 
-[Definición de transiciones de
-operaciones](#definición-de-transiciones-de-operaciones)
+[Definición de transiciones de operaciones
+8](#definición-de-transiciones-de-operaciones)
 
-[Definición de disparadores de
-operaciones](#definición-de-disparadores-de-operaciones)
+[Definición de disparadores de operaciones
+8](#definición-de-disparadores-de-operaciones)
 
-[Definición de módulos](#definición-de-módulos)
+[Definición de módulos 9](#definición-de-módulos)
 
 # Introducción
 

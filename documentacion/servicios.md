@@ -1,58 +1,57 @@
-# Proyecto Adalid, Plataforma jee2, versión 6.0
-# Uso de Servicios en la Nube
+# Proyecto Adalid, Plataforma jee2, versión 6.1 Uso de Servicios en la Nube
 
-## Tabla de Contenido
+# Tabla de Contenido
 
-[Uso de Google reCAPTCHA](#uso-de-google-recaptcha)
+[Uso de Google reCAPTCHA 2](#uso-de-google-recaptcha)
 
-[Generación y Refinación de la
-Aplicación](#generación-y-refinación-de-la-aplicación)
+[Generación y Refinación de la Aplicación
+2](#generación-y-refinación-de-la-aplicación)
 
-[Configuración del Servidor de
-Aplicaciones](#configuración-del-servidor-de-aplicaciones)
+[Configuración del Servidor de Aplicaciones
+2](#configuración-del-servidor-de-aplicaciones)
 
-[Uso de Google Maps Embed API](#uso-de-google-maps-embed-api)
+[Uso de Google Maps Embed API 4](#uso-de-google-maps-embed-api)
 
-[Generación y Refinación de la
-Aplicación](#generación-y-refinación-de-la-aplicación-1)
+[Generación y Refinación de la Aplicación
+4](#generación-y-refinación-de-la-aplicación-1)
 
-[Configuración del Servidor de
-Aplicaciones](#configuración-del-servidor-de-aplicaciones-1)
+[Configuración del Servidor de Aplicaciones
+4](#configuración-del-servidor-de-aplicaciones-1)
 
-[Uso de Google Sign-In (Acceso con
-Google)](#uso-de-google-sign-in-acceso-con-google)
+[Uso de Google Sign-In (Acceso con Google)
+5](#uso-de-google-sign-in-acceso-con-google)
 
-[Generación y Refinación de la
-Aplicación](#generación-y-refinación-de-la-aplicación-2)
+[Generación y Refinación de la Aplicación
+5](#generación-y-refinación-de-la-aplicación-2)
 
-[Configuración del Servidor de
-Aplicaciones](#configuración-del-servidor-de-aplicaciones-2)
+[Configuración del Servidor de Aplicaciones
+5](#configuración-del-servidor-de-aplicaciones-2)
 
-[Uso de Google Cloud Storage](#uso-de-google-cloud-storage)
+[Uso de Google Cloud Storage 6](#uso-de-google-cloud-storage)
 
-[Generación y Refinación de la
-Aplicación](#generación-y-refinación-de-la-aplicación-3)
+[Generación y Refinación de la Aplicación
+6](#generación-y-refinación-de-la-aplicación-3)
 
-[Configuración del Servidor de
-Aplicaciones](#configuración-del-servidor-de-aplicaciones-3)
+[Configuración del Servidor de Aplicaciones
+6](#configuración-del-servidor-de-aplicaciones-3)
 
-[Uso de Telemo SMS](#uso-de-telemo-sms)
+[Uso de Telemo SMS 7](#uso-de-telemo-sms)
 
-[Generación y Refinación de la
-Aplicación](#generación-y-refinación-de-la-aplicación-4)
+[Generación y Refinación de la Aplicación
+7](#generación-y-refinación-de-la-aplicación-4)
 
-[Configuración del Servidor de
-Aplicaciones](#configuración-del-servidor-de-aplicaciones-4)
+[Configuración del Servidor de Aplicaciones
+7](#configuración-del-servidor-de-aplicaciones-4)
 
-[Uso de Twilio SMS](#uso-de-twilio-sms)
+[Uso de Twilio SMS 8](#uso-de-twilio-sms)
 
-[Instalación de Twilio SMS](#instalación-de-twilio-sms)
+[Instalación de Twilio SMS 8](#instalación-de-twilio-sms)
 
-[Generación y Refinación de la
-Aplicación](#generación-y-refinación-de-la-aplicación-5)
+[Generación y Refinación de la Aplicación
+8](#generación-y-refinación-de-la-aplicación-5)
 
-[Configuración del Servidor de
-Aplicaciones](#configuración-del-servidor-de-aplicaciones-5)
+[Configuración del Servidor de Aplicaciones
+8](#configuración-del-servidor-de-aplicaciones-5)
 
 # Uso de Google reCAPTCHA
 
@@ -104,9 +103,7 @@ aplicación generada con la plataforma **jee2** de Adalid, es necesario:
 
 Para utilizar Google reCAPTCHA en una aplicación generada con la
 plataforma **jee2** de Adalid, también es necesario configurar el
-servidor de aplicaciones en el que se ejecuta la aplicación. Esta
-configuración varía dependiendo del servidor utilizado (GlassFish o
-WildFly), tal como se describe en las siguientes secciones.
+servidor de aplicaciones en el que se ejecuta la aplicación.
 
 Primero, e independientemente del servidor de aplicaciones, si habilitó
 la verificación del servidor al utilizar Google reCAPTCHA (ejecutando
@@ -153,63 +150,6 @@ directorio de trabajo del usuario (*user working directory*) del
 servidor de aplicaciones. Con las claves de prueba el *widget* nunca
 presenta un desafío (CAPTCHA) y todas las solicitudes de verificación
 son aprobadas. Utilice esas claves solo para pruebas.
-
-### Configuración de GlassFish
-
-Es necesario agregar los archivos de librerías (jars) de [Apache
-HttpComponents](https://hc.apache.org/) al directorio de librerías
-comunes del dominio GlassFish. Como parte del proceso de instalación, el
-script **add-optional-libraries** copia tales librerías, del directorio
-**third‑party‑4.0/lib/httpcomponents‑client/lib** al directorio de
-librerías comunes del dominio, típicamente
-**GLASSFISH_HOME/domains/domain1/lib**. Compruebe que las librerías
-hayan sido copiadas, ejecutando el script **list-libraries** del
-subdirectorio del directorio raíz de la aplicación que contiene los
-scripts para la configuración y administración de GlassFish:
-
--   En Linux: **source/management/resources/
-    scripts/linux/glassfish\\list-libraries.sh**
-
--   En Windows:
-    **source\\management\\resources\\scripts\\windows\\glassfish\\list-libraries.bat**
-
-El script **list-libraries** del produce una lista de las librerías
-comunes del sistema, por ejemplo:
-
-commons-codec-1.11.jar
-
-commons-logging-1.2.jar
-
-fluent-hc-4.5.13.jar
-
-httpclient-4.5.13.jar
-
-httpclient-cache-4.5.13.jar
-
-httpclient-osgi-4.5.13.jar
-
-httpclient-win-4.5.13.jar
-
-httpcore-4.4.13.jar
-
-httpmime-4.5.13.jar
-
-jna-4.5.2.jar
-
-jna-platform-4.5.2.jar
-
-postgresql-42.2.18.jar
-
-En el ejemplo anterior se pueden ver los jars de HttpComponents, y por
-último el jar del driver JDBC de PostgreSQL.
-
-Si las librerías no fueron copiadas en el proceso de instalación, inicie
-el servidor y ejecute el script **add‑optional‑libraries**. Luego
-reinicie el servidor.
-
-### Configuración de WildFly
-
-No es necesario tomar acciones adicionales.
 
 # Uso de Google Maps Embed API
 
@@ -415,9 +355,7 @@ setDefaultSMSProvider(ShortMessageServiceProvider. TELEMO_GROUP);
 
 Para utilizar Telemo SMS en una aplicación generada con la plataforma
 **jee2** de Adalid, también es necesario configurar el servidor de
-aplicaciones en el que se ejecuta la aplicación. Esta configuración
-varía dependiendo del servidor utilizado (GlassFish o WildFly), tal como
-se describe en las siguientes secciones.
+aplicaciones en el que se ejecuta la aplicación.
 
 Como primer paso, e independientemente del servidor de aplicaciones,
 debe obtener las credenciales de Telemo SMS para su sitio. Las
@@ -462,67 +400,6 @@ un archivo del directorio de configuración del servidor.
 A continuación, compruebe que el valor de la opción **-Duser.country**
 de la JVM del servidor de aplicaciones sea el código de su país. Este
 valor también es utilizado al enviar mensajes por WhatsApp.
-
-### Configuración de GlassFish
-
-Es necesario agregar los archivos de librerías (jars) de [Apache
-HttpComponents](https://hc.apache.org/) al directorio de librerías
-comunes del dominio GlassFish. Como parte del proceso de instalación, el
-script **add-optional-libraries** copia tales librerías, del directorio
-**third‑party‑4.0/lib/httpcomponents‑client/lib** al directorio de
-librerías comunes del dominio, típicamente
-**GLASSFISH_HOME/domains/domain1/lib**. Compruebe que las librerías
-hayan sido copiadas, ejecutando el script **list-libraries** del
-subdirectorio del directorio raíz de la aplicación que contiene los
-scripts para la configuración y administración de GlassFish:
-
--   En Linux: **source/management/resources/
-    scripts/linux/glassfish\\list-libraries.sh**
-
--   En Windows:
-    **source\\management\\resources\\scripts\\windows\\glassfish\\list-libraries.bat**
-
-El script **list-libraries** del produce una lista de las librerías
-comunes del sistema, por ejemplo:
-
-list-libraries \--type common
-
-commons-codec-1.11.jar
-
-commons-logging-1.2.jar
-
-fluent-hc-4.5.13.jar
-
-httpclient-4.5.13.jar
-
-httpclient-cache-4.5.13.jar
-
-httpclient-osgi-4.5.13.jar
-
-httpclient-win-4.5.13.jar
-
-httpcore-4.4.13.jar
-
-httpmime-4.5.13.jar
-
-jna-4.5.2.jar
-
-jna-platform-4.5.2.jar
-
-postgresql-42.2.18.jar
-
-Command list-libraries executed successfully.
-
-En el ejemplo anterior se pueden ver los jars de HttpComponents, y por
-último el jar del driver JDBC de PostgreSQL.
-
-Si las librerías no fueron copiadas en el proceso de instalación, inicie
-el servidor y ejecute el script **add‑optional‑libraries**. Luego
-reinicie el servidor.
-
-### Configuración de WildFly
-
-No es necesario tomar acciones adicionales.
 
 # Uso de Twilio SMS
 

@@ -1,101 +1,102 @@
-# Proyecto Adalid, Plataforma jee2, versión 6.0
-# Guía de Meta‑Programación
+# Proyecto Adalid, Plataforma jee2, versión 6.1 Guía de Meta‑Programación
 
-## Tabla de Contenido
+# Tabla de Contenido
 
-[¿Qué es Adalid?](#qué-es-adalid)
+[¿Qué es Adalid? 2](#qué-es-adalid)
 
-[¿Qué es jee2?](#qué-es-jee2)
+[¿Qué es jee2? 3](#qué-es-jee2)
 
-[¿Qué hay de nuevo en la versión 6?](#qué-hay-de-nuevo-en-la-versión-6)
+[¿Qué hay de nuevo en la versión 6?
+7](#qué-hay-de-nuevo-en-la-versión-6)
 
-[Meta‑programación](#metaprogramación)
+[Meta‑programación 10](#metaprogramación)
 
-[Meta‑programación de entidades](#metaprogramación-de-entidades)
+[Meta‑programación de entidades 11](#metaprogramación-de-entidades)
 
-[Definición de atributos de
-entidades](#definición-de-atributos-de-entidades)
+[Definición de atributos de entidades
+12](#definición-de-atributos-de-entidades)
 
-[Definición de propiedades](#definición-de-propiedades)
+[Definición de propiedades 58](#definición-de-propiedades)
 
-[Definición de colecciones](#definición-de-colecciones)
+[Definición de colecciones 130](#definición-de-colecciones)
 
-[Definición de grupos de
-propiedades](#definición-de-grupos-de-propiedades)
+[Definición de grupos de propiedades
+140](#definición-de-grupos-de-propiedades)
 
-[Definición de vistas](#definición-de-vistas)
+[Definición de vistas 150](#definición-de-vistas)
 
-[Definición de claves de acceso](#definición-de-claves-de-acceso)
+[Definición de claves de acceso 161](#definición-de-claves-de-acceso)
 
-[Definición de instancias](#definición-de-instancias)
+[Definición de instancias 164](#definición-de-instancias)
 
-[Definición de expresiones](#definición-de-expresiones)
+[Definición de expresiones 169](#definición-de-expresiones)
 
-[Definición de transiciones](#definición-de-transiciones)
+[Definición de transiciones 187](#definición-de-transiciones)
 
-[Definición de operaciones de
-negocio](#definición-de-operaciones-de-negocio)
+[Definición de operaciones de negocio
+189](#definición-de-operaciones-de-negocio)
 
-[Definición de disparadores
-(triggers)](#definición-de-disparadores-triggers)
+[Definición de disparadores (triggers)
+191](#definición-de-disparadores-triggers)
 
-[Meta‑programación de operaciones de
-negocio](#metaprogramación-de-operaciones-de-negocio)
+[Meta‑programación de operaciones de negocio
+194](#metaprogramación-de-operaciones-de-negocio)
 
-[Definición de atributos de
-operaciones](#definición-de-atributos-de-operaciones)
+[Definición de atributos de operaciones
+194](#definición-de-atributos-de-operaciones)
 
-[Definición de parámetros](#definición-de-parámetros)
+[Definición de parámetros 209](#definición-de-parámetros)
 
-[Definición de expresiones](#definición-de-expresiones-1)
+[Definición de expresiones 248](#definición-de-expresiones-1)
 
-[Meta‑programación de proyectos](#metaprogramación-de-proyectos)
+[Meta‑programación de proyectos 252](#metaprogramación-de-proyectos)
 
-[Definición de módulos](#definición-de-módulos)
+[Definición de módulos 252](#definición-de-módulos)
 
-[Definición de proyectos maestros](#definición-de-proyectos-maestros)
+[Definición de proyectos maestros
+252](#definición-de-proyectos-maestros)
 
-[Definición de atributos de
-proyectos](#definición-de-atributos-de-proyectos)
+[Definición de atributos de proyectos
+254](#definición-de-atributos-de-proyectos)
 
-[Generación de datos](#generación-de-datos)
+[Generación de datos 330](#generación-de-datos)
 
-[Definición de opciones para generar
-datos](#definición-de-opciones-para-generar-datos)
+[Definición de opciones para generar datos
+330](#definición-de-opciones-para-generar-datos)
 
-[Biblioteca](#biblioteca)
+[Biblioteca 336](#biblioteca)
 
-[Apéndice 1: Meta-entidades predefinidas de
-jee2](#apéndice-1-meta-entidades-predefinidas-de-jee2)
+[Apéndice 1: Meta-entidades predefinidas de jee2
+338](#apéndice-1-meta-entidades-predefinidas-de-jee2)
 
-[Apéndice 2: Comparaciones con
-StandardRelationalOp](#apéndice-2-comparaciones-con-standardrelationalop)
+[Apéndice 2: Comparaciones con StandardRelationalOp
+340](#apéndice-2-comparaciones-con-standardrelationalop)
 
-[Apéndice 3: Creación y administración de la base de
-datos](#apéndice-3-creación-y-administración-de-la-base-de-datos)
+[Apéndice 3: Creación y administración de la base de datos
+341](#apéndice-3-creación-y-administración-de-la-base-de-datos)
 
-[Apéndice 4: Configuración y administración del servidor Java
-EE](#apéndice-4-configuración-y-administración-del-servidor-java-ee)
+[Apéndice 4: Configuración y administración del servidor Java EE
+350](#apéndice-4-configuración-y-administración-del-servidor-java-ee)
 
-[Apéndice 5: Refinación de aplicaciones
-jee2](#apéndice-5-refinación-de-aplicaciones-jee2)
+[Apéndice 5: Refinación de aplicaciones jee2
+352](#apéndice-5-refinación-de-aplicaciones-jee2)
 
-[Apéndice 6: Uso de los servicios Web
-generados](#apéndice-6-uso-de-los-servicios-web-generados)
+[Apéndice 6: Uso de los servicios Web generados
+405](#apéndice-6-uso-de-los-servicios-web-generados)
 
-[Apéndice 7: Generación de meta-java a partir de una base de
-datos](#apéndice-7-generación-de-meta-java-a-partir-de-una-base-de-datos)
+[Apéndice 7: Generación de meta-java a partir de una base de datos
+412](#apéndice-7-generación-de-meta-java-a-partir-de-una-base-de-datos)
 
-[Apéndice 8: Generación del archivo zip de
-instalación](#apéndice-8-generación-del-archivo-zip-de-instalación)
+[Apéndice 8: Generación del archivo zip de instalación
+413](#apéndice-8-generación-del-archivo-zip-de-instalación)
 
-[Apéndice 9: Resumen de novedades de versiones
-anteriores](#apéndice-9-resumen-de-novedades-de-versiones-anteriores)
+[Apéndice 9: Resumen de novedades de versiones anteriores
+414](#apéndice-9-resumen-de-novedades-de-versiones-anteriores)
 
 # ¿Qué es Adalid?
 
 Adalid es un sistema de procesamiento de plantillas de código abierto
-(*open-source*) diseñado específicamente para apoyar el desarrollo de
+(open-source) diseñado específicamente para apoyar el desarrollo de
 aplicaciones de software. Utilizando un motor de plantillas, Adalid
 combina un modelo de datos abstracto para producir gran variedad de
 documentos, típicamente código fuente. También puede generar
@@ -120,29 +121,29 @@ Adalid permite ampliar el mercado de los productos de la empresa.
 
 Adalid es una adaptación libre y simplificada de la arquitectura
 dirigida por modelos conocida como MDA, por las siglas en inglés de
-*Model-Driven Architecture*. El modelo de datos de Adalid es un modelo
-de los componentes de la aplicación y su funcionalidad, es independiente
-de la plataforma y conocido como PIM, por las siglas en inglés de
-*Platform Independent Model*. La mayoría de los procesadores de
-plantillas utilizan una base de datos o archivos de texto, en formatos
-tales como XML, para almacenar el modelo de datos. En lugar de esto,
-Adalid provee una librería de clases Java de artefactos que se utilizan
-para definir los elementos del modelo; y los modelos definidos a su vez
-se almacenan como librerías de clases Java. Los artefactos de Adalid se
-extienden para traducir el PIM en uno o más modelos específicos de la
-plataforma, conocidos como PSM, por las siglas en inglés de *Platform
-Specific Model*. Finalmente, los PSM se combinan con plantillas para
-generar código fuente para cualquier plataforma de software.
+Model-Driven Architecture. El modelo de datos de Adalid es un modelo de
+los componentes de la aplicación y su funcionalidad, es independiente de
+la plataforma y conocido como PIM, por las siglas en inglés de Platform
+Independent Model. La mayoría de los procesadores de plantillas utilizan
+una base de datos o archivos de texto, en formatos tales como XML, para
+almacenar el modelo de datos. En lugar de esto, Adalid provee una
+librería de clases Java de artefactos que se utilizan para definir los
+elementos del modelo; y los modelos definidos a su vez se almacenan como
+librerías de clases Java. Los artefactos de Adalid se extienden para
+traducir el PIM en uno o más modelos específicos de la plataforma,
+conocidos como PSM, por las siglas en inglés de Platform Specific Model.
+Finalmente, los PSM se combinan con plantillas para generar código
+fuente para cualquier plataforma de software.
 
-Adalid utiliza *Apache Velocity Engine* como motor de plantillas, de
+Adalid utiliza Apache Velocity Engine como motor de plantillas, de
 manera que las plantillas pueden ser elaboradas utilizando el poderoso
 lenguaje de plantillas de Velocity. La facilidad de extender el modelo
 de datos y de añadir nuevas plantillas permite virtualmente la
 generación de cualquier clase de documentos.
 
 La extensibilidad y la reusabilidad son principios fundamentales en
-Adalid. Como cualquier otra aplicación Java *open-source*, agregar
-nuevas funciones y modificar las existentes se puede lograr simplemente
+Adalid. Como cualquier otra aplicación Java open-source, agregar nuevas
+funciones y modificar las existentes se puede lograr simplemente
 extendiendo los artefactos de Adalid. Y, como se mencionó antes, los
 modelos de datos son definidos y almacenados como librerías de clases
 Java, de manera que también son fácilmente reutilizados, extendidos,
@@ -202,8 +203,8 @@ Todos los scripts se generan para Linux y para Windows.
 Con **jee2** se generan diferentes tipos de páginas web para cada clase
 de entidad. Las páginas de de consulta y registro (CRUD) pueden ser
 cualquier combinación de las presentaciones, *Tabular*, *Árbol* y
-*Forma*, con o sin *asistentes (wizards)*, con o sin *pestañas*
-(*tabs*); de los formatos, *Independiente* o *Maestro/Detalle*; y de los
+*Forma*, con o sin *asistentes (*wizards*)*, con o sin *pestañas*
+(tabs); de los formatos, *Independiente* o *Maestro/Detalle*; y de los
 modos disponibles, *Lectura y Escritura* o *Sólo Lectura*. Existe además
 una plantilla de página para ejecutar procesos de negocio y otros
 procesos, tales como generación de informes y archivos, carga y descarga
@@ -215,7 +216,7 @@ los roles definidos mediante el módulo de control de acceso también
 pueden tener estas listas, de modo que puedan ser compartidos por todos
 los usuarios asignados al rol.
 
-Cada página generada utiliza archivos de recursos (*resource bundles*)
+Cada página generada utiliza archivos de recursos (resource bundles)
 para implementar una interfaz de usuario multilingüe. Las páginas se
 presentan a cada usuario en el idioma su elección, siempre que el
 archivo correspondiente esté disponible. Actualmente **jee2** genera
@@ -271,7 +272,7 @@ detallados, resumidos o gráficos. Tanto para los archivos como para los
 informes, el resultado de la correspondiente consulta se puede acotar
 mediante campos de búsqueda predefinidos.
 
-Cada informe generado utiliza archivos de recursos (*resource bundles*)
+Cada informe generado utiliza archivos de recursos (resource bundles)
 para implementar una interfaz de usuario multilingüe. Los informes se
 presentan a cada usuario en el idioma su elección, siempre que el
 archivo correspondiente esté disponible. Actualmente **jee2** genera
@@ -316,15 +317,14 @@ proceso en sí, sino sus interfaces de servicio, es decir todo lo
 necesario para comprobar los privilegios para acceder al código de
 negocio, ejecutarlo, grabar las correspondientes pistas de auditoría y
 devolver una respuesta. Los procesos de negocio se codifican ya sea como
-un método de un *Enterprise Java Bean* (EJB) o como una función de SQL.
-En el modelo se define la forma cómo se debe ejecutar el proceso de
+un método de un Enterprise Java Bean (EJB) o como una función de SQL. En
+el modelo se define la forma cómo se debe ejecutar el proceso de
 negocio. Podría ser sincrónica o asincrónica. La ejecución sincrónica se
-implementa a través de EJB, y la ejecución asíncrona a través de *Java
-Message Service* (JMS), que es la manera ortodoxa de implementar
-múltiples hilos (*multi-threading*) en la plataforma Java EE.
-Finalmente, tanto las operaciones de negocio como las de consulta y
-registro de cada entidad, pueden ser expuestas mediante servicios Web
-RESTful.
+implementa a través de EJB, y la ejecución asíncrona a través de Java
+Message Service (JMS), que es la manera ortodoxa de implementar
+múltiples hilos (multi-threading) en la plataforma Java EE. Finalmente,
+tanto las operaciones de negocio como las de consulta y registro de cada
+entidad, pueden ser expuestas mediante servicios Web RESTful.
 
 ### Control de Acceso, Gestión de Tareas y Auditoría
 
@@ -386,8 +386,8 @@ cuando se ejecuta exitosamente la correspondiente operación.
 
 Por último, pero no menos importante, el módulo de Auditoría mantiene un
 registro detallado de la ejecución de todas las funciones, procesos e
-informes de la aplicación y de todos los archivos cargados (*uploaded*)
-al servidor.
+informes de la aplicación y de todos los archivos cargados (uploaded) al
+servidor.
 
 # ¿Qué hay de nuevo en la versión 6?
 
@@ -474,7 +474,7 @@ destacan:
     -   **ALLOW_OPEN_PROCESSING_CONSOLE_AS_DIALOG**, para establecer si
         la interfaz gráfica de la aplicación generada puede abrir las
         consolas de procesamiento como un diálogo cuando sea oportuno.
-        El valor predeterminado es **true**.
+        El valor predeterminado es true.
 
 -   Nuevo elemento **dialogSize** en la anotación
     [OperationClass](#anotación-operationclass), para especificar el
@@ -511,10 +511,10 @@ destacan:
     generados requieren JDK 21. Se eliminó el soporte para versiones
     anteriores.
 
--   Si se han agregado *snippets* con componentes de PrimeFaces a sus
+-   Si se han agregado snippets con componentes de PrimeFaces a sus
     aplicaciones, lea la [guía de migración de
     PrimeFaces](https://primefaces.github.io/primefaces/13_0_0/#/../migrationguide/13_0_0)
-    y asegúrese de que los componentes utilizados en esos *snippets* no
+    y asegúrese de que los componentes utilizados en esos snippets no
     hayan sido eliminados y no tengan cambios que afecten negativamente
     sus aplicaciones.
 
@@ -561,6 +561,54 @@ destacan:
             sección "Aplicaciones" (Applications) busque \"Portable
             Document Format (PDF)\" en la lista y seleccione \"Guardar
             archivo\" (Save File).
+
+### Versión 6.1
+
+La versión 6.1 ofrece importantes correcciones y mejoras, casi en su
+totalidad en las plantillas de los componentes de consulta, de los
+servicios en la nube (Google reCAPTCHA, mensajería de texto, etc.) y de
+la interfaz Web, incluyendo soporte para la versión 15 de PrimeFaces y
+la versión 35 de WildFly.
+
+Para meta‑programación se agregó:
+
+-   Nuevo elemento **columnFilter** en la anotación **PropertyField**,
+    para especificar si una columna debe tener, o no, el componente para
+    filtrar en la barra de títulos de la tabla.
+
+-   Nuevos [atributos extraordinarios para los proyectos
+    maestros](#atributos-extraordinarios-predefinidos-para-los-proyectos-maestros)
+
+    -   **BIG_SCREEN_DEVICE_ZOOM**, para establecer el nivel de zoom
+        predeterminado de las páginas de la aplicación en dispositivos
+        fijos y portátiles con pantalla grande (desktops, laptops,
+        etc.). El valor predeterminado es 1, equivalente a 100%.
+
+    -   **SMALL_SCREEN_DEVICE_ZOOM**, para establecer el nivel de zoom
+        predeterminado de las páginas de la aplicación en dispositivos
+        móviles con pantalla pequeña (tablets, smartphones, etc.). El
+        valor predeterminado es 0.75, equivalente a 75%.
+
+#### ADVERTENCIAS
+
+-   Al momento de publicar este documento, los temas premium de
+    PrimeFaces disponibles en
+    [PrimeStore](https://www.primefaces.org/store/) aún no son
+    compatibles con las versiones 14 y 15 de PrimeFaces.
+
+-   A partir de esta versión, los proyectos generados utilizan el
+    cliente HTTP propio de Java en lugar del cliente de Apache
+    HttpComponents y, por lo tanto, los correspondientes artefactos del
+    grupo org.apache.httpcomponents ya no son agregados automáticamente
+    como dependencias del proyecto. Si la refinación de su proyecto
+    incluye componentes que dependen de esos artefactos, deberán ser
+    agregados en el proyecto maestro, utilizando el método
+    [addProjectDependency](#método-addprojectdependency).
+
+-   Con esta versión se debe utilizar la librería de terceras partes
+    6.1. El archivo **third‑party‑6.1.zip** se puede descargar de Google
+    Drive con [este
+    hipervínculo](https://drive.google.com/file/d/1Ht195TPfz8okpI9nvxAQ8R3ztCA63JCg/view?usp=sharing).
 
 # Meta‑programación
 
@@ -677,11 +725,11 @@ archivo: **PersistentEntity.java** y
 **PersistentEnumerationEntity.java**; además dispone de casi 100
 plantillas de código para ayudarle a definir sus entidades persistentes.
 Las plantillas de archivo se deberían encontrar en la carpeta **Adalid**
-del **Template Manager** de NetBeans. Ambas incluyen una guía de
-referencia rápida de las plantillas de código en el *editor-fold*
-denominado *code templates*.
+del Template Manager de NetBeans. Ambas incluyen una guía de referencia
+rápida de las plantillas de código en el editor-fold denominado code
+templates.
 
-[[/documentacion/meta-programacion/media/image1.png]]
+![](./meta-programacion/media/image1.png)
 
 Para obtener información detallada sobre la instalación de estas
 plantillas, consulte la sección **Instalación de complementos para
@@ -710,8 +758,8 @@ métodos](#definición-de-atributos-de-entidades-mediante-métodos) de este
 mismo documento.
 
 El valor de algunos atributos se puede establecer mediante una anotación
-y también mediante un *setter*; en esos casos, cuando el valor es
-especificado con la anotación y con el *setter*, el valor del atributo
+y también mediante un setter; en esos casos, cuando el valor es
+especificado con la anotación y con el setter, el valor del atributo
 será el especificado con la anotación.
 
 Las anotaciones para establecer atributos de meta‑entidades se dividen
@@ -719,7 +767,7 @@ en los siguientes grupos:
 
 -   Anotaciones básicas:
 
-    -
+    -   
 
     -   [EntityClass](#anotación-entityclass)[EntityCodeGen](#anotación-entitycodegen)
 
@@ -967,7 +1015,7 @@ elementos de la anotación son:
     meta‑entidad y del proyecto maestro. La generación del código BWS
     también depende del valor especificado mediante el método
     [setInternetAccessAllowed](#método-setwebservicesenabled) del
-    proyecto maestro, y del elemento **serviceable** de la anotación
+    proyecto maestro, y del elemento serviceable de la anotación
     [ProcessOperationClass](#anotación-processoperationclass) de cada
     operación de la entidad. Las aplicaciones generadas con **jee2**
     implementan los Business Web Services mediante servicios web
@@ -1101,9 +1149,9 @@ procesamiento. Los elementos de la anotación son:
     valor de este elemento también se puede especificar mediante el
     método protegido **setConsoleViewHelpFileName** de la meta‑entidad.
 
--   **headSnippet**: especifica la ruta y el nombre del *snippet* del
+-   **headSnippet**: especifica la ruta y el nombre del snippet del
     encabezado en las vistas (páginas) de ejecución de operaciones de
-    negocio de la entidad. Los *snippets* se deben agregar en el
+    negocio de la entidad. Los snippets se deben agregar en el
     subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de **headSnippet** no
@@ -1115,9 +1163,9 @@ procesamiento. Los elementos de la anotación son:
     **setConsoleViewHeadSnippetFileName** de la meta‑entidad.
 
 -   **easternToolbarSnippet**: especifica la ruta y el nombre del
-    *snippet* de la barra de botones de acción *oriental* (justificada a
+    snippet de la barra de botones de acción *oriental* (justificada a
     la derecha) en las vistas (páginas) de ejecución de operaciones de
-    negocio de la entidad. Los *snippets* se deben agregar en el
+    negocio de la entidad. Los snippets se deben agregar en el
     subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
@@ -1130,9 +1178,9 @@ procesamiento. Los elementos de la anotación son:
     **setConsoleViewEasternToolbarSnippetFileName** de la meta‑entidad.
 
 -   **westernToolbarSnippet**: especifica la ruta y el nombre del
-    *snippet* de la barra de botones de acción *occidental* (justificada
-    a la izquierda) en las vistas (páginas) de ejecución de operaciones
-    de negocio de la entidad. Los *snippets* se deben agregar en el
+    snippet de la barra de botones de acción *occidental* (justificada a
+    la izquierda) en las vistas (páginas) de ejecución de operaciones de
+    negocio de la entidad. Los snippets se deben agregar en el
     subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
@@ -1147,7 +1195,7 @@ procesamiento. Los elementos de la anotación son:
 #### Anotación EntityDeleteOperation
 
 La anotación **EntityDeleteOperation** se utiliza para establecer
-atributos de la operación **delete** de la entidad. Los elementos de la
+atributos de la operación delete de la entidad. Los elementos de la
 anotación son**:**
 
 -   **enabled** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: indica si las
@@ -1295,10 +1343,10 @@ Registro**, respectivamente. Los elementos de la anotación son:
     **setDetailViewHelpFileName** de la meta‑entidad.
 
 -   **readingViewHeadSnippet**: especifica la ruta y el nombre del
-    *snippet* del encabezado en las vistas (páginas) de consulta
-    detallada de la entidad. Los *snippets* se deben agregar en el
-    subdirectorio resources/snippets/custom-made del directorio
-    src/main/webapp del módulo Web, o en algún subdirectorio de
+    snippet del encabezado en las vistas (páginas) de consulta detallada
+    de la entidad. Los snippets se deben agregar en el subdirectorio
+    resources/snippets/custom-made del directorio src/main/webapp del
+    módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
     **readingViewHeadSnippet** no comienza por
     /resources/snippets/custom-made/, ese prefijo se le agrega
@@ -1309,11 +1357,11 @@ Registro**, respectivamente. Los elementos de la anotación son:
     **setReadingDetailViewHeadSnippetFileName** de la meta‑entidad.
 
 -   **readingViewEasternToolbarSnippet**: especifica la ruta y el nombre
-    del *snippet* de la barra de botones de acción *oriental*
-    (justificada a la derecha) en las vistas (páginas) de consulta
-    detallada de la entidad. Los *snippets* se deben agregar en el
-    subdirectorio resources/snippets/custom-made del directorio
-    src/main/webapp del módulo Web, o en algún subdirectorio de
+    del snippet de la barra de botones de acción *oriental* (justificada
+    a la derecha) en las vistas (páginas) de consulta detallada de la
+    entidad. Los snippets se deben agregar en el subdirectorio
+    resources/snippets/custom-made del directorio src/main/webapp del
+    módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
     **readingViewEasternToolbarSnippet** no comienza por
     /resources/snippets/custom-made/, ese prefijo se le agrega
@@ -1325,9 +1373,9 @@ Registro**, respectivamente. Los elementos de la anotación son:
     meta‑entidad.
 
 -   **readingViewWesternToolbarSnippet**: especifica la ruta y el nombre
-    del *snippet* de la barra de botones de acción *occidental*
+    del snippet de la barra de botones de acción *occidental*
     (justificada a la izquierda) en las vistas (páginas) de consulta
-    detallada de la entidad. Los *snippets* se deben agregar en el
+    detallada de la entidad. Los snippets se deben agregar en el
     subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
@@ -1341,10 +1389,10 @@ Registro**, respectivamente. Los elementos de la anotación son:
     meta‑entidad.
 
 -   **writingViewHeadSnippet**: especifica la ruta y el nombre del
-    *snippet* del encabezado en las vistas (páginas) de registro
-    detallado de la entidad. Los *snippets* se deben agregar en el
-    subdirectorio resources/snippets/custom-made del directorio
-    src/main/webapp del módulo Web, o en algún subdirectorio de
+    snippet del encabezado en las vistas (páginas) de registro detallado
+    de la entidad. Los snippets se deben agregar en el subdirectorio
+    resources/snippets/custom-made del directorio src/main/webapp del
+    módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
     **writingViewHeadSnippet** no comienza por
     /resources/snippets/custom-made/, ese prefijo se le agrega
@@ -1355,11 +1403,11 @@ Registro**, respectivamente. Los elementos de la anotación son:
     **setWritingDetailViewHeadSnippetFileName** de la meta‑entidad.
 
 -   **writingViewEasternToolbarSnippet**: especifica la ruta y el nombre
-    del *snippet* de la barra de botones de acción *oriental*
-    (justificada a la derecha) en las vistas (páginas) de registro
-    detallado de la entidad. Los *snippets* se deben agregar en el
-    subdirectorio resources/snippets/custom-made del directorio
-    src/main/webapp del módulo Web, o en algún subdirectorio de
+    del snippet de la barra de botones de acción *oriental* (justificada
+    a la derecha) en las vistas (páginas) de registro detallado de la
+    entidad. Los snippets se deben agregar en el subdirectorio
+    resources/snippets/custom-made del directorio src/main/webapp del
+    módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
     **writingViewEasternToolbarSnippet** no comienza por
     /resources/snippets/custom-made/, ese prefijo se le agrega
@@ -1371,9 +1419,9 @@ Registro**, respectivamente. Los elementos de la anotación son:
     meta‑entidad.
 
 -   **writingViewWesternToolbarSnippet**: especifica la ruta y el nombre
-    del *snippet* de la barra de botones de acción *occidental*
+    del snippet de la barra de botones de acción *occidental*
     (justificada a la izquierda) en las vistas (páginas) de registro
-    detallado de la entidad. Los *snippets* se deben agregar en el
+    detallado de la entidad. Los snippets se deben agregar en el
     subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
@@ -1387,8 +1435,8 @@ Registro**, respectivamente. Los elementos de la anotación son:
     meta‑entidad.
 
 -   **readingViewAboveDetailSnippet**: especifica la ruta y el nombre
-    del *snippet* ubicado encima del detalle en las vistas (páginas) de
-    consulta detallada de la entidad. Los *snippets* se deben agregar en
+    del snippet ubicado encima del detalle en las vistas (páginas) de
+    consulta detallada de la entidad. Los snippets se deben agregar en
     el subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
@@ -1402,8 +1450,8 @@ Registro**, respectivamente. Los elementos de la anotación son:
     meta‑entidad.
 
 -   **readingViewBelowDetailSnippet**: especifica la ruta y el nombre
-    del *snippet* ubicado debajo del detalle en las vistas (páginas) de
-    consulta detallada de la entidad. Los *snippets* se deben agregar en
+    del snippet ubicado debajo del detalle en las vistas (páginas) de
+    consulta detallada de la entidad. Los snippets se deben agregar en
     el subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
@@ -1417,8 +1465,8 @@ Registro**, respectivamente. Los elementos de la anotación son:
     meta‑entidad
 
 -   **writingViewAboveDetailSnippet**: especifica la ruta y el nombre
-    del *snippet* ubicado encima del detalle en las vistas (páginas) de
-    registro detallado de la entidad. Los *snippets* se deben agregar en
+    del snippet ubicado encima del detalle en las vistas (páginas) de
+    registro detallado de la entidad. Los snippets se deben agregar en
     el subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
@@ -1432,8 +1480,8 @@ Registro**, respectivamente. Los elementos de la anotación son:
     meta‑entidad.
 
 -   **writingViewBelowDetailSnippet**: especifica la ruta y el nombre
-    del *snippet* ubicado debajo del detalle en las vistas (páginas) de
-    registro detallado de la entidad. Los *snippets* se deben agregar en
+    del snippet ubicado debajo del detalle en las vistas (páginas) de
+    registro detallado de la entidad. Los snippets se deben agregar en
     el subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
@@ -1449,7 +1497,7 @@ Registro**, respectivamente. Los elementos de la anotación son:
 #### Anotación EntityExportOperation
 
 La anotación **EntityExportOperation** se utiliza para establecer
-atributos de la operación **export** de la entidad. Los elementos de la
+atributos de la operación export de la entidad. Los elementos de la
 anotación son**:**
 
 -   **enabled** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: indica si las
@@ -1484,7 +1532,7 @@ anotación son**:**
 #### Anotación EntityInsertOperation
 
 La anotación **EntityInsertOperation** se utiliza para establecer
-atributos de la operación **insert** de la entidad. Los elementos de la
+atributos de la operación insert de la entidad. Los elementos de la
 anotación son**:**
 
 -   **enabled** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: indica si las
@@ -1562,11 +1610,11 @@ generación de las vistas (páginas) de ejecución de operaciones de
 negocio de la entidad, en las que la entidad es el Maestro. Los
 elementos de la anotación son:
 
--   **aboveHeadingSnippet**: especifica la ruta y el nombre del
-    *snippet* ubicado encima del encabezado del Maestro. Los *snippets*
-    se deben agregar en el subdirectorio resources/snippets/custom-made
-    del directorio src/main/webapp del módulo Web, o en algún
-    subdirectorio de resources/snippets/custom-made; si el valor de
+-   **aboveHeadingSnippet**: especifica la ruta y el nombre del snippet
+    ubicado encima del encabezado del Maestro. Los snippets se deben
+    agregar en el subdirectorio resources/snippets/custom-made del
+    directorio src/main/webapp del módulo Web, o en algún subdirectorio
+    de resources/snippets/custom-made; si el valor de
     **aboveHeadingSnippet** no comienza por
     /resources/snippets/custom-made/, ese prefijo se le agrega
     automáticamente. Además, los snippets deben ser archivos xhtml; si
@@ -1575,11 +1623,11 @@ elementos de la anotación son:
     también se puede especificar mediante el método protegido
     **setAboveMasterHeadingSnippetFileName** de la meta‑entidad.
 
--   **belowHeadingSnippet**: especifica la ruta y el nombre del
-    *snippet* ubicado debajo del encabezado del Maestro. Los *snippets*
-    se deben agregar en el subdirectorio resources/snippets/custom-made
-    del directorio src/main/webapp del módulo Web, o en algún
-    subdirectorio de resources/snippets/custom-made; si el valor de
+-   **belowHeadingSnippet**: especifica la ruta y el nombre del snippet
+    ubicado debajo del encabezado del Maestro. Los snippets se deben
+    agregar en el subdirectorio resources/snippets/custom-made del
+    directorio src/main/webapp del módulo Web, o en algún subdirectorio
+    de resources/snippets/custom-made; si el valor de
     **belowHeadingSnippet** no comienza por
     /resources/snippets/custom-made/, ese prefijo se le agrega
     automáticamente. Además, los snippets deben ser archivos xhtml; si
@@ -1588,11 +1636,11 @@ elementos de la anotación son:
     también se puede especificar mediante el método protegido
     **setBelowMasterHeadingSnippetFileName** de la meta‑entidad.
 
--   **insideHeadingSnippet**: especifica la ruta y el nombre del
-    *snippet* ubicado dentro del encabezado del Maestro. Los *snippets*
-    se deben agregar en el subdirectorio resources/snippets/custom-made
-    del directorio src/main/webapp del módulo Web, o en algún
-    subdirectorio de resources/snippets/custom-made; si el valor de
+-   **insideHeadingSnippet**: especifica la ruta y el nombre del snippet
+    ubicado dentro del encabezado del Maestro. Los snippets se deben
+    agregar en el subdirectorio resources/snippets/custom-made del
+    directorio src/main/webapp del módulo Web, o en algún subdirectorio
+    de resources/snippets/custom-made; si el valor de
     **insideHeadingSnippet** no comienza por
     /resources/snippets/custom-made/, ese prefijo se le agrega
     automáticamente. Además, los snippets deben ser archivos xhtml; si
@@ -1601,7 +1649,7 @@ elementos de la anotación son:
     también se puede especificar mediante el método protegido
     **setInsideMasterHeadingSnippetFileName** de la meta‑entidad.
 
-Los *snippets* especificados mediante elementos de anotaciones
+Los snippets especificados mediante elementos de anotaciones
 [ManyToOne](#anotación-manytoone) de propiedades que hacen referencia a
 la entidad tienen precedencia sobre los especificados con esta
 anotación.
@@ -1609,7 +1657,7 @@ anotación.
 #### Anotación EntityReportOperation
 
 La anotación **EntityReportOperation** se utiliza para establecer
-atributos de la operación **report** de la entidad. Los elementos de la
+atributos de la operación report de la entidad. Los elementos de la
 anotación son**:**
 
 -   **enabled** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: indica si las
@@ -1644,7 +1692,7 @@ anotación son**:**
 #### Anotación EntitySelectOperation
 
 La anotación **EntitySelectOperation** se utiliza para establecer
-atributos de la operación **select** de la entidad. Los elementos de la
+atributos de la operación select de la entidad. Los elementos de la
 anotación son**:**
 
 -   **enabled** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: indica si,
@@ -1688,18 +1736,18 @@ anotación son**:**
     especifica la acción que las vistas de consulta y registro deben
     ejecutar al comenzar. Su valor es uno de los elementos de la
     enumeración **SelectOnloadOption**. Seleccione EXECUTE para que las
-    vistas ejecuten la operación **select** al comenzar; seleccione
-    PROMPT para que las vistas soliciten criterios de búsqueda al
-    comenzar; seleccione NO_ACTION para no ejecutar ninguna de las
-    acciones anteriores (la opción NO_ACTION suele utilizarse si la
-    vista incluye un *snippet* para suministrar criterios de búsqueda
-    para la consulta como, por ejemplo, el *snippet* genérico
+    vistas ejecuten la operación select al comenzar; seleccione PROMPT
+    para que las vistas soliciten criterios de búsqueda al comenzar;
+    seleccione NO_ACTION para no ejecutar ninguna de las acciones
+    anteriores (la opción NO_ACTION suele utilizarse si la vista incluye
+    un snippet para suministrar criterios de búsqueda para la consulta
+    como, por ejemplo, el snippet genérico
     Constants.QUICK_FILTER_SNIPPET). Alternativamente, omita el elemento
     o seleccione DEFAULT para utilizar el valor predeterminado del
     atributo. Si la entidad representa una enumeración, entonces el
     valor predeterminado del atributo es EXECUTE; de lo contrario, si la
-    vista incluye un *snippet* para suministrar criterios de búsqueda
-    (vea el elemento **quickFilter** de la anotación
+    vista incluye un snippet para suministrar criterios de búsqueda (vea
+    el elemento **quickFilter** de la anotación
     [EntityTableView](#anotación-entitytableview)), el valor
     predeterminado del atributo es NO_ACTION; en los demás casos, el
     valor predeterminado del atributo es PROMPT.
@@ -1780,20 +1828,19 @@ respectivamente. Los elementos de la anotación son**:**
     TRUE.
 
 -   **quickFilter** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: indica si
-    las vistas generadas incluyen, o no, un *snippet* para suministrar
+    las vistas generadas incluyen, o no, un snippet para suministrar
     criterios de búsqueda. Este elemento solo se utiliza si se
-    especificó la ruta del *snippet* mediante el método
+    especificó la ruta del snippet mediante el método
     [setProjectFilterSnippetPath](#método-setprojectfiltersnippetpath) o
     si la entidad tiene una clave de negocio (vea la anotación
     [BusinessKey](#anotación-businesskey)) y/o una propiedad nombre (vea
     la anotación [NameProperty](#anotación-nameproperty)), en cuyo caso
-    se incluye el *snippet* predeterminado
-    Constants.QUICK_FILTER_SNIPPET. Su valor es uno de los elementos de
-    la enumeración **Kleenean**. Seleccione TRUE para incluir el
-    *snippet*; en caso contrario, seleccione FALSE. Alternativamente,
-    omita el elemento o seleccione UNSPECIFIED para utilizar el valor
-    predeterminado del atributo. El valor predeterminado del atributo es
-    FALSE.
+    se incluye el snippet predeterminado Constants.QUICK_FILTER_SNIPPET.
+    Su valor es uno de los elementos de la enumeración **Kleenean**.
+    Seleccione TRUE para incluir el snippet; en caso contrario,
+    seleccione FALSE. Alternativamente, omita el elemento o seleccione
+    UNSPECIFIED para utilizar el valor predeterminado del atributo. El
+    valor predeterminado del atributo es FALSE.
 
 -   **rowsLimit** \[5:1000\]: específica el máximo número de filas por
     página que muestra la vista. Este elemento solo se utiliza si el
@@ -1808,16 +1855,16 @@ respectivamente. Los elementos de la anotación son**:**
     elemento **rowsLimit**. El valor predeterminado es 10.
 
 -   **responsiveMode** {[UNSPECIFIED]{.underline}, AUTO, NONE, PRIORITY,
-    REFLOW}: especifica el modo *responsive* de la tabla. Su valor es
-    uno de los elementos de la enumeración **TableResponsiveMode**.
+    REFLOW}: especifica el modo responsive de la tabla. Su valor es uno
+    de los elementos de la enumeración **TableResponsiveMode**.
     Seleccione AUTO o PRIORITY para mostrar las columnas de la tabla
     dependiendo de su prioridad, según el tamaño de la pantalla; la
     diferencia entre estas opciones es que, especificando AUTO, la
     prioridad de las columnas se determina de manera automática.
     Seleccione REFLOW para mostrar todas las columnas, apiladas o no,
     según el tamaño de la pantalla. Seleccione NONE para que la tabla no
-    sea *responsive*. Omita el elemento o seleccione UNSPECIFIED para
-    que se utilice el valor establecido mediante el método
+    sea responsive. Omita el elemento o seleccione UNSPECIFIED para que
+    se utilice el valor establecido mediante el método
     **setDefaultEntityTableViewResponsiveMode** del meta-proyecto, cuyo
     valor inicial es NONE.
 
@@ -1863,8 +1910,8 @@ respectivamente. Los elementos de la anotación son**:**
     método protegido **setTableViewHelpFileName** de la meta‑entidad.
 
 -   **readingViewHeadSnippet**: especifica la ruta y el nombre del
-    *snippet* del encabezado en las vistas (páginas) de consulta tabular
-    de la entidad. Los *snippets* se deben agregar en el subdirectorio
+    snippet del encabezado en las vistas (páginas) de consulta tabular
+    de la entidad. Los snippets se deben agregar en el subdirectorio
     resources/snippets/custom-made del directorio src/main/webapp del
     módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
@@ -1877,11 +1924,11 @@ respectivamente. Los elementos de la anotación son**:**
     **setReadingTableViewHeadSnippetFileName** de la meta‑entidad.
 
 -   **readingViewEasternToolbarSnippet**: especifica la ruta y el nombre
-    del *snippet* de la barra de botones de acción *oriental*
-    (justificada a la derecha) en las vistas (páginas) de consulta
-    tabular de la entidad. Los *snippets* se deben agregar en el
-    subdirectorio resources/snippets/custom-made del directorio
-    src/main/webapp del módulo Web, o en algún subdirectorio de
+    del snippet de la barra de botones de acción *oriental* (justificada
+    a la derecha) en las vistas (páginas) de consulta tabular de la
+    entidad. Los snippets se deben agregar en el subdirectorio
+    resources/snippets/custom-made del directorio src/main/webapp del
+    módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
     **readingViewEasternToolbarSnippet** no comienza por
     /resources/snippets/custom-made/, ese prefijo se le agrega
@@ -1893,9 +1940,9 @@ respectivamente. Los elementos de la anotación son**:**
     meta‑entidad.
 
 -   **readingViewWesternToolbarSnippet**: especifica la ruta y el nombre
-    del *snippet* de la barra de botones de acción *occidental*
+    del snippet de la barra de botones de acción *occidental*
     (justificada a la izquierda) en las vistas (páginas) de consulta
-    tabular de la entidad. Los *snippets* se deben agregar en el
+    tabular de la entidad. Los snippets se deben agregar en el
     subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
@@ -1909,8 +1956,8 @@ respectivamente. Los elementos de la anotación son**:**
     meta‑entidad.
 
 -   **writingViewHeadSnippet**: especifica la ruta y el nombre del
-    *snippet* del encabezado en las vistas (páginas) de registro tabular
-    de la entidad. Los *snippets* se deben agregar en el subdirectorio
+    snippet del encabezado en las vistas (páginas) de registro tabular
+    de la entidad. Los snippets se deben agregar en el subdirectorio
     resources/snippets/custom-made del directorio src/main/webapp del
     módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
@@ -1923,11 +1970,11 @@ respectivamente. Los elementos de la anotación son**:**
     **setWritingTableViewHeadSnippetFileName** de la meta‑entidad.
 
 -   **writingViewEasternToolbarSnippet**: especifica la ruta y el nombre
-    del *snippet* de la barra de botones de acción *oriental*
-    (justificada a la derecha) en las vistas (páginas) de registro
-    tabular de la entidad. Los *snippets* se deben agregar en el
-    subdirectorio resources/snippets/custom-made del directorio
-    src/main/webapp del módulo Web, o en algún subdirectorio de
+    del snippet de la barra de botones de acción *oriental* (justificada
+    a la derecha) en las vistas (páginas) de registro tabular de la
+    entidad. Los snippets se deben agregar en el subdirectorio
+    resources/snippets/custom-made del directorio src/main/webapp del
+    módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
     **writingViewEasternToolbarSnippet** no comienza por
     /resources/snippets/custom-made/, ese prefijo se le agrega
@@ -1939,9 +1986,9 @@ respectivamente. Los elementos de la anotación son**:**
     meta‑entidad.
 
 -   **writingViewWesternToolbarSnippet**: especifica la ruta y el nombre
-    del *snippet* de la barra de botones de acción *occidental*
+    del snippet de la barra de botones de acción *occidental*
     (justificada a la izquierda) en las vistas (páginas) de registro
-    tabular de la entidad. Los *snippets* se deben agregar en el
+    tabular de la entidad. Los snippets se deben agregar en el
     subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
@@ -1955,9 +2002,9 @@ respectivamente. Los elementos de la anotación son**:**
     meta‑entidad.
 
 -   **readingViewAboveTableSnippet**: especifica la ruta y el nombre del
-    *snippet* ubicado encima de la tabla en las vistas (páginas) de
-    consulta tabular de la entidad. Los *snippets* se deben agregar en
-    el subdirectorio resources/snippets/custom-made del directorio
+    snippet ubicado encima de la tabla en las vistas (páginas) de
+    consulta tabular de la entidad. Los snippets se deben agregar en el
+    subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
     **readingViewAboveTableSnippet** no comienza por
@@ -1972,15 +2019,15 @@ respectivamente. Los elementos de la anotación son**:**
     enumeración y tiene una clave de negocio (vea la anotación
     [BusinessKey](#anotación-businesskey)) y/o una propiedad nombre (vea
     la anotación [NameProperty](#anotación-nameproperty)), entonces se
-    utiliza el *snippet* predeterminado para suministrar criterios de
+    utiliza el snippet predeterminado para suministrar criterios de
     búsqueda en las vistas de las entidades del proyecto maestro (vea el
     método
     [setProjectFilterSnippetPath](#método-setprojectfiltersnippetpath)).
 
 -   **readingViewBelowTableSnippet**: especifica la ruta y el nombre del
-    *snippet* ubicado debajo de la tabla en las vistas (páginas) de
-    consulta tabular de la entidad. Los *snippets* se deben agregar en
-    el subdirectorio resources/snippets/custom-made del directorio
+    snippet ubicado debajo de la tabla en las vistas (páginas) de
+    consulta tabular de la entidad. Los snippets se deben agregar en el
+    subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
     **readingViewBelowTableSnippet** no comienza por
@@ -1992,9 +2039,9 @@ respectivamente. Los elementos de la anotación son**:**
     **setReadingTableViewBelowTableSnippetFileName** de la meta‑entidad.
 
 -   **readingViewRowActionSnippet**: especifica la ruta y el nombre del
-    *snippet* de la columna de botones de acción de las filas de la
-    tabla en las vistas (páginas) de consulta tabular de la entidad. Los
-    *snippets* se deben agregar en el subdirectorio
+    snippet de la columna de botones de acción de las filas de la tabla
+    en las vistas (páginas) de consulta tabular de la entidad. Los
+    snippets se deben agregar en el subdirectorio
     resources/snippets/custom-made del directorio src/main/webapp del
     módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
@@ -2007,9 +2054,9 @@ respectivamente. Los elementos de la anotación son**:**
     **setReadingTableViewRowActionSnippetFileName** de la meta‑entidad.
 
 -   **readingViewRowStatusSnippet**: especifica la ruta y el nombre del
-    *snippet* de la columna de iconos de estado de las filas de la tabla
+    snippet de la columna de iconos de estado de las filas de la tabla
     en las vistas (páginas) de consulta tabular de la entidad. Los
-    *snippets* se deben agregar en el subdirectorio
+    snippets se deben agregar en el subdirectorio
     resources/snippets/custom-made del directorio src/main/webapp del
     módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
@@ -2022,9 +2069,9 @@ respectivamente. Los elementos de la anotación son**:**
     **setReadingTableViewRowStatusSnippetFileName** de la meta‑entidad.
 
 -   **readingViewRowNumberSnippet**: especifica la ruta y el nombre del
-    *snippet* de la columna de números de secuencia de las filas de la
+    snippet de la columna de números de secuencia de las filas de la
     tabla en las vistas (páginas) de consulta tabular de la entidad. Los
-    *snippets* se deben agregar en el subdirectorio
+    snippets se deben agregar en el subdirectorio
     resources/snippets/custom-made del directorio src/main/webapp del
     módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
@@ -2037,9 +2084,9 @@ respectivamente. Los elementos de la anotación son**:**
     **setReadingTableViewRowNumberSnippetFileName** de la meta‑entidad.
 
 -   **writingViewAboveTableSnippet**: especifica la ruta y el nombre del
-    *snippet* ubicado encima de la tabla en las vistas (páginas) de
-    registro tabular de la entidad. Los *snippets* se deben agregar en
-    el subdirectorio resources/snippets/custom-made del directorio
+    snippet ubicado encima de la tabla en las vistas (páginas) de
+    registro tabular de la entidad. Los snippets se deben agregar en el
+    subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
     **writingViewAboveTableSnippet** no comienza por
@@ -2054,15 +2101,15 @@ respectivamente. Los elementos de la anotación son**:**
     enumeración y tiene una clave de negocio (vea la anotación
     [BusinessKey](#anotación-businesskey)) y/o una propiedad nombre (vea
     la anotación [NameProperty](#anotación-nameproperty)), entonces se
-    utiliza el *snippet* predeterminado para suministrar criterios de
+    utiliza el snippet predeterminado para suministrar criterios de
     búsqueda en las vistas de las entidades del proyecto maestro (vea el
     método
     [setProjectFilterSnippetPath](#método-setprojectfiltersnippetpath)).
 
 -   **writingViewBelowTableSnippet**: especifica la ruta y el nombre del
-    *snippet* ubicado debajo de la tabla en las vistas (páginas) de
-    registro tabular de la entidad. Los *snippets* se deben agregar en
-    el subdirectorio resources/snippets/custom-made del directorio
+    snippet ubicado debajo de la tabla en las vistas (páginas) de
+    registro tabular de la entidad. Los snippets se deben agregar en el
+    subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
     **writingViewBelowTableSnippet** no comienza por
@@ -2074,9 +2121,9 @@ respectivamente. Los elementos de la anotación son**:**
     **setWritingTableViewBelowTableSnippetFileName** de la meta‑entidad.
 
 -   **writingViewRowActionSnippet**: especifica la ruta y el nombre del
-    *snippet* de la columna de botones de acción de las filas de la
-    tabla en las vistas (páginas) de registro tabular de la entidad. Los
-    *snippets* se deben agregar en el subdirectorio
+    snippet de la columna de botones de acción de las filas de la tabla
+    en las vistas (páginas) de registro tabular de la entidad. Los
+    snippets se deben agregar en el subdirectorio
     resources/snippets/custom-made del directorio src/main/webapp del
     módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
@@ -2089,9 +2136,9 @@ respectivamente. Los elementos de la anotación son**:**
     **setWritingTableViewRowActionSnippetFileName** de la meta‑entidad.
 
 -   **writingViewRowStatusSnippet**: especifica la ruta y el nombre del
-    *snippet* de la columna de iconos de estado de las filas de la tabla
+    snippet de la columna de iconos de estado de las filas de la tabla
     en las vistas (páginas) de registro tabular de la entidad. Los
-    *snippets* se deben agregar en el subdirectorio
+    snippets se deben agregar en el subdirectorio
     resources/snippets/custom-made del directorio src/main/webapp del
     módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
@@ -2104,9 +2151,9 @@ respectivamente. Los elementos de la anotación son**:**
     **setWritingTableViewRowStatusSnippetFileName** de la meta‑entidad.
 
 -   **writingViewRowNumberSnippet**: especifica la ruta y el nombre del
-    *snippet* de la columna de números de secuencia de las filas de la
+    snippet de la columna de números de secuencia de las filas de la
     tabla en las vistas (páginas) de registro tabular de la entidad. Los
-    *snippets* se deben agregar en el subdirectorio
+    snippets se deben agregar en el subdirectorio
     resources/snippets/custom-made del directorio src/main/webapp del
     módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
@@ -2191,8 +2238,8 @@ elementos de la anotación son:
     método protegido **setTreeViewHelpFileName** de la meta‑entidad.
 
 -   **readingViewHeadSnippet**: especifica la ruta y el nombre del
-    *snippet* del encabezado en las vistas (páginas) de consulta
-    jerárquica de la entidad. Los *snippets* se deben agregar en el
+    snippet del encabezado en las vistas (páginas) de consulta
+    jerárquica de la entidad. Los snippets se deben agregar en el
     subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
@@ -2205,11 +2252,11 @@ elementos de la anotación son:
     **setReadingTreeViewHeadSnippetFileName** de la meta‑entidad.
 
 -   **readingViewEasternToolbarSnippet**: especifica la ruta y el nombre
-    del *snippet* de la barra de botones de acción *oriental*
-    (justificada a la derecha) en las vistas (páginas) de consulta
-    jerárquica de la entidad. Los *snippets* se deben agregar en el
-    subdirectorio resources/snippets/custom-made del directorio
-    src/main/webapp del módulo Web, o en algún subdirectorio de
+    del snippet de la barra de botones de acción *oriental* (justificada
+    a la derecha) en las vistas (páginas) de consulta jerárquica de la
+    entidad. Los snippets se deben agregar en el subdirectorio
+    resources/snippets/custom-made del directorio src/main/webapp del
+    módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
     **readingViewEasternToolbarSnippet** no comienza por
     /resources/snippets/custom-made/, ese prefijo se le agrega
@@ -2221,9 +2268,9 @@ elementos de la anotación son:
     meta‑entidad.
 
 -   **readingViewWesternToolbarSnippet**: especifica la ruta y el nombre
-    del *snippet* de la barra de botones de acción *occidental*
+    del snippet de la barra de botones de acción *occidental*
     (justificada a la izquierda) en las vistas (páginas) de consulta
-    jerárquica de la entidad. Los *snippets* se deben agregar en el
+    jerárquica de la entidad. Los snippets se deben agregar en el
     subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
@@ -2237,8 +2284,8 @@ elementos de la anotación son:
     meta‑entidad.
 
 -   **writingViewHeadSnippet**: especifica la ruta y el nombre del
-    *snippet* del encabezado en las vistas (páginas) de registro
-    jerárquico de la entidad. Los *snippets* se deben agregar en el
+    snippet del encabezado en las vistas (páginas) de registro
+    jerárquico de la entidad. Los snippets se deben agregar en el
     subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
@@ -2251,11 +2298,11 @@ elementos de la anotación son:
     **setWritingTreeViewHeadSnippetFileName** de la meta‑entidad.
 
 -   **writingViewEasternToolbarSnippet**: especifica la ruta y el nombre
-    del *snippet* de la barra de botones de acción *oriental*
-    (justificada a la derecha) en las vistas (páginas) de registro
-    jerárquico de la entidad. Los *snippets* se deben agregar en el
-    subdirectorio resources/snippets/custom-made del directorio
-    src/main/webapp del módulo Web, o en algún subdirectorio de
+    del snippet de la barra de botones de acción *oriental* (justificada
+    a la derecha) en las vistas (páginas) de registro jerárquico de la
+    entidad. Los snippets se deben agregar en el subdirectorio
+    resources/snippets/custom-made del directorio src/main/webapp del
+    módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
     **writingViewEasternToolbarSnippet** no comienza por
     /resources/snippets/custom-made/, ese prefijo se le agrega
@@ -2267,9 +2314,9 @@ elementos de la anotación son:
     meta‑entidad.
 
 -   **writingViewWesternToolbarSnippet**: especifica la ruta y el nombre
-    del *snippet* de la barra de botones de acción *occidental*
+    del snippet de la barra de botones de acción *occidental*
     (justificada a la izquierda) en las vistas (páginas) de registro
-    jerárquico de la entidad. Los *snippets* se deben agregar en el
+    jerárquico de la entidad. Los snippets se deben agregar en el
     subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
@@ -2283,9 +2330,9 @@ elementos de la anotación son:
     meta‑entidad.
 
 -   **readingViewAboveTreeSnippet**: especifica la ruta y el nombre del
-    *snippet* ubicado encima del árbol en las vistas (páginas) de
-    consulta jerárquica de la entidad. Los *snippets* se deben agregar
-    en el subdirectorio resources/snippets/custom-made del directorio
+    snippet ubicado encima del árbol en las vistas (páginas) de consulta
+    jerárquica de la entidad. Los snippets se deben agregar en el
+    subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
     **readingViewAboveTreeSnippet** no comienza por
@@ -2297,9 +2344,9 @@ elementos de la anotación son:
     **setReadingTreeViewAboveTreeSnippetFileName** de la meta‑entidad.
 
 -   **readingViewBelowTreeSnippet**: especifica la ruta y el nombre del
-    *snippet* ubicado debajo del árbol en las vistas (páginas) de
-    consulta jerárquica de la entidad. Los *snippets* se deben agregar
-    en el subdirectorio resources/snippets/custom-made del directorio
+    snippet ubicado debajo del árbol en las vistas (páginas) de consulta
+    jerárquica de la entidad. Los snippets se deben agregar en el
+    subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
     **readingViewBelowTreeSnippet** no comienza por
@@ -2311,9 +2358,9 @@ elementos de la anotación son:
     **setReadingTreeViewBelowTreeSnippetFileName** de la meta‑entidad
 
 -   **writingViewAboveTreeSnippet**: especifica la ruta y el nombre del
-    *snippet* ubicado encima del árbol en las vistas (páginas) de
-    registro jerárquico de la entidad. Los *snippets* se deben agregar
-    en el subdirectorio resources/snippets/custom-made del directorio
+    snippet ubicado encima del árbol en las vistas (páginas) de registro
+    jerárquico de la entidad. Los snippets se deben agregar en el
+    subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
     **writingViewAboveTreeSnippet** no comienza por
@@ -2325,9 +2372,9 @@ elementos de la anotación son:
     **setWritingTreeViewAboveTreeSnippetFileName** de la meta‑entidad.
 
 -   **writingViewBelowTreeSnippet**: especifica la ruta y el nombre del
-    *snippet* ubicado debajo del árbol en las vistas (páginas) de
-    registro jerárquico de la entidad. Los *snippets* se deben agregar
-    en el subdirectorio resources/snippets/custom-made del directorio
+    snippet ubicado debajo del árbol en las vistas (páginas) de registro
+    jerárquico de la entidad. Los snippets se deben agregar en el
+    subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
     **writingViewBelowTreeSnippet** no comienza por
@@ -2345,29 +2392,29 @@ de disparadores (triggers) de la tabla de la base de datos
 correspondiente a la entidad. Los elementos de la anotación son**:**
 
 -   **beforeValue** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: indica si
-    los *triggers* **before insert row** y **before update row** deben,
-    o no, ejecutar la función **before_value** antes de asignar el valor
-    por omisión a las columnas de la tabla. Su valor es uno de los
-    elementos de la enumeración **Kleenean**. Seleccione TRUE para
-    ejecutar la función; en caso contrario, seleccione FALSE.
-    Alternativamente, omita el elemento o seleccione UNSPECIFIED para
-    utilizar el valor predeterminado del atributo. El valor
-    predeterminado del atributo es FALSE.
+    los triggers before insert row y before update row deben, o no,
+    ejecutar la función **before_value** antes de asignar el valor por
+    omisión a las columnas de la tabla. Su valor es uno de los elementos
+    de la enumeración **Kleenean**. Seleccione TRUE para ejecutar la
+    función; en caso contrario, seleccione FALSE. Alternativamente,
+    omita el elemento o seleccione UNSPECIFIED para utilizar el valor
+    predeterminado del atributo. El valor predeterminado del atributo es
+    FALSE.
 
 -   **afterValue** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: indica si
-    los *triggers* **before insert row** y **before update row** deben,
-    o no, ejecutar la función **after_value** después de asignar el
-    valor por omisión a las columnas de la tabla. Su valor es uno de los
-    elementos de la enumeración **Kleenean**. Seleccione TRUE para
-    ejecutar la función; en caso contrario, seleccione FALSE.
-    Alternativamente, omita el elemento o seleccione UNSPECIFIED para
-    utilizar el valor predeterminado del atributo. El valor
-    predeterminado del atributo es FALSE.
+    los triggers before insert row y before update row deben, o no,
+    ejecutar la función **after_value** después de asignar el valor por
+    omisión a las columnas de la tabla. Su valor es uno de los elementos
+    de la enumeración **Kleenean**. Seleccione TRUE para ejecutar la
+    función; en caso contrario, seleccione FALSE. Alternativamente,
+    omita el elemento o seleccione UNSPECIFIED para utilizar el valor
+    predeterminado del atributo. El valor predeterminado del atributo es
+    FALSE.
 
 -   **beforeCheck** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: indica si
-    los *triggers* **before insert row** y **before update row** deben,
-    o no, ejecutar la función **before_check** antes de comprobar las
-    restricciones (*check constraints*) de la tabla. Su valor es uno de
+    los triggers before insert row y before update row deben, o no,
+    ejecutar la función **before_check** antes de comprobar las
+    restricciones (check constraints) de la tabla. Su valor es uno de
     los elementos de la enumeración **Kleenean**. Seleccione TRUE para
     ejecutar la función; en caso contrario, seleccione FALSE.
     Alternativamente, omita el elemento o seleccione UNSPECIFIED para
@@ -2375,9 +2422,9 @@ correspondiente a la entidad. Los elementos de la anotación son**:**
     predeterminado del atributo es FALSE.
 
 -   **afterCheck** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: indica si
-    los *triggers* **before insert row** y **before update row** deben,
-    o no, ejecutar la función **after_check** después de comprobar las
-    restricciones (*check constraints*) de la tabla. Su valor es uno de
+    los triggers before insert row y before update row deben, o no,
+    ejecutar la función **after_check** después de comprobar las
+    restricciones (check constraints) de la tabla. Su valor es uno de
     los elementos de la enumeración **Kleenean**. Seleccione TRUE para
     ejecutar la función; en caso contrario, seleccione FALSE.
     Alternativamente, omita el elemento o seleccione UNSPECIFIED para
@@ -2387,7 +2434,7 @@ correspondiente a la entidad. Los elementos de la anotación son**:**
 #### Anotación EntityUpdateOperation
 
 La anotación **EntityUpdateOperation** se utiliza para establecer
-atributos de la operación **update** de la entidad. Los elementos de la
+atributos de la operación update de la entidad. Los elementos de la
 anotación son**:**
 
 -   **enabled** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: indica si las
@@ -2497,7 +2544,7 @@ las vistas (páginas) de la entidad. Los elementos de la anotación son:
 > mediante los métodos **setApplicationContextRoot** de la meta‑entidad
 > y del proyecto maestro.
 
--   **consolePath**: corresponde a la parte intermedia del *path* de las
+-   **consolePath**: corresponde a la parte intermedia del path de las
     vistas (páginas) de procesamiento.
 
 > Por ejemplo, en la URL,
@@ -2507,14 +2554,14 @@ las vistas (páginas) de la entidad. Los elementos de la anotación son:
 > crop/procesamiento/recursos/control/acceso**.
 >
 > Si este elemento se omite o está en blanco, que es su valor por
-> omisión, entonces se utiliza el *path* del subdirectorio
-> correspondiente al paquete que contiene la vista, cuyo valor
-> predeterminado es **faces/views/base/crop/procesamiento**. El valor de
-> este elemento también se puede especificar mediante los métodos
+> omisión, entonces se utiliza el path del subdirectorio correspondiente
+> al paquete que contiene la vista, cuyo valor predeterminado es
+> **faces/views/base/crop/procesamiento**. El valor de este elemento
+> también se puede especificar mediante los métodos
 > **setApplicationConsolePath** de la meta‑entidad y del proyecto
 > maestro.
 
--   **readingPath**: corresponde a la parte intermedia del *path* de las
+-   **readingPath**: corresponde a la parte intermedia del path de las
     vistas (páginas) de consulta.
 
 > Por ejemplo, en la URL,
@@ -2523,14 +2570,14 @@ las vistas (páginas) de la entidad. Los elementos de la anotación son:
 > **faces/views/base/crop/ consulta/recursos/control/acceso**.
 >
 > Si este elemento se omite o está en blanco, que es su valor por
-> omisión, entonces se utiliza el *path* del subdirectorio
-> correspondiente al paquete que contiene la vista, cuyo valor
-> predeterminado es **faces/views/base/crop/consulta**. El valor de este
-> elemento también se puede especificar mediante los métodos
+> omisión, entonces se utiliza el path del subdirectorio correspondiente
+> al paquete que contiene la vista, cuyo valor predeterminado es
+> **faces/views/base/crop/consulta**. El valor de este elemento también
+> se puede especificar mediante los métodos
 > **setApplicationReadingPath** de la meta‑entidad y del proyecto
 > maestro.
 
--   **writingPath**: corresponde a la parte intermedia del *path* de las
+-   **writingPath**: corresponde a la parte intermedia del path de las
     vistas (páginas) de registro.
 
 > Por ejemplo, en la URL,
@@ -2539,10 +2586,10 @@ las vistas (páginas) de la entidad. Los elementos de la anotación son:
 > **faces/views/base/crop/** **registro/recursos/control/acceso**.
 >
 > Si este elemento se omite o está en blanco, que es su valor por
-> omisión, entonces se utiliza el *path* del subdirectorio
-> correspondiente al paquete que contiene la vista, cuyo valor
-> predeterminado es **faces/views/base/crop/registro**. El valor de este
-> elemento también se puede especificar mediante los métodos
+> omisión, entonces se utiliza el path del subdirectorio correspondiente
+> al paquete que contiene la vista, cuyo valor predeterminado es
+> **faces/views/base/crop/registro**. El valor de este elemento también
+> se puede especificar mediante los métodos
 > **setApplicationWritingPath** de la meta‑entidad y del proyecto
 > maestro.
 
@@ -2563,18 +2610,18 @@ elementos de la anotación son:
 -   **aboutBusinessKey** {[UNSPECIFIED]{.underline}, TRUE, FALSE}:
     indica si se debe, o no, emitir mensajes de advertencia acerca de la
     clave de negocio de la entidad. Este elemento solo se utiliza si el
-    valor especificado, o determinado, para el elemento **enabled** es
-    TRUE. Su valor es uno de los elementos de la enumeración
-    **Kleenean**. Seleccione TRUE para emitir los mensajes; en caso
-    contrario, seleccione FALSE. Alternativamente, omita el elemento o
-    seleccione UNSPECIFIED para utilizar el valor predeterminado del
-    atributo. El valor predeterminado del atributo es TRUE.
+    valor especificado, o determinado, para el elemento enabled es TRUE.
+    Su valor es uno de los elementos de la enumeración **Kleenean**.
+    Seleccione TRUE para emitir los mensajes; en caso contrario,
+    seleccione FALSE. Alternativamente, omita el elemento o seleccione
+    UNSPECIFIED para utilizar el valor predeterminado del atributo. El
+    valor predeterminado del atributo es TRUE.
 
 -   **aboutDiscriminatorProperty** {[UNSPECIFIED]{.underline}, TRUE,
     FALSE}: indica si se debe, o no, emitir mensajes de advertencia
     acerca de la columna discriminadora de la entidad. Este elemento
     solo se utiliza si el valor especificado, o determinado, para el
-    elemento **enabled** es TRUE. Su valor es uno de los elementos de la
+    elemento enabled es TRUE. Su valor es uno de los elementos de la
     enumeración **Kleenean**. Seleccione TRUE para emitir los mensajes;
     en caso contrario, seleccione FALSE. Alternativamente, omita el
     elemento o seleccione UNSPECIFIED para utilizar el valor
@@ -2585,9 +2632,9 @@ elementos de la anotación son:
     FALSE}: indica si se debe, o no, emitir mensajes de advertencia
     acerca de propiedades de la entidad que no pertenecen a alguna
     sección. Este elemento solo se utiliza si el valor especificado, o
-    determinado, para el elemento **enabled** es TRUE. Su valor es uno
-    de los elementos de la enumeración **Kleenean**. Seleccione TRUE
-    para emitir los mensajes; en caso contrario, seleccione FALSE.
+    determinado, para el elemento enabled es TRUE. Su valor es uno de
+    los elementos de la enumeración **Kleenean**. Seleccione TRUE para
+    emitir los mensajes; en caso contrario, seleccione FALSE.
     Alternativamente, omita el elemento o seleccione UNSPECIFIED para
     utilizar el valor predeterminado del atributo. El valor
     predeterminado del atributo es TRUE.
@@ -2596,9 +2643,9 @@ elementos de la anotación son:
     si se debe, o no, emitir mensajes de advertencia acerca de las
     vistas (páginas) de consulta y/o registro jerárquico de la entidad.
     Este elemento solo se utiliza si el valor especificado, o
-    determinado, para el elemento **enabled** es TRUE. Su valor es uno
-    de los elementos de la enumeración **Kleenean**. Seleccione TRUE
-    para emitir los mensajes; en caso contrario, seleccione FALSE.
+    determinado, para el elemento enabled es TRUE. Su valor es uno de
+    los elementos de la enumeración **Kleenean**. Seleccione TRUE para
+    emitir los mensajes; en caso contrario, seleccione FALSE.
     Alternativamente, omita el elemento o seleccione UNSPECIFIED para
     utilizar el valor predeterminado del atributo. El valor
     predeterminado del atributo es TRUE.
@@ -2606,28 +2653,28 @@ elementos de la anotación son:
 -   **aboutTriggers** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: indica
     si se debe, o no, emitir mensajes de advertencia acerca de los
     disparadores de la entidad. Este elemento solo se utiliza si el
-    valor especificado, o determinado, para el elemento **enabled** es
-    TRUE. Su valor es uno de los elementos de la enumeración
-    **Kleenean**. Seleccione TRUE para emitir los mensajes; en caso
-    contrario, seleccione FALSE. Alternativamente, omita el elemento o
-    seleccione UNSPECIFIED para utilizar el valor predeterminado del
-    atributo. El valor predeterminado del atributo es TRUE.
+    valor especificado, o determinado, para el elemento enabled es TRUE.
+    Su valor es uno de los elementos de la enumeración **Kleenean**.
+    Seleccione TRUE para emitir los mensajes; en caso contrario,
+    seleccione FALSE. Alternativamente, omita el elemento o seleccione
+    UNSPECIFIED para utilizar el valor predeterminado del atributo. El
+    valor predeterminado del atributo es TRUE.
 
 -   **aboutVersionProperty** {[UNSPECIFIED]{.underline}, TRUE, FALSE}:
     indica si se debe, o no, emitir mensajes de advertencia acerca de la
     propiedad versión de la entidad. Este elemento solo se utiliza si el
-    valor especificado, o determinado, para el elemento **enabled** es
-    TRUE. Su valor es uno de los elementos de la enumeración
-    **Kleenean**. Seleccione TRUE para emitir los mensajes; en caso
-    contrario, seleccione FALSE. Alternativamente, omita el elemento o
-    seleccione UNSPECIFIED para utilizar el valor predeterminado del
-    atributo. El valor predeterminado del atributo es TRUE.
+    valor especificado, o determinado, para el elemento enabled es TRUE.
+    Su valor es uno de los elementos de la enumeración **Kleenean**.
+    Seleccione TRUE para emitir los mensajes; en caso contrario,
+    seleccione FALSE. Alternativamente, omita el elemento o seleccione
+    UNSPECIFIED para utilizar el valor predeterminado del atributo. El
+    valor predeterminado del atributo es TRUE.
 
 -   **aboutVisibleFields** {[UNSPECIFIED]{.underline}, TRUE, FALSE}:
     indica si se debe, o no, emitir mensajes de advertencia acerca de
     los campos visibles de la entidad. Este elemento solo se utiliza si
-    el valor especificado, o determinado, para el elemento **enabled**
-    es TRUE. Su valor es uno de los elementos de la enumeración
+    el valor especificado, o determinado, para el elemento enabled es
+    TRUE. Su valor es uno de los elementos de la enumeración
     **Kleenean**. Seleccione TRUE para emitir los mensajes; en caso
     contrario, seleccione FALSE. Alternativamente, omita el elemento o
     seleccione UNSPECIFIED para utilizar el valor predeterminado del
@@ -2637,8 +2684,8 @@ elementos de la anotación son:
     FALSE}: indica si se debe, o no, emitir mensajes de advertencia
     acerca pasos del asistente (wizard) de la entidad sin campos
     habilitados al agregar. Este elemento solo se utiliza si el valor
-    especificado, o determinado, para el elemento **enabled** es TRUE.
-    Su valor es uno de los elementos de la enumeración **Kleenean**.
+    especificado, o determinado, para el elemento enabled es TRUE. Su
+    valor es uno de los elementos de la enumeración **Kleenean**.
     Seleccione TRUE para emitir los mensajes; en caso contrario,
     seleccione FALSE. Alternativamente, omita el elemento o seleccione
     UNSPECIFIED para utilizar el valor predeterminado del atributo. El
@@ -2648,8 +2695,8 @@ elementos de la anotación son:
     FALSE}: indica si se debe, o no, emitir mensajes de advertencia
     acerca pasos del asistente (wizard) de la entidad sin campos
     habilitados al modificar. Este elemento solo se utiliza si el valor
-    especificado, o determinado, para el elemento **enabled** es TRUE.
-    Su valor es uno de los elementos de la enumeración **Kleenean**.
+    especificado, o determinado, para el elemento enabled es TRUE. Su
+    valor es uno de los elementos de la enumeración **Kleenean**.
     Seleccione TRUE para emitir los mensajes; en caso contrario,
     seleccione FALSE. Alternativamente, omita el elemento o seleccione
     UNSPECIFIED para utilizar el valor predeterminado del atributo. El
@@ -2659,7 +2706,7 @@ elementos de la anotación son:
     FALSE}: indica si se debe, o no, emitir mensajes de advertencia
     acerca de las expresiones especiales de la entidad. Este elemento
     solo se utiliza si el valor especificado, o determinado, para el
-    elemento **enabled** es TRUE. Su valor es uno de los elementos de la
+    elemento enabled es TRUE. Su valor es uno de los elementos de la
     enumeración **Kleenean**. Seleccione TRUE para emitir los mensajes;
     en caso contrario, seleccione FALSE. Alternativamente, omita el
     elemento o seleccione UNSPECIFIED para utilizar el valor
@@ -2670,7 +2717,7 @@ elementos de la anotación son:
     FALSE}: indica si se debe, o no, emitir mensajes de advertencia
     acerca de las expresiones inusuales de la entidad. Este elemento
     solo se utiliza si el valor especificado, o determinado, para el
-    elemento **enabled** es TRUE. Su valor es uno de los elementos de la
+    elemento enabled es TRUE. Su valor es uno de los elementos de la
     enumeración **Kleenean**. Seleccione TRUE para emitir los mensajes;
     en caso contrario, seleccione FALSE. Alternativamente, omita el
     elemento o seleccione UNSPECIFIED para utilizar el valor
@@ -2697,7 +2744,7 @@ se describe a continuación:
     correspondan a propiedades básicas de la entidad (vea [Anotación
     BaseField](#anotación-basefield)), las tablas generadas no tienen
     columnas para propiedades heredadas, pero tienen las relaciones
-    uno-a-uno necesarias para hacer el enlace (*join*) entre ellas.
+    uno-a-uno necesarias para hacer el enlace (join) entre ellas.
     Seleccione TABLE_PER_CLASS para generar una tabla para cada entidad
     concreta de la jerarquía; las tablas generadas tienen columnas para
     todas las propiedades de la entidad, incluyendo las heredadas, y no
@@ -2867,7 +2914,7 @@ los siguientes grupos:
 
 -   Métodos relacionados con las operaciones:
 
-    -
+    -   
 
     -   [addSelectSegment](#método-addselectsegment)[setSelectFilter](#método-setselectfilter)
 
@@ -2875,7 +2922,7 @@ los siguientes grupos:
 
     -   [setDeleteFilter](#método-setdeletefilter)
 
-    -
+    -   
 
     -   [setInsertFilter](#método-setinsertfilter)[setMasterDetailFilter](#método-setmasterdetailfilter)
 
@@ -2928,11 +2975,10 @@ meta‑entidad. Su único parámetro es:
 #### Método addSelectSegment
 
 El método **addSelectSegment** de la meta‑entidad se utiliza para
-agregar segmentos de selección para las operaciones **select**,
-**export** y **report** de las vistas (páginas) de consulta y/o registro
-de la entidad. Solo las instancias de la entidad que cumplen con los
-criterios del segmento son incluidas en el resultado de estas
-operaciones.
+agregar segmentos de selección para las operaciones select, export y
+report de las vistas (páginas) de consulta y/o registro de la entidad.
+Solo las instancias de la entidad que cumplen con los criterios del
+segmento son incluidas en el resultado de estas operaciones.
 
 El método **addSelectSegment** debe ejecutarse en el método
 **settleFilters** de la meta‑entidad y tiene dos firmas, las cuales se
@@ -2940,8 +2986,8 @@ describen a continuación.
 
 addSelectSegment(Segment segment)
 
-Agrega un segmento de selección para las operaciones **select**,
-**export** y **report**. Sus parámetros son:
+Agrega un segmento de selección para las operaciones select, export y
+report. Sus parámetros son:
 
 -   **segment**: expresión booleana que define un segmento de la
     entidad. Para más información sobre la definición de expresiones en
@@ -2950,8 +2996,8 @@ Agrega un segmento de selección para las operaciones **select**,
 
 addSelectSegment(Segment segment, boolean initial)
 
-Agrega un segmento de selección para las operaciones **select**,
-**export** y **report**. Sus parámetros son:
+Agrega un segmento de selección para las operaciones select, export y
+report. Sus parámetros son:
 
 -   **segment**: expresión booleana que define un segmento de la
     entidad. Para más información sobre la definición de expresiones en
@@ -2964,8 +3010,8 @@ Agrega un segmento de selección para las operaciones **select**,
 
 addSelectSegment(Segment\... segments)
 
-Agrega uno o más segmentos de selección para las operaciones **select**,
-**export** y **report**. Su único parámetro es:
+Agrega uno o más segmentos de selección para las operaciones select,
+export y report. Su único parámetro es:
 
 -   **segments**: una o más expresiones booleanas que definen segmentos
     de la entidad. Para más información sobre la definición de
@@ -3034,8 +3080,8 @@ parámetro es:
 #### Método setApplicationConsolePath
 
 El método **setApplicationConsolePath** de la meta‑entidad se utiliza
-para establecer la parte intermedia del *path* de las vistas (páginas)
-de procesamiento de la entidad.
+para establecer la parte intermedia del path de las vistas (páginas) de
+procesamiento de la entidad.
 
 El método **setApplicationConsolePath** debe ejecutarse en el método
 **settleAttributes** de la meta‑entidad y tiene una sola firma, la cual
@@ -3043,10 +3089,10 @@ se describe a continuación.
 
 setApplicationConsolePath(String consolePath)
 
-Establece la parte intermedia del *path* de las vistas (páginas) de
+Establece la parte intermedia del path de las vistas (páginas) de
 procesamiento de la entidad. Su único parámetro es:
 
--   **consolePath**: parte intermedia del *path* de las vistas (páginas)
+-   **consolePath**: parte intermedia del path de las vistas (páginas)
     de procesamiento de la entidad.
 
 > Por ejemplo, **faces/views/base/crop/procesamiento**.
@@ -3054,8 +3100,8 @@ procesamiento de la entidad. Su único parámetro es:
 #### Método setApplicationReadingPath
 
 El método **setApplicationReadingPath** de la meta‑entidad se utiliza
-para establecer la parte intermedia del *path* de las vistas (páginas)
-de consulta de la entidad.
+para establecer la parte intermedia del path de las vistas (páginas) de
+consulta de la entidad.
 
 El método **setApplicationReadingPath** debe ejecutarse en el método
 **settleAttributes** de la meta‑entidad y tiene una sola firma, la cual
@@ -3063,10 +3109,10 @@ se describe a continuación.
 
 setApplicationReadingPath(String readingPath)
 
-Establece la parte intermedia del *path* de las vistas (páginas) de
+Establece la parte intermedia del path de las vistas (páginas) de
 consulta de la entidad. Su único parámetro es:
 
--   **readingPath**: parte intermedia del *path* de las vistas (páginas)
+-   **readingPath**: parte intermedia del path de las vistas (páginas)
     de consulta de la entidad.
 
 > Por ejemplo, **faces/views/base/crop/consulta**.
@@ -3074,8 +3120,8 @@ consulta de la entidad. Su único parámetro es:
 #### Método setApplicationWritingPath
 
 El método **setApplicationWritingPath** de la meta‑entidad se utiliza
-para establecer la parte intermedia del *path* de las vistas (páginas)
-de registro de la entidad.
+para establecer la parte intermedia del path de las vistas (páginas) de
+registro de la entidad.
 
 El método **setApplicationWritingPath** debe ejecutarse en el método
 **settleAttributes** de la meta‑entidad y tiene una sola firma, la cual
@@ -3083,10 +3129,10 @@ se describe a continuación.
 
 setApplicationWritingPath(String writingPath)
 
-Establece la parte intermedia del *path* de las vistas (páginas) de
+Establece la parte intermedia del path de las vistas (páginas) de
 registro de la entidad. Su único parámetro es:
 
--   **writingPath**: parte intermedia del *path* de las vistas (páginas)
+-   **writingPath**: parte intermedia del path de las vistas (páginas)
     de registro de la entidad.
 
 > Por ejemplo, **faces/views/base/crop/registro**.
@@ -3219,7 +3265,7 @@ foráneas de la aplicación. Su único parámetro es:
 
 -   **foreignEntityClass**: true o false para agregar o no la entidad,
     respectivamente; null, para agregar la entidad solo si pertenece a
-    un módulo de entidades foráneas (vea el elemento **foreign** de la
+    un módulo de entidades foráneas (vea el elemento foreign de la
     [Anotación ProjectModule](#anotación-projectmodule)).
 
 #### Método setPrivateEntityClass
@@ -3240,7 +3286,7 @@ privadas de la aplicación. Su único parámetro es:
 
 -   **privateEntityClass**: true o false para agregar o no la entidad,
     respectivamente; null, para agregar la entidad solo si pertenece a
-    un módulo de entidades privadas (vea el elemento **privacy** de la
+    un módulo de entidades privadas (vea el elemento privacy de la
     [Anotación ProjectModule](#anotación-projectmodule)).
 
 #### Método setDatabaseConnection
@@ -3467,9 +3513,8 @@ Maestro/Detalle con el maestro identificado por el parámetro
 #### Método setDefaultTab
 
 El método **setDefaultTab** de la meta‑entidad se utiliza para
-establecer la pestaña (*tab*) por defecto, es decir, la pestaña que
-recibe el enfoque al abrir una vista (página) con pestañas de la
-entidad.
+establecer la pestaña (tab) por defecto, es decir, la pestaña que recibe
+el enfoque al abrir una vista (página) con pestañas de la entidad.
 
 El método **setDefaultTab** debe ejecutarse en el método **settleTabs**
 de la meta‑entidad y tiene una sola firma, la cual se describe a
@@ -3485,7 +3530,7 @@ Establece la pestaña por defecto de la entidad. Su único parámetro es:
 #### Método setDefaultTooltip
 
 El método **setDefaultTooltip** de la meta‑entidad se utiliza para
-establecer la descripción emergente (*tooltip*) de la entidad que se
+establecer la descripción emergente (tooltip) de la entidad que se
 almacena en el archivo de recursos por defecto. En caso de que el
 archivo de recursos para el idioma seleccionado por el usuario no esté
 disponible, la interfaz de la aplicación utiliza el archivo de recursos
@@ -3732,7 +3777,7 @@ Maestro/Detalle con el maestro identificado por el parámetro
 #### Método setLocalizedTooltip
 
 El método **setLocalizedTooltip** de la meta‑entidad se utiliza para
-establecer la descripción emergente (*tooltip*) de la entidad que se
+establecer la descripción emergente (tooltip) de la entidad que se
 almacena en el archivo de recursos de configuración regional. En caso de
 que el archivo de recursos para el idioma seleccionado por el usuario no
 esté disponible, la interfaz de la aplicación utiliza el archivo de
@@ -3755,10 +3800,10 @@ Establece la descripción emergente de la entidad. Sus parámetros son:
 
 El método **setLocalizedDeleteFilterTag** de la meta‑entidad se utiliza
 para establecer la descripción del filtro de selección de la operación
-**delete** que se almacena en el archivo de recursos por defecto. En
-caso de que el archivo de recursos para el idioma seleccionado por el
-usuario no esté disponible, la interfaz de la aplicación utiliza el
-archivo de recursos por defecto para obtener el valor de la descripción.
+delete que se almacena en el archivo de recursos por defecto. En caso de
+que el archivo de recursos para el idioma seleccionado por el usuario no
+esté disponible, la interfaz de la aplicación utiliza el archivo de
+recursos por defecto para obtener el valor de la descripción.
 
 El método **setLocalizedDeleteFilterTag** debe ejecutarse en el método
 **settleFilters** de la meta‑entidad y tiene una sola firma, la cual se
@@ -3766,8 +3811,8 @@ describe a continuación.
 
 setLocalizedDeleteFilterTag(Locale locale, String tag)
 
-Establece la descripción del filtro de selección de la operación
-**delete**. Sus parámetros son:
+Establece la descripción del filtro de selección de la operación delete.
+Sus parámetros son:
 
 -   **locale**: configuración regional.
 
@@ -3778,9 +3823,9 @@ Establece la descripción del filtro de selección de la operación
 
 El método **setLocalizedSelectFilterTag** de la meta‑entidad se utiliza
 para establecer la descripción del filtro de selección de la operación
-**select, export** y **report** que se almacena en el archivo de
-recursos por defecto. En caso de que el archivo de recursos para el
-idioma seleccionado por el usuario no esté disponible, la interfaz de la
+select, export y report que se almacena en el archivo de recursos por
+defecto. En caso de que el archivo de recursos para el idioma
+seleccionado por el usuario no esté disponible, la interfaz de la
 aplicación utiliza el archivo de recursos por defecto para obtener el
 valor de la descripción.
 
@@ -3790,8 +3835,8 @@ describe a continuación.
 
 setLocalizedSelectFilterTag(Locale locale, String tag)
 
-Establece la descripción del filtro de selección de la operación
-**select**. Sus parámetros son:
+Establece la descripción del filtro de selección de la operación select.
+Sus parámetros son:
 
 -   **locale**: configuración regional.
 
@@ -3802,10 +3847,10 @@ Establece la descripción del filtro de selección de la operación
 
 El método **setLocalizedUpdateFilterTag** de la meta‑entidad se utiliza
 para establecer la descripción del filtro de selección de la operación
-**update** que se almacena en el archivo de recursos por defecto. En
-caso de que el archivo de recursos para el idioma seleccionado por el
-usuario no esté disponible, la interfaz de la aplicación utiliza el
-archivo de recursos por defecto para obtener el valor de la descripción.
+update que se almacena en el archivo de recursos por defecto. En caso de
+que el archivo de recursos para el idioma seleccionado por el usuario no
+esté disponible, la interfaz de la aplicación utiliza el archivo de
+recursos por defecto para obtener el valor de la descripción.
 
 El método **setLocalizedUpdateFilterTag** debe ejecutarse en el método
 **settleFilters** de la meta‑entidad y tiene una sola firma, la cual se
@@ -3813,8 +3858,8 @@ describe a continuación.
 
 setLocalizedUpdateFilterTag(Locale locale, String tag)
 
-Establece la descripción del filtro de selección de la operación
-**update**. Sus parámetros son:
+Establece la descripción del filtro de selección de la operación update.
+Sus parámetros son:
 
 -   **locale**: configuración regional.
 
@@ -3824,12 +3869,12 @@ Establece la descripción del filtro de selección de la operación
 #### Método setDeleteFilter
 
 El método **setDeleteFilter** de la meta‑entidad se utiliza para
-establecer el filtro de selección de la operación **delete** que se
+establecer el filtro de selección de la operación delete que se
 implementa en las vistas (páginas) de registro de la entidad y,
 opcionalmente, en el trigger before delete de la tabla de la base de
 datos que corresponde a la entidad. Solo las instancias de la entidad
 que cumplen con los criterios del filtro podrán ser eliminadas con la
-operación **delete**.
+operación delete.
 
 El método **setDeleteFilter** debe ejecutarse en el método
 **settleFilters** de la meta‑entidad y tiene dos firmas, las cuales se
@@ -3837,7 +3882,7 @@ describen a continuación.
 
 setDeleteFilter(BooleanExpression filter)
 
-Establece el filtro de selección de la operación **delete**. Su único
+Establece el filtro de selección de la operación delete. Su único
 parámetro es:
 
 -   **filter**: expresión booleana que se utiliza como filtro. Para más
@@ -3847,8 +3892,8 @@ parámetro es:
 
 setDeleteFilter(BooleanExpression filter, boolean whereverPossible)
 
-Establece el filtro de selección de la operación **delete**. Sus
-parámetros son:
+Establece el filtro de selección de la operación delete. Sus parámetros
+son:
 
 -   **filter**: expresión booleana que se utiliza como filtro. Para más
     información sobre la definición de expresiones en la meta‑entidad,
@@ -3861,11 +3906,11 @@ parámetros son:
 #### Método setDeleteFilterTag
 
 El método **setDeleteFilterTag** de la meta‑entidad se utiliza para
-establecer la descripción del filtro de selección de la operación
-**delete** que se almacena en el archivo de recursos por defecto. En
-caso de que el archivo de recursos para el idioma seleccionado por el
-usuario no esté disponible, la interfaz de la aplicación utiliza el
-archivo de recursos por defecto para obtener el valor de la descripción.
+establecer la descripción del filtro de selección de la operación delete
+que se almacena en el archivo de recursos por defecto. En caso de que el
+archivo de recursos para el idioma seleccionado por el usuario no esté
+disponible, la interfaz de la aplicación utiliza el archivo de recursos
+por defecto para obtener el valor de la descripción.
 
 El método **setDeleteFilterTag** debe ejecutarse en el método
 **settleFilters** de la meta‑entidad y tiene una sola firma, la cual se
@@ -3873,8 +3918,8 @@ describe a continuación.
 
 setDeleteFilterTag(String tag)
 
-Establece la descripción del filtro de selección de la operación
-**delete**. Su único parámetro es:
+Establece la descripción del filtro de selección de la operación delete.
+Su único parámetro es:
 
 -   **tag**: una o más oraciones que describen muy brevemente el filtro
     de selección.
@@ -3882,10 +3927,10 @@ Establece la descripción del filtro de selección de la operación
 #### Método setInsertFilter
 
 El método **setInsertFilter** de la meta‑entidad se utiliza para
-establecer el filtro de selección de la operación **insert** de las
-vistas (páginas) de registro, Maestro/Detalle, de la entidad. Solo las
+establecer el filtro de selección de la operación insert de las vistas
+(páginas) de registro, Maestro/Detalle, de la entidad. Solo las
 instancias de la entidad referenciada que cumplen con los criterios del
-filtro podrán ser utilizadas como maestro por la operación **insert**.
+filtro podrán ser utilizadas como maestro por la operación insert.
 
 El método **setInsertFilter** debe ejecutarse en el método
 **settleFilters** de la meta‑entidad y tiene una sola firma, la cual se
@@ -3893,7 +3938,7 @@ describe a continuación.
 
 setInsertFilter(BooleanExpression filter)
 
-Establece el filtro de selección de la operación **insert**. Su único
+Establece el filtro de selección de la operación insert. Su único
 parámetro es:
 
 -   **filter**: expresión booleana, definida en una entidad referenciada
@@ -3905,19 +3950,17 @@ parámetro es:
 #### Método setMasterDetailFilter
 
 El método **setMasterDetailFilter** de la meta‑entidad se utiliza para
-establecer el filtro de selección de la operación **select** de las
-vistas (páginas) de consulta y/o registro, Maestro/Detalle, de la
-entidad. Solo las instancias de la entidad referenciada que cumplen con
-los criterios del filtro podrán ser utilizadas como maestro por la
-operación **select**.
+establecer el filtro de selección de la operación select de las vistas
+(páginas) de consulta y/o registro, Maestro/Detalle, de la entidad. Solo
+las instancias de la entidad referenciada que cumplen con los criterios
+del filtro podrán ser utilizadas como maestro por la operación select.
 
-El método **select** debe ejecutarse en el método **settleFilters** de
-la meta‑entidad y tiene una sola firma, la cual se describe a
-continuación.
+El método select debe ejecutarse en el método **settleFilters** de la
+meta‑entidad y tiene una sola firma, la cual se describe a continuación.
 
 setMasterDetailFilter(BooleanExpression filter)
 
-Establece el filtro de selección de la operación **insert**. Su único
+Establece el filtro de selección de la operación insert. Su único
 parámetro es:
 
 -   **filter**: expresión booleana, definida en una entidad referenciada
@@ -4197,18 +4240,17 @@ Su único parámetro es:
 #### Método setOrderBy
 
 El método **setOrderBy** de la meta‑entidad se utiliza para establecer
-el criterio de ordenamiento de las operaciones **select**, **export** y
-**report** de las vistas (páginas) de consulta y/o registro de la
-entidad.
+el criterio de ordenamiento de las operaciones select, export y report
+de las vistas (páginas) de consulta y/o registro de la entidad.
 
 El método **setOrderBy** tiene varias firmas, las cuales se describen a
 continuación.
 
 setOrderBy(Key orderBy)
 
-Establece el criterio de ordenamiento de las operaciones **select**,
-**export** y **report**. Debe ejecutarse en el método **settleKeys** de
-la meta‑entidad. Su único parámetro es:
+Establece el criterio de ordenamiento de las operaciones select, export
+y report. Debe ejecutarse en el método **settleKeys** de la
+meta‑entidad. Su único parámetro es:
 
 -   **orderBy**: clave de acceso cuyas propiedades se utilizan como
     criterio de ordenamiento, en la misma secuencia en la que aparecen
@@ -4218,9 +4260,9 @@ la meta‑entidad. Su único parámetro es:
 
 setOrderBy(Property\... orderBy)
 
-Establece el criterio de ordenamiento de las operaciones **select**,
-**export** y **report**. Debe ejecutarse en el método
-**settleProperties** de la meta‑entidad. Su único parámetro es:
+Establece el criterio de ordenamiento de las operaciones select, export
+y report. Debe ejecutarse en el método **settleProperties** de la
+meta‑entidad. Su único parámetro es:
 
 -   **orderBy**: una o más propiedades (separadas por una coma) que se
     utilizan como criterio de ordenamiento, en la misma secuencia en la
@@ -4294,10 +4336,10 @@ entidad. Su único parámetro es:
 #### Método setSelectFilter
 
 El método **setSelectFilter** de la meta‑entidad se utiliza para
-establecer el filtro de selección de las operaciones **select**,
-**export** y **report** de las vistas (páginas) de consulta y/o registro
-de la entidad. Solo las instancias de la entidad que cumplen con los
-criterios del filtro son incluidas en el resultado de estas operaciones.
+establecer el filtro de selección de las operaciones select, export y
+report de las vistas (páginas) de consulta y/o registro de la entidad.
+Solo las instancias de la entidad que cumplen con los criterios del
+filtro son incluidas en el resultado de estas operaciones.
 
 El método **setSelectFilter** debe ejecutarse en el método
 **settleFilters** de la meta‑entidad y tiene una sola firma, la cual se
@@ -4305,8 +4347,8 @@ describe a continuación.
 
 setSelectFilter(BooleanExpression filter)
 
-Establece el filtro de selección de las operaciones **select**,
-**export** y **report**. Su único parámetro es:
+Establece el filtro de selección de las operaciones select, export y
+report. Su único parámetro es:
 
 -   **filter**: expresión booleana que se utiliza como filtro. Para más
     información sobre la definición de expresiones en la meta‑entidad,
@@ -4317,9 +4359,9 @@ Establece el filtro de selección de las operaciones **select**,
 
 El método **setSelectFilterTag** de la meta‑entidad se utiliza para
 establecer la descripción del filtro de selección de la operación
-**select, export** y **report** que se almacena en el archivo de
-recursos por defecto. En caso de que el archivo de recursos para el
-idioma seleccionado por el usuario no esté disponible, la interfaz de la
+select, export y report que se almacena en el archivo de recursos por
+defecto. En caso de que el archivo de recursos para el idioma
+seleccionado por el usuario no esté disponible, la interfaz de la
 aplicación utiliza el archivo de recursos por defecto para obtener el
 valor de la descripción.
 
@@ -4329,8 +4371,8 @@ describe a continuación.
 
 setSelectFilterTag(String tag)
 
-Establece la descripción del filtro de selección de la operación
-**select**. Su único parámetro es:
+Establece la descripción del filtro de selección de la operación select.
+Su único parámetro es:
 
 -   **tag**: una o más oraciones que describen muy brevemente el filtro
     de selección.
@@ -4341,7 +4383,7 @@ El método **setSqlName** de la meta‑entidad se utiliza para establecer
 el nombre de la tabla de la base de datos correspondiente a la entidad.
 Si este método no es ejecutado, el nombre de la tabla se determina a
 partir del nombre de la meta‑entidad, sustituyendo cada letra mayúscula
-por un guion bajo (*underscore*) seguido de la letra convertida en
+por un guion bajo (underscore) seguido de la letra convertida en
 minúscula.
 
 El método **setSqlName** debe ejecutarse en el método
@@ -4358,7 +4400,7 @@ parámetro es:
 #### Método setTableResponsiveMode
 
 El método protegido **setTableResponsiveMode** de la meta‑entidad se
-utiliza para establecer el modo *responsive* de las vistas (páginas) de
+utiliza para establecer el modo responsive de las vistas (páginas) de
 consulta y/o registro tabular de la entidad.
 
 El método **setTableResponsiveMode** debe ejecutarse en el método
@@ -4367,17 +4409,17 @@ se describe a continuación.
 
 setTableResponsiveMode(TableResponsiveMode responsiveMode)
 
-Establece el modo *responsive* de las vistas (páginas) de consulta y/o
+Establece el modo responsive de las vistas (páginas) de consulta y/o
 registro tabular de la entidad. Su único parámetro es:
 
--   **responsiveMode**: modo *responsive* de las vistas (páginas) de
+-   **responsiveMode**: modo responsive de las vistas (páginas) de
     consulta y/o registro tabular de la entidad. Seleccione AUTO o
     PRIORITY para mostrar las columnas de la tabla dependiendo de su
     prioridad, según el tamaño de la pantalla; la diferencia entre estas
     opciones es que, especificando AUTO, la prioridad de las columnas se
     determina de manera automática. Seleccione REFLOW para mostrar todas
     las columnas, apiladas o no, según el tamaño de la pantalla.
-    Seleccione NONE para que la tabla no sea *responsive*. Seleccione
+    Seleccione NONE para que la tabla no sea responsive. Seleccione
     UNSPECIFIED para usar el valor establecido mediante el método
     **setDefaultEntityTableViewResponsiveMode** del meta-proyecto, cuyo
     valor inicial es NONE.
@@ -4385,12 +4427,12 @@ registro tabular de la entidad. Su único parámetro es:
 #### Método setUpdateFilter
 
 El método **setUpdateFilter** de la meta‑entidad se utiliza para
-establecer el filtro de selección de la operación **update** que se
+establecer el filtro de selección de la operación update que se
 implementa en las vistas (páginas) de registro de la entidad y,
 opcionalmente, en el trigger before update de la tabla de la base de
 datos que corresponde a la entidad. Solo las instancias de la entidad
 que cumplen con los criterios del filtro podrán ser modificadas con la
-operación **update**.
+operación update.
 
 El método **setUpdateFilter** debe ejecutarse en el método
 **settleFilters** de la meta‑entidad y tiene dos firmas, las cuales se
@@ -4398,7 +4440,7 @@ describen a continuación.
 
 setUpdateFilter(BooleanExpression filter)
 
-Establece el filtro de selección de la operación **update**. Su único
+Establece el filtro de selección de la operación update. Su único
 parámetro es:
 
 -   **filter**: expresión booleana que se utiliza como filtro. Para más
@@ -4408,8 +4450,8 @@ parámetro es:
 
 setUpdateFilter(BooleanExpression filter, boolean whereverPossible)
 
-Establece el filtro de selección de la operación **update**. Sus
-parámetros son:
+Establece el filtro de selección de la operación update. Sus parámetros
+son:
 
 -   **filter**: expresión booleana que se utiliza como filtro. Para más
     información sobre la definición de expresiones en la meta‑entidad,
@@ -4422,11 +4464,11 @@ parámetros son:
 #### Método setUpdateFilterTag
 
 El método **setUpdateFilterTag** de la meta‑entidad se utiliza para
-establecer la descripción del filtro de selección de la operación
-**update** que se almacena en el archivo de recursos por defecto. En
-caso de que el archivo de recursos para el idioma seleccionado por el
-usuario no esté disponible, la interfaz de la aplicación utiliza el
-archivo de recursos por defecto para obtener el valor de la descripción.
+establecer la descripción del filtro de selección de la operación update
+que se almacena en el archivo de recursos por defecto. En caso de que el
+archivo de recursos para el idioma seleccionado por el usuario no esté
+disponible, la interfaz de la aplicación utiliza el archivo de recursos
+por defecto para obtener el valor de la descripción.
 
 El método **setUpdateFilterTag** debe ejecutarse en el método
 **settleFilters** de la meta‑entidad y tiene una sola firma, la cual se
@@ -4434,8 +4476,8 @@ describe a continuación.
 
 setUpdateFilterTag(String tag)
 
-Establece la descripción del filtro de selección de la operación
-**update**. Su único parámetro es:
+Establece la descripción del filtro de selección de la operación update.
+Su único parámetro es:
 
 -   **tag**: una o más oraciones que describen muy brevemente el filtro
     de selección.
@@ -4480,10 +4522,10 @@ Para definir primitivas se utilizan las siguientes clases:
 -   **DateProperty**: para definir fechas.
 
 -   **DoubleProperty**: para definir una representación de coma flotante
-    de números reales (*floating point*) en formato (precisión) doble.
+    de números reales (floating point) en formato (precisión) doble.
 
 -   **FloatProperty**: para definir una representación de coma flotante
-    de números reales (*floating point*) en formato (precisión) simple.
+    de números reales (floating point) en formato (precisión) simple.
 
 -   **IntegerProperty**: para definir números enteros, con signo, entre
     -2.147.483.648 y 2.147.483.647.
@@ -4499,8 +4541,7 @@ Para definir primitivas se utilizan las siguientes clases:
 
 -   **TimeProperty**: para definir horas.
 
--   **TimestampProperty**: para definir "sellos de tiempo"
-    (*timestamps*),
+-   **TimestampProperty**: para definir "sellos de tiempo" (timestamps),
 
 A partir de la versión 5.0, también están disponibles las siguientes
 extensiones de **StringProperty**:
@@ -4549,8 +4590,8 @@ clase **AbstractPersistentEntity** como la clase
 meta‑entidades, implementan la interfaz **Property**.
 
 Toda meta‑propiedad, primitiva o referencia, se debe definir sin
-modificador de acceso (*access modifier*), con el modificador **public**
-o con el modificador **protected**.
+modificador de acceso (access modifier), con el modificador public o con
+el modificador protected.
 
 Continuando con el ejemplo de la meta‑entidad Persona, a continuación,
 se ilustra la definición de meta‑propiedades.
@@ -4677,7 +4718,7 @@ métodos](#definición-de-atributos-de-propiedades-mediante-métodos) de
 este mismo documento.
 
 El valor de algunos atributos se puede establecer mediante una anotación
-y también mediante un *setter*, en este orden:
+y también mediante un setter, en este orden:
 
 -   Métodos ejecutados en el método **settleProperties** de la
     meta‑entidad. Los valores establecidos de esta manera pueden ser
@@ -4701,7 +4742,7 @@ en los siguientes grupos:
 
     -   [PropertyField](#anotación-propertyfield)
 
-    -
+    -   
 
     -   [BigDecimalField](#anotación-bigdecimalfield)[BigIntegerField](#anotación-bigintegerfield)
 
@@ -4715,7 +4756,7 @@ en los siguientes grupos:
 
     -   [DateField](#anotación-datefield)
 
-    -
+    -   
 
     -   [TimeField](#anotación-timefield)
 
@@ -4723,11 +4764,11 @@ en los siguientes grupos:
 
 -   Anotaciones para establecer el rol de la propiedad en la entidad:
 
-    -
+    -   
 
     -   [BusinessKey](#anotación-businesskey)[NameProperty](#anotación-nameproperty)
 
-    -
+    -   
 
     -   [DescriptionProperty](#anotación-descriptionproperty)[ImageProperty](#anotación-imageproperty)
 
@@ -4739,11 +4780,11 @@ en los siguientes grupos:
 
     -   [OwnerProperty](#anotación-ownerproperty)
 
-    -
+    -   
 
     -   [SegmentProperty](#anotación-segmentproperty)[SequenceProperty](#anotación-sequenceproperty)
 
-    -
+    -   
 
 [InactiveIndicator](#anotación-inactiveindicator)
 
@@ -4753,7 +4794,7 @@ en los siguientes grupos:
 
     -   [ManyToOne](#anotación-manytoone)
 
-    -
+    -   
 
     -   [OneToOne](#anotación-onetoone)[EntityReferenceConversionValidation](#anotación-entityreferenceconversionvalidation)
 
@@ -4763,7 +4804,7 @@ en los siguientes grupos:
 
     -   [QueryMapping](#anotación-querymapping)
 
-    -
+    -   
 
 [Filter](#anotación-filter)
 
@@ -4771,7 +4812,7 @@ en los siguientes grupos:
 
     -   [PrimaryKey](#anotación-primarykey)
 
-    -
+    -   
 
     -   [UniqueKey](#anotación-uniquekey)
 
@@ -4802,7 +4843,7 @@ instanciación de las referencias de la entidad. Estos límites se deben
 ajustar en función de las expresiones programadas en la meta‑entidad, ya
 que éstas pueden utilizar propiedades de entidades referenciadas. Si una
 expresión utiliza una propiedad de una entidad referenciada que está
-fuera de alcance (*out-of-scope*) entonces, al generar la aplicación, se
+fuera de alcance (out-of-scope) entonces, al generar la aplicación, se
 produce un **NullPointerException** en la instrucción correspondiente a
 la expresión. La solución a este problema es aumentar los límites
 establecidos (explícitamente o por omisión) para la instanciación de la
@@ -5009,7 +5050,7 @@ elementos de la anotación son**:**
 -   **insertable** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: indica si
     la columna es, o no, insertable; es decir, si los componentes para
     el manejo de la persistencia incluyen, o no, la columna en las
-    operaciones **insert**. Su valor es uno de los elementos de la
+    operaciones insert. Su valor es uno de los elementos de la
     enumeración **Kleenean**. Seleccione TRUE si la columna es
     insertable; en caso contrario, seleccione FALSE. Alternativamente,
     omita el elemento o seleccione UNSPECIFIED para utilizar el valor
@@ -5020,7 +5061,7 @@ elementos de la anotación son**:**
 -   **updateable** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: indica si
     la columna es, o no, actualizable; es decir, si los componentes para
     el manejo de la persistencia incluyen, o no, la columna en las
-    operaciones **update**. Su valor es uno de los elementos de la
+    operaciones update. Su valor es uno de los elementos de la
     enumeración **Kleenean**. Seleccione TRUE si la columna es
     actualizable; en caso contrario, seleccione FALSE. Alternativamente,
     omita el elemento o seleccione UNSPECIFIED para utilizar el valor
@@ -5343,7 +5384,7 @@ documento incrustado. Los elementos de la anotación son:
 **Nota**: el componente Web de las aplicaciones generadas con **jee2**
 incluye el jar de [OWASP HTML
 Sanitizer](https://github.com/OWASP/java-html-sanitizer/blob/master/docs/getting_started.md)
-entre sus dependencias. OWASP HTML Sanitizer es un *Sanitizer* HTML de
+entre sus dependencias. OWASP HTML Sanitizer es un Sanitizer HTML de
 fácil configuración que permite prevenir ataques del tipo [Cross-Site
 Scripting (XSS)](https://es.wikipedia.org/wiki/Cross-site_scripting),
 que podrían ocurrir por incluir HTML creado por terceros en su
@@ -5351,7 +5392,7 @@ aplicación web. Como parte de la refinación de la aplicación, se podrían
 definir e implementar políticas de saneamiento de los documentos
 incrustados utilizando OWASP HTML Sanitizer.
 
-##### *Uso del API de Google Maps*
+##### *Uso del API de Google* Maps
 
 Utilizando el API de [Google Maps
 Embed](https://developers.google.com/maps/documentation/embed/get-started),
@@ -5362,8 +5403,8 @@ coordenadas geográficas.
 Para utilizar el API en una aplicación generada con la plataforma
 **jee2** de Adalid, es necesario obtener una clave del API y configurar
 el servidor de aplicaciones en el que se ejecuta la aplicación, como se
-explica en el capítulo **Uso de Google Maps Embed API** del documento
-[Uso de Servicios en la Nube](#UsoServiciosNube).
+explica en el capítulo **Uso de Google** Maps Embed **API** del
+documento [Uso de Servicios en la Nube](#UsoServiciosNube).
 
 En la anotación **EmbeddedDocument** de las propiedades que almacenarán
 la definición de mapas, se debe especificar IFRAME en el elemento
@@ -5464,8 +5505,8 @@ relacionados. Los elementos de la anotación son:
     filas visibles en las vistas (páginas) de presentación tabular. Su
     valor es uno de los elementos de la enumeración
     **EntityReferenceFilterType**. Seleccione LIST para que la vista
-    utilice una lista desplegable (*drop-down list*); esta opción solo
-    es válida si la entidad referenciada es una enumeración. Seleccione
+    utilice una lista desplegable (drop-down list); esta opción solo es
+    válida si la entidad referenciada es una enumeración. Seleccione
     TEXTBOX para que la vista utilice un cuadro de texto.
     Alternativamente, omita el elemento o seleccione UNSPECIFIED para
     utilizar el valor predeterminado del atributo. El valor
@@ -5496,14 +5537,13 @@ instancia de la entidad referenciada. Los elementos de la anotación son:
 -   **searchType** {[UNSPECIFIED]{.underline}, LIST, RADIO, DISPLAY,
     NONE}: especifica el tipo de búsqueda. Su valor es uno de los
     elementos de la enumeración **SearchType**. Seleccione LIST, RADIO,
-    DISPLAY o NONE para buscar mediante una lista desplegable
-    (*drop-down list*), un grupo de botones de radio (*radio buttons*),
-    una vista (página), o para no implementar ningún mecanismo de
-    búsqueda, respectivamente. Alternativamente, omita el elemento o
-    seleccione UNSPECIFIED para utilizar el valor predeterminado del
-    atributo. El valor predeterminado del atributo es LIST, si la
-    entidad corresponde a una enumeración; y DISPLAY, en los demás
-    casos.
+    DISPLAY o NONE para buscar mediante una lista desplegable (drop-down
+    list), un grupo de botones de radio (radio buttons), una vista
+    (página), o para no implementar ningún mecanismo de búsqueda,
+    respectivamente. Alternativamente, omita el elemento o seleccione
+    UNSPECIFIED para utilizar el valor predeterminado del atributo. El
+    valor predeterminado del atributo es LIST, si la entidad corresponde
+    a una enumeración; y DISPLAY, en los demás casos.
 
 -   **listStyle** {[UNSPECIFIED]{.underline}, CHARACTER_KEY, NAME,
     CHARACTER_KEY_AND_NAME, PRIMARY_KEY_AND_CHARACTER_KEY,
@@ -5524,15 +5564,15 @@ instancia de la entidad referenciada. Los elementos de la anotación son:
 -   **radioColumns** \[[0]{.underline}:10\] especifica el número de
     botones por línea en el grupo de botones de radio que se utiliza
     para la selección. Este elemento solo se utiliza cuando se
-    selecciona mediante un grupo de botones de radio (*radio buttons*).
+    selecciona mediante un grupo de botones de radio (radio buttons).
     Debe ser un número del 0 al 10. Si su valor es 0, entonces todas las
     opciones se muestran en una sola línea. El valor predeterminado del
     atributo es 0.
 
 -   **descending**: especifica si las opciones se muestran ordenadas de
     forma descendente. Este elemento solo se utiliza cuando se
-    selecciona mediante una lista desplegable (*drop-down list*) o un
-    grupo de botones de radio (*radio buttons*). El valor predeterminado
+    selecciona mediante una lista desplegable (drop-down list) o un
+    grupo de botones de radio (radio buttons). El valor predeterminado
     del atributo es false (orden ascendente).
 
 -   **displayFormat** {[UNSPECIFIED]{.underline}, TABLE, TREE}:
@@ -5649,7 +5689,7 @@ Los elementos de la anotación son**:**
     también se puede especificar mediante el método **setPathTemplate**
     de la meta‑propiedad. La ruta del archivo se personaliza mediante
     esta plantilla, la cual puede contener secuencias de letras,
-    números, guiones y guiones bajos (*underscores*), y una o más claves
+    números, guiones y guiones bajos (underscores), y una o más claves
     de elementos de datos. [Las claves se deben encerrar entre
     llaves]{.underline}. La plantilla también puede contener nombres de
     propiedades de la entidad, [encerrados entre corchetes]{.underline};
@@ -5872,9 +5912,9 @@ propiedades de la clase **BinaryProperty**.
 
 La plataforma **jee2** puede mostrar la propiedad imagen como avatar de
 la entidad y como parte del panel de vista rápida (vea el elemento
-**overlay** de la anotación **PropertyField**); por lo tanto, la
-propiedad imagen no puede ser una propiedad de lectura restringida (vea
-el elemento **access** de la anotación **PropertyField**).
+overlay de la anotación **PropertyField**); por lo tanto, la propiedad
+imagen no puede ser una propiedad de lectura restringida (vea el
+elemento access de la anotación **PropertyField**).
 
 Los elementos de la anotación son**:**
 
@@ -5986,12 +6026,11 @@ anotación son**:**
     principal; en caso contrario, seleccione FALSE. Alternativamente,
     omita el elemento o seleccione UNSPECIFIED para utilizar el valor
     predeterminado del atributo. El valor predeterminado del atributo es
-    FALSE. El elemento **main**, junto con el elemento **displayMode**
-    de la anotación
-    [EntityReferenceSearch](#anotación-entityreferencesearch), se usa
-    para determinar las vistas (páginas) para buscar, mostrar el detalle
-    y agregar una nueva instancia de la entidad referenciada por la
-    meta‑propiedad.
+    FALSE. El elemento main, junto con el elemento **displayMode** de la
+    anotación [EntityReferenceSearch](#anotación-entityreferencesearch),
+    se usa para determinar las vistas (páginas) para buscar, mostrar el
+    detalle y agregar una nueva instancia de la entidad referenciada por
+    la meta‑propiedad.
 
 -   **menu** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: indica si las
     vistas (páginas) Maestro/Detalle generadas deben ser accesibles
@@ -6046,10 +6085,10 @@ anotación son**:**
     las muestran ordenadas por el nombre de la vista.
 
 -   **aboveMasterHeadingSnippet**: especifica la ruta y el nombre del
-    *snippet* ubicado encima del encabezado del Maestro. Los *snippets*
-    se deben agregar en el subdirectorio resources/snippets/custom-made
-    del directorio src/main/webapp del módulo Web, o en algún
-    subdirectorio de resources/snippets/custom-made; si el valor de
+    snippet ubicado encima del encabezado del Maestro. Los snippets se
+    deben agregar en el subdirectorio resources/snippets/custom-made del
+    directorio src/main/webapp del módulo Web, o en algún subdirectorio
+    de resources/snippets/custom-made; si el valor de
     **aboveMasterHeadingSnippet** no comienza por
     /resources/snippets/custom-made/, ese prefijo se le agrega
     automáticamente. Además, los snippets deben ser archivos xhtml; si
@@ -6057,10 +6096,10 @@ anotación son**:**
     sufijo se le agrega automáticamente.
 
 -   **belowMasterHeadingSnippet**: especifica la ruta y el nombre del
-    *snippet* ubicado debajo del encabezado del Maestro. Los *snippets*
-    se deben agregar en el subdirectorio resources/snippets/custom-made
-    del directorio src/main/webapp del módulo Web, o en algún
-    subdirectorio de resources/snippets/custom-made; si el valor de
+    snippet ubicado debajo del encabezado del Maestro. Los snippets se
+    deben agregar en el subdirectorio resources/snippets/custom-made del
+    directorio src/main/webapp del módulo Web, o en algún subdirectorio
+    de resources/snippets/custom-made; si el valor de
     **belowMasterHeadingSnippet** no comienza por
     /resources/snippets/custom-made/, ese prefijo se le agrega
     automáticamente. Además, los snippets deben ser archivos xhtml; si
@@ -6068,10 +6107,10 @@ anotación son**:**
     sufijo se le agrega automáticamente.
 
 -   **insideMasterHeadingSnippet**: especifica la ruta y el nombre del
-    *snippet* ubicado dentro del encabezado del Maestro. Los *snippets*
-    se deben agregar en el subdirectorio resources/snippets/custom-made
-    del directorio src/main/webapp del módulo Web, o en algún
-    subdirectorio de resources/snippets/custom-made; si el valor de
+    snippet ubicado dentro del encabezado del Maestro. Los snippets se
+    deben agregar en el subdirectorio resources/snippets/custom-made del
+    directorio src/main/webapp del módulo Web, o en algún subdirectorio
+    de resources/snippets/custom-made; si el valor de
     **insideMasterHeadingSnippet** no comienza por
     /resources/snippets/custom-made/, ese prefijo se le agrega
     automáticamente. Además, los snippets deben ser archivos xhtml; si
@@ -6084,18 +6123,18 @@ anotación son**:**
     enumeración **CascadeType**. Omita el elemento o seleccione
     UNSPECIFIED para no propagar operaciones. Seleccione ALL para
     propagar todas las operaciones. Seleccione PERSIST, MERGE, REMOVE,
-    REFRESH y/o DETACH para propagar la operación **persist**,
-    **merge**, **remove**, **refresh** y/o **detach**, respectivamente.
+    REFRESH y/o DETACH para propagar la operación persist, merge,
+    remove, refresh y/o detach, respectivamente.
 
 -   **fetch** {[UNSPECIFIED]{.underline}, EAGER, LAZY}: especifica si la
-    operación **fetch** obtiene la entidad relacionada simultáneamente
-    con la entidad (EAGER) o posteriormente, por demanda (LAZY). Su
-    valor es uno de los elementos de la enumeración **FetchType**.
-    Seleccione EAGER o LAZY o, alternativamente, omita el elemento o
-    seleccione UNSPECIFIED para utilizar el valor predeterminado del
-    atributo. El valor predeterminado del atributo es EAGER si se define
-    una colección actualizable en la entidad referenciada; de lo
-    contrario, LAZY.
+    operación fetch obtiene la entidad relacionada simultáneamente con
+    la entidad (EAGER) o posteriormente, por demanda (LAZY). Su valor es
+    uno de los elementos de la enumeración **FetchType**. Seleccione
+    EAGER o LAZY o, alternativamente, omita el elemento o seleccione
+    UNSPECIFIED para utilizar el valor predeterminado del atributo. El
+    valor predeterminado del atributo es EAGER si se define una
+    colección actualizable en la entidad referenciada; de lo contrario,
+    LAZY.
 
 -   **quickAdding** {[NONE]{.underline}, ANY, MISSING}: especifica el
     filtro de la función Adición Rápida para esta relación. Su valor es
@@ -6132,13 +6171,13 @@ anotación son**:**
     especifica la regla para calcular el siguiente valor de la
     propiedad. Su valor es uno de los elementos de la enumeración
     **NextValueRule**. Seleccione ADD para calcular el siguiente valor
-    de la propiedad sumando el valor de **step** al último valor
-    calculado, Seleccione CEILING para que el siguiente valor de la
-    propiedad sea el menor múltiplo de **step** que sea mayor al último
-    valor calculado. Alternativamente, omita el elemento o seleccione
-    UNSPECIFIED para utilizar la regla predeterminada. La regla
-    predeterminada es ADD. En cualquier caso, la primera instancia de un
-    maestro tendrá el valor especificado en el elemento **start**.
+    de la propiedad sumando el valor de step al último valor calculado,
+    Seleccione CEILING para que el siguiente valor de la propiedad sea
+    el menor múltiplo de step que sea mayor al último valor calculado.
+    Alternativamente, omita el elemento o seleccione UNSPECIFIED para
+    utilizar la regla predeterminada. La regla predeterminada es ADD. En
+    cualquier caso, la primera instancia de un maestro tendrá el valor
+    especificado en el elemento start.
 
 #### Anotación NameProperty
 
@@ -6200,7 +6239,7 @@ propiedades numéricas. Los elementos de la anotación son**:**
     regionales mediante los métodos **setDefaultSymbol** o
     **setLocalizedSymbol**. El valor predeterminado del atributo es
     **\$** o **%** si el patrón de análisis especificado en el elemento
-    **type** es CURRENCY o PERCENT, respectivamente. El valor de este
+    type es CURRENCY o PERCENT, respectivamente. El valor de este
     elemento también se puede especificar mediante el método
     **setSymbol** de la meta‑propiedad.
 
@@ -6251,12 +6290,11 @@ son:
     principal; en caso contrario, seleccione FALSE. Alternativamente,
     omita el elemento o seleccione UNSPECIFIED para utilizar el valor
     predeterminado del atributo. El valor predeterminado del atributo es
-    FALSE. El elemento **main**, junto con el elemento **displayMode**
-    de la anotación
-    [EntityReferenceSearch](#anotación-entityreferencesearch), se usa
-    para determinar las vistas (páginas) para buscar, mostrar el detalle
-    y agregar una nueva instancia de la entidad referenciada por la
-    meta‑propiedad.
+    FALSE. El elemento main, junto con el elemento **displayMode** de la
+    anotación [EntityReferenceSearch](#anotación-entityreferencesearch),
+    se usa para determinar las vistas (páginas) para buscar, mostrar el
+    detalle y agregar una nueva instancia de la entidad referenciada por
+    la meta‑propiedad.
 
 -   **navigability** {[UNSPECIFIED]{.underline}, BIDIRECTIONAL,
     UNIDIRECTIONAL}: especifica la navegabilidad entre las entidades
@@ -6277,16 +6315,16 @@ son:
     enumeración **CascadeType**. Omita el elemento o seleccione
     UNSPECIFIED para no propagar operaciones. Seleccione ALL para
     propagar todas las operaciones. Seleccione PERSIST, MERGE, REMOVE,
-    REFRESH y/o DETACH para propagar la operación **persist**,
-    **merge**, **remove**, **refresh** y/o **detach**, respectivamente.
+    REFRESH y/o DETACH para propagar la operación persist, merge,
+    remove, refresh y/o detach, respectivamente.
 
 -   **fetch** {[UNSPECIFIED]{.underline}, EAGER, LAZY}: especifica si la
-    operación **fetch** obtiene la entidad relacionada simultáneamente
-    con la entidad (EAGER) o posteriormente, por demanda (LAZY). Su
-    valor es uno de los elementos de la enumeración **FetchType**.
-    Seleccione EAGER o LAZY o, alternativamente, omita el elemento o
-    seleccione UNSPECIFIED para utilizar el valor predeterminado del
-    atributo. El valor predeterminado del atributo es LAZY.
+    operación fetch obtiene la entidad relacionada simultáneamente con
+    la entidad (EAGER) o posteriormente, por demanda (LAZY). Su valor es
+    uno de los elementos de la enumeración **FetchType**. Seleccione
+    EAGER o LAZY o, alternativamente, omita el elemento o seleccione
+    UNSPECIFIED para utilizar el valor predeterminado del atributo. El
+    valor predeterminado del atributo es LAZY.
 
 -   **detailView** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: especifica
     la disponibilidad de vistas (páginas) Maestro/Detalle de la entidad
@@ -6399,8 +6437,8 @@ básicos de la propiedad. Los elementos de la anotación son**:**
 
 -   **auditable** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: indica si la
     propiedad se debe incluir, o no, en las pistas de auditoría de las
-    funciones de **insert** y **update** de la tabla de la base de datos
-    que corresponde a la entidad. Su valor es uno de los elementos de la
+    funciones de insert y update de la tabla de la base de datos que
+    corresponde a la entidad. Su valor es uno de los elementos de la
     enumeración **Kleenean**. Seleccione TRUE para incluir la propiedad;
     en caso contrario, seleccione FALSE. Alternativamente, omita el
     elemento o seleccione UNSPECIFIED para utilizar el valor
@@ -6454,21 +6492,20 @@ básicos de la propiedad. Los elementos de la anotación son**:**
     **setRequired** de la meta‑propiedad.
 
 -   **create** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: indica si la
-    propiedad es, o no, requerida por la operación **insert** de las
-    vistas (páginas) de registro. Este elemento solo se utiliza si la
-    propiedad es insertable (vea [Anotación
-    ColumnField](#anotación-columnfield)). Su valor es uno de los
-    elementos de la enumeración **Kleenean**. Seleccione TRUE si la
-    propiedad es requerida por la operación **insert**; en caso
-    contrario, seleccione FALSE. Alternativamente, omita el elemento o
-    seleccione UNSPECIFIED para utilizar el valor predeterminado del
-    atributo. El valor predeterminado del atributo es TRUE si la
-    propiedad es requerida (vea el elemento **required** de esta misma
-    anotación); y es insertable (vea [Anotación
+    propiedad es, o no, requerida por la operación insert de las vistas
+    (páginas) de registro. Este elemento solo se utiliza si la propiedad
+    es insertable (vea [Anotación ColumnField](#anotación-columnfield)).
+    Su valor es uno de los elementos de la enumeración **Kleenean**.
+    Seleccione TRUE si la propiedad es requerida por la operación
+    insert; en caso contrario, seleccione FALSE. Alternativamente, omita
+    el elemento o seleccione UNSPECIFIED para utilizar el valor
+    predeterminado del atributo. El valor predeterminado del atributo es
+    TRUE si la propiedad es requerida (vea el elemento **required** de
+    esta misma anotación); y es insertable (vea [Anotación
     ColumnField](#anotación-columnfield)); y no está enlazada a un
     parámetro de un proceso de instancia (vea [Anotación
     ParameterField](#anotación-parameterfield)); y no tiene valor por
-    omisión aplicable a la operación **insert** (vea el [Método
+    omisión aplicable a la operación insert (vea el [Método
     setDefaultValue](#método-setdefaultvalue) y el elemento
     **defaultCondition** de esta misma anotación); en caso contrario es
     FALSE . Este elemento no se utiliza si la clase de la propiedad es
@@ -6476,25 +6513,24 @@ básicos de la propiedad. Los elementos de la anotación son**:**
     elemento **hidden** de esta misma anotación); o si la propiedad no
     es insertable ni tampoco calculable (vea [Anotación
     ColumnField](#anotación-columnfield)); tales propiedades nunca son
-    requeridas por la operación **insert**. El valor de este elemento
+    requeridas por la operación insert. El valor de este elemento
     también se puede especificar mediante el método protegido
     **setCreateField** de la meta‑propiedad.
 
 -   **update** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: indica si la
-    propiedad es, o no, requerida por la operación **update** de las
-    vistas (páginas) de registro. Este elemento solo se utiliza si la
-    propiedad es actualizable (vea [Anotación
+    propiedad es, o no, requerida por la operación update de las vistas
+    (páginas) de registro. Este elemento solo se utiliza si la propiedad
+    es actualizable (vea [Anotación
     ColumnField](#anotación-columnfield)). Su valor es uno de los
     elementos de la enumeración **Kleenean**. Seleccione TRUE si la
-    propiedad es requerida por la operación **update**; en caso
-    contrario, seleccione FALSE. Alternativamente, omita el elemento o
-    seleccione UNSPECIFIED para utilizar el valor predeterminado del
-    atributo. El valor predeterminado del atributo es TRUE si la
-    propiedad es actualizable (vea [Anotación
-    ColumnField](#anotación-columnfield)); y no está enlazada a un
-    parámetro de un proceso de instancia (vea [Anotación
-    ParameterField](#anotación-parameterfield)); y no tiene valor por
-    omisión aplicable a la operación **update** (vea el [Método
+    propiedad es requerida por la operación update; en caso contrario,
+    seleccione FALSE. Alternativamente, omita el elemento o seleccione
+    UNSPECIFIED para utilizar el valor predeterminado del atributo. El
+    valor predeterminado del atributo es TRUE si la propiedad es
+    actualizable (vea [Anotación ColumnField](#anotación-columnfield));
+    y no está enlazada a un parámetro de un proceso de instancia (vea
+    [Anotación ParameterField](#anotación-parameterfield)); y no tiene
+    valor por omisión aplicable a la operación update (vea el [Método
     setDefaultValue](#método-setdefaultvalue) y el elemento
     **defaultCondition** de esta misma anotación); en caso contrario es
     FALSE . Este elemento no se utiliza si la clase de la propiedad es
@@ -6502,21 +6538,21 @@ básicos de la propiedad. Los elementos de la anotación son**:**
     elemento **hidden** de esta misma anotación); o si la propiedad no
     es actualizable ni tampoco calculable (vea [Anotación
     ColumnField](#anotación-columnfield)); tales propiedades nunca son
-    requeridas por la operación **update**. El valor de este elemento
+    requeridas por la operación update. El valor de este elemento
     también se puede especificar mediante el método protegido
     **setUpdateField** de la meta‑propiedad.
 
 -   **createViaAPI** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: indica si
-    la propiedad es, o no, requerida por la operación **insert** del
-    API. Este elemento no se utiliza si la propiedad está designada como
+    la propiedad es, o no, requerida por la operación insert del API.
+    Este elemento no se utiliza si la propiedad está designada como
     clave primaria, columna discriminadora, secuencia, o versión de la
     entidad; si es la clave primaria, entonces es requerida; si es la
     columna discriminadora, la secuencia o la versión, entonces no es
     requerida. Tampoco se utiliza si la propiedad no es insertable, es
     calculable o tiene valor por omisión incondicional en la operación
-    **insert**; tales propiedades no son requeridas. Su valor es uno de
-    los elementos de la enumeración **Kleenean**. Seleccione TRUE si la
-    propiedad es requerida por la operación **insert** del API; en caso
+    insert; tales propiedades no son requeridas. Su valor es uno de los
+    elementos de la enumeración **Kleenean**. Seleccione TRUE si la
+    propiedad es requerida por la operación insert del API; en caso
     contrario, seleccione FALSE. Alternativamente, omita el elemento o
     seleccione UNSPECIFIED para utilizar el valor predeterminado del
     atributo. El valor predeterminado del atributo es FALSE si la
@@ -6524,16 +6560,16 @@ básicos de la propiedad. Los elementos de la anotación son**:**
     en caso contrario es TRUE.
 
 -   **updateViaAPI** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: indica si
-    la propiedad es, o no, requerida por la operación **update** del
-    API. Este elemento no se utiliza si la propiedad está designada como
+    la propiedad es, o no, requerida por la operación update del API.
+    Este elemento no se utiliza si la propiedad está designada como
     clave primaria, columna discriminadora, secuencia, o versión de la
     entidad; si es la versión, entonces es requerida; si es la clave
     primaria, la columna discriminadora o la secuencia, entonces no es
     requerida. Tampoco se utiliza si la propiedad no es actualizable, es
     calculable o tiene valor por omisión incondicional en la operación
-    **update**; tales propiedades no son requeridas. Su valor es uno de
-    los elementos de la enumeración **Kleenean**. Seleccione TRUE si la
-    propiedad es requerida por la operación **update** del API; en caso
+    update; tales propiedades no son requeridas. Su valor es uno de los
+    elementos de la enumeración **Kleenean**. Seleccione TRUE si la
+    propiedad es requerida por la operación update del API; en caso
     contrario, seleccione FALSE. Alternativamente, omita el elemento o
     seleccione UNSPECIFIED para utilizar el valor predeterminado del
     atributo. El valor predeterminado del atributo es FALSE si la
@@ -6593,6 +6629,17 @@ básicos de la propiedad. Los elementos de la anotación son**:**
     criterios de búsqueda avanzada. El valor de este elemento también se
     puede especificar mediante el método protegido **setFilterField** de
     la meta‑propiedad.
+
+-   **columnFilter** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: indica si
+    la propiedad debe tener, o no, el componente para filtrar en la
+    barra de títulos de la tabla en las vistas (páginas) de consulta y/o
+    registro. Este elemento solo se utiliza si el valor especificado, o
+    determinado, para el elemento **filter** es TRUE. Seleccione TRUE si
+    la propiedad debe tener el componente de filtro; en caso contrario,
+    seleccione FALSE. Alternativamente, omita el elemento o seleccione
+    UNSPECIFIED para utilizar el valor predeterminado del atributo. El
+    valor predeterminado del atributo es el valor del elemento
+    **filter**.
 
 -   **sort** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: indica si la
     propiedad es, o no, un criterio de ordenamiento en las vistas
@@ -6677,13 +6724,13 @@ básicos de la propiedad. Los elementos de la anotación son**:**
 
 -   **report** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: indica si la
     propiedad es, o no, incluida en el informe producido por la
-    operación **report** de las vistas (páginas) de consulta y/o
-    registro. Su valor es uno de los elementos de la enumeración
-    **Kleenean**. Seleccione TRUE si la propiedad es incluida; en caso
-    contrario, seleccione FALSE. Alternativamente, omita el elemento o
-    seleccione UNSPECIFIED para utilizar el valor predeterminado del
-    atributo. El valor predeterminado del atributo es TRUE si la
-    propiedad no admite valores duplicados (vea [Anotación
+    operación report de las vistas (páginas) de consulta y/o registro.
+    Su valor es uno de los elementos de la enumeración **Kleenean**.
+    Seleccione TRUE si la propiedad es incluida; en caso contrario,
+    seleccione FALSE. Alternativamente, omita el elemento o seleccione
+    UNSPECIFIED para utilizar el valor predeterminado del atributo. El
+    valor predeterminado del atributo es TRUE si la propiedad no admite
+    valores duplicados (vea [Anotación
     ColumnField](#anotación-columnfield)); o es una clave única (vea
     [Anotación UniqueKey](#anotación-uniquekey)); o es la clave de
     negocio (vea [Anotación BusinessKey](#anotación-businesskey)); o es
@@ -6707,22 +6754,21 @@ básicos de la propiedad. Los elementos de la anotación son**:**
 
 -   **export** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: indica si la
     propiedad es, o no, incluida en el archivo producido por la
-    operación **export** de las vistas (páginas) de consulta y/o
-    registro. Su valor es uno de los elementos de la enumeración
-    **Kleenean**. Seleccione TRUE si la propiedad es incluida; en caso
-    contrario, seleccione FALSE. Alternativamente, omita el elemento o
-    seleccione UNSPECIFIED para utilizar el valor predeterminado del
-    atributo. El valor predeterminado del atributo es TRUE si la
-    propiedad no tiene acceso restringido de lectura (vea el elemento
-    **access** de esta misma anotación) ni es una referencia a archivo
-    (vea [Anotación FileReference](#anotación-filereference)); en caso
-    contrario es FALSE. Este elemento no se utiliza si la clase de la
-    propiedad es **BinaryProperty**, o si la propiedad es una contraseña
-    o permanece oculta (vea los elementos **password** y **hidden** de
-    esta misma anotación); tales propiedades nunca son incluidas en los
-    archivos. El valor de este elemento también se puede especificar
-    mediante el método protegido **setExportField** de la
-    meta‑propiedad.
+    operación export de las vistas (páginas) de consulta y/o registro.
+    Su valor es uno de los elementos de la enumeración **Kleenean**.
+    Seleccione TRUE si la propiedad es incluida; en caso contrario,
+    seleccione FALSE. Alternativamente, omita el elemento o seleccione
+    UNSPECIFIED para utilizar el valor predeterminado del atributo. El
+    valor predeterminado del atributo es TRUE si la propiedad no tiene
+    acceso restringido de lectura (vea el elemento **access** de esta
+    misma anotación) ni es una referencia a archivo (vea [Anotación
+    FileReference](#anotación-filereference)); en caso contrario es
+    FALSE. Este elemento no se utiliza si la clase de la propiedad es
+    **BinaryProperty**, o si la propiedad es una contraseña o permanece
+    oculta (vea los elementos **password** y **hidden** de esta misma
+    anotación); tales propiedades nunca son incluidas en los archivos.
+    El valor de este elemento también se puede especificar mediante el
+    método protegido **setExportField** de la meta‑propiedad.
 
 -   **[headertextless]{.underline}** {[UNSPECIFIED]{.underline}, TRUE,
     FALSE}: indica si la propiedad es, o no, una propiedad sin título en
@@ -6758,7 +6804,7 @@ básicos de la propiedad. Los elementos de la anotación son**:**
     anotaciones [GraphicImage](#anotación-graphicimage) e
     [ImageProperty](#anotación-imageproperty)); o si la propiedad tiene
     acceso restringido de lectura o permanece oculta (vea los elementos
-    **access** y **hidden** de esta misma anotación); tales propiedades
+    access y **hidden** de esta misma anotación); tales propiedades
     nunca son parte del encabezado en las vistas (páginas)
     Maestro/Detalle. El valor de este elemento también se puede
     especificar mediante el método protegido **setHeadingField** de la
@@ -6788,7 +6834,7 @@ básicos de la propiedad. Los elementos de la anotación son**:**
     referencia a archivo (vea [Anotación
     FileReference](#anotación-filereference)); o si la propiedad tiene
     acceso restringido de lectura o permanece oculta (vea los elementos
-    **access** y **hidden** de esta misma anotación); tales propiedades
+    access y **hidden** de esta misma anotación); tales propiedades
     nunca son parte del panel de vista rápida. El valor de este elemento
     también se puede especificar mediante el método protegido
     **setOverlayField** de la meta‑propiedad.
@@ -6818,29 +6864,29 @@ básicos de la propiedad. Los elementos de la anotación son**:**
     **setImmutableField** de la meta‑propiedad.
 
 -   **serializable** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: indica si
-    la propiedad es, o no, *serializable*. Su valor es uno de los
+    la propiedad es, o no, serializable. Su valor es uno de los
     elementos de la enumeración **Kleenean**. Seleccione TRUE si la
-    propiedad es *serializable*; en caso contrario, seleccione FALSE.
+    propiedad es serializable; en caso contrario, seleccione FALSE.
     Alternativamente, omita el elemento o seleccione UNSPECIFIED para
     utilizar el valor predeterminado del atributo. El valor
     predeterminado del atributo es FALSE si la propiedad es calculable,
-    o es un *password*, o es de tipo binario; de lo contrario, TRUE,
-    pero se puede cambiar utilizando el método
+    o es un password, o es de tipo binario; de lo contrario, TRUE, pero
+    se puede cambiar utilizando el método
     [setDefaultPropertyFieldSerializable](#método-setdefaultpropertyfieldserializable)
     del proyecto maestro. El valor de este elemento también se puede
     especificar mediante el método protegido **setSerializableField** de
     la meta‑propiedad.
 
 -   **serializableIUID** {[UNSPECIFIED]{.underline}, TRUE, FALSE}:
-    indica si la propiedad se debe serializar, o no, como un IUID (*Item
-    Unique Identification*). No aplica a propiedades primitivas solo a
+    indica si la propiedad se debe serializar, o no, como un IUID (Item
+    Unique Identification). No aplica a propiedades primitivas solo a
     referencias a entidades). Su valor es uno de los elementos de la
     enumeración **Kleenean**. Seleccione TRUE si la propiedad se debe
     serializar como un IUID; en caso contrario, seleccione FALSE.
     Alternativamente, omita el elemento o seleccione UNSPECIFIED para
     utilizar el valor predeterminado del atributo. El valor
     predeterminado del atributo es FALSE si la propiedad es
-    *serializable*; de lo contrario, TRUE, pero se puede cambiar
+    serializable; de lo contrario, TRUE, pero se puede cambiar
     utilizando el método
     [setDefaultPropertyFieldSerializableIUID](#método-setdefaultpropertyfieldserializableiuid)
     del proyecto maestro. El valor de este elemento también se puede
@@ -6854,16 +6900,16 @@ básicos de la propiedad. Los elementos de la anotación son**:**
     enumeración **DefaultCondition**. Seleccione IF_NULL_ON_INSERT,
     IF_NULL_ON_UPDATE, IF_NULL, UNCONDITIONALLY_ON_INSERT,
     UNCONDITIONALLY_ON_UPDATE o UNCONDITIONALLY para aplicar el valor
-    por omisión si el valor es nulo en la operación **insert**; o si el
-    valor es nulo en la operación **update**; o si el valor es nulo,
-    tanto en **insert** como en **update**; o incondicionalmente en la
-    operación **insert**; o incondicionalmente en la operación
-    **update**; o incondicionalmente tanto en **insert** como en
-    **update**, respectivamente. Alternativamente, omita el elemento
-    para utilizar el valor predeterminado del atributo. El valor
-    predeterminado del atributo es IF_NULL. El valor de este elemento
-    también se puede especificar mediante el método protegido **set
-    DefaultCondition** de la meta‑propiedad.
+    por omisión si el valor es nulo en la operación insert; o si el
+    valor es nulo en la operación update; o si el valor es nulo, tanto
+    en insert como en update; o incondicionalmente en la operación
+    insert; o incondicionalmente en la operación update; o
+    incondicionalmente tanto en insert como en update, respectivamente.
+    Alternativamente, omita el elemento para utilizar el valor
+    predeterminado del atributo. El valor predeterminado del atributo es
+    IF_NULL. El valor de este elemento también se puede especificar
+    mediante el método protegido **set DefaultCondition** de la
+    meta‑propiedad.
 
 -   **defaultCheckpoint** {DATABASE_TRIGGER, USER_INTERFACE,
     WHEREVER_POSSIBLE}: especifica en qué componente o componentes se
@@ -6895,19 +6941,18 @@ básicos de la propiedad. Los elementos de la anotación son**:**
     valor se aplica en el disparador sin importar el valor aplicado en
     la interfaz de usuario. La función puede recibir como parámetros
     valores constantes o referencias a otras columnas de la misma tabla,
-    calificadas con el seudo registro **new**; y si el valor
-    especificado para el elemento **defaultCondition** es
-    IF_NULL_ON_UPDATE o UNCONDITIONALLY_ON_UPDATE, entonces tales
-    referencias también podrían ser calificadas con el seudo registro
-    **old**. El valor de este elemento también se puede especificar
-    mediante el método protegido **set DefaultFunction** de la
-    meta‑propiedad.
+    calificadas con el seudo registro new; y si el valor especificado
+    para el elemento **defaultCondition** es IF_NULL_ON_UPDATE o
+    UNCONDITIONALLY_ON_UPDATE, entonces tales referencias también
+    podrían ser calificadas con el seudo registro old. El valor de este
+    elemento también se puede especificar mediante el método protegido
+    **set DefaultFunction** de la meta‑propiedad.
 
--   **masterHeadingSnippet**: especifica la ruta y el nombre del
-    *snippet* de la propiedad en el encabezado del Maestro en las vistas
-    (páginas) Maestro/Detalle. Los *snippets* se deben agregar en el
-    subdirectorio resources/snippets/custom-made del directorio
-    src/main/webapp del módulo Web, o en algún subdirectorio de
+-   **masterHeadingSnippet**: especifica la ruta y el nombre del snippet
+    de la propiedad en el encabezado del Maestro en las vistas (páginas)
+    Maestro/Detalle. Los snippets se deben agregar en el subdirectorio
+    resources/snippets/custom-made del directorio src/main/webapp del
+    módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
     **masterHeadingSnippet** no comienza por
     /resources/snippets/custom-made/, ese prefijo se le agrega
@@ -6917,11 +6962,11 @@ básicos de la propiedad. Los elementos de la anotación son**:**
     también se puede especificar mediante el método protegido
     **setMasterHeadingSnippetFileName** de la meta‑propiedad.
 
--   **readingTableSnippet**: especifica la ruta y el nombre del
-    *snippet* de la propiedad en las vistas (páginas) de consulta de
-    presentación tabular. Los *snippets* se deben agregar en el
-    subdirectorio resources/snippets/custom-made del directorio
-    src/main/webapp del módulo Web, o en algún subdirectorio de
+-   **readingTableSnippet**: especifica la ruta y el nombre del snippet
+    de la propiedad en las vistas (páginas) de consulta de presentación
+    tabular. Los snippets se deben agregar en el subdirectorio
+    resources/snippets/custom-made del directorio src/main/webapp del
+    módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
     **readingTableSnippet** no comienza por
     /resources/snippets/custom-made/, ese prefijo se le agrega
@@ -6931,11 +6976,11 @@ básicos de la propiedad. Los elementos de la anotación son**:**
     también se puede especificar mediante el método protegido
     **setReadingTableSnippetFileName** de la meta‑propiedad.
 
--   **writingTableSnippet**: especifica la ruta y el nombre del
-    *snippet* de la propiedad en las vistas (páginas) de registro de
-    presentación tabular. Los *snippets* se deben agregar en el
-    subdirectorio resources/snippets/custom-made del directorio
-    src/main/webapp del módulo Web, o en algún subdirectorio de
+-   **writingTableSnippet**: especifica la ruta y el nombre del snippet
+    de la propiedad en las vistas (páginas) de registro de presentación
+    tabular. Los snippets se deben agregar en el subdirectorio
+    resources/snippets/custom-made del directorio src/main/webapp del
+    módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
     **writingTableSnippet** no comienza por
     /resources/snippets/custom-made/, ese prefijo se le agrega
@@ -6945,11 +6990,11 @@ básicos de la propiedad. Los elementos de la anotación son**:**
     también se puede especificar mediante el método protegido
     **setWritingTableSnippetFileName** de la meta‑propiedad.
 
--   **readingDetailSnippet**: especifica la ruta y el nombre del
-    *snippet* de la propiedad en las vistas (páginas) de consulta de
-    presentación detallada. Los *snippets* se deben agregar en el
-    subdirectorio resources/snippets/custom-made del directorio
-    src/main/webapp del módulo Web, o en algún subdirectorio de
+-   **readingDetailSnippet**: especifica la ruta y el nombre del snippet
+    de la propiedad en las vistas (páginas) de consulta de presentación
+    detallada. Los snippets se deben agregar en el subdirectorio
+    resources/snippets/custom-made del directorio src/main/webapp del
+    módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
     **readingDetailSnippet** no comienza por
     /resources/snippets/custom-made/, ese prefijo se le agrega
@@ -6959,11 +7004,11 @@ básicos de la propiedad. Los elementos de la anotación son**:**
     también se puede especificar mediante el método protegido
     **setReadingDetailSnippetFileName** de la meta‑propiedad.
 
--   **writingDetailSnippet**: especifica la ruta y el nombre del
-    *snippet* de la propiedad en las vistas (páginas) de registro de
-    presentación detallada. Los *snippets* se deben agregar en el
-    subdirectorio resources/snippets/custom-made del directorio
-    src/main/webapp del módulo Web, o en algún subdirectorio de
+-   **writingDetailSnippet**: especifica la ruta y el nombre del snippet
+    de la propiedad en las vistas (páginas) de registro de presentación
+    detallada. Los snippets se deben agregar en el subdirectorio
+    resources/snippets/custom-made del directorio src/main/webapp del
+    módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
     **writingDetailSnippet** no comienza por
     /resources/snippets/custom-made/, ese prefijo se le agrega
@@ -6998,10 +7043,10 @@ básicos de la propiedad. Los elementos de la anotación son**:**
 -   **responsivePriority** \[**0:6**\]: específica la prioridad de la
     columna correspondiente a la propiedad en las vistas (páginas) de
     consulta y registro tabular. La prioridad solo se utiliza si el
-    elemento **table** es TRUE y el modo *responsive* de la tabla es
-    PRIORITY. Su valor debe ser un número entero entre 0 y 6. Un valor
-    más bajo significa una prioridad más alta. Alternativamente, omita
-    el elemento para utilizar el valor predeterminado del atributo. El
+    elemento table es TRUE y el modo responsive de la tabla es PRIORITY.
+    Su valor debe ser un número entero entre 0 y 6. Un valor más bajo
+    significa una prioridad más alta. Alternativamente, omita el
+    elemento para utilizar el valor predeterminado del atributo. El
     valor predeterminado del atributo es 0. Las columnas con valor 0
     siempre se mostrarán. Las columnas con valores de prioridad más
     bajos se mostrarán en pantallas más pequeñas. A medida que aumenta
@@ -7111,20 +7156,20 @@ de la clase **LongProperty**. Los elementos de la anotación son**:**
 -   **start** \[[1]{.underline}:9.223.372.036.854.775.807\]: especifica
     el primer número de la secuencia. Debe ser un número entero del 1 al
     9.223.372.036.854.775.807, y tiene que ser menor que el valor
-    especificado, o determinado, para el elemento **stop**. El valor
+    especificado, o determinado, para el elemento stop. El valor
     predeterminado es 1.
 
 -   **stop** \[1:[9.223.372.036.854.775.807]{.underline}\]: especifica
     el último número de la secuencia. Debe ser un número entero del 1 al
     9.223.372.036.854.775.807, y tiene que ser mayor que el valor
-    especificado, o determinado, para el elemento **start**. El valor
+    especificado, o determinado, para el elemento start. El valor
     predeterminado es 9.223.372.036.854.775.807.
 
 -   **step** \[[1]{.underline}:9.223.372.036.854.775.807\]: especifica
     el intervalo entre los números de la secuencia. Debe ser un número
     entero del 1 al 9.223.372.036.854.775.807, y tiene que ser menor o
-    igual que la diferencia entre **stop** y **start**. El valor
-    predeterminado es 1.
+    igual que la diferencia entre stop y start. El valor predeterminado
+    es 1.
 
 #### Anotación StateProperty
 
@@ -7302,11 +7347,10 @@ propiedades **StringProperty**. Los elementos de la anotación son**:**
 -   **slotChar**: especifica el carácter que se muestra al capturar los
     valores de la propiedad con una máscara, para resaltar donde el
     usuario debe escribir una letra o número. Este elemento solo se
-    utiliza si se especifica un valor para el elemento **mask**. No
-    puede ser un carácter de control. Su valor predeterminado es el
-    guion bajo (*underscore*). El valor de este elemento también se
-    puede especificar mediante el método **setSlotChar** de la
-    meta‑propiedad.
+    utiliza si se especifica un valor para el elemento mask. No puede
+    ser un carácter de control. Su valor predeterminado es el guion bajo
+    (underscore). El valor de este elemento también se puede especificar
+    mediante el método **setSlotChar** de la meta‑propiedad.
 
 -   **regex**: especifica la expresión regular que deben satisfacer los
     valores de la propiedad. Para más información sobre expresiones
@@ -7654,7 +7698,7 @@ anotación son:
     valor de este elemento también se puede especificar mediante el
     método **setSearchURL**.
 
-#### Anotación UniformResourceLocator
+#### Anotación UniformResourceLocator 
 
 La anotación **UniformResourceLocator** se utiliza para especificar
 atributos de una propiedad **StringProperty** que contiene una URL, pero
@@ -7729,9 +7773,8 @@ puede designar como propiedad usuario a referencias a la entidad
 **Usuario** del proyecto (vea [Método
 setUserEntityClass](#método-setapplicationmessageentityclass)). La
 propiedad usuario sirve para obtener el valor del usuario que inserta o
-modifica cada fila en los disparadores (*triggers*) de base de datos de
-la tabla que corresponde a la entidad. Esta anotación no tiene
-elementos.
+modifica cada fila en los disparadores (triggers) de base de datos de la
+tabla que corresponde a la entidad. Esta anotación no tiene elementos.
 
 #### Anotación VersionProperty
 
@@ -7752,7 +7795,7 @@ incluyendo el *setter* correspondiente en el método apropiado de la
 meta‑entidad, tal como se describe a continuación.
 
 El valor de algunos atributos se puede establecer mediante una anotación
-y también mediante un *setter*, en este orden:
+y también mediante un setter, en este orden:
 
 -   Métodos ejecutados en el método **settleProperties** de la
     meta‑entidad. Los valores establecidos de esta manera pueden ser
@@ -7826,7 +7869,7 @@ los siguientes grupos:
 
     -   [setLocalizedAnchorLabel](#método-setlocalizedanchorlabel)
 
-    -
+    -   
 
     -   [setLocalizedAnchoredLabel](#método-setlocalizedanchoredlabel)[setLocalizedLabel](#método-setlocalizedlabel-1)
 
@@ -7898,7 +7941,7 @@ los siguientes grupos:
 
     -   [setSearchQueryFilter](#método-setsearchqueryfilter)
 
-    -
+    -   
 
     -   [setSearchValueFilterFromSearchQueryFilter](#método-setsearchvaluefilterfromsearchqueryfilter)[addSearchValueFilterProperty](#método-addsearchvaluefilterproperty)
 
@@ -8175,23 +8218,23 @@ clase de meta‑propiedad (una para cada tipo de dato del parámetro
   BooleanProperty              BooleanExpression
 
   CharacterProperty\           CharacterExpression
-  StringProperty
+  StringProperty               
 
   BigDecimalProperty\          NumericExpression
-  BigIntegerProperty\
-  ByteProperty\
-  DoubleProperty\
-  FloatProperty\
-  IntegerProperty\
-  LongProperty\
-  ShortProperty
+  BigIntegerProperty\          
+  ByteProperty\                
+  DoubleProperty\              
+  FloatProperty\               
+  IntegerProperty\             
+  LongProperty\                
+  ShortProperty                
 
   DateProperty\                TemporalExpression
-  TimeProperty\
-  TimestampProperty
+  TimeProperty\                
+  TimestampProperty            
 
   Entity (referencia a         EntityExpression
-  entidad)
+  entidad)                     
   -----------------------------------------------------------------------
 
 setCalculableValueExpression(\<T\> expression)
@@ -8408,7 +8451,7 @@ es:
 #### Método setDefaultTooltip
 
 El método **setDefaultTooltip** de la meta‑propiedad se utiliza para
-establecer la descripción emergente (*tooltip*) de la propiedad que se
+establecer la descripción emergente (tooltip) de la propiedad que se
 almacena en el archivo de recursos por defecto. En caso de que el
 archivo de recursos para el idioma seleccionado por el usuario no esté
 disponible, la interfaz de la aplicación utiliza el archivo de recursos
@@ -8448,9 +8491,9 @@ Establece el símbolo o unidad de la propiedad. Su único parámetro es:
 #### Método setDefaultGraphicImageTooltip
 
 El método **setDefaultGraphicImageTooltip** de la meta‑propiedad se
-utiliza para establecer la descripción emergente (*tooltip*) de la
-imagen gráfica de la propiedad que se almacena en el archivo de recursos
-por defecto. En caso de que el archivo de recursos para el idioma
+utiliza para establecer la descripción emergente (tooltip) de la imagen
+gráfica de la propiedad que se almacena en el archivo de recursos por
+defecto. En caso de que el archivo de recursos para el idioma
 seleccionado por el usuario no esté disponible, la interfaz de la
 aplicación utiliza el archivo de recursos por defecto para obtener el
 valor de la descripción. La imagen de la propiedad se utiliza para
@@ -8549,11 +8592,11 @@ clase de meta‑propiedad (una para cada tipo de dato del parámetro
   BigDecimalProperty\          java.lang.Number\
   BigIntegerProperty\          SpecialNumericValue\
   ByteProperty\                NumericExpression
-  DoubleProperty\
-  FloatProperty\
-  IntegerProperty\
-  LongProperty\
-  ShortProperty
+  DoubleProperty\              
+  FloatProperty\               
+  IntegerProperty\             
+  LongProperty\                
+  ShortProperty                
 
   DateProperty\                java.util.Date\
   TimeProperty\                java.lang.String\
@@ -8669,8 +8712,8 @@ la imagen asociada a la propiedad. Su único parámetro es:
 
 El método **setInitialValue** de la meta‑propiedad se utiliza para
 establecer el valor inicial de la propiedad. El valor inicial se utiliza
-para inicializar el valor de la propiedad en la operación **insert** de
-las vistas (páginas) de registro.
+para inicializar el valor de la propiedad en la operación insert de las
+vistas (páginas) de registro.
 
 El método **setInitialValue** debe ejecutarse en el método
 **settleProperties** de la meta‑entidad y tiene varias firmas para cada
@@ -8692,11 +8735,11 @@ clase de meta‑propiedad (una para cada tipo de dato del parámetro
   BigDecimalProperty\          java.lang.Number\
   BigIntegerProperty\          SpecialNumericValue\
   ByteProperty\                NumericExpression
-  DoubleProperty\
-  FloatProperty\
-  IntegerProperty\
-  LongProperty\
-  ShortProperty
+  DoubleProperty\              
+  FloatProperty\               
+  IntegerProperty\             
+  LongProperty\                
+  ShortProperty                
 
   DateProperty\                java.util.Date\
   TimeProperty\                java.lang.String\
@@ -8949,7 +8992,7 @@ Establece el encabezado de columna de la propiedad. Sus parámetros son:
 #### Método setLocalizedTooltip
 
 El método **setLocalizedTooltip** de la meta‑propiedad se utiliza para
-establecer la descripción emergente (*tooltip*) de la propiedad que se
+establecer la descripción emergente (tooltip) de la propiedad que se
 almacena en el archivo de recursos de configuración regional. En caso de
 que el archivo de recursos para el idioma seleccionado por el usuario no
 esté disponible, la interfaz de la aplicación utiliza el archivo de
@@ -8992,9 +9035,9 @@ Establece el símbolo o unidad de la propiedad. Sus parámetros son:
 #### Método setLocalizedGraphicImageTooltip
 
 El método **setLocalizedGraphicImageTooltip** de la meta‑propiedad se
-utiliza para establecer la descripción emergente (*tooltip*) de la
-imagen gráfica de la propiedad que se almacena en el archivo de recursos
-de configuración regional. En caso de que el archivo de recursos para el
+utiliza para establecer la descripción emergente (tooltip) de la imagen
+gráfica de la propiedad que se almacena en el archivo de recursos de
+configuración regional. En caso de que el archivo de recursos para el
 idioma seleccionado por el usuario no esté disponible, la interfaz de la
 aplicación utiliza el archivo de recursos por defecto para obtener el
 valor de la descripción. La imagen de la propiedad se utiliza para
@@ -9227,8 +9270,8 @@ son:
 
 El método **setLocalizedInsertFilterTag** de la meta‑propiedad se
 utiliza para establecer la descripción del filtro de selección de la
-operación **insert** de vistas Maestro/Detalle, en las que la propiedad
-es el Maestro, que se almacena en el archivo de recursos por defecto. En
+operación insert de vistas Maestro/Detalle, en las que la propiedad es
+el Maestro, que se almacena en el archivo de recursos por defecto. En
 caso de que el archivo de recursos para el idioma seleccionado por el
 usuario no esté disponible, la interfaz de la aplicación utiliza el
 archivo de recursos por defecto para obtener el valor de la descripción.
@@ -9239,8 +9282,8 @@ describe a continuación.
 
 setLocalizedInsertFilterTag(Locale locale, String tag)
 
-Establece la descripción del filtro de selección de la operación
-**insert**. Sus parámetros son:
+Establece la descripción del filtro de selección de la operación insert.
+Sus parámetros son:
 
 -   **locale**: configuración regional.
 
@@ -9251,8 +9294,8 @@ Establece la descripción del filtro de selección de la operación
 
 El método **setLocalizedMasterDetailFilterTag** de la meta‑propiedad se
 utiliza para establecer la descripción del filtro de selección de la
-operación **select** de vistas Maestro/Detalle, en las que la propiedad
-es el Maestro, que se almacena en el archivo de recursos por defecto. En
+operación select de vistas Maestro/Detalle, en las que la propiedad es
+el Maestro, que se almacena en el archivo de recursos por defecto. En
 caso de que el archivo de recursos para el idioma seleccionado por el
 usuario no esté disponible, la interfaz de la aplicación utiliza el
 archivo de recursos por defecto para obtener el valor de la descripción.
@@ -9263,8 +9306,8 @@ cual se describe a continuación.
 
 setLocalizedMasterDetailFilterTag(Locale locale, String tag)
 
-Establece la descripción del filtro de selección de la operación
-**select**. Sus parámetros son:
+Establece la descripción del filtro de selección de la operación select.
+Sus parámetros son:
 
 -   **locale**: configuración regional.
 
@@ -9355,7 +9398,7 @@ utiliza para establecer la lista de propiedades dependientes de
 referencias que identifican un maestro de vistas (páginas)
 maestro/detalle. Este método no se utiliza para referencias que no
 tengan vistas Maestro/Detalle disponibles; la disponibilidad de vistas
-Maestro/Detalle la determina el elemento **view** de la [Anotación
+Maestro/Detalle la determina el elemento view de la [Anotación
 ManyToOne](#anotación-manytoone) de la referencia. Las propiedades
 dependientes del maestro se omiten en el detalle de las correspondientes
 vistas Maestro/Detalle.
@@ -9379,8 +9422,8 @@ en lugar de esta referencia, para construir el filtro de la función
 Adición Rápida en las vistas (páginas) maestro/detalle. Este método no
 se utiliza para referencias que no tengan vistas Maestro/Detalle
 disponibles; la disponibilidad de vistas Maestro/Detalle la determina el
-elemento **view** de la [Anotación ManyToOne](#anotación-manytoone) de
-la referencia.
+elemento view de la [Anotación ManyToOne](#anotación-manytoone) de la
+referencia.
 
 El método **setMissingInstanceQuickAddingMasterOverride** debe
 ejecutarse en el método **settleProperties** de la meta‑entidad y tiene
@@ -9411,11 +9454,11 @@ clase de meta‑propiedad (una para cada tipo de dato del parámetro
   BigDecimalProperty\          Number\
   BigIntegerProperty\          SpecialNumericValue\
   ByteProperty\                NumericExpression
-  DoubleProperty\
-  FloatProperty\
-  IntegerProperty\
-  LongProperty\
-  ShortProperty
+  DoubleProperty\              
+  FloatProperty\               
+  IntegerProperty\             
+  LongProperty\                
+  ShortProperty                
 
   DateProperty\                java.util.Date\
   TimeProperty\                java.lang.String\
@@ -9467,11 +9510,11 @@ clase de meta‑propiedad (una para cada tipo de dato del parámetro
   BigDecimalProperty\          Number\
   BigIntegerProperty\          SpecialNumericValue\
   ByteProperty\                NumericExpression
-  DoubleProperty\
-  FloatProperty\
-  IntegerProperty\
-  LongProperty\
-  ShortProperty
+  DoubleProperty\              
+  FloatProperty\               
+  IntegerProperty\             
+  LongProperty\                
+  ShortProperty                
 
   DateProperty\                java.util.Date\
   TimeProperty\                java.lang.String\
@@ -9509,10 +9552,11 @@ parámetro es:
 #### Método setMissingValueGraphicImageName
 
 El método **setMissingValueGraphicImageName** de la meta‑propiedad se
-utiliza para establecer el nombre de imagen gráfica de valor requerido
-no especificado asociada a la propiedad. La imagen de la propiedad se
-utiliza para resaltar su valor en las vistas (páginas) de consulta y/o
-registro.
+utiliza para establecer el nombre de la imagen gráfica de valor
+requerido no especificado asociada a la propiedad. La imagen se utiliza
+para el valor nulo en las vistas (páginas) de consulta y/o registro.
+Solo aplica a propiedades requeridas que puedan tener valor nulo,
+siempre que no sean propiedades calculadas o variantes.
 
 El método **setMissingValueGraphicImageName** debe ejecutarse en el
 método **settleProperties** de la meta‑entidad y tiene una sola firma,
@@ -9530,10 +9574,15 @@ de la propiedad. Su único parámetro es:
 #### Método setNullValueGraphicImageName
 
 El método **setNullValueGraphicImageName** de la meta‑propiedad se
-utiliza para establecer el nombre de imagen gráfica de valor no
+utiliza para establecer el nombre de la imagen gráfica de valor no
 especificado asociada a la propiedad. La imagen de la propiedad se
 utiliza para resaltar su valor en las vistas (páginas) de consulta y/o
-registro.
+registro. No aplica a propiedades que tengan definida una expresión
+establecida con el método **setGraphicImageNameExpression**, o una
+establecida con el método
+**setGraphicImageFontAwesomeClassNameExpression**; en caso de ser
+necesario, esas expresiones deberían especificar la imagen gráfica de
+posibles valores y también de valor no especificado.
 
 El método **setNullValueGraphicImageName** debe ejecutarse en el método
 **settleProperties** de la meta‑entidad y tiene una sola firma, la cual
@@ -9551,10 +9600,12 @@ propiedad. Su único parámetro es:
 #### Método setUnnecessaryValueGraphicImageName
 
 El método **setUnnecessaryValueGraphicImageName** de la meta‑propiedad
-se utiliza para establecer el nombre de imagen gráfica de valor
+se utiliza para establecer el nombre de la imagen gráfica de valor
 innecesario (no aplicable) asociada a la propiedad. La imagen de la
 propiedad se utiliza para resaltar su valor en las vistas (páginas) de
-consulta y/o registro.
+consulta y/o registro tabular. Solo aplica a propiedades que tengan un
+filtro de presentación (vea el método
+[setRenderingFilter](#método-setrenderingfilter)).
 
 El método **setUnnecessaryValueGraphicImageName** debe ejecutarse en el
 método **settleProperties** de la meta‑entidad y tiene una sola firma,
@@ -9575,7 +9626,7 @@ El método **setModifyingFilter** de la meta‑propiedad se utiliza para
 establecer el filtro de modificación de la propiedad en las vistas
 (páginas) de registro de la entidad. En las instancias de la entidad que
 no cumplen con los criterios del filtro, la propiedad será de
-solo-lectura (*read-only*).
+solo-lectura (read-only).
 
 El método **setModifyingFilter** debe ejecutarse en el método
 **settleFilters** de la meta‑entidad y tiene una sola firma, la cual se
@@ -9669,20 +9720,20 @@ cada clase de meta‑propiedad, como se muestra en la siguiente tabla.
   BooleanProperty              boolean
 
   CharacterProperty\           java.lang.String
-  StringProperty
+  StringProperty               
 
   BigDecimalProperty\          java.lang.Number
-  BigIntegerProperty\
-  ByteProperty\
-  DoubleProperty\
-  FloatProperty\
-  IntegerProperty\
-  LongProperty\
-  ShortProperty
+  BigIntegerProperty\          
+  ByteProperty\                
+  DoubleProperty\              
+  FloatProperty\               
+  IntegerProperty\             
+  LongProperty\                
+  ShortProperty                
 
   DateProperty\                java.util.Date
-  TimeProperty\
-  TimestampProperty
+  TimeProperty\                
+  TimestampProperty            
   -----------------------------------------------------------------------
 
 setPrimalDefaultValue(\<T\> value)
@@ -9710,20 +9761,20 @@ cada clase de meta‑propiedad, como se muestra en la siguiente tabla.
   BooleanProperty              boolean
 
   CharacterProperty\           java.lang.String
-  StringProperty
+  StringProperty               
 
   BigDecimalProperty\          java.lang.Number
-  BigIntegerProperty\
-  ByteProperty\
-  DoubleProperty\
-  FloatProperty\
-  IntegerProperty\
-  LongProperty\
-  ShortProperty
+  BigIntegerProperty\          
+  ByteProperty\                
+  DoubleProperty\              
+  FloatProperty\               
+  IntegerProperty\             
+  LongProperty\                
+  ShortProperty                
 
   DateProperty\                java.util.Date
-  TimeProperty\
-  TimestampProperty
+  TimeProperty\                
+  TimestampProperty            
   -----------------------------------------------------------------------
 
 setPrimalInitialValue(\<T\> value)
@@ -9750,17 +9801,17 @@ cada clase de meta‑propiedad, como se muestra en la siguiente tabla.
   meta‑propiedad**             (\<T\>)**
   ---------------------------- ------------------------------------------
   BigDecimalProperty\          java.lang.Number
-  BigIntegerProperty\
-  ByteProperty\
-  DoubleProperty\
-  FloatProperty\
-  IntegerProperty\
-  LongProperty\
-  ShortProperty
+  BigIntegerProperty\          
+  ByteProperty\                
+  DoubleProperty\              
+  FloatProperty\               
+  IntegerProperty\             
+  LongProperty\                
+  ShortProperty                
 
   DateProperty\                java.util.Date
-  TimeProperty\
-  TimestampProperty
+  TimeProperty\                
+  TimestampProperty            
   -----------------------------------------------------------------------
 
 setPrimalMaxValue(\<T\> value)
@@ -9787,17 +9838,17 @@ cada clase de meta‑propiedad, como se muestra en la siguiente tabla.
   meta‑propiedad**             (\<T\>)**
   ---------------------------- ------------------------------------------
   BigDecimalProperty\          java.lang.Number
-  BigIntegerProperty\
-  ByteProperty\
-  DoubleProperty\
-  FloatProperty\
-  IntegerProperty\
-  LongProperty\
-  ShortProperty
+  BigIntegerProperty\          
+  ByteProperty\                
+  DoubleProperty\              
+  FloatProperty\               
+  IntegerProperty\             
+  LongProperty\                
+  ShortProperty                
 
   DateProperty\                java.util.Date
-  TimeProperty\
-  TimestampProperty
+  TimeProperty\                
+  TimestampProperty            
   -----------------------------------------------------------------------
 
 setPrimalMinValue(\<T\> value)
@@ -9907,12 +9958,12 @@ parámetro es:
 #### Método setInsertFilterTag
 
 El método **setInsertFilterTag** de la meta‑propiedad se utiliza para
-establecer la descripción del filtro de selección de la operación
-**insert** de vistas Maestro/Detalle, en las que la propiedad es el
-Maestro, que se almacena en el archivo de recursos por defecto. En caso
-de que el archivo de recursos para el idioma seleccionado por el usuario
-no esté disponible, la interfaz de la aplicación utiliza el archivo de
-recursos por defecto para obtener el valor de la descripción.
+establecer la descripción del filtro de selección de la operación insert
+de vistas Maestro/Detalle, en las que la propiedad es el Maestro, que se
+almacena en el archivo de recursos por defecto. En caso de que el
+archivo de recursos para el idioma seleccionado por el usuario no esté
+disponible, la interfaz de la aplicación utiliza el archivo de recursos
+por defecto para obtener el valor de la descripción.
 
 El método **setInsertFilterTag** debe ejecutarse en el método
 **settleFilters** de la meta‑entidad y tiene una sola firma, la cual se
@@ -9920,8 +9971,8 @@ describe a continuación.
 
 setInsertFilterTag(String tag)
 
-Establece la descripción del filtro de selección de la operación
-**insert**. Su único parámetro es:
+Establece la descripción del filtro de selección de la operación insert.
+Su único parámetro es:
 
 -   **tag**: una o más oraciones que describen muy brevemente el filtro
     de selección.
@@ -9930,11 +9981,11 @@ Establece la descripción del filtro de selección de la operación
 
 El método **setMasterDetailFilterTag** de la meta‑propiedad se utiliza
 para establecer la descripción del filtro de selección de la operación
-**select** de vistas Maestro/Detalle, en las que la propiedad es el
-Maestro, que se almacena en el archivo de recursos por defecto. En caso
-de que el archivo de recursos para el idioma seleccionado por el usuario
-no esté disponible, la interfaz de la aplicación utiliza el archivo de
-recursos por defecto para obtener el valor de la descripción.
+select de vistas Maestro/Detalle, en las que la propiedad es el Maestro,
+que se almacena en el archivo de recursos por defecto. En caso de que el
+archivo de recursos para el idioma seleccionado por el usuario no esté
+disponible, la interfaz de la aplicación utiliza el archivo de recursos
+por defecto para obtener el valor de la descripción.
 
 El método **setMasterDetailFilterTag** debe ejecutarse en el método
 **settleFilters** de la meta‑entidad y tiene una sola firma, la cual se
@@ -9942,8 +9993,8 @@ describe a continuación.
 
 setMasterDetailFilterTag(String tag)
 
-Establece la descripción del filtro de selección de la operación
-**select**. Su único parámetro es:
+Establece la descripción del filtro de selección de la operación select.
+Su único parámetro es:
 
 -   **tag**: una o más oraciones que describen muy brevemente el filtro
     de selección.
@@ -10079,7 +10130,7 @@ El método **setSqlName** de la meta‑propiedad se utiliza para establecer
 el nombre de la columna de la base de datos correspondiente a la
 propiedad. Si este método no es ejecutado, el nombre de la columna se
 determina a partir del nombre de la meta‑propiedad, sustituyendo cada
-letra mayúscula por un guion bajo (*underscore*) seguido de la letra
+letra mayúscula por un guion bajo (underscore) seguido de la letra
 convertida en minúscula.
 
 El método **setSqlName** debe ejecutarse en el método
@@ -10252,9 +10303,8 @@ una clase Java que extienda, directa o indirectamente, la clase
 > visualizar, agregar, editar y eliminar instancias de la entidad
 > relacionada.
 
-Toda meta‑colección se debe definir sin modificador de acceso (*access
-modifier*), con el modificador **public** o con el modificador
-**protected**.
+Toda meta‑colección se debe definir sin modificador de acceso (access
+modifier), con el modificador public o con el modificador protected.
 
 > Por ejemplo, para definir la colección de roles que tiene el usuario,
 > en la entidad Usuario se incluye:
@@ -10276,8 +10326,8 @@ métodos](#definición-de-atributos-de-colecciones-mediante-métodos) de
 este mismo documento.
 
 El valor de algunos atributos se puede establecer mediante una anotación
-y también mediante un *setter*; en esos casos, cuando el valor es
-especificado con la anotación y con el *setter*, el valor del atributo
+y también mediante un setter; en esos casos, cuando el valor es
+especificado con la anotación y con el setter, el valor del atributo
 será el especificado con la anotación.
 
 #### Anotación EntityCollectionField
@@ -10305,42 +10355,42 @@ atributos de la colección. Los elementos de la anotación son:
     DETAIL_OR_TABLE.
 
 -   **create** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: especifica si
-    la colección es, o no, requerida por la operación **insert** de las
+    la colección es, o no, requerida por la operación insert de las
     vistas (páginas) de registro. Este elemento solo se utiliza si el
-    valor especificado, o determinado, para el elemento **cascade** de
-    la anotación **OneToMany** de la colección es ALL o incluye PERSIST.
-    Su valor es uno de los elementos de la enumeración **Kleenean**.
+    valor especificado, o determinado, para el elemento cascade de la
+    anotación **OneToMany** de la colección es ALL o incluye PERSIST. Su
+    valor es uno de los elementos de la enumeración **Kleenean**.
     Seleccione TRUE si la colección es requerida por la operación
-    **insert**; en caso contrario, seleccione FALSE. Alternativamente,
-    omita el elemento o seleccione UNSPECIFIED para utilizar el valor
+    insert; en caso contrario, seleccione FALSE. Alternativamente, omita
+    el elemento o seleccione UNSPECIFIED para utilizar el valor
     predeterminado del atributo. El valor predeterminado del atributo es
-    TRUE si el elemento **cascade** de la anotación **OneToMany** de la
+    TRUE si el elemento cascade de la anotación **OneToMany** de la
     colección incluye PERSIST; de lo contrario, FALSE.
 
 -   **update** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: especifica si
-    la colección es, o no, requerida por la operación **update** de las
+    la colección es, o no, requerida por la operación update de las
     vistas (páginas) de registro. Este elemento solo se utiliza si el
-    valor especificado, o determinado, para el elemento **cascade** de
-    la anotación **OneToMany** de la colección es ALL o incluye MERGE.
-    Su valor es uno de los elementos de la enumeración **Kleenean**.
+    valor especificado, o determinado, para el elemento cascade de la
+    anotación **OneToMany** de la colección es ALL o incluye MERGE. Su
+    valor es uno de los elementos de la enumeración **Kleenean**.
     Seleccione TRUE si la colección es requerida por la operación
-    **update**; en caso contrario, seleccione FALSE. Alternativamente,
-    omita el elemento o seleccione UNSPECIFIED para utilizar el valor
+    update; en caso contrario, seleccione FALSE. Alternativamente, omita
+    el elemento o seleccione UNSPECIFIED para utilizar el valor
     predeterminado del atributo. El valor predeterminado del atributo es
-    TRUE si el elemento **cascade** de la anotación **OneToMany** de la
+    TRUE si el elemento cascade de la anotación **OneToMany** de la
     colección incluye MERGE; de lo contrario, FALSE.
 
 -   **detail** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: especifica si
     la colección es, o no, visible en las vistas (páginas) de consulta y
     registro detallado. Este elemento solo se utiliza si el valor
-    especificado, o determinado, para el elemento **cascade** de la
+    especificado, o determinado, para el elemento cascade de la
     anotación **OneToMany** de la colección es ALL o incluye REFRESH. Su
     valor es uno de los elementos de la enumeración **Kleenean**.
     Seleccione TRUE si la colección es requerida por la operación
-    **update**; en caso contrario, seleccione FALSE. Alternativamente,
-    omita el elemento o seleccione UNSPECIFIED para utilizar el valor
+    update; en caso contrario, seleccione FALSE. Alternativamente, omita
+    el elemento o seleccione UNSPECIFIED para utilizar el valor
     predeterminado del atributo. El valor predeterminado del atributo es
-    TRUE si el elemento **cascade** de la anotación **OneToMany** de la
+    TRUE si el elemento cascade de la anotación **OneToMany** de la
     colección incluye REFRESH; de lo contrario, FALSE.
 
 -   **inlineHelp** {[UNSPECIFIED]{.underline}, SHORT_DESCRIPTION,
@@ -10361,7 +10411,7 @@ atributos de la colección. Los elementos de la anotación son:
 
 -   **afterReadingSnippet**: especifica la ruta y el nombre del snippet
     que se encuentra después de la colección de lectura en vistas
-    (páginas) de consulta y registro. Los *snippets* se deben agregar en
+    (páginas) de consulta y registro. Los snippets se deben agregar en
     el subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
@@ -10373,7 +10423,7 @@ atributos de la colección. Los elementos de la anotación son:
 
 -   **afterWritingSnippet**: especifica la ruta y el nombre del snippet
     que se encuentra después de la colección de escritura en vistas
-    (páginas) de registro. Los *snippets* se deben agregar en el
+    (páginas) de registro. Los snippets se deben agregar en el
     subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
@@ -10385,7 +10435,7 @@ atributos de la colección. Los elementos de la anotación son:
 
 -   **beforeReadingSnippet**: especifica la ruta y el nombre del snippet
     que se encuentra antes de la colección de lectura en vistas
-    (páginas) de consulta y registro. Los *snippets* se deben agregar en
+    (páginas) de consulta y registro. Los snippets se deben agregar en
     el subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
@@ -10397,7 +10447,7 @@ atributos de la colección. Los elementos de la anotación son:
 
 -   **beforeWritingSnippet**: especifica la ruta y el nombre del snippet
     que se encuentra antes de la colección de escritura en vistas
-    (páginas) de registro. Los *snippets* se deben agregar en el
+    (páginas) de registro. Los snippets se deben agregar en el
     subdirectorio resources/snippets/custom-made del directorio
     src/main/webapp del módulo Web, o en algún subdirectorio de
     resources/snippets/custom-made; si el valor de
@@ -10408,8 +10458,8 @@ atributos de la colección. Los elementos de la anotación son:
     sufijo se le agrega automáticamente.
 
 -   **readingViewRowActionSnippet**: especifica la ruta y el nombre del
-    *snippet* de la columna de botones de acción de las filas de la
-    colección en vistas (páginas) de consulta. Los *snippets* se deben
+    snippet de la columna de botones de acción de las filas de la
+    colección en vistas (páginas) de consulta. Los snippets se deben
     agregar en el subdirectorio resources/snippets/custom-made del
     directorio src/main/webapp del módulo Web, o en algún subdirectorio
     de resources/snippets/custom-made; si el valor de
@@ -10420,8 +10470,8 @@ atributos de la colección. Los elementos de la anotación son:
     ese sufijo se le agrega automáticamente.
 
 -   **readingViewRowStatusSnippet**: especifica la ruta y el nombre del
-    *snippet* de la columna de iconos de estado de las filas de la
-    colección en vistas (páginas) de consulta. Los *snippets* se deben
+    snippet de la columna de iconos de estado de las filas de la
+    colección en vistas (páginas) de consulta. Los snippets se deben
     agregar en el subdirectorio resources/snippets/custom-made del
     directorio src/main/webapp del módulo Web, o en algún subdirectorio
     de resources/snippets/custom-made; si el valor de
@@ -10432,8 +10482,8 @@ atributos de la colección. Los elementos de la anotación son:
     ese sufijo se le agrega automáticamente.
 
 -   **readingViewRowNumberSnippet**: especifica la ruta y el nombre del
-    *snippet* de la columna de números de secuencia de las filas de la
-    colección en vistas (páginas) de consulta. Los *snippets* se deben
+    snippet de la columna de números de secuencia de las filas de la
+    colección en vistas (páginas) de consulta. Los snippets se deben
     agregar en el subdirectorio resources/snippets/custom-made del
     directorio src/main/webapp del módulo Web, o en algún subdirectorio
     de resources/snippets/custom-made; si el valor de
@@ -10444,8 +10494,8 @@ atributos de la colección. Los elementos de la anotación son:
     ese sufijo se le agrega automáticamente.
 
 -   **writingViewRowActionSnippet**: especifica la ruta y el nombre del
-    *snippet* de la columna de botones de acción de las filas de la
-    colección en vistas (páginas) de registro. Los *snippets* se deben
+    snippet de la columna de botones de acción de las filas de la
+    colección en vistas (páginas) de registro. Los snippets se deben
     agregar en el subdirectorio resources/snippets/custom-made del
     directorio src/main/webapp del módulo Web, o en algún subdirectorio
     de resources/snippets/custom-made; si el valor de
@@ -10456,8 +10506,8 @@ atributos de la colección. Los elementos de la anotación son:
     ese sufijo se le agrega automáticamente.
 
 -   **writingViewRowStatusSnippet**: especifica la ruta y el nombre del
-    *snippet* de la columna de iconos de estado de las filas de la
-    colección en vistas (páginas) de registro. Los *snippets* se deben
+    snippet de la columna de iconos de estado de las filas de la
+    colección en vistas (páginas) de registro. Los snippets se deben
     agregar en el subdirectorio resources/snippets/custom-made del
     directorio src/main/webapp del módulo Web, o en algún subdirectorio
     de resources/snippets/custom-made; si el valor de
@@ -10468,8 +10518,8 @@ atributos de la colección. Los elementos de la anotación son:
     ese sufijo se le agrega automáticamente.
 
 -   **writingViewRowNumberSnippet**: especifica la ruta y el nombre del
-    *snippet* de la columna de números de secuencia de las filas de la
-    colección en vistas (páginas) de registro. Los *snippets* se deben
+    snippet de la columna de números de secuencia de las filas de la
+    colección en vistas (páginas) de registro. Los snippets se deben
     agregar en el subdirectorio resources/snippets/custom-made del
     directorio src/main/webapp del módulo Web, o en algún subdirectorio
     de resources/snippets/custom-made; si el valor de
@@ -10496,12 +10546,12 @@ elementos de la anotación son:
     colección.
 
 -   **fetch** {[UNSPECIFIED]{.underline}, EAGER, LAZY}: especifica si la
-    operación **fetch** obtiene la colección simultáneamente con la
-    entidad (EAGER) o posteriormente, por demanda (LAZY). Su valor es
-    uno de los elementos de la enumeración **FetchType**. Seleccione
-    EAGER o LAZY o, alternativamente, omita el elemento o seleccione
-    UNSPECIFIED para utilizar el valor predeterminado del atributo. El
-    valor predeterminado del atributo es EAGER si los elementos de la
+    operación fetch obtiene la colección simultáneamente con la entidad
+    (EAGER) o posteriormente, por demanda (LAZY). Su valor es uno de los
+    elementos de la enumeración **FetchType**. Seleccione EAGER o LAZY
+    o, alternativamente, omita el elemento o seleccione UNSPECIFIED para
+    utilizar el valor predeterminado del atributo. El valor
+    predeterminado del atributo es EAGER si los elementos de la
     colección son actualizables; de lo contrario, LAZY.
 
 -   **cascade**\[\] {[UNSPECIFIED]{.underline}, ALL, PERSIST, MERGE,
@@ -10509,10 +10559,10 @@ elementos de la anotación son:
     ser propagadas en cascada. Su valor es uno de los elementos de la
     enumeración **CascadeType**. Seleccione ALL para propagar todas las
     operaciones. Seleccione PERSIST, MERGE, REMOVE, REFRESH y/o DETACH
-    para propagar la operación **persist**, **merge**, **remove**,
-    **refresh** y/o **detach**, respectivamente. Alternativamente, omita
-    el elemento para utilizar el valor predeterminado del atributo. El
-    valor predeterminado del atributo es {PERSIST, REFRESH}.
+    para propagar la operación persist, merge, remove, refresh y/o
+    detach, respectivamente. Alternativamente, omita el elemento para
+    utilizar el valor predeterminado del atributo. El valor
+    predeterminado del atributo es {PERSIST, REFRESH}.
 
 -   **orphanRemoval** {[UNSPECIFIED]{.underline}, TRUE, FALSE}:
     especifica si se aplica la operación de eliminación a las entidades
@@ -10541,9 +10591,8 @@ El método **setCascadeType** de la meta‑colección se utiliza para
 establecer el conjunto de operaciones que se propagan a la entidad
 relacionada. Especifique ALL para propagar todas las operaciones.
 Incluya PERSIST, MERGE, REMOVE, REFRESH y/o DETACH para propagar la
-operación **persist**, **merge**, **remove**, **refresh** y/o
-**detach**, respectivamente. El valor predeterminado del atributo es
-{PERSIST, REFRESH}.
+operación persist, merge, remove, refresh y/o detach, respectivamente.
+El valor predeterminado del atributo es {PERSIST, REFRESH}.
 
 El método **setCascadeType** debe ejecutarse en el método
 **settleCollections** de la meta‑entidad y tiene una sola firma, la cual
@@ -10558,20 +10607,20 @@ relacionada. Su único parámetro es:
     entidad relacionada. Especifique uno o más elementos de la
     enumeración **CascadeType**. Especifique ALL para propagar todas las
     operaciones. Incluya PERSIST, MERGE, REMOVE, REFRESH y/o DETACH para
-    propagar la operación **persist**, **merge**, **remove**,
-    **refresh** y/o **detach**, respectivamente. Puede especificar
-    UNSPECIFIED para utilizar el valor predeterminado del atributo. El
-    valor predeterminado del atributo es {PERSIST, REFRESH}.
+    propagar la operación persist, merge, remove, refresh y/o detach,
+    respectivamente. Puede especificar UNSPECIFIED para utilizar el
+    valor predeterminado del atributo. El valor predeterminado del
+    atributo es {PERSIST, REFRESH}.
 
 #### Método setCreateField
 
 El método **setCreateField** de la meta‑colección se utiliza para
-establecer si la colección es, o no, requerida por la operación
-**insert** de las vistas (páginas) de registro. Este atributo solo se
-utiliza si el valor especificado, o determinado, para el atributo
-**cascade** de la colección es ALL o incluye PERSIST. El valor
-predeterminado del atributo es true si el atributo **cascade** de la
-colección incluye PERSIST; en caso contrario es false.
+establecer si la colección es, o no, requerida por la operación insert
+de las vistas (páginas) de registro. Este atributo solo se utiliza si el
+valor especificado, o determinado, para el atributo cascade de la
+colección es ALL o incluye PERSIST. El valor predeterminado del atributo
+es true si el atributo cascade de la colección incluye PERSIST; en caso
+contrario es false.
 
 El método **setCreateField** debe ejecutarse en el método
 **settleCollections** de la meta‑entidad y tiene una sola firma, la cual
@@ -10579,12 +10628,11 @@ se describe a continuación.
 
 setCreateField(boolean create)
 
-Establece si la colección es, o no, requerida por la operación
-**insert** de las vistas (páginas) de registro. Su único parámetro es:
+Establece si la colección es, o no, requerida por la operación insert de
+las vistas (páginas) de registro. Su único parámetro es:
 
 -   **create**: true si la colección es requerida por la operación
-    **insert** de las vistas (páginas) de registro; de lo contrario,
-    false.
+    insert de las vistas (páginas) de registro; de lo contrario, false.
 
 #### Método setDataEntryFormat
 
@@ -10614,10 +10662,10 @@ datos de la colección. Su único parámetro es:
 El método **setDetailField** de la meta‑colección se utiliza para
 establecer si la colección es, o no, visible en las vistas (páginas) de
 consulta y registro detallado. Este atributo solo se utiliza si el valor
-especificado, o determinado, para el atributo **cascade** de la
-colección es ALL o incluye REFRESH. El valor predeterminado del atributo
-es true si el atributo **cascade** de la colección incluye REFRESH; en
-caso contrario es false.
+especificado, o determinado, para el atributo cascade de la colección es
+ALL o incluye REFRESH. El valor predeterminado del atributo es true si
+el atributo cascade de la colección incluye REFRESH; en caso contrario
+es false.
 
 El método **setDetailField** debe ejecutarse en el método
 **settleCollections** de la meta‑entidad y tiene una sola firma, la cual
@@ -10847,12 +10895,12 @@ Establece la descripción del filtro de presentación de la colección. Su
 #### Método setUpdateField
 
 El método **setUpdateField** de la meta‑colección se utiliza para
-establecer si la colección es, o no, requerida por la operación
-**update** de las vistas (páginas) de registro. Este atributo solo se
-utiliza si el valor especificado, o determinado, para el atributo
-**cascade** de la colección es ALL o incluye MERGE. El valor
-predeterminado del atributo es true si el atributo **cascade** de la
-colección incluye MERGE; en caso contrario es false.
+establecer si la colección es, o no, requerida por la operación update
+de las vistas (páginas) de registro. Este atributo solo se utiliza si el
+valor especificado, o determinado, para el atributo cascade de la
+colección es ALL o incluye MERGE. El valor predeterminado del atributo
+es true si el atributo cascade de la colección incluye MERGE; en caso
+contrario es false.
 
 El método **setUpdateField** debe ejecutarse en el método
 **settleCollections** de la meta‑entidad y tiene una sola firma, la cual
@@ -10860,12 +10908,11 @@ se describe a continuación.
 
 setUpdateField(boolean update)
 
-Establece si la colección es, o no, requerida por la operación
-**update** de las vistas (páginas) de registro. Su único parámetro es:
+Establece si la colección es, o no, requerida por la operación update de
+las vistas (páginas) de registro. Su único parámetro es:
 
 -   **update**: true si la colección es requerida por la operación
-    **update** de las vistas (páginas) de registro; de lo contrario,
-    false.
+    update de las vistas (páginas) de registro; de lo contrario, false.
 
 ### Definición de agregaciones de colecciones
 
@@ -10905,8 +10952,8 @@ addCount(int minimum, NumericExpression maximum)
 addCount(NumericExpression minimum, int maximum)
 
 El método **addCount** debe ejecutarse en el método
-**settleCollections** de la meta‑entidad. Los parámetros **minimum** y
-**maximum** definen el valor mínimo y máximo permitido, respectivamente.
+**settleCollections** de la meta‑entidad. Los parámetros minimum y
+maximum definen el valor mínimo y máximo permitido, respectivamente.
 
 #### Cuenta de los valores no nulos de alguna propiedad de los elementos de la colección
 
@@ -10929,9 +10976,8 @@ addCount(String fieldName, NumericExpression minimum, int maximum)
 
 El método **addCount** debe ejecutarse en el método
 **settleCollections** de la meta‑entidad. El parámetro **fieldName**
-define la propiedad cuyos valores se cuentan. Los parámetros **minimum**
-y **maximum** definen el valor mínimo y máximo permitido,
-respectivamente.
+define la propiedad cuyos valores se cuentan. Los parámetros minimum y
+maximum definen el valor mínimo y máximo permitido, respectivamente.
 
 #### Suma de los valores no nulos de alguna propiedad de los elementos de la colección
 
@@ -10954,8 +11000,8 @@ addSum(String fieldName, NumericExpression minimum, int maximum)
 
 El método **addSum** debe ejecutarse en el método **settleCollections**
 de la meta‑entidad. El parámetro **fieldName** define la propiedad cuyos
-valores se suman. Los parámetros **minimum** y **maximum** definen el
-valor mínimo y máximo permitido, respectivamente.
+valores se suman. Los parámetros minimum y maximum definen el valor
+mínimo y máximo permitido, respectivamente.
 
 #### Promedio de los valores no nulos de alguna propiedad de los elementos de la colección
 
@@ -10978,9 +11024,8 @@ addAverage(String fieldName, NumericExpression minimum, int maximum)
 
 El método **addAverage** debe ejecutarse en el método
 **settleCollections** de la meta‑entidad. El parámetro **fieldName**
-define la propiedad cuyos valores se promedian. Los parámetros
-**minimum** y **maximum** definen el valor mínimo y máximo permitido,
-respectivamente.
+define la propiedad cuyos valores se promedian. Los parámetros minimum y
+maximum definen el valor mínimo y máximo permitido, respectivamente.
 
 #### Método setLocalizedMaximumValueTag
 
@@ -11075,10 +11120,10 @@ parámetro es:
 > Se pueden definir dos tipos distintos de grupos de propiedades:
 
 -   Grupos de escritura, para generar un formulario de entrada de datos
-    *paso‑a‑paso* (*step-by-step data-entry form*) en las vistas
-    (páginas) de registro detallado de la entidad.
+    *paso‑a‑paso* (step-by-step data-entry form) en las vistas (páginas)
+    de registro detallado de la entidad.
 
--   Grupos de lectura, para generar pestañas (*tabs*) en las vistas
+-   Grupos de lectura, para generar pestañas (tabs) en las vistas
     (páginas) de consulta y/o registro detallado de la entidad.
 
 > Cada uno de los grupos de propiedades de la entidad se debe definir
@@ -11090,9 +11135,8 @@ clase Java que extienda, directa o indirectamente, la clase **Step**.
 Para definir meta‑grupos de lectura se utiliza la clase **Tab** o una
 clase Java que extienda, directa o indirectamente, la clase **Tab**.
 
-Todo meta‑grupo se debe definir sin modificador de acceso (*access
-modifier*), con el modificador **public** o con el modificador
-**protected**.
+Todo meta‑grupo se debe definir sin modificador de acceso (access
+modifier), con el modificador public o con el modificador protected.
 
 Los grupos de propiedades pueden contener una o más meta‑propiedades y/o
 meta‑colecciones de la meta‑entidad.
@@ -11236,11 +11280,11 @@ Establece la etiqueta corta del grupo. Su único parámetro es:
 #### Método setDefaultTooltip
 
 El método **setDefaultTooltip** del meta‑grupo se utiliza para
-establecer la descripción emergente (*tooltip*) del grupo que se
-almacena en el archivo de recursos por defecto. En caso de que el
-archivo de recursos para el idioma seleccionado por el usuario no esté
-disponible, la interfaz de la aplicación utiliza el archivo de recursos
-por defecto para obtener el valor de la descripción.
+establecer la descripción emergente (tooltip) del grupo que se almacena
+en el archivo de recursos por defecto. En caso de que el archivo de
+recursos para el idioma seleccionado por el usuario no esté disponible,
+la interfaz de la aplicación utiliza el archivo de recursos por defecto
+para obtener el valor de la descripción.
 
 El método **setDefaultTooltip** debe ejecutarse en el método
 **settleSteps** de la meta‑entidad y tiene una sola firma, la cual se
@@ -11344,11 +11388,11 @@ Establece la etiqueta corta del grupo. Sus parámetros son:
 #### Método setLocalizedTooltip
 
 El método **setLocalizedTooltip** del meta‑grupo se utiliza para
-establecer la descripción emergente (*tooltip*) del grupo que se
-almacena en el archivo de recursos de configuración regional. En caso de
-que el archivo de recursos para el idioma seleccionado por el usuario no
-esté disponible, la interfaz de la aplicación utiliza el archivo de
-recursos por defecto para obtener el valor de la descripción.
+establecer la descripción emergente (tooltip) del grupo que se almacena
+en el archivo de recursos de configuración regional. En caso de que el
+archivo de recursos para el idioma seleccionado por el usuario no esté
+disponible, la interfaz de la aplicación utiliza el archivo de recursos
+por defecto para obtener el valor de la descripción.
 
 El método **setLocalizedTooltip** debe ejecutarse en el método
 **settleSteps** de la meta‑entidad y tiene una sola firma, la cual se
@@ -11366,7 +11410,7 @@ Establece la descripción emergente del grupo. Sus parámetros son:
 #### Método setSequenceNumber
 
 El método **setSequenceNumber** se utiliza para establecer el número de
-secuencia o posición relativa del paso (*step*) correspondiente al grupo
+secuencia o posición relativa del paso (step) correspondiente al grupo
 de propiedades, en el formulario de entrada de datos *paso-a-paso* de
 las vistas (páginas) de registro detallado de la entidad. El valor
 predeterminado del atributo es 0. Si todos los grupos tienen el mismo
@@ -11506,11 +11550,11 @@ Establece la etiqueta corta del grupo. Su único parámetro es:
 #### Método setDefaultTooltip
 
 El método **setDefaultTooltip** del meta‑grupo se utiliza para
-establecer la descripción emergente (*tooltip*) del grupo que se
-almacena en el archivo de recursos por defecto. En caso de que el
-archivo de recursos para el idioma seleccionado por el usuario no esté
-disponible, la interfaz de la aplicación utiliza el archivo de recursos
-por defecto para obtener el valor de la descripción.
+establecer la descripción emergente (tooltip) del grupo que se almacena
+en el archivo de recursos por defecto. En caso de que el archivo de
+recursos para el idioma seleccionado por el usuario no esté disponible,
+la interfaz de la aplicación utiliza el archivo de recursos por defecto
+para obtener el valor de la descripción.
 
 El método **setDefaultTooltip** debe ejecutarse en el método
 **settleTabs** de la meta‑entidad y tiene una sola firma, la cual se
@@ -11614,11 +11658,11 @@ Establece la etiqueta corta del grupo. Sus parámetros son:
 #### Método setLocalizedTooltip
 
 El método **setLocalizedTooltip** del meta‑grupo se utiliza para
-establecer la descripción emergente (*tooltip*) del grupo que se
-almacena en el archivo de recursos de configuración regional. En caso de
-que el archivo de recursos para el idioma seleccionado por el usuario no
-esté disponible, la interfaz de la aplicación utiliza el archivo de
-recursos por defecto para obtener el valor de la descripción.
+establecer la descripción emergente (tooltip) del grupo que se almacena
+en el archivo de recursos de configuración regional. En caso de que el
+archivo de recursos para el idioma seleccionado por el usuario no esté
+disponible, la interfaz de la aplicación utiliza el archivo de recursos
+por defecto para obtener el valor de la descripción.
 
 El método **setLocalizedTooltip** debe ejecutarse en el método
 **settleTabs** de la meta‑entidad y tiene una sola firma, la cual se
@@ -11656,7 +11700,7 @@ Establece el filtro presentación del grupo. Su único parámetro es:
 #### Método setSequenceNumber
 
 El método **setSequenceNumber** se utiliza para establecer el número de
-secuencia o posición relativa en la que se muestra la pestaña (*tab*)
+secuencia o posición relativa en la que se muestra la pestaña (tab)
 correspondiente al grupo de propiedades, en las vistas (páginas) de
 consulta y/o registro detallado de la entidad. El valor predeterminado
 del atributo es 0. Si todos los grupos tienen el mismo número de
@@ -11733,12 +11777,12 @@ propiedades del meta‑grupo. Su único parámetro es:
 copy(Step step, boolean deep)
 
 Produce una copia de un meta‑grupo de escritura. La copia puede ser
-profunda o superficial, según el valor del parámetro **deep**. Sus
+profunda o superficial, según el valor del parámetro deep. Sus
 parámetros son:
 
 -   **step**: meta‑grupo de escritura a copiar.
 
--   **deep**: true para una copia profunda, false para una copia
+-   deep: true para una copia profunda, false para una copia
     superficial. Las copias profundas duplican tanto como sea posible,
     incluyendo la lista de propiedades del meta‑grupo. Las copias
     superficiales duplican lo menos posible, excluyendo la lista de
@@ -11759,9 +11803,8 @@ que extienda, directa o indirectamente, la clase **View**.
 > [ReportOperationClass](#anotación-reportoperationclass),
 > respectivamente.
 
-Toda meta‑vista se debe definir sin modificador de acceso (*access
-modifier*), con el modificador **public** o con el modificador
-**protected**.
+Toda meta‑vista se debe definir sin modificador de acceso (access
+modifier), con el modificador public o con el modificador protected.
 
 Continuando con el ejemplo de la meta‑entidad Persona, a continuación,
 se ilustra la definición de meta‑vistas.
@@ -11901,7 +11944,7 @@ Establece la etiqueta corta de la vista. Su único parámetro es:
 #### Método setDefaultTooltip
 
 El método **setDefaultTooltip** de la meta‑vista se utiliza para
-establecer la descripción emergente (*tooltip*) de la vista que se
+establecer la descripción emergente (tooltip) de la vista que se
 almacena en el archivo de recursos por defecto. En caso de que el
 archivo de recursos para el idioma seleccionado por el usuario no esté
 disponible, la interfaz de la aplicación utiliza el archivo de recursos
@@ -12009,7 +12052,7 @@ Establece la etiqueta corta de la vista. Sus parámetros son:
 #### Método setLocalizedTooltip
 
 El método **setLocalizedTooltip** de la meta‑vista se utiliza para
-establecer la descripción emergente (*tooltip*) de la vista que se
+establecer la descripción emergente (tooltip) de la vista que se
 almacena en el archivo de recursos de configuración regional. En caso de
 que el archivo de recursos para el idioma seleccionado por el usuario no
 esté disponible, la interfaz de la aplicación utiliza el archivo de
@@ -12364,11 +12407,11 @@ Establece la etiqueta corta del campo. Su único parámetro es:
 #### Método setDefaultTooltip
 
 El método **setDefaultTooltip** del meta‑campo se utiliza para
-establecer la descripción emergente (*tooltip*) del campo que se
-almacena en el archivo de recursos por defecto. En caso de que el
-archivo de recursos para el idioma seleccionado por el usuario no esté
-disponible, la interfaz de la aplicación utiliza el archivo de recursos
-por defecto para obtener el valor de la descripción.
+establecer la descripción emergente (tooltip) del campo que se almacena
+en el archivo de recursos por defecto. En caso de que el archivo de
+recursos para el idioma seleccionado por el usuario no esté disponible,
+la interfaz de la aplicación utiliza el archivo de recursos por defecto
+para obtener el valor de la descripción.
 
 El método **setDefaultTooltip** debe ejecutarse en el método
 **settleViews** de la meta‑entidad y tiene una sola firma, la cual se
@@ -12472,11 +12515,11 @@ Establece la etiqueta corta del campo. Sus parámetros son:
 #### Método setLocalizedTooltip
 
 El método **setLocalizedTooltip** del meta‑campo se utiliza para
-establecer la descripción emergente (*tooltip*) del campo que se
-almacena en el archivo de recursos de configuración regional. En caso de
-que el archivo de recursos para el idioma seleccionado por el usuario no
-esté disponible, la interfaz de la aplicación utiliza el archivo de
-recursos por defecto para obtener el valor de la descripción.
+establecer la descripción emergente (tooltip) del campo que se almacena
+en el archivo de recursos de configuración regional. En caso de que el
+archivo de recursos para el idioma seleccionado por el usuario no esté
+disponible, la interfaz de la aplicación utiliza el archivo de recursos
+por defecto para obtener el valor de la descripción.
 
 El método **setLocalizedTooltip** debe ejecutarse en el método
 **settleViews** de la meta‑entidad y tiene una sola firma, la cual se
@@ -12519,7 +12562,7 @@ correspondiente meta‑propiedad, como se ilustra en la siguiente tabla.
 
   ---------------------------------------------------------------------------
   **Clase de la                **Longitud**   **Tamaño del campo en pixeles**
-  meta‑propiedad**
+  meta‑propiedad**                            
   ---------------------------- -------------- -------------------------------
   BinaryProperty               No aplica                     0
 
@@ -12582,9 +12625,8 @@ que extienda, directa o indirectamente, la clase **Key**.
 > Las meta‑claves generan índices en la base de datos para agilizar la
 > búsqueda por las propiedades que la integran (las columnas indexadas).
 
-Toda meta‑clave se debe definir sin modificador de acceso (*access
-modifier*), con el modificador **public** o con el modificador
-**protected**.
+Toda meta‑clave se debe definir sin modificador de acceso (access
+modifier), con el modificador public o con el modificador protected.
 
 Continuando con el ejemplo de la meta‑entidad Persona, a continuación,
 se ilustra la definición de meta‑claves.
@@ -12812,9 +12854,8 @@ clase Java que extienda, directa o indirectamente, la clase
 > Las meta‑instancias generan filas en la tabla de la base de datos que
 > corresponde a la entidad.
 
-Toda meta‑instancia se debe definir sin modificador de acceso (*access
-modifier*), con el modificador **public** o con el modificador
-**protected**.
+Toda meta‑instancia se debe definir sin modificador de acceso (access
+modifier), con el modificador public o con el modificador protected.
 
 A continuación, se ilustra la definición de instancias, utilizando como
 ejemplo una meta‑entidad de nombre Sexo.
@@ -13020,7 +13061,7 @@ InstanceTag.PURPLISH.copy()
 La siguiente imagen muestra posibles combinaciones de letras y formas de
 las etiquetas predefinidas.
 
-[[/documentacion/meta-programacion/media/image2.png]]
+![](./meta-programacion/media/image2.png)
 
 Finalmente, dado que las etiquetas predefinidas son campos estáticos de
 la clase **InstanceTag**, es muy sencillo modificar sus atributos
@@ -13287,7 +13328,7 @@ A su vez, las meta‑expresiones primitivas se dividen en:
     meta‑expresiones booleanas se deben definir mediante una clase Java
     que implemente, directa o indirectamente, la interfaz
     **BooleanExpression** (la cual extiende la interfaz **Expression**)
-    o alguna de sus subinterfaces: **Check, Segment** o **State**.
+    o alguna de sus subinterfaces: Check, Segment o State.
 
 -   **Alfanuméricas**: si la expresión es de tipo Character o String.
     Las meta‑expresiones alfanuméricas se deben definir mediante una
@@ -13311,8 +13352,8 @@ NumericExpression, TemporalExpression y EntityExpression se les conoce
 colectivamente como **interfaces de expresión por tipo**.
 
 Toda meta‑expresión, primitiva o referencia, se debe definir sin
-modificador de acceso (*access modifier*), con el modificador **public**
-o con el modificador **protected**.
+modificador de acceso (access modifier), con el modificador public o con
+el modificador protected.
 
 > Las meta‑expresiones proveen un mecanismo sofisticado para definir
 > valores y reglas de negocio. Específicamente, las expresiones se
@@ -13355,7 +13396,7 @@ o con el modificador **protected**.
 
     -   [setDeleteFilter](#método-setdeletefilter)
 
-    -
+    -   
 
     -   [setInsertFilter](#método-setinsertfilter)[setMasterDetailFilter](#método-setmasterdetailfilter)
 
@@ -13371,7 +13412,7 @@ o con el modificador **protected**.
 
     -   [setSearchQueryFilter](#método-setsearchqueryfilter)
 
-    -
+    -   
 
     -   [setSearchValueFilterFromSearchQueryFilter](#método-setsearchvaluefilterfromsearchqueryfilter)[addSearchValueFilterProperty](#método-addsearchvaluefilterproperty)
 
@@ -13408,9 +13449,9 @@ definir transiciones, que son caminos válidos entre dos estados; luego,
 al definir las operaciones de la entidad, se pueden especificar las
 transiciones realizadas por cada operación, y así se define una máquina
 de estados. Para definir restricciones se utilizan clases que
-implementen la interfaz **Check**; para definir segmentos, clases que
-implementen la interfaz **Segment**; y para definir estados, clases que
-implementen la interfaz **State**.
+implementen la interfaz Check; para definir segmentos, clases que
+implementen la interfaz Segment; y para definir estados, clases que
+implementen la interfaz State.
 
 Continuando con el ejemplo de la meta‑entidad Persona, a continuación,
 se ilustra la definición de meta‑expresiones.
@@ -13506,11 +13547,11 @@ limiteCredito.setMaxValue(**conyuge.isNull().then(200000).otherwise(300000)**);
 
 En ambas, primero se ejecuta el método **isNull** de la meta‑propiedad
 **conyuge**, el cual produce una expresión de tipo
-**BooleanExpression**; luego se ejecuta el método **then** de esa
+**BooleanExpression**; luego se ejecuta el método then de esa
 **BooleanExpression**, el cual produce una primera expresión de tipo
-**NumericExpression**; finalmente, se ejecuta el método **otherwise** de
-esa primera **NumericExpression**, el cual produce una segunda expresión
-de tipo **NumericExpression**, que se pasa como parámetro a los métodos
+**NumericExpression**; finalmente, se ejecuta el método otherwise de esa
+primera **NumericExpression**, el cual produce una segunda expresión de
+tipo **NumericExpression**, que se pasa como parámetro a los métodos
 **setDefaultValue** y **setMaxValue** de la meta‑propiedad
 **limiteCredito**.
 
@@ -13525,20 +13566,20 @@ tabla.
   BooleanProperty              BooleanExpression
 
   CharacterProperty\           CharacterExpression
-  StringProperty
+  StringProperty               
 
   BigDecimalProperty\          NumericExpression
-  BigIntegerProperty\
-  ByteProperty\
-  DoubleProperty\
-  FloatProperty\
-  IntegerProperty\
-  LongProperty\
-  ShortProperty
+  BigIntegerProperty\          
+  ByteProperty\                
+  DoubleProperty\              
+  FloatProperty\               
+  IntegerProperty\             
+  LongProperty\                
+  ShortProperty                
 
   DateProperty\                TemporalExpression
-  TimeProperty\
-  TimestampProperty
+  TimeProperty\                
+  TimestampProperty            
 
   Entity (meta‑entidad)        EntityExpression
   -----------------------------------------------------------------------
@@ -13768,15 +13809,15 @@ expresiones de comparación son:
     las clases que implementan las interfaces CharacterExpression,
     NumericExpression y TemporalExpression.
 
--   **EXISTS**: evalúa el resultado del *query* nativo que recibe como
+-   **EXISTS**: evalúa el resultado del query nativo que recibe como
     argumento (operando X). La evaluación resulta en verdadero si el
     resultado de X es verdadero. Este es el operador utilizado por los
     segmentos de selección producidos por los métodos **exists** de las
     meta‑entidades.
 
--   **NOT_EXISTS**: evalúa el resultado del *query* nativo que recibe
-    como argumento (operando X). La evaluación resulta en verdadero si
-    el resultado de X es falso. Este es el operador utilizado por los
+-   **NOT_EXISTS**: evalúa el resultado del query nativo que recibe como
+    argumento (operando X). La evaluación resulta en verdadero si el
+    resultado de X es falso. Este es el operador utilizado por los
     segmentos de selección producidos por los métodos **notExists** de
     las meta‑entidades.
 
@@ -13854,14 +13895,14 @@ expresiones de comparación son:
 -   **STARTS_WITH**: compara los dos operandos; la comparación se cumple
     si el primer valor comienza con una secuencia de caracteres igual al
     segundo valor. La comparación hace diferencia entre mayúsculas y
-    minúsculas (es *case-sensitive*). Este es el operador utilizado por
+    minúsculas (es case-sensitive). Este es el operador utilizado por
     las expresiones producidas por los métodos **startsWith** de las
     clases que implementan la interfaz CharacterExpression.
 
 -   **NOT_STARTS_WITH**: compara los dos operandos; la comparación se
     cumple si el primer valor no comienza con una secuencia de
     caracteres igual al segundo valor. La comparación hace diferencia
-    entre mayúsculas y minúsculas (es *case-sensitive*). Este es el
+    entre mayúsculas y minúsculas (es case-sensitive). Este es el
     operador utilizado por las expresiones producidas por los métodos
     **notStartsWith** de las clases que implementan la interfaz
     CharacterExpression.
@@ -13869,14 +13910,14 @@ expresiones de comparación son:
 -   **CONTAINS**: compara los dos operandos; la comparación se cumple si
     el primer valor contiene una secuencia de caracteres igual al
     segundo valor. La comparación hace diferencia entre mayúsculas y
-    minúsculas (es *case-sensitive*). Este es el operador utilizado por
+    minúsculas (es case-sensitive). Este es el operador utilizado por
     las expresiones producidas por los métodos **contains** de las
     clases que implementan la interfaz CharacterExpression.
 
 -   **NOT_CONTAINS**: compara los dos operandos; la comparación se
     cumple si el primer valor no contiene una secuencia de caracteres
     igual al segundo valor. La comparación hace diferencia entre
-    mayúsculas y minúsculas (es *case-sensitive*). Este es el operador
+    mayúsculas y minúsculas (es case-sensitive). Este es el operador
     utilizado por las expresiones producidas por los métodos
     **notContains** de las clases que implementan la interfaz
     CharacterExpression.
@@ -13884,14 +13925,14 @@ expresiones de comparación son:
 -   **ENDS_WITH**: compara los dos operandos; la comparación se cumple
     si el primer valor termina con una secuencia de caracteres igual al
     segundo valor. La comparación hace diferencia entre mayúsculas y
-    minúsculas (es *case-sensitive*). Este es el operador utilizado por
+    minúsculas (es case-sensitive). Este es el operador utilizado por
     las expresiones producidas por los métodos **endsWith** de las
     clases que implementan la interfaz CharacterExpression.
 
 -   **NOT_ENDS_WITH**: compara los dos operandos; la comparación se
     cumple si el primer valor no termina con una secuencia de caracteres
     igual al segundo valor. La comparación hace diferencia entre
-    mayúsculas y minúsculas (es *case-sensitive*). Este es el operador
+    mayúsculas y minúsculas (es case-sensitive). Este es el operador
     utilizado por las expresiones producidas por los métodos
     **notEndsWith** de las clases que implementan la interfaz
     CharacterExpression.
@@ -13900,7 +13941,7 @@ expresiones de comparación son:
     comparación se cumple si el primer valor comienza con una secuencia
     de caracteres igual al segundo valor, o si el primer valor es nulo.
     La comparación hace diferencia entre mayúsculas y minúsculas (es
-    *case-sensitive*). Este es el operador utilizado por las expresiones
+    case-sensitive). Este es el operador utilizado por las expresiones
     producidas por los métodos **isNullOrStartsWith** de las clases que
     implementan la interfaz CharacterExpression.
 
@@ -13908,14 +13949,14 @@ expresiones de comparación son:
     comparación se cumple si el primer valor no comienza con una
     secuencia de caracteres igual al segundo valor, o si el primer valor
     es nulo. La comparación hace diferencia entre mayúsculas y
-    minúsculas (es *case-sensitive*). Este es el operador utilizado por
+    minúsculas (es case-sensitive). Este es el operador utilizado por
     las expresiones producidas por los métodos **isNullOrNotStartsWith**
     de las clases que implementan la interfaz CharacterExpression.
 
 -   **IS_NULL_OR_CONTAINS**: compara los dos operandos; la comparación
     se cumple si el primer valor contiene una secuencia de caracteres
     igual al segundo valor, o si el primer valor es nulo. La comparación
-    hace diferencia entre mayúsculas y minúsculas (es *case-sensitive*).
+    hace diferencia entre mayúsculas y minúsculas (es case-sensitive).
     Este es el operador utilizado por las expresiones producidas por los
     métodos **isNullOrContains** de las clases que implementan la
     interfaz CharacterExpression.
@@ -13924,14 +13965,14 @@ expresiones de comparación son:
     comparación se cumple si el primer valor no contiene con una
     secuencia de caracteres igual al segundo valor, o si el primer valor
     es nulo. La comparación hace diferencia entre mayúsculas y
-    minúsculas (es *case-sensitive*). Este es el operador utilizado por
+    minúsculas (es case-sensitive). Este es el operador utilizado por
     las expresiones producidas por los métodos **isNullOrNotContains**
     de las clases que implementan la interfaz CharacterExpression.
 
 -   **IS_NULL_OR_ENDS_WITH**: compara los dos operandos; la comparación
     se cumple si el primer valor termina con una secuencia de caracteres
     igual al segundo valor, o si el primer valor es nulo. La comparación
-    hace diferencia entre mayúsculas y minúsculas (es *case-sensitive*).
+    hace diferencia entre mayúsculas y minúsculas (es case-sensitive).
     Este es el operador utilizado por las expresiones producidas por los
     métodos **isNullOrEndsWith** de las clases que implementan la
     interfaz CharacterExpression.
@@ -13940,7 +13981,7 @@ expresiones de comparación son:
     comparación se cumple si el primer valor no termina con una
     secuencia de caracteres igual al segundo valor, o si el primer valor
     es nulo. La comparación hace diferencia entre mayúsculas y
-    minúsculas (es *case-sensitive*). Este es el operador utilizado por
+    minúsculas (es case-sensitive). Este es el operador utilizado por
     las expresiones producidas por los métodos **isNullOrNotEndsWith**
     de las clases que implementan la interfaz CharacterExpression.
 
@@ -13960,29 +14001,29 @@ expresiones condicionales aún producen un valor, el valor **v2**, en
 lugar de arrojar una excepción. En otras palabras, en las operaciones de
 expresiones condicionales la expresión booleana no es verdadera si es
 falsa o es nula. Para producir expresiones condicionales, la interfaz
-BooleanExpression tiene varias firmas del método **then**. El método
-**then** produce una expresión condicional con una operación de la forma
+BooleanExpression tiene varias firmas del método then. El método then
+produce una expresión condicional con una operación de la forma
 (**x?v1:null**), es decir, una operación condicional que produce **v1**
 si la expresión booleana **x** es verdadera, o **null** en caso
 contrario. Para completar la expresión condicional, las clases que
 implementan la interfaz ConditionalX (BooleanConditionalX,
 CharacterConditionalX, NumericConditionalX, TemporalConditionalX y
-EntityConditionalX) tienen varias firmas del método **otherwise**. El
-método **otherwise** toma una expresión condicional producida por el
-método **then** y la convierte en otra, con una operación de la forma
-(**x?v1:v2**). La enumeración **ConditionalOp** tiene un elemento por
-cada operador condicional; los operadores utilizados por expresiones
-condicionales son:
+EntityConditionalX) tienen varias firmas del método otherwise. El método
+otherwise toma una expresión condicional producida por el método then y
+la convierte en otra, con una operación de la forma (**x?v1:v2**). La
+enumeración **ConditionalOp** tiene un elemento por cada operador
+condicional; los operadores utilizados por expresiones condicionales
+son:
 
 -   **IF_THEN**: corresponde a una operación condicional de la forma
     (**x?v1:null**). Este es el operador utilizado por las expresiones
-    producidas por los métodos **then** de las clases que implementan la
+    producidas por los métodos then de las clases que implementan la
     interfaz BooleanExpression.
 
 -   **IF_THEN_ELSE**: corresponde a una operación condicional de la
     forma (**x?v1:v2**). Este es el operador utilizado por las
-    expresiones producidas por los métodos **otherwise** de las clases
-    que implementan la interfaz ConditionalX**.**
+    expresiones producidas por los métodos otherwise de las clases que
+    implementan la interfaz ConditionalX**.**
 
 #### Expresiones Escalares
 
@@ -14770,9 +14811,8 @@ Para definir meta‑transiciones se utiliza la clase **Transition** o una
 clase Java que extienda, directa o indirectamente, la clase
 **Transition**.
 
-Toda meta‑transición se debe definir sin modificador de acceso (*access
-modifier*), con el modificador **public** o con el modificador
-**protected**.
+Toda meta‑transición se debe definir sin modificador de acceso (access
+modifier), con el modificador public o con el modificador protected.
 
 Continuando con el ejemplo de la meta‑entidad Persona, a continuación,
 se ilustra la definición de meta‑transiciones.
@@ -14916,10 +14956,10 @@ definir mediante una clase Java que extienda, directa o indirectamente,
 la clase **Operation**. A las clases Java que definen las operaciones de
 negocio se les conoce como **meta‑operaciones**.
 
-Una meta‑operación puede ser una clase anidada (*nested class*) en la
-entidad a la que pertenece o una clase de nivel superior (*top level
-class*). En cualquiera de los dos casos debe definirse con el
-modificador de acceso **public**.
+Una meta‑operación puede ser una clase anidada (nested class) en la
+entidad a la que pertenece o una clase de nivel superior (top level
+class). En cualquiera de los dos casos debe definirse con el modificador
+de acceso public.
 
 Para más información sobre la definición de meta‑operaciones, vea
 [Meta‑programación de operaciones de
@@ -14928,8 +14968,8 @@ documento.
 
 Además, en la meta‑entidad se debe definir un campo para cada
 meta‑operación de la entidad. Tales campos se deben definir sin
-modificador de acceso (*access modifier*), con el modificador **public**
-o con el modificador **protected**.
+modificador de acceso (access modifier), con el modificador public o con
+el modificador protected.
 
 Continuando con el ejemplo de la meta‑entidad Persona, a continuación,
 se ilustra la definición de meta‑operaciones.
@@ -15044,9 +15084,8 @@ operaciones](#definición-de-disparadores-de-operaciones).
 Para definir meta‑disparadores se utiliza la clase **Trigger** o una
 clase Java que extienda, directa o indirectamente, la clase **Trigger**.
 
-Toda meta‑disparador se debe definir sin modificador de acceso (*access
-modifier*), con el modificador **public** o con el modificador
-**protected**.
+Toda meta‑disparador se debe definir sin modificador de acceso (access
+modifier), con el modificador public o con el modificador protected.
 
 Continuando con el ejemplo de la meta‑entidad Persona, a continuación,
 se ilustra la definición de meta‑disparadores.
@@ -15190,10 +15229,10 @@ definir mediante una clase Java que extienda, directa o indirectamente,
 la clase **Operation**. A las clases Java que definen las operaciones de
 negocio se les conoce como **meta‑operaciones**.
 
-Una meta‑operación puede ser una clase anidada (*nested class*) en la
-entidad a la que pertenece o una clase de nivel superior (*top level
-class*). En cualquiera de los dos casos debe definirse con el
-modificador de acceso **public**.
+Una meta‑operación puede ser una clase anidada (nested class) en la
+entidad a la que pertenece o una clase de nivel superior (top level
+class). En cualquiera de los dos casos debe definirse con el modificador
+de acceso public.
 
 Las operaciones de negocio para generar archivos se deben definir
 mediante una clase Java que extienda, directa o indirectamente, la clase
@@ -15247,8 +15286,8 @@ métodos](#definición-de-atributos-de-operaciones-mediante-métodos) de
 este mismo documento.
 
 El valor de algunos atributos se puede establecer mediante una anotación
-y también mediante un *setter*; en esos casos, cuando el valor es
-especificado con la anotación y con el *setter*, el valor del atributo
+y también mediante un setter; en esos casos, cuando el valor es
+especificado con la anotación y con el setter, el valor del atributo
 será el especificado con la anotación.
 
 Las anotaciones para establecer atributos de meta‑operaciones son:
@@ -15547,17 +15586,17 @@ anotación son**:**
 -   **fileTypes**\[\] {PDF, RTF, ODT, ODS, HTML, DOCX, PPTX, XLSX}:
     especifica uno o más tipos de archivo que puede generar la
     operación. Su valor es una lista de elementos de la enumeración
-    **ReportFileType**. Incluya PDF (siglas en inglés de *Portable
-    Document Format*, «formato de documento portátil») para generar
+    **ReportFileType**. Incluya PDF (siglas en inglés de *Portable*
+    Document Format, «formato de documento portátil») para generar
     archivos que puedan ser abiertos con Adobe Acrobat u otra aplicación
-    similar. Incluya RTF (siglas en inglés de *Rich Text Format*,
-    «formato de texto enriquecido») para generar archivos de texto
-    estándar que contengan \"texto enriquecido\". Incluya ODT para
-    generar archivos que puedan ser abiertos con OpenOffice Writer u
-    otro programa similar. Incluya ODS para generar archivos que puedan
-    ser abiertos con OpenOffice Calc u otro programa similar. Incluya
-    HTML para generar archivos de texto escritos con lenguaje de marcado
-    de hipertexto (HTML), típicamente páginas web. Incluya DOCX para
+    similar. Incluya RTF (siglas en inglés de Rich Text Format, «formato
+    de texto enriquecido») para generar archivos de texto estándar que
+    contengan \"texto enriquecido\". Incluya ODT para generar archivos
+    que puedan ser abiertos con OpenOffice Writer u otro programa
+    similar. Incluya ODS para generar archivos que puedan ser abiertos
+    con OpenOffice Calc u otro programa similar. Incluya HTML para
+    generar archivos de texto escritos con lenguaje de marcado de
+    hipertexto (HTML), típicamente páginas web. Incluya DOCX para
     generar archivos que puedan ser abiertos con Microsoft Word u otro
     programa similar. Incluya PPTX para generar archivos que puedan ser
     abiertos con Microsoft PowerPoint u otro programa similar. Incluya
@@ -15620,11 +15659,11 @@ atributos de meta‑operaciones que extienden la clase
 
 -   **overloading** {[UNSPECIFIED]{.underline}, TRUE, FALSE}: indica si
     al generar procedimientos SQL de la operación se puede, o no,
-    sobrecargar (*overload*) el nombre del procedimiento. Su valor es
-    uno de los elementos de la enumeración **Kleenean**. Seleccione TRUE
-    si se puede sobrecargar el nombre; en caso contrario, seleccione
-    FALSE. Alternativamente, omita el elemento o seleccione UNSPECIFIED
-    para utilizar el valor predeterminado del atributo. El valor
+    sobrecargar (overload) el nombre del procedimiento. Su valor es uno
+    de los elementos de la enumeración **Kleenean**. Seleccione TRUE si
+    se puede sobrecargar el nombre; en caso contrario, seleccione FALSE.
+    Alternativamente, omita el elemento o seleccione UNSPECIFIED para
+    utilizar el valor predeterminado del atributo. El valor
     predeterminado del atributo es FALSE. Para más información sobre el
     uso del atributo **overloading**, vea [Implementación de operaciones
     de negocio mediante funciones de base de
@@ -15790,8 +15829,8 @@ atributos de meta‑operaciones que extienden la clase
     automática solo será posible si ejecutar el proceso es tarea del
     usuario y éste está debidamente autorizado para hacerlo sobre el
     recurso que corresponde a la tarea; además, si la tarea se dispara
-    por ejecutar la función **insert**, la asunción se produce solo si
-    la entidad tiene propiedad usuario (vea [Anotación
+    por ejecutar la función insert, la asunción se produce solo si la
+    entidad tiene propiedad usuario (vea [Anotación
     UserProperty](#anotación-userproperty)) o propiedad propietario (vea
     [Anotación OwnerProperty](#anotación-ownerproperty)). Si tiene
     ambas, se utiliza la propiedad usuario. El valor predeterminado de
@@ -16485,11 +16524,11 @@ clases:
 -   **DateParameter**: para definir fechas.
 
 -   **DoubleParameter**: para definir una representación de coma
-    flotante de números reales (*floating point*) en formato (precisión)
+    flotante de números reales (floating point) en formato (precisión)
     doble.
 
 -   **FloatParameter**: para definir una representación de coma flotante
-    de números reales (*floating point*) en formato (precisión) simple.
+    de números reales (floating point) en formato (precisión) simple.
 
 -   **IntegerParameter**: para definir números enteros, con signo, entre
     -2.147.483.648 y 2.147.483.647.
@@ -16506,7 +16545,7 @@ clases:
 -   **TimeParameter**: para definir horas.
 
 -   **TimestampParameter**: para definir "sellos de tiempo"
-    (*timestamps*),
+    (timestamps),
 
 A partir de la versión 5.0, también están disponibles las siguientes
 extensiones de **StringParameter**:
@@ -16539,8 +16578,8 @@ meta‑entidad. Tanto la clase **AbstractPersistentEntity** como la clase
 meta‑entidades, implementan la interfaz **Parameter**.
 
 Todo meta‑parámetro, primitivo o referencial, se debe definir sin
-modificador de acceso (*access modifier*), con el modificador **public**
-o con el modificador **protected**.
+modificador de acceso (access modifier), con el modificador public o con
+el modificador protected.
 
 Continuando con el ejemplo de la meta‑operación RegistrarMatrimonio de
 la meta‑entidad Persona, a continuación, se ilustra la definición de
@@ -16575,8 +16614,8 @@ métodos](#definición-de-atributos-de-parámetros-mediante-métodos) de
 este mismo documento.
 
 El valor de algunos atributos se puede establecer mediante una anotación
-y también mediante un *setter*; en esos casos, cuando el valor es
-especificado con la anotación y con el *setter*, el valor del atributo
+y también mediante un setter; en esos casos, cuando el valor es
+especificado con la anotación y con el setter, el valor del atributo
 será el especificado con la anotación.
 
 Las anotaciones para establecer atributos de meta‑parámetros se dividen
@@ -16584,7 +16623,7 @@ en los siguientes grupos:
 
 -   Anotaciones básicas:
 
-    -
+    -   
 
     -   [ParameterField](#anotación-parameterfield)
 
@@ -16598,7 +16637,7 @@ en los siguientes grupos:
 
     -   [DateField](#anotación-datefield-1)
 
-    -
+    -   
 
     -   [TimeField](#anotación-timefield-1)
 
@@ -16610,7 +16649,7 @@ en los siguientes grupos:
 
 -   Anotaciones para meta‑parámetros referenciales:
 
-    -
+    -   
 
     -   [Allocation](#_Anotación_Allocation_2)[EntityReferenceConversionValidation](#anotación-entityreferenceconversionvalidation-1)
 
@@ -16618,13 +16657,13 @@ en los siguientes grupos:
 
     -   [EntityReferenceSearch](#anotación-entityreferencesearch-1)
 
-    -
+    -   
 
 [Filter](#anotación-filter-1)
 
 -   Otras anotaciones:
 
-    -
+    -   
 
 #### [FileReference](#anotación-filereference-1)Anotación Allocation
 
@@ -16633,12 +16672,12 @@ instanciación de los meta‑parámetros referenciales de la operación.
 Estos límites se deben ajustar en función de las expresiones programadas
 en la meta‑operación, ya que éstas pueden utilizar propiedades de
 entidades referenciadas. Si una expresión utiliza una propiedad de una
-entidad referenciada que está fuera de alcance (*out-of-scope*)
-entonces, al generar la aplicación, se produce un
-**NullPointerException** en la instrucción correspondiente a la
-expresión. La solución a este problema es aumentar los límites
-establecidos (explícitamente o por omisión) para la instanciación del
-meta‑parámetro referencial que está fuera de alcance.
+entidad referenciada que está fuera de alcance (out-of-scope) entonces,
+al generar la aplicación, se produce un **NullPointerException** en la
+instrucción correspondiente a la expresión. La solución a este problema
+es aumentar los límites establecidos (explícitamente o por omisión) para
+la instanciación del meta‑parámetro referencial que está fuera de
+alcance.
 
 El primero de los límites determina la profundidad máxima que se puede
 alcanzar al instanciar el meta‑parámetro. Las propiedades de cada
@@ -16874,7 +16913,7 @@ elementos de la anotación son**:**
 -   **searchType** {[UNSPECIFIED]{.underline}, LIST, DISPLAY, NONE}:
     especifica el tipo de búsqueda. Su valor es uno de los elementos de
     la enumeración **SearchType**. Seleccione LIST, DISPLAY o NONE para
-    buscar mediante una lista desplegable (*drop-down list*), una vista
+    buscar mediante una lista desplegable (drop-down list), una vista
     (página), o para no implementar ningún mecanismo de búsqueda,
     respectivamente. Alternativamente, omita el elemento o seleccione
     UNSPECIFIED para utilizar el valor predeterminado del atributo. El
@@ -16900,15 +16939,15 @@ elementos de la anotación son**:**
 -   **radioColumns** \[[0]{.underline}:10\] especifica el número de
     botones por línea en el grupo de botones de radio que se utiliza
     para la selección. Este elemento solo se utiliza cuando se
-    selecciona mediante un grupo de botones de radio (*radio buttons*).
+    selecciona mediante un grupo de botones de radio (radio buttons).
     Debe ser un número del 0 al 10. Si su valor es 0, entonces todas las
     opciones se muestran en una sola línea. El valor predeterminado del
     atributo es 0.
 
 -   **descending**: especifica si las opciones se muestran ordenadas de
     forma descendente. Este elemento solo se utiliza cuando se
-    selecciona mediante una lista desplegable (*drop-down list*) o un
-    grupo de botones de radio (*radio buttons*). El valor predeterminado
+    selecciona mediante una lista desplegable (drop-down list) o un
+    grupo de botones de radio (radio buttons). El valor predeterminado
     del atributo es false (orden ascendente).
 
 -   **displayFormat** {[UNSPECIFIED]{.underline}, TABLE, TREE}:
@@ -17024,7 +17063,7 @@ Los elementos de la anotación son**:**
     también se puede especificar mediante el método **setPathTemplate**
     del meta‑parámetro. La ruta del archivo se personaliza mediante esta
     plantilla, la cual puede contener secuencias de letras, números,
-    guiones y guiones bajos (*underscores*), y una o más claves de
+    guiones y guiones bajos (underscores), y una o más claves de
     elementos de datos. [Las claves se deben encerrar entre
     llaves]{.underline}. La plantilla también puede contener nombres de
     propiedades de la entidad, [encerrados entre corchetes]{.underline};
@@ -17074,7 +17113,7 @@ Los elementos de la anotación son**:**
     -   En operaciones decoradas con la [Anotación
         ConstructionOperationClass](#anotación-constructionoperationclass),
         la propiedad enlazada debe ser una propiedad de la entidad
-        especificada mediante el elemento **type** de
+        especificada mediante el elemento type de
         **ConstructionOperationClass**.
 
     -   En operaciones que no estén decoradas con la anotación
@@ -17091,7 +17130,7 @@ Los elementos de la anotación son**:**
     -   En operaciones decoradas con la [Anotación
         ConstructionOperationClass](#anotación-constructionoperationclass),
         la propiedad enlazada debe ser una propiedad de la entidad
-        especificada mediante el elemento **type** de
+        especificada mediante el elemento type de
         **ConstructionOperationClass**.
 
     -   En operaciones que no estén decoradas con la anotación
@@ -17108,7 +17147,7 @@ Los elementos de la anotación son**:**
     -   En operaciones decoradas con la [Anotación
         ConstructionOperationClass](#anotación-constructionoperationclass),
         la propiedad enlazada debe ser una propiedad de la entidad
-        especificada mediante el elemento **type** de
+        especificada mediante el elemento type de
         **ConstructionOperationClass**.
 
     -   En operaciones que no estén decoradas con la anotación
@@ -17124,7 +17163,7 @@ Los elementos de la anotación son**:**
     -   En operaciones decoradas con la [Anotación
         ConstructionOperationClass](#anotación-constructionoperationclass),
         la propiedad enlazada debe ser una propiedad de la entidad
-        especificada mediante el elemento **type** de
+        especificada mediante el elemento type de
         **ConstructionOperationClass**.
 
     -   En operaciones que no estén decoradas con la anotación
@@ -17238,7 +17277,7 @@ parámetros numéricos. Los elementos de la anotación son**:**
     regionales mediante los métodos **setDefaultSymbol** o
     **setLocalizedSymbol**. El valor predeterminado del atributo es
     **\$** o **%** si el patrón de análisis especificado en el elemento
-    **type** es CURRENCY o PERCENT, respectivamente. El valor de este
+    type es CURRENCY o PERCENT, respectivamente. El valor de este
     elemento también se puede especificar mediante el método
     **setSymbol** del meta‑parámetro.
 
@@ -17331,11 +17370,11 @@ básicos del parámetro. Los elementos de la anotación son**:**
         estén decoradas con la [Anotación
         ConstructionOperationClass](#anotación-constructionoperationclass),
         la función SQL generada inserta una instancia de la entidad
-        especificada mediante el elemento **type** de
+        especificada mediante el elemento type de
         **ConstructionOperationClass**, asignando el valor suministrado
         para cada parámetro a su propiedad enlazada; por lo tanto, es
         este caso, la propiedad enlazada debe ser una propiedad de la
-        entidad especificada mediante el elemento **type**.
+        entidad especificada mediante el elemento type.
 
     -   En operaciones de instancia que extiendan la clase
         **ProcessOperation**, y no estén decoradas con la anotación
@@ -17384,17 +17423,17 @@ básicos del parámetro. Los elementos de la anotación son**:**
     ExportOperationClass](#anotación-exportoperationclass) y [Anotación
     ReportOperationClass](#anotación-reportoperationclass)).
 
--   **snippet**: especifica la ruta y el nombre del *snippet* del
+-   **snippet**: especifica la ruta y el nombre del snippet del
     parámetro en las vistas (páginas) de ejecución de operaciones de
-    negocio. Los *snippets* se deben agregar en el subdirectorio
+    negocio. Los snippets se deben agregar en el subdirectorio
     resources/snippets/custom-made del directorio src/main/webapp del
     módulo Web, o en algún subdirectorio de
-    resources/snippets/custom-made; si el valor de **snippet** no
-    comienza por /resources/snippets/custom-made/, ese prefijo se le
-    agrega automáticamente. Además, los snippets deben ser archivos
-    xhtml; si el valor de **snippet** no termina con .xhtml, ese sufijo
-    se le agrega automáticamente. El valor de este elemento también se
-    puede especificar mediante el método protegido
+    resources/snippets/custom-made; si el valor de snippet no comienza
+    por /resources/snippets/custom-made/, ese prefijo se le agrega
+    automáticamente. Además, los snippets deben ser archivos xhtml; si
+    el valor de snippet no termina con .xhtml, ese sufijo se le agrega
+    automáticamente. El valor de este elemento también se puede
+    especificar mediante el método protegido
     **setProcessingConsoleSnippetFileName** del meta‑parámetro.
 
 -   **anchor**: especifica el nombre de otro parámetro a continuación
@@ -17516,11 +17555,10 @@ parámetros **StringParameter**. Los elementos de la anotación son**:**
 -   **slotChar**: especifica el carácter que se muestra al capturar los
     valores del parámetro con una máscara, para resaltar donde el
     usuario debe escribir una letra o número. Este elemento solo se
-    utiliza si se especifica un valor para el elemento **mask**. No
-    puede ser un carácter de control. Su valor predeterminado es el
-    guion bajo (*underscore*). El valor de este elemento también se
-    puede especificar mediante el método **setSlotChar** del
-    meta‑parámetro.
+    utiliza si se especifica un valor para el elemento mask. No puede
+    ser un carácter de control. Su valor predeterminado es el guion bajo
+    (underscore). El valor de este elemento también se puede especificar
+    mediante el método **setSlotChar** del meta‑parámetro.
 
 -   **regex**: especifica la expresión regular que deben satisfacer los
     valores del parámetro. Para más información sobre expresiones
@@ -17794,7 +17832,7 @@ los siguientes grupos:
 
 -   Métodos relacionados con la interfaz de la aplicación:
 
-    -
+    -   
 
     -   [setDefaultAnchorLabel](#método-setdefaultanchorlabel-1)[setDefaultAnchoredLabel](#método-setdefaultanchoredlabel-1)
 
@@ -17836,7 +17874,7 @@ los siguientes grupos:
 
     -   [setLocalizedAnchorLabel](#método-setlocalizedanchorlabel-1)
 
-    -
+    -   
 
     -   [setLocalizedAnchoredLabel](#método-setlocalizedanchoredlabel-1)[setLocalizedLabel](#método-setlocalizedlabel-7)
 
@@ -17900,19 +17938,19 @@ los siguientes grupos:
 
     -   [setCurrentValue](#método-setcurrentvalue)
 
-    -
+    -   
 
     -   [setDefaultValue](#método-setdefaultvalue-1)[setInitialValue](#método-setinitialvalue-1)
 
-    -
+    -   
 
     -   [setMaxValue](#método-setmaxvalue-1)[setMinValue](#método-setminvalue-1)
 
-    -
+    -   
 
     -   [setPrimalDefaultValue](#método-setprimaldefaultvalue-1)[setPrimalInitialValue](#método-setprimalinitialvalue-1)
 
-    -
+    -   
 
     -   [setPrimalMaxValue](#método-setprimalmaxvalue-1)[setPrimalMinValue](#método-setprimalminvalue-1)
 
@@ -18101,11 +18139,11 @@ cada clase de meta‑parámetro (una para cada tipo de dato del parámetro
   BigDecimalParameter\         java.lang.Number\
   BigIntegerParameter\         SpecialNumericValue\
   ByteParameter\               NumericExpression
-  DoubleParameter\
-  FloatParameter\
-  IntegerParameter\
-  LongParameter\
-  ShortParameter
+  DoubleParameter\             
+  FloatParameter\              
+  IntegerParameter\            
+  LongParameter\               
+  ShortParameter               
 
   DateParameter\               java.util.Date\
   TimeParameter\               java.lang.String\
@@ -18272,7 +18310,7 @@ Establece la etiqueta corta del parámetro. Su único parámetro es:
 #### Método setDefaultTooltip
 
 El método **setDefaultTooltip** del meta‑parámetro se utiliza para
-establecer la descripción emergente (*tooltip*) del parámetro que se
+establecer la descripción emergente (tooltip) del parámetro que se
 almacena en el archivo de recursos por defecto. En caso de que el
 archivo de recursos para el idioma seleccionado por el usuario no esté
 disponible, la interfaz de la aplicación utiliza el archivo de recursos
@@ -18382,11 +18420,11 @@ cada clase de meta‑parámetro (una para cada tipo de dato del parámetro
   BigDecimalParameter\         java.lang.Number\
   BigIntegerParameter\         SpecialNumericValue\
   ByteParameter\               NumericExpression
-  DoubleParameter\
-  FloatParameter\
-  IntegerParameter\
-  LongParameter\
-  ShortParameter
+  DoubleParameter\             
+  FloatParameter\              
+  IntegerParameter\            
+  LongParameter\               
+  ShortParameter               
 
   DateParameter\               java.util.Date\
   TimeParameter\               java.lang.String\
@@ -18453,11 +18491,11 @@ cada clase de meta‑parámetro (una para cada tipo de dato del parámetro
   BigDecimalParameter\         java.lang.Number\
   BigIntegerParameter\         SpecialNumericValue\
   ByteParameter\               NumericExpression
-  DoubleParameter\
-  FloatParameter\
-  IntegerParameter\
-  LongParameter\
-  ShortParameter
+  DoubleParameter\             
+  FloatParameter\              
+  IntegerParameter\            
+  LongParameter\               
+  ShortParameter               
 
   DateParameter\               java.util.Date\
   TimeParameter\               java.lang.String\
@@ -18637,7 +18675,7 @@ Establece la etiqueta corta del parámetro. Sus parámetros son:
 #### Método setLocalizedTooltip
 
 El método **setLocalizedTooltip** del meta‑parámetro se utiliza para
-establecer la descripción emergente (*tooltip*) del parámetro que se
+establecer la descripción emergente (tooltip) del parámetro que se
 almacena en el archivo de recursos de configuración regional. En caso de
 que el archivo de recursos para el idioma seleccionado por el usuario no
 esté disponible, la interfaz de la aplicación utiliza el archivo de
@@ -18975,11 +19013,11 @@ cada clase de meta‑parámetro (una para cada tipo de dato del parámetro
   BigDecimalParameter\         Number\
   BigIntegerParameter\         SpecialNumericValue\
   ByteParameter\               NumericExpression
-  DoubleParameter\
-  FloatParameter\
-  IntegerParameter\
-  LongParameter\
-  ShortParameter
+  DoubleParameter\             
+  FloatParameter\              
+  IntegerParameter\            
+  LongParameter\               
+  ShortParameter               
 
   DateParameter\               java.util.Date\
   TimeParameter\               java.lang.String\
@@ -19031,11 +19069,11 @@ cada clase de meta‑parámetro (una para cada tipo de dato del parámetro
   BigDecimalParameter\         Number\
   BigIntegerParameter\         SpecialNumericValue\
   ByteParameter\               NumericExpression
-  DoubleParameter\
-  FloatParameter\
-  IntegerParameter\
-  LongParameter\
-  ShortParameter
+  DoubleParameter\             
+  FloatParameter\              
+  IntegerParameter\            
+  LongParameter\               
+  ShortParameter               
 
   DateParameter\               java.util.Date\
   TimeParameter\               java.lang.String\
@@ -19168,20 +19206,20 @@ tabla.
   BooleanProperty              boolean
 
   CharacterProperty\           java.lang.String
-  StringProperty
+  StringProperty               
 
   BigDecimalProperty\          java.lang.Number
-  BigIntegerProperty\
-  ByteProperty\
-  DoubleProperty\
-  FloatProperty\
-  IntegerProperty\
-  LongProperty\
-  ShortProperty
+  BigIntegerProperty\          
+  ByteProperty\                
+  DoubleProperty\              
+  FloatProperty\               
+  IntegerProperty\             
+  LongProperty\                
+  ShortProperty                
 
   DateProperty\                java.util.Date
-  TimeProperty\
-  TimestampProperty
+  TimeProperty\                
+  TimestampProperty            
   -----------------------------------------------------------------------
 
 setPrimalDefaultValue(\<T\> value)
@@ -19210,20 +19248,20 @@ tabla.
   BooleanProperty              boolean
 
   CharacterProperty\           java.lang.String
-  StringProperty
+  StringProperty               
 
   BigDecimalProperty\          java.lang.Number
-  BigIntegerProperty\
-  ByteProperty\
-  DoubleProperty\
-  FloatProperty\
-  IntegerProperty\
-  LongProperty\
-  ShortProperty
+  BigIntegerProperty\          
+  ByteProperty\                
+  DoubleProperty\              
+  FloatProperty\               
+  IntegerProperty\             
+  LongProperty\                
+  ShortProperty                
 
   DateProperty\                java.util.Date
-  TimeProperty\
-  TimestampProperty
+  TimeProperty\                
+  TimestampProperty            
   -----------------------------------------------------------------------
 
 setPrimalInitialValue(\<T\> value)
@@ -19251,17 +19289,17 @@ tabla.
                                (\<T\>)**
   ---------------------------- ------------------------------------------
   BigDecimalProperty\          java.lang.Number
-  BigIntegerProperty\
-  ByteProperty\
-  DoubleProperty\
-  FloatProperty\
-  IntegerProperty\
-  LongProperty\
-  ShortProperty
+  BigIntegerProperty\          
+  ByteProperty\                
+  DoubleProperty\              
+  FloatProperty\               
+  IntegerProperty\             
+  LongProperty\                
+  ShortProperty                
 
   DateProperty\                java.util.Date
-  TimeProperty\
-  TimestampProperty
+  TimeProperty\                
+  TimestampProperty            
   -----------------------------------------------------------------------
 
 setPrimalMaxValue(\<T\> value)
@@ -19289,17 +19327,17 @@ tabla.
                                (\<T\>)**
   ---------------------------- ------------------------------------------
   BigDecimalProperty\          java.lang.Number
-  BigIntegerProperty\
-  ByteProperty\
-  DoubleProperty\
-  FloatProperty\
-  IntegerProperty\
-  LongProperty\
-  ShortProperty
+  BigIntegerProperty\          
+  ByteProperty\                
+  DoubleProperty\              
+  FloatProperty\               
+  IntegerProperty\             
+  LongProperty\                
+  ShortProperty                
 
   DateProperty\                java.util.Date
-  TimeProperty\
-  TimestampProperty
+  TimeProperty\                
+  TimestampProperty            
   -----------------------------------------------------------------------
 
 setPrimalMinValue(\<T\> value)
@@ -19552,7 +19590,7 @@ A su vez, las meta‑expresiones primitivas se dividen en:
     meta‑expresiones booleanas se deben definir mediante una clase Java
     que implemente, directa o indirectamente, la interfaz
     **BooleanExpression** (la cual extiende la interfaz **Expression**)
-    o la subinterfaz **Check**.
+    o la subinterfaz Check.
 
 -   **Alfanuméricas**: si la expresión es de tipo Character o String.
     Las meta‑expresiones alfanuméricas se deben definir mediante una
@@ -19576,8 +19614,8 @@ NumericExpression, TemporalExpression y EntityExpression se les conoce
 colectivamente como **interfaces de expresión por tipo**.
 
 Toda meta‑expresión, primitiva o referencia, se debe definir sin
-modificador de acceso (*access modifier*), con el modificador **public**
-o con el modificador **protected**.
+modificador de acceso (access modifier), con el modificador public o con
+el modificador protected.
 
 > Las meta‑expresiones proveen un mecanismo sofisticado para definir
 > valores y reglas de negocio. Específicamente, las expresiones se
@@ -19586,7 +19624,7 @@ o con el modificador **protected**.
 
 -   Métodos para definir valores de parámetros:
 
-    -
+    -   
 
     -   [setDefaultValue](#método-setdefaultvalue-1)[setInitialValue](#método-setinitialvalue-1)
 
@@ -19814,8 +19852,7 @@ predefinidos de ese generador. Los módulos predefinidos de **jee2** son:
 
 -   **Auditoria**: módulo de auditoría; este módulo mantiene un registro
     de la ejecución de todas las funciones, procesos e informes de la
-    aplicación y de todos los archivos cargados (*uploaded*) al
-    servidor.
+    aplicación y de todos los archivos cargados (uploaded) al servidor.
 
 -   **ControlAcceso**: módulo de control de acceso; este módulo está
     basado en el modelo de control de acceso por roles, donde se asignan
@@ -19837,9 +19874,9 @@ predefinidos de ese generador. Los módulos predefinidos de **jee2** son:
     realizar.
 
 Para generar la aplicación, el proyecto maestro debe incluir un método
-**main** (público, estático, de tipo void y con un arreglo de tipo
-String como único parámetro), en el cual se ejecuten los métodos
-**build** y **generate**, como se muestra en el siguiente ejemplo.
+main (público, estático, de tipo void y con un arreglo de tipo String
+como único parámetro), en el cual se ejecuten los métodos build y
+generate, como se muestra en el siguiente ejemplo.
 
 \@MasterProject(alias = \"xyz2ap101\")
 
@@ -19913,17 +19950,17 @@ ControlTareas modx5;
 
 }
 
-El método **build** analiza los componentes del proyecto y de sus
-módulos, y construye el PIM (*Platform Independent Model*) de la
-aplicación. El método **generate**, que recibe como parámetro el nombre
-de la plataforma para la cual generar la aplicación, transforma el
-modelo PIM, producido por el método **build**, en PSM (*Platform
-Specific Model*) y finalmente genera los archivos de la aplicación.
+El método build analiza los componentes del proyecto y de sus módulos, y
+construye el PIM (Platform Independent Model) de la aplicación. El
+método generate, que recibe como parámetro el nombre de la plataforma
+para la cual generar la aplicación, transforma el modelo PIM, producido
+por el método build, en PSM (Platform Specific Model) y finalmente
+genera los archivos de la aplicación.
 
 Si utiliza el generador **jee2**, el alias del proyecto maestro es el
 nombre del directorio raíz de los archivos generados; por lo tanto, se
 debe establecer un alias diferente antes de cada ejecución del método
-**generate**, utilizando el método [setAlias](#método-setalias) o el
+generate, utilizando el método [setAlias](#método-setalias) o el
 elemento alias de la anotación
 [MasterProject](#anotación-masterproject).
 
@@ -19938,8 +19975,8 @@ indican sus principales componentes. Las variantes de **jee2** son:
 
 -   PLATAFORMA_MAVEN_ORACLE_WILDFLY
 
-El siguiente ejemplo muestra el método **main** de un proyecto maestro
-que genera la aplicación para cada una de las variantes de **jee2**.
+El siguiente ejemplo muestra el método main de un proyecto maestro que
+genera la aplicación para cada una de las variantes de **jee2**.
 
 public static void main(String\[\] args) {
 
@@ -19986,15 +20023,15 @@ proyecto maestro. Los elementos de la anotación son**:**
 
 -   **alias**: especifica el código alterno del proyecto. El alias solo
     puede contener letras minúsculas y números, debe comenzar por una
-    letra, y no puede ser **meta** o **workspace**. Se recomienda
-    utilizar un alias que tenga el nombre de su proyecto como prefijo.
+    letra, y no puede ser **meta** o workspace. Se recomienda utilizar
+    un alias que tenga el nombre de su proyecto como prefijo.
     Alternativamente, el alias se puede especificar mediante el método
     [setAlias](#método-setalias) del proyecto maestro.
 
 -   **acronym**: especifica el acrónimo del proyecto. El acrónimo solo
     puede contener letras y números, debe comenzar por una letra, y no
-    puede ser **meta** o **workspace**. El valor predeterminado del
-    atributo es el alias del proyecto en letras mayúsculas.
+    puede ser **meta** o workspace. El valor predeterminado del atributo
+    es el alias del proyecto en letras mayúsculas.
 
 -   **helpDocument**: especifica el documento incrustado de ayuda del
     proyecto. Si utiliza el generador **jee2**, puede ser una URL o un
@@ -20545,64 +20582,81 @@ siguiente tabla muestra la constante y la descripción del valor que
 puede tomar cada uno de ellos.
 
   --------------------------------------------------------------------------------------------------------------------------------
-  **Constante (parámetro [name]{.underline})**         **Valor (parámetro [value]{.underline})**
+  **Constante (parámetro** name**)**                   **Valor (parámetro** value**)**
   ---------------------------------------------------- ---------------------------------------------------------------------------
-  ALTERNATE_DOCUMENT_ROOT_SECURED                      Especifique **true** sí se define un directorio de contenido estático
-                                                       seguro para la aplicación; de lo contrario **false**. El directorio es
-                                                       seguro si no se configura como raíz de documentos alternativa de la
-                                                       aplicación o del servidor de aplicaciones; de esta manera, aún se podrá
-                                                       acceder a su contenido a través de la interfaz gráfica de la aplicación,
-                                                       sujeto al control de acceso provisto por la aplicación.\
+  ALTERNATE_DOCUMENT_ROOT_SECURED                      Especifique true sí se define un directorio de contenido estático seguro
+                                                       para la aplicación; de lo contrario false. El directorio es seguro si no se
+                                                       configura como raíz de documentos alternativa de la aplicación o del
+                                                       servidor de aplicaciones; de esta manera, aún se podrá acceder a su
+                                                       contenido a través de la interfaz gráfica de la aplicación, sujeto al
+                                                       control de acceso provisto por la aplicación.\
                                                        El valor predeterminado es el especificado para el atributo
                                                        MEDIA_FILE_EXPOSURE_RISK_ACCEPTABLE; si ese atributo también fue omitido,
-                                                       entonces el valor predeterminado es **false**. El valor de este atributo se
-                                                       usa para dar valor a la variable de ambiente del mismo nombre, la cual a su
-                                                       vez se usa al configurar el servidor de aplicaciones para dar valor a la
+                                                       entonces el valor predeterminado es false. El valor de este atributo se usa
+                                                       para dar valor a la variable de ambiente del mismo nombre, la cual a su vez
+                                                       se usa al configurar el servidor de aplicaciones para dar valor a la
                                                        propiedad de sistema *alias*.alternate.document.root.secured, donde *alias*
                                                        corresponde al alias del proyecto generado.
 
-  ALLOW_OPEN_PROCESSING_CONSOLE_AS_DIALOG              Especifique **true** si la interfaz gráfica de la aplicación generada puede
+  ALLOW_OPEN_PROCESSING_CONSOLE_AS_DIALOG              Especifique true si la interfaz gráfica de la aplicación generada puede
                                                        abrir las consolas de procesamiento como un diálogo cuando sea oportuno; de
-                                                       lo contrario especifique **false**. El valor predeterminado es **true**.
+                                                       lo contrario especifique false. El valor predeterminado es true.
 
-  ALWAYS_OPEN_CONTENT_VIEWER_AS_DIALOG                 Especifique **true** si la interfaz gráfica de la aplicación generada
-                                                       siempre debe abrir los visores de contenido de archivos como un diálogo; de
-                                                       lo contrario especifique **false**. El valor predeterminado es **true**.
+  ALWAYS_OPEN_CONTENT_VIEWER_AS_DIALOG                 Especifique true si la interfaz gráfica de la aplicación generada siempre
+                                                       debe abrir los visores de contenido de archivos como un diálogo; de lo
+                                                       contrario especifique false. El valor predeterminado es true.
 
-  TOGGLE_SWITCHES_ALLOWED                              Especifique **true** si la interfaz gráfica de la aplicación puede utilizar
+  TOGGLE_SWITCHES_ALLOWED                              Especifique true si la interfaz gráfica de la aplicación puede utilizar
                                                        interruptores de palanca en lugar de listas desplegables para propiedades y
                                                        parámetros de tipo Boolean que no permiten valores nulos; de lo contrario
-                                                       especifique **false**. El valor predeterminado es **true**.
+                                                       especifique false. El valor predeterminado es true.
 
-  CHECK_BOXES_ALLOWED                                  Especifique **true** si la interfaz gráfica de la aplicación puede utilizar
+  CHECK_BOXES_ALLOWED                                  Especifique true si la interfaz gráfica de la aplicación puede utilizar
                                                        casillas de verificación en lugar de listas desplegables para propiedades y
                                                        parámetros de tipo Boolean que no permiten valores nulos; de lo contrario
-                                                       especifique **false**. El valor predeterminado es **true**.
+                                                       especifique false. El valor predeterminado es true.
 
-  NUMERIC_BOXES_ALLOWED                                Especifique **true** si la interfaz gráfica de la aplicación puede utilizar
+  NUMERIC_BOXES_ALLOWED                                Especifique true si la interfaz gráfica de la aplicación puede utilizar
                                                        componentes de entrada especializados en lugar de cuadros de texto para
                                                        propiedades y parámetros de tipos numéricos; de lo contrario especifique
-                                                       **false**. El valor predeterminado es **true**.
+                                                       false. El valor predeterminado es true.
 
-  CUSTOM_LAYOUT                                        Especifique **true** si la interfaz gráfica de la aplicación generada tiene
-                                                       un *layout* personalizado que se debe utilizar en lugar del *layout*
-                                                       generado; de lo contrario especifique **false**. El valor predeterminado es
-                                                       **false**. El nombre del archivo de *layout* generado es
-                                                       **fullPageLayout.xhtml** y se almacena en el subdirectorio templates/base
-                                                       del directorio src/main/webapp del módulo ***alias‑***web de la aplicación,
-                                                       donde ***alias*** es el alias del proyecto generado; el archivo de *layout*
-                                                       personalizado debe tener el mismo nombre y se debe almacenar en el
-                                                       subdirectorio templates/custom-made.
+  BIG_SCREEN_DEVICE_ZOOM                               Especifique el nivel de zoom predeterminado de las páginas de la aplicación
+                                                       en dispositivos fijos y portátiles con pantalla grande (desktops, laptops,
+                                                       etc.). El valor debe ser un número entre 0.5 y 2. Si el valor es 1, el
+                                                       contenido se muestra en su tamaño original, ya que 1 equivale a 100%. Si el
+                                                       valor es menor que 1, se reduce el tamaño del contenido; por ejemplo, con
+                                                       0.5 se reduce el tamaño a la mitad, ya que 0.5 equivale a 50%. Si el valor
+                                                       es mayor que 1, se aumenta el tamaño del contenido; por ejemplo, con 2 se
+                                                       aumenta el tamaño al doble, ya que equivale a 200%. El valor predeterminado
+                                                       es 1.
 
-  DATA_TABLE_SHOW_GRID_LINES                           Especifique **true** si las páginas de presentación tabular de la interfaz
+  SMALL_SCREEN_DEVICE_ZOOM                             Especifique el nivel de zoom predeterminado de las páginas de la aplicación
+                                                       en dispositivos móviles con pantalla pequeña (tablets, smartphones, etc.).
+                                                       El valor debe ser un número entre 0.5 y 1. Si el valor es 1, el contenido
+                                                       se muestra en su tamaño original, ya que 1 equivale a 100%. Si el valor es
+                                                       menor que 1, se reduce el tamaño del contenido; por ejemplo, con 0.5 se
+                                                       reduce el tamaño a la mitad, ya que 0.5 equivale a 50%. El valor
+                                                       predeterminado es 0.75.
+
+  CUSTOM_LAYOUT                                        Especifique true si la interfaz gráfica de la aplicación generada tiene un
+                                                       layout personalizado que se debe utilizar en lugar del layout generado; de
+                                                       lo contrario especifique false. El valor predeterminado es false. El nombre
+                                                       del archivo de layout generado es **fullPageLayout.xhtml** y se almacena en
+                                                       el subdirectorio templates/base del directorio src/main/webapp del módulo
+                                                       ***alias‑***web de la aplicación, donde ***alias*** es el alias del
+                                                       proyecto generado; el archivo de layout personalizado debe tener el mismo
+                                                       nombre y se debe almacenar en el subdirectorio templates/custom-made.
+
+  DATA_TABLE_SHOW_GRID_LINES                           Especifique true si las páginas de presentación tabular de la interfaz
                                                        gráfica de la aplicación generada deben mostrar los bordes de las celdas de
-                                                       la tabla; de lo contrario especifique **false**. El valor predeterminado es
-                                                       **false**.
+                                                       la tabla; de lo contrario especifique false. El valor predeterminado es
+                                                       false.
 
-  DATA_TABLE_SHOW_STRIPED_ROWS                         Especifique **true** si las páginas de presentación tabular de la interfaz
+  DATA_TABLE_SHOW_STRIPED_ROWS                         Especifique true si las páginas de presentación tabular de la interfaz
                                                        gráfica de la aplicación generada deben alternar el color de fondo de las
                                                        filas de la tabla para separar visualmente el contenido; de lo contrario
-                                                       especifique **false**. El valor predeterminado es **false**.
+                                                       especifique false. El valor predeterminado es false.
 
   DATA_TABLE_SIZE                                      Especifique el tamaño de las filas de la tabla en las páginas de
                                                        presentación tabular de la interfaz gráfica de la aplicación generada. Su
@@ -20610,20 +20664,20 @@ puede tomar cada uno de ellos.
                                                        Especifique SMALL, MEDIUM o LARGE, para obtener filas pequeñas, medianas o
                                                        grandes, respectivamente. El valor predeterminado es MEDIUM.
 
-  DISABLE_BPL_IMPL_GENERATION                          Especifique **true** si no desea generar plantillas de implementación de
-                                                       componentes de lógica de procesos de negocio; de lo contrario **false**. El
-                                                       valor predeterminado es **false**. Las plantillas se almacenan en
+  DISABLE_BPL_IMPL_GENERATION                          Especifique true si no desea generar plantillas de implementación de
+                                                       componentes de lógica de procesos de negocio; de lo contrario false. El
+                                                       valor predeterminado es false. Las plantillas se almacenan en
                                                        subdirectorios del directorio **srx** del módulo EJB del proyecto generado;
                                                        **srx** no es está entre los directorios java ese módulo; copie las
                                                        plantillas que necesite al correspondiente subdirectorio del directorio
                                                        **src** del módulo EJB.
 
-  DISABLE_PAGE_ASSISTANT_GENERATION                    Especifique **true** si no desea generar plantillas de asistentes de
-                                                       página; de lo contrario **false**. El valor predeterminado es **false**.
-                                                       Las plantillas se almacenan en subdirectorios del directorio **srx** del
-                                                       módulo Web del proyecto generado; **srx** no es está entre los directorios
-                                                       java de ese módulo; copie las plantillas que necesite al correspondiente
-                                                       subdirectorio del directorio **src** del módulo Web.
+  DISABLE_PAGE_ASSISTANT_GENERATION                    Especifique true si no desea generar plantillas de asistentes de página; de
+                                                       lo contrario false. El valor predeterminado es false. Las plantillas se
+                                                       almacenan en subdirectorios del directorio **srx** del módulo Web del
+                                                       proyecto generado; **srx** no es está entre los directorios java de ese
+                                                       módulo; copie las plantillas que necesite al correspondiente subdirectorio
+                                                       del directorio **src** del módulo Web.
 
   FACELETS_REFRESH_PERIOD                              Parámetro javax.faces.FACELETS_REFRESH_PERIOD. Define el período utilizado
                                                        para actualizar el árbol de sintaxis abstracta de facelet desde el archivo
@@ -20631,24 +20685,24 @@ puede tomar cada uno de ellos.
                                                        Aceptación y Producción es -1. En las demás etapas el valor predeterminado
                                                        depende del servidor de aplicaciones.
 
-  HLB_RENDERING                                        Especifique **true** si el *layout* de la interfaz gráfica de la aplicación
+  HLB_RENDERING                                        Especifique true si el layout de la interfaz gráfica de la aplicación
                                                        generada debe incluir el archivo de imagen index_hlb.png en el bloque
-                                                       izquierdo del encabezado de página; de lo contrario especifique **false**.
-                                                       El valor predeterminado es **false**. El archivo index_hlb.png se almacena
-                                                       en el subdirectorio src/main/webapp/ resources/images/base del módulo
+                                                       izquierdo del encabezado de página; de lo contrario especifique false. El
+                                                       valor predeterminado es false. El archivo index_hlb.png se almacena en el
+                                                       subdirectorio src/main/webapp/ resources/images/base del módulo
                                                        ***alias‑***web de la aplicación, donde ***alias*** es el alias del
                                                        proyecto.
 
-  HCB_RENDERING                                        Especifique **true** si el *layout* de la interfaz gráfica de la aplicación
+  HCB_RENDERING                                        Especifique true si el layout de la interfaz gráfica de la aplicación
                                                        generada debe incluir el nombre de la aplicación en el bloque central del
-                                                       encabezado de página; de lo contrario especifique **false**. El valor
-                                                       predeterminado es **false**.
+                                                       encabezado de página; de lo contrario especifique false. El valor
+                                                       predeterminado es false.
 
-  HRB_RENDERING                                        Especifique **true** si el *layout* de la interfaz gráfica de la aplicación
+  HRB_RENDERING                                        Especifique true si el layout de la interfaz gráfica de la aplicación
                                                        generada debe incluir el archivo de imagen index_hrb.png en el bloque
-                                                       derecho del encabezado de página; de lo contrario especifique **false**. El
-                                                       valor predeterminado es **false**. El archivo index_hrb.png se almacena en
-                                                       el subdirectorio src/main/webapp/ resources/images/base del módulo
+                                                       derecho del encabezado de página; de lo contrario especifique false. El
+                                                       valor predeterminado es false. El archivo index_hrb.png se almacena en el
+                                                       subdirectorio src/main/webapp/ resources/images/base del módulo
                                                        ***alias‑***web de la aplicación, donde ***alias*** es el alias del
                                                        proyecto.
 
@@ -20670,22 +20724,22 @@ puede tomar cada uno de ellos.
                                                        pantalla; y si es 6, será la cuarta parte del ancho disponible de la
                                                        pantalla.
 
-  HTML_SANITIZER_VERSION                               Especifique la versión del *Sanitizer* HTML. El componente Web de las
+  HTML_SANITIZER_VERSION                               Especifique la versión del Sanitizer HTML. El componente Web de las
                                                        aplicaciones generadas con **jee2** incluye el jar de OWASP HTML Sanitizer
-                                                       entre sus dependencias. OWASP HTML Sanitizer es un *Sanitizer* HTML de
-                                                       fácil configuración que permite prevenir ataques del tipo Cross-Site
-                                                       Scripting (XSS), que podrían ocurrir por incluir HTML creado por terceros
-                                                       en su aplicación web. Como parte de la refinación de la aplicación, se
-                                                       podrían definir e implementar políticas de saneamiento de los documentos
+                                                       entre sus dependencias. OWASP HTML Sanitizer es un Sanitizer HTML de fácil
+                                                       configuración que permite prevenir ataques del tipo Cross-Site Scripting
+                                                       (XSS), que podrían ocurrir por incluir HTML creado por terceros en su
+                                                       aplicación web. Como parte de la refinación de la aplicación, se podrían
+                                                       definir e implementar políticas de saneamiento de los documentos
                                                        incrustados utilizando OWASP HTML Sanitizer.
 
-  ~~HTTP_BASIC_AUTHENTICATION\                         ~~Especifique **true** si la interfaz gráfica de la aplicación generada
+  ~~HTTP_BASIC_AUTHENTICATION\                         ~~Especifique~~ true ~~si la interfaz gráfica de la aplicación generada
   ~~Obsoleto. Utilice el método                        debe utilizar el método básico de autenticación de HTTP; de lo contrario
-  [setWebAuthMethod](#método-setwebauthmethod)         especifique **false**. El valor predeterminado es **false**.~~
+  [setWebAuthMethod](#método-setwebauthmethod)         especifique~~ false~~. El valor predeterminado es~~ false~~.~~
 
-  ~~HTTP_BASIC_AUTHENTICATION_FOR_WEB_API\             ~~Especifique **true** si los servicios web de la aplicación generada deben
+  ~~HTTP_BASIC_AUTHENTICATION_FOR_WEB_API\             ~~Especifique~~ true ~~si los servicios web de la aplicación generada deben
   ~~Obsoleto. Utilice el método                        utilizar el método básico de autenticación de HTTP; de lo contrario
-  [setWebApiAuthMethod](#método-setwebapiauthmethod)   especifique **false**. El valor predeterminado es **true**.~~
+  [setWebApiAuthMethod](#método-setwebapiauthmethod)   especifique~~ false~~. El valor predeterminado es~~ true~~.~~
 
   INITIAL_PAGE_NAME                                    Especifique el nombre de la página inicial predeterminada de la interfaz
                                                        gráfica de la aplicación generada. El valor predeterminado de este atributo
@@ -20701,56 +20755,54 @@ puede tomar cada uno de ellos.
                                                        aplicación generada. El valor predeterminado es el alias del proyecto
                                                        generado.
 
-  INLINE_HELP_RENDERING                                Especifique **true** si la interfaz gráfica de la aplicación generada debe
-                                                       mostrar componentes de ayuda-en-línea; de lo contrario especifique
-                                                       **false**. El valor predeterminado es **true**.
+  INLINE_HELP_RENDERING                                Especifique true si la interfaz gráfica de la aplicación generada debe
+                                                       mostrar componentes de ayuda-en-línea; de lo contrario especifique false.
+                                                       El valor predeterminado es true.
 
-  INVALID_LOGIN_NOTIFICATION                           Especifique **true** si desea que la aplicación envíe una notificación al
+  INVALID_LOGIN_NOTIFICATION                           Especifique true si desea que la aplicación envíe una notificación al
                                                        usuario cada vez que se detecta un intento fallido de inicio de sesión de
-                                                       trabajo con su código de usuario; de lo contrario especifique **false**. El
-                                                       valor predeterminado es **false**.
+                                                       trabajo con su código de usuario; de lo contrario especifique false. El
+                                                       valor predeterminado es false.
 
-  LOGIN_NOTIFICATION                                   Especifique **true** si desea que la aplicación envíe una notificación al
+  LOGIN_NOTIFICATION                                   Especifique true si desea que la aplicación envíe una notificación al
                                                        usuario cada vez que se da inicio a una sesión de trabajo con su código de
-                                                       usuario; de lo contrario especifique **false**. El valor predeterminado es
-                                                       **false**.
+                                                       usuario; de lo contrario especifique false. El valor predeterminado es
+                                                       false.
 
-  MEDIA_FILE_EXPOSURE_RISK_ACCEPTABLE                  Especifique **true** sí se define un directorio de contenido estático
-                                                       seguro para la aplicación, y la aplicación puede copiar archivos al
-                                                       directorio de contenido estático principal; de lo contrario **false**. Para
-                                                       el correcto funcionamiento de los componentes utilizados para recortar
-                                                       imágenes y para la reproducción de archivos de audio y video, es necesario
-                                                       copiar temporalmente los archivos al directorio de contenido estático
-                                                       principal, por lo que habría riesgo de exposición mientras se recorta o
-                                                       lleva a cabo su reproducción. Para mitigar ese riesgo, la aplicación genera
-                                                       la URL de la copia de manera aleatoria, y la interfaz gráfica no la muestra
-                                                       al usuario. El valor predeterminado es **false**. El valor de este atributo
-                                                       se usa para dar valor a la variable de ambiente del mismo nombre, la cual a
-                                                       su vez se usa al configurar el servidor de aplicaciones para dar valor a la
-                                                       propiedad *alias*.media.file.exposure.risk.acceptable, donde *alias*
-                                                       corresponde al alias del proyecto generado.
+  MEDIA_FILE_EXPOSURE_RISK_ACCEPTABLE                  Especifique true sí se define un directorio de contenido estático seguro
+                                                       para la aplicación, y la aplicación puede copiar archivos al directorio de
+                                                       contenido estático principal; de lo contrario false. Para el correcto
+                                                       funcionamiento de los componentes utilizados para recortar imágenes y para
+                                                       la reproducción de archivos de audio y video, es necesario copiar
+                                                       temporalmente los archivos al directorio de contenido estático principal,
+                                                       por lo que habría riesgo de exposición mientras se recorta o lleva a cabo
+                                                       su reproducción. Para mitigar ese riesgo, la aplicación genera la URL de la
+                                                       copia de manera aleatoria, y la interfaz gráfica no la muestra al usuario.
+                                                       El valor predeterminado es false. El valor de este atributo se usa para dar
+                                                       valor a la variable de ambiente del mismo nombre, la cual a su vez se usa
+                                                       al configurar el servidor de aplicaciones para dar valor a la propiedad
+                                                       *alias*.media.file.exposure.risk.acceptable, donde *alias* corresponde al
+                                                       alias del proyecto generado.
 
-  PARTIAL_STATE_SAVING                                 Especifique **true** si la interfaz gráfica de la aplicación generada debe
+  PARTIAL_STATE_SAVING                                 Especifique true si la interfaz gráfica de la aplicación generada debe
                                                        salvar parcialmente el estado de las páginas; de lo contrario especifique
-                                                       **false**. El valor predeterminado es **true**. El estado de las páginas es
-                                                       salvado cuando la interfaz abre una nueva página y sirve para reponer el
-                                                       estado de la página salvada en el caso de que el usuario deba regresar a
-                                                       ella.
+                                                       false. El valor predeterminado es true. El estado de las páginas es salvado
+                                                       cuando la interfaz abre una nueva página y sirve para reponer el estado de
+                                                       la página salvada en el caso de que el usuario deba regresar a ella.
 
-  PERSISTENCE_UNIT_ECLIPSELINK_LOGGER                  Especifique el *logger* de
+  PERSISTENCE_UNIT_ECLIPSELINK_LOGGER                  Especifique el logger de
                                                        [EclipseLink](https://wiki.eclipse.org/EclipseLink/Examples/JPA/Logging):
                                                        **JavaLogger** para utilizar java.util.logging; **ServerLogger** para
-                                                       integrarse con el *logging* del servidor de aplicaciones; **enabled** o
-                                                       **DefaultLogger** para utilizar el *logger* predeterminado y poder
-                                                       establecer el nivel de *logging* en EclipseLink. El valor predeterminado es
-                                                       **disabled**.
+                                                       integrarse con el logging del servidor de aplicaciones; enabled o
+                                                       **DefaultLogger** para utilizar el logger predeterminado y poder establecer
+                                                       el nivel de logging en EclipseLink. El valor predeterminado es disabled.
 
-  PERSISTENCE_UNIT_HIBERNATE_STATISTICS                Especifique **enabled** para habilitar la generación de estadísticas de
-                                                       Hibernate. El valor predeterminado es **disabled**.
+  PERSISTENCE_UNIT_HIBERNATE_STATISTICS                Especifique enabled para habilitar la generación de estadísticas de
+                                                       Hibernate. El valor predeterminado es disabled.
 
-  RPH_DOUBLE_HEIGHT                                    Especifique **true** si el encabezado de página de los informes debe ser de
-                                                       doble altura; de lo contrario especifique **false**. El valor
-                                                       predeterminado es **false**.
+  RPH_DOUBLE_HEIGHT                                    Especifique true si el encabezado de página de los informes debe ser de
+                                                       doble altura; de lo contrario especifique false. El valor predeterminado es
+                                                       false.
 
   RPH_LEFT_IMAGE_WIDTH                                 Especifique el número de pixeles de ancho de la imagen incluida en el
                                                        bloque izquierdo del encabezado de página de los informes generados. El
@@ -20761,12 +20813,12 @@ puede tomar cada uno de ellos.
                                                        máximo es 64 o 32, dependiendo de si el encabezado es o no es de doble
                                                        altura, respectivamente. El valor predeterminado es 32.
 
-  RPH_NO_LEFT_IMAGE                                    Especifique **true** si el encabezado de página de los informes generados
-                                                       no debe incluir el archivo de imagen ***alias***1.png (donde ***alias*** es
-                                                       el alias del proyecto) en el bloque izquierdo del encabezado; de lo
-                                                       contrario especifique **false**. El valor predeterminado es **false**. Cada
-                                                       directorio de informes contiene un subdirectorio **resources** donde se
-                                                       encuentra un archivo ***alias***1.png.
+  RPH_NO_LEFT_IMAGE                                    Especifique true si el encabezado de página de los informes generados no
+                                                       debe incluir el archivo de imagen ***alias***1.png (donde ***alias*** es el
+                                                       alias del proyecto) en el bloque izquierdo del encabezado; de lo contrario
+                                                       especifique false. El valor predeterminado es false. Cada directorio de
+                                                       informes contiene un subdirectorio resources donde se encuentra un archivo
+                                                       ***alias***1.png.
 
   RPH_RIGHT_IMAGE_WIDTH                                Especifique el número de pixeles de ancho de la imagen incluida en el
                                                        bloque derecho del encabezado de página de los informes generados. El valor
@@ -20777,12 +20829,12 @@ puede tomar cada uno de ellos.
                                                        es 64 o 32, dependiendo de si el encabezado es o no es de doble altura,
                                                        respectivamente. El valor predeterminado es 32.
 
-  RPH_NO_RIGHT_IMAGE                                   Especifique **true** si el encabezado de página de los informes generados
-                                                       no debe incluir el archivo de imagen ***alias***2.png (donde ***alias*** es
-                                                       el alias del proyecto) en el bloque derecho del encabezado; de lo contrario
-                                                       especifique **false**. El valor predeterminado es **false**. Cada
-                                                       directorio de informes contiene un subdirectorio **resources** donde se
-                                                       encuentra un archivo ***alias***2.png.
+  RPH_NO_RIGHT_IMAGE                                   Especifique true si el encabezado de página de los informes generados no
+                                                       debe incluir el archivo de imagen ***alias***2.png (donde ***alias*** es el
+                                                       alias del proyecto) en el bloque derecho del encabezado; de lo contrario
+                                                       especifique false. El valor predeterminado es false. Cada directorio de
+                                                       informes contiene un subdirectorio resources donde se encuentra un archivo
+                                                       ***alias***2.png.
 
   SESSION_TIMEOUT                                      Especifique el número de minutos que se debe especificar como tiempo de
                                                        espera (valor del elemento session-timeout) al generar el descriptor de
@@ -20961,7 +21013,7 @@ Agrega una dependencia Maven a la lista de dependencias de todos los
 módulos y librerías del proyecto. Su único parámetro es:
 
 -   **dependency**: la dependencia a agregar. Para construir una
-    dependencia se utiliza el método estático **of** de la clase
+    dependencia se utiliza el método estático of de la clase
     **ProjectDependency**, que se describe más adelante.
 
 addProjectDependency(ProjectDependency dependency, ProjectModuleType
@@ -20972,7 +21024,7 @@ librería) del proyecto identificado por el parámetro **moduleType**. Sus
 parámetros son:
 
 -   **dependency**: la dependencia a agregar. Para construir una
-    dependencia se utiliza el método estático **of** de la clase
+    dependencia se utiliza el método estático of de la clase
     **ProjectDependency**, que se describe más adelante.
 
 -   **moduleType** {EAR, EJB, LIB, LIB_DIR, WEB, WEB_API}: elemento de
@@ -20985,10 +21037,10 @@ se agregan también a LIB_DIR, con excepción de aquellas con alcance
 
 ##### Método ProjectDependency.of
 
-El método estático **of** de la clase **ProjectDependency** se utiliza
-para construir una dependencia Maven. El método retorna una dependencia
-que puede ser agregada a cualquiera de los módulos o librerías del
-proyecto generado, utilizando el método **addProjectDependency**.
+El método estático of de la clase **ProjectDependency** se utiliza para
+construir una dependencia Maven. El método retorna una dependencia que
+puede ser agregada a cualquiera de los módulos o librerías del proyecto
+generado, utilizando el método **addProjectDependency**.
 
 El método **ProjectDependency.of** tiene una sola firma, la cual se
 describe a continuación.
@@ -21005,7 +21057,7 @@ representa una dependencia Maven. Sus parámetros son:
 -   **version**: versión del artefacto Maven.
 
 El valor del resto de los elementos de la dependencia (classifier, scope
-y type) se puede establecer utilizando los *setters* de la dependencia
+y type) se puede establecer utilizando los setters de la dependencia
 retornada por el método.
 
 Por ejemplo:
@@ -21052,7 +21104,7 @@ Elimina una dependencia Maven de la lista de dependencias de todos los
 módulos y librerías del proyecto. Su único parámetro es:
 
 -   **dependency**: la dependencia a eliminar. Para construir una
-    dependencia se utiliza el método estático **of** de la clase
+    dependencia se utiliza el método estático of de la clase
     **ProjectDependency**, que se describió anteriormente.
 
 removeProjectDependency(ProjectDependency dependency, ProjectModuleType
@@ -21063,7 +21115,7 @@ librería) del proyecto identificado por el parámetro **moduleType**. Sus
 parámetros son:
 
 -   **dependency**: la dependencia a eliminar. Para construir una
-    dependencia se utiliza el método estático **of** de la clase
+    dependencia se utiliza el método estático of de la clase
     **ProjectDependency**, que se describió anteriormente.
 
 -   **moduleType** {EAR, EJB, LIB, LIB_DIR, WEB, WEB_API}: elemento de
@@ -21086,12 +21138,12 @@ Agrega una página especial a la lista de páginas especiales del módulo
 Web del proyecto. Su único parámetro es:
 
 -   **specialPage**: la página especial a agregar. Para construir una
-    página especial se utiliza el método estático **of** de la clase
+    página especial se utiliza el método estático of de la clase
     **SpecialPage**, que se describe más adelante.
 
 ##### Método SpecialPage.of
 
-El método estático **of** de la clase **SpecialPage** se utiliza para
+El método estático of de la clase **SpecialPage** se utiliza para
 construir una página especial. El método retorna una página especial que
 puede ser agregada al módulo Web del proyecto generado, utilizando el
 método **addSpecialPage**.
@@ -21126,8 +21178,8 @@ representa una página especial. Sus parámetros son:
     Si el valor es nulo, equivale a
     /faces/views/custom-made/***code***.xhtml, donde ***code*** es el
     valor del parámetro **code**. Este valor se construye utilizando el
-    método estático **view** de la clase **SpecialPage**, utilizando
-    **code** como argumento para el único parámetro del método **view**.
+    método estático view de la clase **SpecialPage**, utilizando
+    **code** como argumento para el único parámetro del método view.
 
 El valor del resto de los atributos de la página especial se puede
 establecer utilizando los métodos de la página especial retornada por el
@@ -21316,12 +21368,12 @@ Agrega una aplicación a la lista de aplicaciones Web del proyecto. Su
 único parámetro es:
 
 -   **webapp**: la aplicación Web a agregar. Para construir una
-    aplicación Web se utiliza el método estático **of** de la clase
+    aplicación Web se utiliza el método estático of de la clase
     **WebApplication**, que se describe más adelante.
 
 ##### Método WebApplication.of
 
-El método estático **of** de la clase **WebApplication** se utiliza para
+El método estático of de la clase **WebApplication** se utiliza para
 construir una aplicación Web. El método retorna una aplicación Web que
 puede ser agregada la lista de aplicaciones Web del proyecto generado,
 utilizando el método **addWebApplication**.
@@ -21461,7 +21513,7 @@ respectivamente.
 
 Todo método **Add Attributes** debe ser público, estático y sin valor de
 retorno; con un único parámetro que implemente, directa o
-indirectamente, la interfaz **Artifact**; y decorado con la anotación
+indirectamente, la interfaz Artifact; y decorado con la anotación
 **AddAttributesMethod**. El nombre del método puede ser cualquiera que
 cumpla con las reglas de Java. Por ejemplo:
 
@@ -21498,8 +21550,8 @@ key.addAttribute(\"WITH\", KVP.join(\"fillfactor\", 85));
 }
 
 Típicamente, un método **Add Attributes** agrega uno o más **atributos
-extraordinarios**, es decir, atributos propios del PSM (*Platform
-Specific Model*), al artefacto que recibe como parámetro, y/o a sus
+extraordinarios**, es decir, atributos propios del PSM (Platform
+Specific Model), al artefacto que recibe como parámetro, y/o a sus
 artefactos relacionados, ejecutando repetidamente el método
 [addAttribute](#método-addattribute-1), el cual se describe más
 adelante.
@@ -21543,8 +21595,8 @@ Agrega una clase a la lista de clases del proyecto que contienen métodos
 ##### Método addAttribute
 
 El método **addAttribute** es un método de todo artefacto (objeto que
-implementa la interfaz **Artifact**), que permite agregar un atributo a
-la lista de atributos extraordinarios del artefacto.
+implementa la interfaz Artifact), que permite agregar un atributo a la
+lista de atributos extraordinarios del artefacto.
 
 Los atributos extraordinarios son parejas clave/valor, de modo que, si
 se agregan varios atributos con la misma clave a un artefacto, el valor
@@ -21598,7 +21650,7 @@ artefacto. Sus parámetros son:
 
 Agrega un atributo a la lista de atributos extraordinarios del
 artefacto. Esta firma solo aplica a meta‑entidades (artefactos que
-implementan la interfaz **Entity**). Sus parámetros son:
+implementan la interfaz Entity). Sus parámetros son:
 
 -   **property**: meta‑propiedad (de la meta‑entidad) a la que
     corresponde el atributo.
@@ -21687,7 +21739,7 @@ cuales se describen a continuación.
 enableDictionary()
 
 Habilita el diccionario de meta‑data. Los archivos del diccionario son
-almacenados en el subdirectorio **dictionary/*alias*** del subdirectorio
+almacenados en el subdirectorio dictionary**/*alias*** del subdirectorio
 especificado mediante la propiedad sql.dictionary.path del archivo
 **bootstrapping.properties**, donde ***alias*** es el alias del proyecto
 generado.
@@ -21701,9 +21753,8 @@ archivo **bootstrapping.properties**. Su único parámetro es:
 
 -   **subdir**: nombre del subdirectorio donde son almacenados los
     archivos del diccionario. El nombre del subdirectorio solo puede
-    contener letras, números y guiones bajos (*underscores*). Si el
-    nombre no es válido, se utiliza el alias del proyecto generado en su
-    lugar.
+    contener letras, números y guiones bajos (underscores). Si el nombre
+    no es válido, se utiliza el alias del proyecto generado en su lugar.
 
 #### Método loadEnvironmentVariables
 
@@ -22003,7 +22054,7 @@ utilizadas por el generador **jee2**.
 |                                   | Oracle.                           |
 | oracle.driver.version             |                                   |
 |                                   | Valor predeterminado:             |
-|                                   | 23.5.0.24.07                      |
+|                                   | 23.7.0.25.01                      |
 +-----------------------------------+-----------------------------------+
 | ORACLE_HOME_DIR_LINUX             | Ruta del directorio HOME de       |
 |                                   | Oracle en Linux.                  |
@@ -22068,7 +22119,7 @@ utilizadas por el generador **jee2**.
 | POSTGRESQL_DRIVER_VERSION         | Versión del driver JDBC de        |
 |                                   | PostgreSQL.                       |
 | postgresql.driver.version         |                                   |
-|                                   | Valor predeterminado: 42.7.4      |
+|                                   | Valor predeterminado: 42.7.5      |
 +-----------------------------------+-----------------------------------+
 | POSTGRESQL_HOME_DIR_LINUX         | Ruta del directorio HOME de       |
 |                                   | PostgreSQL en Linux.              |
@@ -22113,7 +22164,7 @@ utilizadas por el generador **jee2**.
 +-----------------------------------+-----------------------------------+
 | VERSION_ECLIPSELINK               | Versión de EclipseLink.           |
 |                                   |                                   |
-| eclipselink.version               | Valor predeterminado: 4.0.4       |
+| eclipselink.version               | Valor predeterminado: 4.0.5       |
 +-----------------------------------+-----------------------------------+
 | VERSION_GLASSFISH                 | Versión de GlassFish.             |
 |                                   |                                   |
@@ -22137,21 +22188,25 @@ utilizadas por el generador **jee2**.
 +-----------------------------------+-----------------------------------+
 | VERSION_PRIMEFACES                | Versión de PrimeFaces.            |
 |                                   |                                   |
-| primefaces.version                | Valor predeterminado: 14.0.9      |
+| primefaces.version                | Valor predeterminado: 15.0.0      |
++-----------------------------------+-----------------------------------+
+| VERSION_GOOGLE_CLOUD\             | Versión de la librería de Google  |
+| google.code.cloud.version         | Cloud\                            |
+|                                   | Valor predeterminado: 26.56.0     |
 +-----------------------------------+-----------------------------------+
 | VERSION_GOOGLE_GSON\              | Versión de la librería GSON de    |
 | google.code.gson.version          | Google\                           |
-|                                   | Valor predeterminado: 2.11.0      |
+|                                   | Valor predeterminado: 2.12.1      |
 +-----------------------------------+-----------------------------------+
 | VERSION_THIRD_PARTY_DIR           | Versión del directorio            |
 |                                   | third-party.                      |
 | third.party.dir.version           |                                   |
-|                                   | Valor predeterminado: 6.0         |
+|                                   | Valor predeterminado: 6.1         |
 +-----------------------------------+-----------------------------------+
 | VERSION_WILDFLY                   | Versión de WildFly.               |
 |                                   |                                   |
 | jboss.version                     | Valor predeterminado:             |
-|                                   | 34.0.1.Final                      |
+|                                   | 35.0.1.Final                      |
 +-----------------------------------+-----------------------------------+
 | WILDFLY_HOME_DIR_LINUX            | Ruta del directorio HOME de       |
 |                                   | WildFly en Linux.                 |
@@ -22188,7 +22243,7 @@ muestra en la siguiente tabla:
   [Cygwin](https://www.cygwin.com/)                            /cygdrive/c
 
   Linux ejecutando en [Subsistema de Windows para              /mnt/c
-  Linux](https://docs.microsoft.com/es-es/windows/wsl/about)
+  Linux](https://docs.microsoft.com/es-es/windows/wsl/about)   
 
   Otros ambientes                                              /opt
   --------------------------------------------------------------------------------------------
@@ -22219,17 +22274,17 @@ parámetro es:
 El método **setAlias** del meta‑proyecto se utiliza para establecer el
 alias (código alterno) del proyecto. El alias solo puede contener letras
 minúsculas y números, debe comenzar por una letra, y no puede ser
-**jee2ap101**, **meta** o **workspace**. Se recomienda utilizar un alias
-que tenga el nombre de su proyecto como prefijo.
+**jee2ap101**, **meta** o workspace. Se recomienda utilizar un alias que
+tenga el nombre de su proyecto como prefijo.
 
 Si utiliza el generador **jee2**, el alias del proyecto maestro es el
 nombre del directorio raíz de los archivos generados; por lo tanto, se
 debe establecer un alias diferente antes de cada ejecución del método
-**generate** (Vea [Definición de proyectos
+generate (Vea [Definición de proyectos
 maestros](#definición-de-proyectos-maestros) en este mismo documento).
 
 El método **setAlias** debe ejecutarse antes de cada ejecución del
-método **generate** y tiene una sola firma, la cual se describe a
+método generate y tiene una sola firma, la cual se describe a
 continuación.
 
 setAlias(String alias)
@@ -22332,8 +22387,8 @@ Sus parámetros son:
 #### Método setApplicationConsolePath
 
 El método **setApplicationConsolePath** del meta-proyecto se utiliza
-para establecer la parte intermedia del *path* de las vistas (páginas)
-de procesamiento de un conjunto de entidades.
+para establecer la parte intermedia del path de las vistas (páginas) de
+procesamiento de un conjunto de entidades.
 
 El método **setApplicationConsolePath** debe ejecutarse en el método
 **configureGenerator** del meta-proyecto y tiene varias firmas, las
@@ -22344,34 +22399,34 @@ Entity\>\... entityClasses)
 
 Sus parámetros son:
 
--   **consolePath**: parte intermedia del *path* de las vistas (páginas)
+-   **consolePath**: parte intermedia del path de las vistas (páginas)
     de procesamiento de las entidades del conjunto definido por el
     siguiente parámetro.
 
 > Por ejemplo, **faces/views/base/crop/procesamiento**.
 
 -   **entityClasses**: una o más clases de entidades cuya parte
-    intermedia del *path* se va a establecer.
+    intermedia del path se va a establecer.
 
 setApplicationConsolePath(String consolePath, Class\<? extends Project\>
 moduleClass)
 
 Sus parámetros son:
 
--   **consolePath**: parte intermedia del *path* de las vistas (páginas)
+-   **consolePath**: parte intermedia del path de las vistas (páginas)
     de procesamiento de las entidades del conjunto definido por el
     siguiente parámetro.
 
 > Por ejemplo, **faces/views/base/crop/procesamiento**.
 
 -   **moduleClass**: clase del módulo que contiene las entidades cuya
-    parte intermedia del *path* se va a establecer.
+    parte intermedia del path se va a establecer.
 
 #### Método setApplicationReadingPath
 
 El método **setApplicationReadingPath** del meta-proyecto se utiliza
-para establecer la parte intermedia del *path* de las vistas (páginas)
-de consulta de un conjunto de entidades.
+para establecer la parte intermedia del path de las vistas (páginas) de
+consulta de un conjunto de entidades.
 
 El método **setApplicationReadingPath** debe ejecutarse en el método
 **configureGenerator** del meta-proyecto y tiene varias firmas, las
@@ -22382,34 +22437,34 @@ Entity\>\... entityClasses)
 
 Sus parámetros son:
 
--   **readingPath**: parte intermedia del *path* de las vistas (páginas)
+-   **readingPath**: parte intermedia del path de las vistas (páginas)
     de consulta de las entidades del conjunto definido por el siguiente
     parámetro.
 
 > Por ejemplo, **faces/views/base/crop/consulta**.
 
 -   **entityClasses**: una o más clases de entidades cuya parte
-    intermedia del *path* se va a establecer.
+    intermedia del path se va a establecer.
 
 setApplicationReadingPath(String readingPath, Class\<? extends Project\>
 moduleClass)
 
 Sus parámetros son:
 
--   **readingPath**: parte intermedia del *path* de las vistas (páginas)
+-   **readingPath**: parte intermedia del path de las vistas (páginas)
     de consulta de las entidades del conjunto definido por el siguiente
     parámetro.
 
 > Por ejemplo, **faces/views/base/crop/consulta**.
 
 -   **moduleClass**: clase del módulo que contiene las entidades cuya
-    parte intermedia del *path* se va a establecer.
+    parte intermedia del path se va a establecer.
 
 #### Método setApplicationWritingPath
 
 El método **setApplicationWritingPath** del meta-proyecto se utiliza
-para establecer la parte intermedia del *path* de las vistas (páginas)
-de registro de un conjunto de entidades.
+para establecer la parte intermedia del path de las vistas (páginas) de
+registro de un conjunto de entidades.
 
 El método **setApplicationWritingPath** debe ejecutarse en el método
 **configureGenerator** del meta-proyecto y tiene varias firmas, las
@@ -22420,28 +22475,28 @@ Entity\>\... entityClasses)
 
 Sus parámetros son:
 
--   **writingPath**: parte intermedia del *path* de las vistas (páginas)
+-   **writingPath**: parte intermedia del path de las vistas (páginas)
     de registro de las entidades del conjunto definido por el siguiente
     parámetro.
 
 > Por ejemplo, **faces/views/base/crop/registro**.
 
 -   **entityClasses**: una o más clases de entidades cuya parte
-    intermedia del *path* se va a establecer.
+    intermedia del path se va a establecer.
 
 setApplicationWritingPath(String writingPath, Class\<? extends Project\>
 moduleClass)
 
 Sus parámetros son:
 
--   **writingPath**: parte intermedia del *path* de las vistas (páginas)
+-   **writingPath**: parte intermedia del path de las vistas (páginas)
     de registro de las entidades del conjunto definido por el siguiente
     parámetro.
 
 > Por ejemplo, **faces/views/base/crop/registro**.
 
 -   **moduleClass**: clase del módulo que contiene las entidades cuya
-    parte intermedia del *path* se va a establecer.
+    parte intermedia del path se va a establecer.
 
 #### Método setBplCodeGenEnabled
 
@@ -22623,8 +22678,7 @@ Sus parámetros son:
 -   **foreignEntityClass**: true o false para agregar o no las
     entidades, respectivamente; null, para agregar las entidades solo si
     pertenecen a un módulo de entidades foráneas (vea el elemento
-    **foreign** de la [Anotación
-    ProjectModule](#anotación-projectmodule)).
+    foreign de la [Anotación ProjectModule](#anotación-projectmodule)).
 
 -   **entityClasses**: una o más clases de entidades que se van a
     agregar, o no, al conjunto de entidades foráneas de la aplicación.
@@ -22637,8 +22691,7 @@ Sus parámetros son:
 -   **foreignEntityClass**: true o false para agregar o no las
     entidades, respectivamente; null, para agregar las entidades solo si
     pertenecen a un módulo de entidades foráneas (vea el elemento
-    **foreign** de la [Anotación
-    ProjectModule](#anotación-projectmodule)).
+    foreign de la [Anotación ProjectModule](#anotación-projectmodule)).
 
 -   **moduleClass**: clase del módulo que contiene las entidades que se
     van a agregar, o no, al conjunto de entidades foráneas de la
@@ -22663,8 +22716,7 @@ Sus parámetros son:
 -   **privateEntityClass**: true o false para agregar o no las
     entidades, respectivamente; null, para agregar las entidades solo si
     pertenecen a un módulo de entidades privadas (vea el elemento
-    **private** de la [Anotación
-    ProjectModule](#anotación-projectmodule)).
+    private de la [Anotación ProjectModule](#anotación-projectmodule)).
 
 -   **entityClasses**: una o más clases de entidades que se van a
     agregar, o no, al conjunto de entidades privadas de la aplicación.
@@ -22677,8 +22729,7 @@ Sus parámetros son:
 -   **privateEntityClass**: true o false para agregar o no las
     entidades, respectivamente; null, para agregar las entidades solo si
     pertenecen a un módulo de entidades privadas (vea el elemento
-    **private** de la [Anotación
-    ProjectModule](#anotación-projectmodule)).
+    private de la [Anotación ProjectModule](#anotación-projectmodule)).
 
 -   **moduleClass**: clase del módulo que contiene las entidades que se
     van a agregar, o no, al conjunto de entidades privadas de la
@@ -22844,7 +22895,7 @@ Su único parámetro es:
 
 El método **setBusinessOperationConfirmationRequired** del meta‑proyecto
 se utiliza para establecer el valor predeterminado del elemento
-**confirmation** de la anotación **OperationClass**.
+confirmation de la anotación **OperationClass**.
 
 El método **setBusinessOperationConfirmationRequired** debe ejecutarse
 en el método **configureBuilder** del proyecto maestro y tiene una sola
@@ -22852,7 +22903,7 @@ firma, la cual se describe a continuación.
 
 setBusinessOperationConfirmationRequired(Kleenean confirmation)
 
-Establece el valor predeterminado del elemento **confirmation** de la
+Establece el valor predeterminado del elemento confirmation de la
 anotación **OperationClass**. Su único parámetro es:
 
 -   **confirmation**: TRUE para solicitar confirmación; FALSE para no
@@ -22862,7 +22913,7 @@ anotación **OperationClass**. Su único parámetro es:
 
 El método **setCSVSeparator** del meta‑proyecto se utiliza para
 establecer el carácter para separar los campos en archivos CSV para un
-*Locale* específico.
+Locale específico.
 
 El método **setCSVSeparator** es un método estático que debe ejecutarse
 en el método **setStaticAttributes** del proyecto maestro; tiene una
@@ -22870,10 +22921,10 @@ sola firma, la cual se describe a continuación.
 
 setCSVSeparator(Locale locale, char separator)
 
-Establece el separador de campos para un *Locale* específico. Sus
+Establece el separador de campos para un Locale específico. Sus
 parámetros son:
 
--   **locale**: objeto *Locale* que representa una o región geográfica,
+-   **locale**: objeto Locale que representa una o región geográfica,
     política, cultural, etc.
 
 -   **separator**: separador de campos.
@@ -22881,7 +22932,7 @@ parámetros son:
 #### Método setCSVQuote
 
 El método **setCSVQuote** del meta‑proyecto se utiliza para establecer
-el carácter para delimitar los campos en archivos CSV para un *Locale*
+el carácter para delimitar los campos en archivos CSV para un Locale
 específico.
 
 El método **setCSVQuote** es un método estático que debe ejecutarse en
@@ -22890,10 +22941,10 @@ firma, la cual se describe a continuación.
 
 setCSVQuote(Locale locale, char quote)
 
-Establece el delimitador de campos para un *Locale* específico. Sus
+Establece el delimitador de campos para un Locale específico. Sus
 parámetros son:
 
--   **locale**: objeto *Locale* que representa una o región geográfica,
+-   **locale**: objeto Locale que representa una o región geográfica,
     política, cultural, etc.
 
 -   **quote**: delimitador de campos.
@@ -22902,7 +22953,7 @@ parámetros son:
 
 El método **setCSVEscape** del meta‑proyecto se utiliza para establecer
 el carácter para incluir el delimitador en el valor de los campos en
-archivos CSV para un *Locale* específico.
+archivos CSV para un Locale específico.
 
 El método **setCSVEscape** es un método estático que debe ejecutarse en
 el método **setStaticAttributes** del proyecto maestro; tiene una sola
@@ -22910,10 +22961,10 @@ firma, la cual se describe a continuación.
 
 setCSVEscape(Locale locale, char escape)
 
-Establece el escape del delimitador de campos para un *Locale*
-específico. Sus parámetros son:
+Establece el escape del delimitador de campos para un Locale específico.
+Sus parámetros son:
 
--   **locale**: objeto *Locale* que representa una o región geográfica,
+-   **locale**: objeto Locale que representa una o región geográfica,
     política, cultural, etc.
 
 -   **escape**: escape del delimitador de campos.
@@ -22921,7 +22972,7 @@ específico. Sus parámetros son:
 #### Método setCSVLineEnd
 
 El método **setCSVLineEnd** del meta‑proyecto se utiliza para establecer
-el fin de línea en archivos CSV para un *Locale* específico.
+el fin de línea en archivos CSV para un Locale específico.
 
 El método **setCSVLineEnd** es un método estático que debe ejecutarse en
 el método **setStaticAttributes** del proyecto maestro; tiene una sola
@@ -22929,10 +22980,9 @@ firma, la cual se describe a continuación.
 
 setCSVLineEnd(Locale locale, String lineEnd)
 
-Establece el fin de línea para un *Locale* específico. Sus parámetros
-son:
+Establece el fin de línea para un Locale específico. Sus parámetros son:
 
--   **locale**: objeto *Locale* que representa una o región geográfica,
+-   **locale**: objeto Locale que representa una o región geográfica,
     política, cultural, etc.
 
 -   **lineEnd**: fin de línea.
@@ -22940,8 +22990,8 @@ son:
 #### Método setCSVNullValue
 
 El método **setCSVNullValue** del meta‑proyecto se utiliza para
-establecer el equivalente a valores nulos en archivos CSV para un
-*Locale* específico.
+establecer el equivalente a valores nulos en archivos CSV para un Locale
+específico.
 
 El método **setCSVNullValue** es un método estático que debe ejecutarse
 en el método **setStaticAttributes** del proyecto maestro; tiene una
@@ -22949,10 +22999,10 @@ sola firma, la cual se describe a continuación.
 
 setCSVNullValue(Locale locale, String nullValue)
 
-Establece el equivalente a valores nulos para un *Locale* específico.
-Sus parámetros son:
+Establece el equivalente a valores nulos para un Locale específico. Sus
+parámetros son:
 
--   **locale**: objeto *Locale* que representa una o región geográfica,
+-   **locale**: objeto Locale que representa una o región geográfica,
     política, cultural, etc.
 
 -   **nullValue**: equivalente a valores nulos.
@@ -22961,7 +23011,7 @@ Sus parámetros son:
 
 El método **setDatabaseOperationConfirmationRequired** del meta‑proyecto
 se utiliza para establecer el valor predeterminado del elemento
-**confirmation** de las anotaciones **EntityInsertOperation**,
+confirmation de las anotaciones **EntityInsertOperation**,
 **EntityUpdateOperation** y **EntityDeleteOperation**.
 
 El método **setDatabaseOperationConfirmationRequired** debe ejecutarse
@@ -22970,14 +23020,14 @@ firma, la cual se describe a continuación.
 
 setDatabaseOperationConfirmationRequired(Kleenean confirmation)
 
-Establece el valor predeterminado del elemento **confirmation** de las
+Establece el valor predeterminado del elemento confirmation de las
 anotaciones **EntityInsertOperation**, **EntityUpdateOperation** y
 **EntityDeleteOperation**. Su único parámetro es:
 
 -   **confirmation**: TRUE para solicitar confirmación; FALSE para no
     solicitar confirmación; UNSPECIFIED para utilizar el valor
     predeterminado. El valor predeterminado es TRUE para la operación
-    **delete**, y FALSE para las demás operaciones.
+    delete, y FALSE para las demás operaciones.
 
 #### Método setDatabaseName
 
@@ -23002,7 +23052,7 @@ es:
 El método **setDatabaseFormerSchemaName** del meta‑proyecto se utiliza
 para establecer el nombre del esquema previo de la base de datos del
 proyecto, en caso de que se deba utilizar un nombre diferente al
-predeterminado; el nombre predeterminado es **former**.
+predeterminado; el nombre predeterminado es former.
 
 El método **setDatabaseFormerSchemaName** debe ejecutarse en el método
 **configureGenerator** del proyecto maestro y tiene una sola firma, la
@@ -23018,9 +23068,9 @@ Su único parámetro es:
 #### Método setDateFormat
 
 El método **setDateFormat** del meta‑proyecto se utiliza para establecer
-el formato de fecha para un *Locale* específico. El formato se
-especifica mediante un patrón de fecha y hora. Para obtener información
-sobre patrones de fecha y hora consulte la documentación de
+el formato de fecha para un Locale específico. El formato se especifica
+mediante un patrón de fecha y hora. Para obtener información sobre
+patrones de fecha y hora consulte la documentación de
 [SimpleDateFormat](https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html).
 
 El método **setDateFormat** es un método estático que debe ejecutarse en
@@ -23029,10 +23079,10 @@ firma, la cual se describe a continuación.
 
 setDateFormat(Locale locale, String format)
 
-Establece el formato de fecha para un *Locale* específico. Sus
-parámetros son:
+Establece el formato de fecha para un Locale específico. Sus parámetros
+son:
 
--   **locale**: objeto *Locale* que representa una o región geográfica,
+-   **locale**: objeto Locale que representa una o región geográfica,
     política, cultural, etc.
 
 -   **format**: patrón de fecha y hora.
@@ -23040,9 +23090,9 @@ parámetros son:
 #### Método setDecimalSeparator
 
 El método **setDecimalSeparator** del meta‑proyecto se utiliza para
-establecer el separador decimal para un *Locale* específico. El
-separador decimal es un carácter usado para indicar la separación entre
-la parte entera y la parte fraccional de un número decimal.
+establecer el separador decimal para un Locale específico. El separador
+decimal es un carácter usado para indicar la separación entre la parte
+entera y la parte fraccional de un número decimal.
 
 El método **setDecimalSeparator** es un método estático que debe
 ejecutarse en el método **setStaticAttributes** del proyecto maestro;
@@ -23050,10 +23100,10 @@ tiene una sola firma, la cual se describe a continuación.
 
 setDecimalSeparator(Locale locale, char separator)
 
-Establece el separador decimal para un *Locale* específico. Sus
-parámetros son:
+Establece el separador decimal para un Locale específico. Sus parámetros
+son:
 
--   **locale**: objeto *Locale* que representa una o región geográfica,
+-   **locale**: objeto Locale que representa una o región geográfica,
     política, cultural, etc.
 
 -   **separator**: separador decimal.
@@ -23084,7 +23134,7 @@ meta-entidades cuando ese valor sea UNSPECIFIED. Su único parámetro es:
     especificando AUTO, la prioridad de las columnas se determina de
     manera automática. Seleccione REFLOW para mostrar todas las
     columnas, apiladas o no, según el tamaño de la pantalla. Seleccione
-    NONE o UNSPECIFIED para que las tablas no sean *responsive*.
+    NONE o UNSPECIFIED para que las tablas no sean responsive.
 
 setDefaultEntityTableViewResponsiveMode(TableResponsiveMode mode,
 boolean replace)
@@ -23102,7 +23152,7 @@ especificado en las meta-entidades, dependiendo del valor del parámetro
     especificando AUTO, la prioridad de las columnas se determina de
     manera automática. Seleccione REFLOW para mostrar todas las
     columnas, apiladas o no, según el tamaño de la pantalla. Seleccione
-    NONE o UNSPECIFIED para que las tablas no sean *responsive*.
+    NONE o UNSPECIFIED para que las tablas no sean responsive.
 
 -   **replace**: true para reemplazar el valor especificado en las
     meta-entidades con el valor del parámetro **mode**, aun cuando ese
@@ -24095,12 +24145,11 @@ requieren acceso a internet. Su único parámetro es:
 #### Método setLocale
 
 El método **setLocale** del meta‑proyecto se utiliza para establecer el
-objeto *Locale* predeterminado del proyecto. Un objeto *Locale*
-representa una o región geográfica, política, cultural, etc. Un objeto
-*Locale* determina, entre otras cosas, el idioma del archivo de recursos
-por defecto y el formato predeterminado de fecha y hora. El valor
-predeterminado de esta propiedad es el *Locale* predeterminado de la
-JVM.
+objeto Locale predeterminado del proyecto. Un objeto Locale representa
+una o región geográfica, política, cultural, etc. Un objeto Locale
+determina, entre otras cosas, el idioma del archivo de recursos por
+defecto y el formato predeterminado de fecha y hora. El valor
+predeterminado de esta propiedad es el Locale predeterminado de la JVM.
 
 El método **setLocale** es un método estático que debe ejecutarse en el
 método **setStaticAttributes** del proyecto maestro; tiene una sola
@@ -24108,9 +24157,9 @@ firma, la cual se describe a continuación.
 
 setLocale(Locale locale)
 
-Establece *Locale* predeterminado del proyecto. Su único parámetro es:
+Establece Locale predeterminado del proyecto. Su único parámetro es:
 
--   **locale**: objeto *Locale*.
+-   **locale**: objeto Locale.
 
 #### Método setLocalizedDescription
 
@@ -24250,10 +24299,12 @@ generado. Su único parámetro es:
 #### Método setMissingValueGraphicImageName
 
 El método **setMissingValueGraphicImageName** del meta‑proyecto se
-utiliza para establecer el nombre de imagen gráfica de valor requerido
-no especificado asociada a todas las propiedades de todas las entidades
-del proyecto. La imagen de la propiedad se utiliza para resaltar su
-valor en las vistas (páginas) de consulta y/o registro.
+utiliza para establecer el nombre de la imagen gráfica de valor
+requerido no especificado asociada a todas las propiedades de todas las
+entidades del proyecto. La imagen se utiliza para el valor nulo en las
+vistas (páginas) de consulta y/o registro. Solo aplica a propiedades
+requeridas que puedan tener valor nulo, siempre que no sean propiedades
+calculadas o variantes.
 
 El método **setMissingValueGraphicImageName** debe ejecutarse en el
 método **configureBuilder** del proyecto maestro y tiene una sola firma,
@@ -24271,10 +24322,15 @@ asociada a las propiedades. Su único parámetro es:
 #### Método setNullValueGraphicImageName
 
 El método **setNullValueGraphicImageName** del meta‑proyecto se utiliza
-para establecer el nombre de imagen gráfica de valor no especificado
+para establecer el nombre de la imagen gráfica de valor no especificado
 asociada a todas las propiedades de todas las entidades del proyecto. La
 imagen de la propiedad se utiliza para resaltar su valor en las vistas
-(páginas) de consulta y/o registro.
+(páginas) de consulta y/o registro. No aplica a propiedades que tengan
+definida una expresión establecida con el método
+**setGraphicImageNameExpression** o con
+**setGraphicImageFontAwesomeClassNameExpression**; en caso de ser
+necesario, esas expresiones deberían especificar la imagen gráfica de
+posibles valores y también de valor no especificado.
 
 El método **setNullValueGraphicImageName** debe ejecutarse en el método
 **configureBuilder** del proyecto maestro y tiene una sola firma, la
@@ -24292,10 +24348,12 @@ a las propiedades. Su único parámetro es:
 #### Método setUnnecessaryValueGraphicImageName
 
 El método **setUnnecessaryValueGraphicImageName** del meta‑proyecto se
-utiliza para establecer el nombre de imagen gráfica de valor innecesario
-(no aplicable) asociada a todas las propiedades de todas las entidades
-del proyecto. La imagen de la propiedad se utiliza para resaltar su
-valor en las vistas (páginas) de consulta y/o registro.
+utiliza para establecer el nombre de la imagen gráfica de valor
+innecesario (no aplicable) asociada a todas las propiedades de todas las
+entidades del proyecto. La imagen de la propiedad se utiliza para
+resaltar su valor en las vistas (páginas) de consulta y/o tabular. Solo
+aplica a propiedades que tengan un filtro de presentación (vea el método
+[setRenderingFilter](#método-setrenderingfilter)).
 
 El método **setUnnecessaryValueGraphicImageName** debe ejecutarse en el
 método **configureBuilder** del proyecto maestro y tiene una sola firma,
@@ -24478,9 +24536,9 @@ función de cambio de los propios correos electrónicos de usuario. Su
 #### Método setProjectFilterSnippetPath
 
 El método **setProjectFilterSnippetPath** del meta‑proyecto se utiliza
-para especificar la ruta del *snippet* predeterminado en las vistas de
-las entidades que incluyen un *snippet* para suministrar criterios de
-búsqueda (vea el elemento **quickFilter** de la anotación
+para especificar la ruta del snippet predeterminado en las vistas de las
+entidades que incluyen un snippet para suministrar criterios de búsqueda
+(vea el elemento **quickFilter** de la anotación
 [EntityTableView](#anotación-entitytableview)).
 
 El método **setProjectFilterSnippetPath** debe ejecutarse en el método
@@ -24489,21 +24547,21 @@ cual se describe a continuación.
 
 setProjectFilterSnippetPath(String path)
 
-Especifica el *snippet* predeterminado para suministrar criterios de
+Especifica el snippet predeterminado para suministrar criterios de
 búsqueda. Su único parámetro es:
 
--   **path**: especifica la ruta y el nombre del *snippet*
-    predeterminado para suministrar criterios de búsqueda en las vistas
-    (páginas) de consulta y registro tabular de la entidad. Se puede
-    utilizar el *snippet* genérico QUICK_FILTER_SNIPPET o algún otro
-    *snippet* agregado al proyecto generado. Los *snippets* se deben
-    agregar en el subdirectorio resources/snippets/custom-made del
-    directorio src/main/webapp del módulo Web, o en algún subdirectorio
-    de resources/snippets/custom-made; si el valor de **path** no
-    comienza por /resources/snippets/custom-made/, ese prefijo se le
-    agrega automáticamente. Además, los snippets deben ser archivos
-    xhtml; si el valor de **path** no termina con .xhtml, ese sufijo se
-    le agrega automáticamente.
+-   **path**: especifica la ruta y el nombre del snippet predeterminado
+    para suministrar criterios de búsqueda en las vistas (páginas) de
+    consulta y registro tabular de la entidad. Se puede utilizar el
+    snippet genérico QUICK_FILTER_SNIPPET o algún otro snippet agregado
+    al proyecto generado. Los snippets se deben agregar en el
+    subdirectorio resources/snippets/custom-made del directorio
+    src/main/webapp del módulo Web, o en algún subdirectorio de
+    resources/snippets/custom-made; si el valor de **path** no comienza
+    por /resources/snippets/custom-made/, ese prefijo se le agrega
+    automáticamente. Además, los snippets deben ser archivos xhtml; si
+    el valor de **path** no termina con .xhtml, ese sufijo se le agrega
+    automáticamente.
 
 #### Método setProjectMailingEnabled
 
@@ -24856,11 +24914,10 @@ datos. Su único parámetro es:
 #### Método setSupportedLocales
 
 El método **setSupportedLocales** del meta‑proyecto se utiliza para
-establecer la lista de objetos *Locale* que serán generados en el
-proyecto. Un objeto *Locale* representa una o región geográfica,
-política, cultural, etc. Un objeto *Locale* determina, entre otras
-cosas, el idioma del archivo de recursos y el formato predeterminado de
-fecha y hora.
+establecer la lista de objetos Locale que serán generados en el
+proyecto. Un objeto Locale representa una o región geográfica, política,
+cultural, etc. Un objeto Locale determina, entre otras cosas, el idioma
+del archivo de recursos y el formato predeterminado de fecha y hora.
 
 Se genera un archivo de recursos para cada configuración regional
 soportada. En caso de que el archivo de recursos para el idioma
@@ -24875,7 +24932,7 @@ cual se describe a continuación.
 
 setSupportedLocales(Locale\... locales)
 
-Establece la lista de objetos *Locale* del proyecto. Su único parámetro
+Establece la lista de objetos Locale del proyecto. Su único parámetro
 es:
 
 -   **locales**: configuraciones regionales soportadas por el proyecto.
@@ -24883,10 +24940,10 @@ es:
 **Notas:**
 
 -   Si no se ejecuta este método, la lista solo contendrá el objeto
-    *Locale* predeterminado del proyecto (vea [Método
+    Locale predeterminado del proyecto (vea [Método
     setLocale](#método-setlocale)).
 
--   Actualmente solo permite especificar los objetos *Locale*
+-   Actualmente solo permite especificar los objetos Locale
     correspondientes a inglés y español, lo cual se puede hacer con las
     constantes ENGLISH y SPANISH, respectivamente. Por ejemplo:
     setSupportedLocales(ENGLISH, SPANISH);
@@ -25111,7 +25168,7 @@ es:
 #### Método setThousandSeparator
 
 El método **setThousandSeparator** del meta‑proyecto se utiliza para
-establecer el separador de millares para un *Locale* específico. El
+establecer el separador de millares para un Locale específico. El
 separador de millares es un carácter situado entre los dígitos de la
 parte entera de un número para facilitar su lectura, agrupando las
 cifras de tres en tres.
@@ -25122,10 +25179,10 @@ tiene una sola firma, la cual se describe a continuación.
 
 setThousandSeparator(Locale locale, char separator)
 
-Establece el separador de millares para un *Locale* específico. Sus
+Establece el separador de millares para un Locale específico. Sus
 parámetros son:
 
--   **locale**: objeto *Locale* que representa una o región geográfica,
+-   **locale**: objeto Locale que representa una o región geográfica,
     política, cultural, etc.
 
 -   **separator**: separador de millares.
@@ -25133,7 +25190,7 @@ parámetros son:
 #### Método setTimeFormat
 
 El método **setTimeFormat** del meta‑proyecto se utiliza para establecer
-el formato de hora para un *Locale* específico. El formato se especifica
+el formato de hora para un Locale específico. El formato se especifica
 mediante un patrón de fecha y hora. Para obtener información sobre
 patrones de fecha y hora consulte la documentación de
 [SimpleTimeFormat](https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html).
@@ -25144,10 +25201,10 @@ firma, la cual se describe a continuación.
 
 setTimeFormat(Locale locale, String format)
 
-Establece el formato de hora para un *Locale* específico. Sus parámetros
+Establece el formato de hora para un Locale específico. Sus parámetros
 son:
 
--   **locale**: objeto *Locale* que representa una o región geográfica,
+-   **locale**: objeto Locale que representa una o región geográfica,
     política, cultural, etc.
 
 -   **format**: patrón de fecha y hora.
@@ -25155,7 +25212,7 @@ son:
 #### Método setTimestampFormat
 
 El método **setTimestampFormat** del meta‑proyecto se utiliza para
-establecer el formato de fecha y hora para un *Locale* específico. El
+establecer el formato de fecha y hora para un Locale específico. El
 formato se especifica mediante un patrón de fecha y hora. Para obtener
 información sobre patrones de fecha y hora consulte la documentación de
 [SimpleTimestampFormat](https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html).
@@ -25166,10 +25223,10 @@ tiene una sola firma, la cual se describe a continuación.
 
 setTimestampFormat(Locale locale, String format)
 
-Establece el formato de fecha y hora para un *Locale* específico. Sus
+Establece el formato de fecha y hora para un Locale específico. Sus
 parámetros son:
 
--   **locale**: objeto *Locale* que representa una o región geográfica,
+-   **locale**: objeto Locale que representa una o región geográfica,
     política, cultural, etc.
 
 -   **format**: patrón de fecha y hora.
@@ -25530,7 +25587,7 @@ Especifica si el proyecto generado incluye, o no, servicios web. Su
     lo contrario false. La generación de los servicios para ejecutar
     operaciones de negocio también depende del elemento **bws** de la
     anotación [EntityCodeGen](#anotación-entitycodegen) de cada entidad,
-    y del elemento **serviceable** de la anotación
+    y del elemento serviceable de la anotación
     [ProcessOperationClass](#anotación-processoperationclass) de cada
     operación. La generación de los servicios para ejecutar operaciones
     de consulta y registro (CRUD) también depende del elemento **fws**
@@ -25556,20 +25613,19 @@ se explica en la siguiente sección.
 -   **start** \[[1]{.underline}:2.000.000.000\]: especifica el primer
     número de la serie. Debe ser un número entero del 1 al
     2.000.000.000, y debe ser menor o igual que el valor especificado, o
-    determinado, para el elemento **stop**. El valor predeterminado es
-    1.
+    determinado, para el elemento stop. El valor predeterminado es 1.
 
 -   **stop** \[1:2.100.000.000\]: especifica el último número de la
     serie. Debe ser un número entero del 1 al 2.100.000.000, y debe ser
     mayor o igual que el valor especificado, o determinado, para el
-    elemento **start**. El valor predeterminado es 100.
+    elemento start. El valor predeterminado es 100.
 
 -   **step** \[[1]{.underline}:1.000.000\]: especifica el intervalo
     entre los números de la serie. Debe ser un número entero del 1 al
     1.000.000, y tiene que ser menor o igual que la diferencia entre
-    **stop** y **start**. El valor predeterminado es 1.
+    stop y start. El valor predeterminado es 1.
 
-El número de filas generadas será: **stop - start + 1**.
+El número de filas generadas será: stop** - **start** + 1**.
 
 ### Generación de referencias a otras entidades
 
@@ -25694,7 +25750,7 @@ Decore las propiedades de tipo **StringProperty** con la anotación
     predeterminado del atributo es FALSE cuando se cumple al menos una
     de las siguientes condiciones:
 
-    -   El método (**type**) no es UNSPECIFIED.
+    -   El método (type) no es UNSPECIFIED.
 
     -   La propiedad tiene un valor por omisión.
 
@@ -25726,17 +25782,17 @@ Decore las propiedades de tipo **StringProperty** con la anotación
 -   **start** \[[1]{.underline}:2.000.000.000\]: especifica el primer
     número de la serie. Debe ser un número entero del 1 al 2.000.000.000
     y tiene que ser menor que el valor especificado, o determinado, para
-    el elemento **stop**. El valor predeterminado es 1.
+    el elemento stop. El valor predeterminado es 1.
 
 -   **stop** \[1:[2.100.000.000]{.underline}\]: especifica el último
     número de la serie. Debe ser un número entero del 1 al 2.100.000.000
     y tiene que ser mayor que el valor especificado, o determinado, para
-    el elemento **start**. El valor predeterminado es 2.100.000.000.
+    el elemento start. El valor predeterminado es 2.100.000.000.
 
 -   **step** \[[1]{.underline}:1.000.000\]: especifica el intervalo
     entre los números de la serie. Debe ser un número entero del 1 al
-    1.000.000 y tiene que ser menor o igual que la diferencia entre
-    **stop** y **start**. El valor predeterminado es 1.
+    1.000.000 y tiene que ser menor o igual que la diferencia entre stop
+    y start. El valor predeterminado es 1.
 
 -   **nullable** \[[0]{.underline}:100\]: especifica el porcentaje de
     valores nulos que se generarán. Este elemento solo se utiliza si el
@@ -25792,8 +25848,8 @@ Decore las propiedades de tipo **StringProperty** con la anotación
         tipo de dato corresponde a java.lang.String.
 
 Algunas propiedades tienen funciones predefinidas que se utilizan cuando
-no se especifica el valor del elemento **function**, como se muestra en
-la siguiente tabla.
+no se especifica el valor del elemento function, como se muestra en la
+siguiente tabla.
 
   ---------------------------------------------------------------------------
   **Función**                       **Propiedades que la utilizan**
@@ -25813,8 +25869,7 @@ Para evitar que se utilice la función predeterminada de una propiedad,
 especifique function=\"null\" en su anotación \@CharacterDataGen.
 
 La siguiente tabla muestra otras funciones predefinidas que también se
-pueden especificar como valor del elemento **function** de esta
-anotación.
+pueden especificar como valor del elemento function de esta anotación.
 
   --------------------------------------------------------------------------
   **Función**                    **¿Qué genera?**
@@ -25850,10 +25905,10 @@ LongProperty** y **ShortProperty**, con la anotación
     cíclica que se define utilizando los elementos **start**, **stop** y
     **step**, también descritos más adelante. Seleccione RANDOM para
     generar un valor aleatorio, mediante la fórmula
-    **min + factor × f(random),** donde el valor de **min** y **factor**
-    viene dado por sus correspondientes elementos, descritos más
-    adelante; la acción que realiza la función **f** viene dada por el
-    elemento **action**, también descrito más adelante; y el valor de
+    **min + factor × f(**random**),** donde el valor de **min** y
+    **factor** viene dado por sus correspondientes elementos, descritos
+    más adelante; la acción que realiza la función **f** viene dada por
+    el elemento **action**, también descrito más adelante; y el valor de
     **random** se obtiene de manera aleatoria entre **min** y **max**,
     donde el valor de **min** y **max** viene dado por sus
     correspondientes elementos, también descritos más adelante.
@@ -25864,17 +25919,17 @@ LongProperty** y **ShortProperty**, con la anotación
 -   **start** \[[1]{.underline}:2.000.000.000\]: especifica el primer
     número de la serie. Debe ser un número entero del 1 al 2.000.000.000
     y tiene que ser menor que el valor especificado, o determinado, para
-    el elemento **stop**. El valor predeterminado es 1.
+    el elemento stop. El valor predeterminado es 1.
 
 -   **stop** \[1:[2.100.000.000]{.underline}\]: especifica el último
     número de la serie. Debe ser un número entero del 1 al 2.100.000.000
     y tiene que ser mayor que el valor especificado, o determinado, para
-    el elemento **start**. El valor predeterminado es 2.100.000.000.
+    el elemento start. El valor predeterminado es 2.100.000.000.
 
 -   **step** \[[1]{.underline}:1.000.000\]: especifica el intervalo
     entre los números de la serie. Debe ser un número entero del 1 al
-    1.000.000 y tiene que ser menor o igual que la diferencia entre
-    **stop** y **start**. El valor predeterminado es 1.
+    1.000.000 y tiene que ser menor o igual que la diferencia entre stop
+    y start. El valor predeterminado es 1.
 
 -   **nullable** \[[0]{.underline}:100\]: especifica el porcentaje de
     valores nulos que se generarán. Este elemento solo se utiliza si el
@@ -25964,9 +26019,9 @@ elementos de **\@TemporalDataGen** son:
     intervalo al cual se suma el valor de **secuencia** viene dado por
     el valor del elemento **interval**, también descrito más adelante.
     Seleccione RANDOM para generar un valor aleatorio, mediante la
-    fórmula **min + random,** donde el valor de **min** viene dado por
-    su correspondiente elemento, descrito más adelante; y el valor de
-    **random** es un número de días, minutos o segundos, para
+    fórmula **min + **random**,** donde el valor de **min** viene dado
+    por su correspondiente elemento, descrito más adelante; y el valor
+    de **random** es un número de días, minutos o segundos, para
     **DateProperty**, **TimeProperty** o **TimestampProperty**,
     respectivamente, que se obtiene de manera aleatoria entre **min** y
     **max**. Alternativamente, omita el elemento o seleccione
@@ -25976,17 +26031,17 @@ elementos de **\@TemporalDataGen** son:
 -   **start** \[[1]{.underline}:2.000.000.000\]: especifica el primer
     número de la serie. Debe ser un número entero del 1 al 2.000.000.000
     y tiene que ser menor que el valor especificado, o determinado, para
-    el elemento **stop**. El valor predeterminado es 1.
+    el elemento stop. El valor predeterminado es 1.
 
 -   **stop** \[1:[2.100.000.000]{.underline}\]: especifica el último
     número de la serie. Debe ser un número entero del 1 al 2.100.000.000
     y tiene que ser mayor que el valor especificado, o determinado, para
-    el elemento **start**. El valor predeterminado es 2.100.000.000.
+    el elemento start. El valor predeterminado es 2.100.000.000.
 
 -   **step** \[[1]{.underline}:1.000.000\]: especifica el intervalo
     entre los números de la serie. Debe ser un número entero del 1 al
-    1.000.000 y tiene que ser menor o igual que la diferencia entre
-    **stop** y **start**. El valor predeterminado es 1.
+    1.000.000 y tiene que ser menor o igual que la diferencia entre stop
+    y start. El valor predeterminado es 1.
 
 -   **nullable** \[[0]{.underline}:100\]: especifica el porcentaje de
     valores nulos que se generarán. Este elemento solo se utiliza si el
@@ -26072,10 +26127,13 @@ elementos de **\@TemporalDataGen** son:
 
 # Biblioteca
 
+La documentación de esta versión se puede descargar de [Google
+Drive](https://drive.google.com/drive/folders/1Xu7Da1KBeoT-o80qSGTkYxfUZ30_qpGl?usp=sharing).
+
 ### **Guía de Instalación y Configuración en ambientes Linux**
 
 [Descargar
-PDF](https://drive.google.com/file/d/17OA2XQHRtylT9BXY0hIThAKBQT6YeDsc/view?usp=sharing)
+PDF](https://drive.google.com/file/d/1KqiveD-i8N4XbmeMqaAln5d9o79pMTek/view?usp=sharing)
 
 -   Archivos necesarios para la instalación de Adalid y jee2
 
@@ -26115,7 +26173,7 @@ PDF](https://drive.google.com/file/d/17OA2XQHRtylT9BXY0hIThAKBQT6YeDsc/view?usp=
 ### **Guía de Instalación y Configuración en ambientes Windows**
 
 [Descargar
-PDF](https://drive.google.com/file/d/1-bFBnlx9dzZWk2ZMwRzTBEFbLv5YElP9/view?usp=sharing)
+PDF](https://drive.google.com/file/d/1JPc3u25N0LzVMpdNBAEbEHDdm7erZKEC/view?usp=sharing)
 
 -   Archivos necesarios para la instalación de Adalid y jee2
 
@@ -26159,7 +26217,7 @@ PDF](https://drive.google.com/file/d/1-bFBnlx9dzZWk2ZMwRzTBEFbLv5YElP9/view?usp=
 ### **Guía de Meta-Programación**
 
 [Descargar
-PDF](https://drive.google.com/file/d/19wqUTso57ftK04DNdglmLIe2f1jEl7lS/view?usp=sharing)
+PDF](https://drive.google.com/file/d/1wfU1f1X3cvrZop4DvueTSIaHLoXzq2mm/view?usp=sharing)
 
 -   Meta programación de entidades
 
@@ -26188,7 +26246,7 @@ PDF](https://drive.google.com/file/d/19wqUTso57ftK04DNdglmLIe2f1jEl7lS/view?usp=
 ### **Guía de Operación**
 
 [Descargar
-PDF](https://drive.google.com/file/d/12eVLisCouPEo1OxqZa9QmtF8fCP1tBR7/view?usp=sharing)
+PDF](https://drive.google.com/file/d/1UEyPgaCLNaVLr_f258Pc9-tF_WDhZwK6/view?usp=sharing)
 
 -   Interfaz de Usuario
 
@@ -26201,7 +26259,7 @@ PDF](https://drive.google.com/file/d/12eVLisCouPEo1OxqZa9QmtF8fCP1tBR7/view?usp=
 ### **Manual de Referencia**
 
 [Descargar
-PDF](https://drive.google.com/file/d/1hZ6JowU75ujoUw5EETHSXVshBLJ077ZT/view?usp=sharing)
+PDF](https://drive.google.com/file/d/1nldO7m0QxbpAqterUAkjaJDaxee44R11/view?usp=sharing)
 
 -   Archivos bootstrapping.properties
 
@@ -26212,7 +26270,7 @@ PDF](https://drive.google.com/file/d/1hZ6JowU75ujoUw5EETHSXVshBLJ077ZT/view?usp=
 ### **Uso de Servicios en la Nube**
 
 [Descargar
-PDF](https://drive.google.com/file/d/1rGOWCcqm0smrwsJtErWovdqS_foZhoiv/view?usp=sharing)
+PDF](https://drive.google.com/file/d/1w2_EqJ7xXspT_QbshbXDhm8ZgjvGOD8B/view?usp=sharing)
 
 -   Uso de Google reCAPTCHA
 
@@ -26225,7 +26283,7 @@ PDF](https://drive.google.com/file/d/1rGOWCcqm0smrwsJtErWovdqS_foZhoiv/view?usp=
 ### **Guía de Complementos Extraoficiales**
 
 [Descargar
-PDF](https://drive.google.com/file/d/1AV4tmpM9vc9Yg7eHfZ6Q8qcmCfTORkw5/view?usp=sharing)
+PDF](https://drive.google.com/file/d/1H62IRuLelRMktXB9ZjP7hY-h_tgK4b9R/view?usp=sharing)
 
 -   Definición y generación de máquinas de estado
 
@@ -26240,7 +26298,7 @@ servicios complementarios y los módulos genéricos de Auditoría y Control
 de Acceso; por lo tanto, siempre forman parte de las aplicaciones
 generadas.
 
-1.
+1.  
 
 2.  AccionArchivoCargado
 
@@ -26404,7 +26462,7 @@ Las siguientes entidades son utilizadas solo por el módulo de Control de
 Pruebas; por lo tanto, solo forman parte de las aplicaciones generadas
 que incluyen ese módulo.
 
-80.
+80. 
 
 <!-- -->
 
@@ -26606,13 +26664,13 @@ futura versión.
 de la versión anterior, se puede ejecutar el script **makedb** y luego
 el script **migratedb**.~~
 
-~~El script **makedb** primero renombra el esquema **public** como
-**former**; luego crea nuevamente el esquema **public**, donde se crean
+~~El script **makedb** primero renombra el esquema~~ public ~~como~~
+former~~; luego crea nuevamente el esquema~~ public~~, donde se crean
 todos los objetos de la aplicación; de esta manera, los datos anteriores
-quedan almacenados en los objetos del esquema **former**.~~
+quedan almacenados en los objetos del esquema~~ former~~.~~
 
 ~~El script **migratedb** copia los datos almacenados en los objetos del
-esquema **former** a los objetos del esquema **public**. La copia se
+esquema~~ former ~~a los objetos del esquema~~ public~~. La copia se
 lleva a cabo ejecutando las funciones definidas en alguno de los
 archivos del subdirectorio
 **source\\management\\resources\\database\\postgresql\\data-migration\\
@@ -26625,8 +26683,8 @@ El nombre del archivo generado es
 "sello de tiempo" del momento en el que se produce el archivo. Antes de
 ejecutar el script **migratedb** se debe copiar el archivo
 **insert-select-past-data-*timestamp*.sql** que corresponde a la
-revisión del modelo que generó los objetos del esquema **former**, del
-subdirectorio **source\\management\\
+revisión del modelo que generó los objetos del esquema~~ former, del
+~~subdirectorio **source\\management\\
 resources\\database\\postgresql\\data-migration\\base** al subdirectorio
 **source\\management\\
 resources\\database\\postgresql\\data-migration\\custom-made**. Por esta
@@ -26677,11 +26735,11 @@ este método alternativo es la siguiente:~~
 -   ~~Crear el subdirectorio
     **source\\management\\backup\\postgresql\\former**.~~
 
--   ~~Dependiendo del sistema operativo, dar autorización read/write al
-    usuario del servicio PostgreSQL sobre el subdirectorio creado en el
-    paso anterior. Por ejemplo, para el proyecto **xyz2ap101**, en
-    Windows se debe dar autorización read/write al usuario **Network
-    Service**.~~
+-   ~~Dependiendo del sistema operativo, dar autorización~~ read/write
+    ~~al usuario del servicio PostgreSQL sobre el subdirectorio creado
+    en el paso anterior. Por ejemplo, para el proyecto **xyz2ap101**, en
+    Windows se debe dar autorización~~ read/write ~~al usuario~~ Network
+    Service~~.~~
 
 -   ~~Ejecutar el script **makedb**.~~
 
@@ -26826,11 +26884,11 @@ La siguiente tabla muestra los principales scripts generados.
 
   compiledb        Compila los objetos de la aplicación en la base de datos
 
-  copy-former      Exporta tablas del usuario **former** a un archivo de
+  copy-former      Exporta tablas del usuario former a un archivo de
                    respaldo
 
   copydb           Copia todas las tablas de la aplicación en el esquema del
-                   usuario **former**
+                   usuario former
 
   createdb         Crea la base de datos de la aplicación
 
@@ -26848,11 +26906,11 @@ La siguiente tabla muestra los principales scripts generados.
   maketestdb       Crea los objetos de la aplicación en la base de datos y
                    agrega datos generados
 
-  migrate-former   Copia datos de las tablas del usuario **former** a las
-                   tablas de la aplicación
+  migrate-former   Copia datos de las tablas del usuario former a las tablas
+                   de la aplicación
 
-  migratedb        Copia datos de las tablas del usuario **former** a las
-                   tablas de la aplicación
+  migratedb        Copia datos de las tablas del usuario former a las tablas
+                   de la aplicación
 
   showdb           Lista los objetos de la aplicación en la base de datos
 
@@ -26893,10 +26951,10 @@ futura versión.
 de la versión anterior, se pueden ejecutar los scripts **copydb**,
 **makedb** y **migratedb**, en ese orden.~~
 
-~~El script **copydb** primero elimina el usuario **former** y todos sus
+~~El script **copydb** primero elimina el usuario~~ former ~~y todos sus
 objetos en la base de datos, y luego copia todas las tablas de la
-aplicación en el esquema del usuario **former**. El script **migratedb**
-copia los datos almacenados en las tablas del usuario **former** a las
+aplicación en el esquema del usuario~~ former~~. El script **migratedb**
+copia los datos almacenados en las tablas del usuario~~ former ~~a las
 tablas de la aplicación. La copia se lleva a cabo ejecutando las
 funciones definidas en alguno de los archivos del subdirectorio
 **source\\management\\resources\\database\\oracle\\data-migration\\custom-made**.
@@ -26908,8 +26966,8 @@ es **insert-select-past-data-*timestamp*.sql**, donde ***timestamp*** es
 el "sello de tiempo" del momento en el que se produce el archivo. Antes
 de ejecutar el script **migratedb** se debe copiar el archivo
 **insert-select-past-data-*timestamp*.sql** que corresponde a la
-revisión del modelo que generó los objetos del esquema **former**, del
-subdirectorio **source\\management\\
+revisión del modelo que generó los objetos del esquema~~ former, del
+~~subdirectorio **source\\management\\
 resources\\database\\oracle\\data-migration\\base** al subdirectorio
 **source\\management\\
 resources\\database\\oracle\\data-migration\\custom-made**. Por esta
@@ -26957,22 +27015,22 @@ apropiado para migrar altos volúmenes de datos. La secuencia de pasos de
 este método alternativo es la siguiente:~~
 
 -   ~~Ejecutar el script **copydb**. Este script primero elimina el
-    usuario **former** y todos sus objetos en la base de datos, y luego
-    copia las tablas de la aplicación en el esquema del usuario
-    **former**.~~
+    usuario~~ former ~~y todos sus objetos en la base de datos, y luego
+    copia las tablas de la aplicación en el esquema del usuario~~
+    former~~.~~
 
     -   ~~**ADVERTENCIA**: el script **copydb** no copia todas las
         tablas de la aplicación; excluye aquellas cuyo nombre comienza
         por ZYX\_ o termina en \_TEMPORAL.~~
 
     -   ~~**ADVERTENCIA**: dependiendo del sistema operativo, antes de
-        ejecutar el script **copydb** se debe dar autorización
-        read/write al usuario del servicio Oracle sobre el directorio
+        ejecutar el script **copydb** se debe dar autorización~~
+        read/write ~~al usuario del servicio Oracle sobre el directorio
         del sistema operativo en la máquina del servidor de base de
         datos correspondiente al directorio de Oracle ***ALIAS*\_LOGS**
         (donde ***ALIAS*** es el alias del proyecto generado, en letras
         mayúsculas). Por ejemplo, para el proyecto **xyz2ap112**, para
-        Oracle XE en Windows se debe dar autorización read/write al
+        Oracle XE en Windows se debe dar autorización~~ read/write ~~al
         usuario **OracleServiceXE** sobre el directorio del sistema
         operativo que corresponde al directorio **XYZ2AP112_LOGS** de
         Oracle.~~
@@ -27098,8 +27156,8 @@ La secuencia de pasos de este método es la siguiente:
 
 La clase *root-package*.meta.util.SQLMerger del proyecto **meta**, donde
 *root‑package* corresponde al nombre del paquete raíz especificado al
-crear el meta‑proyecto con el arquetipo, es una *helper class* que
-utiliza la clase adalid.util.sql.SqlMerger.
+crear el meta‑proyecto con el arquetipo, es una helper class que utiliza
+la clase adalid.util.sql.SqlMerger.
 
 El constructor de adalid.util.sql.SqlMerger requiere los siguientes
 argumentos: manejador (dbms), servidor (host), puerto (port), usuario
@@ -27145,7 +27203,7 @@ datos; excluye aquellas cuyo nombre comienza por ZYX\_.
 
 La clase *root-package*.meta.util.SQLMerger2nd del proyecto **meta**,
 donde *root‑package* corresponde al nombre del paquete raíz especificado
-al crear el meta‑proyecto con el arquetipo, es una *helper class* que
+al crear el meta‑proyecto con el arquetipo, es una helper class que
 utiliza la clase adalid.util.sql.SqlMerger2nd.
 
 El constructor de adalid.util.sql.SqlMerger2nd requiere los siguientes
@@ -27430,9 +27488,9 @@ modificados](#archivos-generados-que-pueden-ser-modificados)), de manera
 que posteriormente se puedan incorporar cambios al modelo y regenerar la
 aplicación sin perder la refinación.
 
-El generador **jee2** genera una aplicación empresarial (*enterprise
-application*). El nombre de esta aplicación, y el del directorio donde
-se genera, es el **alias** del proyecto generado (vea [Método
+El generador **jee2** genera una aplicación empresarial (enterprise
+application). El nombre de esta aplicación, y el del directorio donde se
+genera, es el **alias** del proyecto generado (vea [Método
 setAlias](#método-setalias)). La aplicación empresarial está integrada
 por los siguientes módulos Java EE y librerías Java SE:
 
@@ -27505,15 +27563,14 @@ integrada por:
     **alias** del proyecto generado con el sufijo **‑lib‑dir**.
 
 Además de las aplicaciones, **jee2** genera otros dos directorios:
-**development** y **management**. El primero contiene scripts y otros
-archivos utilizados en la fase de desarrollo; y el segundo, scripts,
-archivos de configuración, plantillas y otros archivos utilizados en las
-fases de desarrollo, prueba y producción. Tanto en el directorio
-**development** como en el directorio **management** se pueden crear
-subdirectorios y archivos adicionales, teniendo el cuidado de no
-modificar ni eliminar los generados; sin embargo, algunos subdirectorios
-están reservados para archivos generados. Los subdirectorios reservados
-son:
+development y management. El primero contiene scripts y otros archivos
+utilizados en la fase de desarrollo; y el segundo, scripts, archivos de
+configuración, plantillas y otros archivos utilizados en las fases de
+desarrollo, prueba y producción. Tanto en el directorio development como
+en el directorio management se pueden crear subdirectorios y archivos
+adicionales, teniendo el cuidado de no modificar ni eliminar los
+generados; sin embargo, algunos subdirectorios están reservados para
+archivos generados. Los subdirectorios reservados son:
 
 -   management\\backup
 
@@ -27652,35 +27709,35 @@ generados](#agregar-archivos-de-imágenes-para-sustituir-los-generados.).
 
 La manera más sencilla, dinámica y eficiente de implementar las
 operaciones de negocio es mediante funciones de PostgreSQL, codificadas
-utilizando PL/pgSQL. Para cada operación se genera una función *stub*
+utilizando PL/pgSQL. Para cada operación se genera una función stub
 (sustituto temporal de código aún no desarrollado) que no hace nada;
 esto permite ejecutar la aplicación antes de terminar la codificación de
 todas las operaciones de negocio definidas en el modelo. Todas las
-funciones *stub* se generan en el archivo
+funciones stub se generan en el archivo
 **create-business-function.sql**, ubicado en el subdirectorio
 **source\\management\\sql\\postgresql** del directorio raíz de la
 aplicación.
 
-Además de las funciones *stub*, el archivo también contiene las
-funciones de control de las operaciones, las cuales ejecutan, entre
-otras, a las funciones *stub*. Los nombres de las funciones de control
-tienen la forma ***entidad*\$*operacion***, en donde ***entidad***
-corresponde al nombre SQL de la entidad a la cual pertenece la
-operación; y ***operacion*** corresponde al nombre SQL de la operación.
-El nombre de las funciones *stub* depende del valor del atributo
-**overloading** de la operación (vea [Anotación
-ProcessOperationClass](#anotación-processoperationclass)). Si el valor
-de **overloading** es TRUE, el nombre de la función *stub* será igual al
-de la función de control; para diferenciar la firma, la función *stub*
-pierde el parámetro **\_super\$**, que es el primero de los parámetros
-de la función de control y corresponde al número de identificación del
-rastro de la ejecución de la operación. Si el valor de **overloading**
-es FALSE, el nombre de la función *stub* será el nombre de la función de
-control más el sufijo **\$biz**; en este caso, la lista de parámetros de
-la función *stub* y la de la función de control son iguales.
+Además de las funciones stub, el archivo también contiene las funciones
+de control de las operaciones, las cuales ejecutan, entre otras, a las
+funciones stub. Los nombres de las funciones de control tienen la forma
+***entidad*\$*operacion***, en donde ***entidad*** corresponde al nombre
+SQL de la entidad a la cual pertenece la operación; y ***operacion***
+corresponde al nombre SQL de la operación. El nombre de las funciones
+stub depende del valor del atributo **overloading** de la operación (vea
+[Anotación ProcessOperationClass](#anotación-processoperationclass)). Si
+el valor de **overloading** es TRUE, el nombre de la función stub será
+igual al de la función de control; para diferenciar la firma, la función
+stub pierde el parámetro **\_super\$**, que es el primero de los
+parámetros de la función de control y corresponde al número de
+identificación del rastro de la ejecución de la operación. Si el valor
+de **overloading** es FALSE, el nombre de la función stub será el nombre
+de la función de control más el sufijo **\$biz**; en este caso, la lista
+de parámetros de la función stub y la de la función de control son
+iguales.
 
 Continuando con el ejemplo de la entidad Persona, a continuación, se
-muestra una de sus funciones *stub*.
+muestra una de sus funciones stub.
 
 create or replace function
 
@@ -27697,7 +27754,7 @@ end;
 \$\$ language plpgsql;
 
 Para implementar una operación de negocio mediante una función de
-PostgreSQL, se debe sobrescribir la correspondiente función *stub*. Los
+PostgreSQL, se debe sobrescribir la correspondiente función stub. Los
 scripts que se utilizan para crear la base de datos (vea el [apéndice
 3](#apéndice-3-creación-y-administración-de-la-base-de-datos)) ejecutan
 el archivo **create-business-function.sql** antes de ejecutar los
@@ -27718,8 +27775,8 @@ generado, se deben seguir los siguientes pasos:
 
 -   Codificar la función en el archivo correspondiente a la operación,
     creado en el paso anterior. Se puede comenzar copiando la función
-    *stub*. Note que se debe utilizar **create or replace function**
-    para sobrescribir la función *stub*.
+    stub. Note que se debe utilizar create or replace function para
+    sobrescribir la función stub.
 
 ##### Establecer la respuesta de operaciones de negocio implementadas con PL/pgSQL
 
@@ -27787,27 +27844,27 @@ descripcion_error = coalesce(v\$format, \'\~\'\|\|v\$codigo);
 
 La manera más sencilla, dinámica y eficiente de implementar las
 operaciones de negocio es mediante funciones de Oracle, codificadas
-utilizando PL/SQL. Para cada operación se genera una función *stub*
+utilizando PL/SQL. Para cada operación se genera una función stub
 (sustituto temporal de código aún no desarrollado) que no hace nada;
 esto permite ejecutar la aplicación antes de terminar la codificación de
 todas las operaciones de negocio definidas en el modelo. Todas las
-funciones *stub* se generan en el archivo
+funciones stub se generan en el archivo
 **create-business-function.sql**, ubicado en el subdirectorio
 **source\\management\\sql\\oracle** del directorio raíz de la
 aplicación.
 
-Además de las funciones *stub*, el archivo también contiene las
-funciones de control de las operaciones, las cuales ejecutan, entre
-otras, a las funciones *stub*. Los nombres de las funciones de control
-tienen la forma ***entidad*\$*operacion***, en donde ***entidad***
-corresponde al nombre SQL de la entidad a la cual pertenece la
-operación; y ***operacion*** corresponde al nombre SQL de la operación.
-El nombre de la función *stub* es el nombre de la función de control más
-el sufijo **\$biz**; la lista de parámetros de la función *stub* y la de
-la función de control son iguales.
+Además de las funciones stub, el archivo también contiene las funciones
+de control de las operaciones, las cuales ejecutan, entre otras, a las
+funciones stub. Los nombres de las funciones de control tienen la forma
+***entidad*\$*operacion***, en donde ***entidad*** corresponde al nombre
+SQL de la entidad a la cual pertenece la operación; y ***operacion***
+corresponde al nombre SQL de la operación. El nombre de la función stub
+es el nombre de la función de control más el sufijo **\$biz**; la lista
+de parámetros de la función stub y la de la función de control son
+iguales.
 
 Para implementar una operación de negocio mediante una función de
-Oracle, se debe sobrescribir la correspondiente función *stub*. Los
+Oracle, se debe sobrescribir la correspondiente función stub. Los
 scripts que se utilizan para crear la base de datos (vea el [apéndice
 3](#apéndice-3-creación-y-administración-de-la-base-de-datos)) ejecutan
 el archivo **create-business-function.sql** antes de ejecutar los
@@ -27828,8 +27885,8 @@ generado, se deben seguir los siguientes pasos:
 
 -   Codificar la función en el archivo correspondiente a la operación,
     creado en el paso anterior. Se puede comenzar copiando la función
-    *stub*. Note que se debe utilizar **create or replace function**
-    para sobrescribir la función *stub*.
+    stub. Note que se debe utilizar create or replace function para
+    sobrescribir la función stub.
 
 ##### Establecer la respuesta de operaciones de negocio implementadas con PL/SQL
 
@@ -27923,7 +27980,7 @@ entidad que tiene operaciones de negocio definidas en el modelo se
 genera una clase EJB en el paquete ***root*.ejb.business.process.logic**
 del módulo EJB de la aplicación, donde ***root*** corresponde al paquete
 raíz del proyecto generado. En esa clase se genera un método para cada
-operación de negocio de la entidad, el cual ejecuta la función *stub* de
+operación de negocio de la entidad, el cual ejecuta la función stub de
 PostgreSQL; esto permite ejecutar la aplicación antes de terminar la
 codificación de todas las operaciones de negocio definidas en el modelo.
 
@@ -27944,7 +28001,7 @@ siguientes pasos:
     ***Entidad*BusinessProcessLogicImpl**, donde ***Entidad***
     corresponde al nombre de la entidad cuyas operaciones se desea
     implementar, en el paquete creado en el paso anterior. La clase debe
-    ser un *bean* de sesión sin estado, por lo que debe decorarse con la
+    ser un bean de sesión sin estado, por lo que debe decorarse con la
     anotación **\@Stateless**, y debe implementar la interfaz
     ***root*.ejb.business.process.logic.*Entidad*BusinessProcessLogicLocal**.
     Alternativamente, se puede copiar la clase
@@ -28031,7 +28088,7 @@ clase EJB se deben seguir los siguientes pasos:
 
 -   Crear una clase EJB con el nombre
     **BusinessProcessLogicSchedulerImpl**, en el paquete creado en el
-    paso anterior. La clase debe ser un *bean* de sesión sin estado, por
+    paso anterior. La clase debe ser un bean de sesión sin estado, por
     lo que debe decorarse con la anotación **\@Stateless**, y debe
     implementar la interfaz
     ***root*.ejb.business.process.logic.BusinessProcessLogicSchedulerLocal**.
@@ -28091,7 +28148,7 @@ campo corresponde a un elemento de la anotación
                                                          predeterminado**
   ------------ ----------------------------------------- ------------------
   second       Especifica uno o más segundos en un       \"0\"
-               minuto
+               minuto                                    
 
   minute       Especifica uno o más minutos en una hora  \"0\"
 
@@ -28106,13 +28163,13 @@ campo corresponde a un elemento de la anotación
   year         Especifica uno o más años                 \"\*\"
 
   timezone     Especifica la zona horaria para evaluar   \"\"
-               la programación
+               la programación                           
 
   info         Especifica información asociada al        \"\"
-               temporizador
+               temporizador                              
 
   persistent   Especifica si el temporizador que se crea false
-               es persistente
+               es persistente                            
   -------------------------------------------------------------------------
 
 A continuación, se muestra el código utilizado para definir los horarios
@@ -28190,7 +28247,7 @@ utilizando [Jaspersoft
 Studio](https://community.jaspersoft.com/project/jaspersoft-studio) u
 otra herramienta funcionalmente equivalente. El generador **jee2**
 genera plantillas de informes en el subdirectorio
-**development\\resources\\reporting\\jasper\\templates**, que pueden ser
+development**\\resources\\reporting\\jasper\\templates**, que pueden ser
 utilizadas con iReport Designer. Los archivos **jrxml** codificados se
 deben colocar en el subdirectorio
 **source\\management\\resources\\reporting\\jasper\\reports\\custom-made**
@@ -28237,24 +28294,24 @@ generados que se encuentran en los siguientes subdirectorios:
 
 La manera más sencilla, dinámica y eficiente de implementar las reglas
 de negocio, que no pueden ser definidas en el modelo, es mediante
-disparadores (*triggers*) y funciones de PostgreSQL. Para las
-operaciones **insert**, **update** y **delete** sobre las tablas que
-corresponden a las entidades del modelo se generan los disparadores
-**before row** y **after row**, y sus respectivas funciones; estas
-funciones ejecutan otras funciones que implementan las reglas definidas
-en el modelo, tales como asignaciones de valores por omisión,
-conversiones y restricciones **Check**. Todos los disparadores se
-generan en el archivo **create-trigger.sql** y todas las funciones se
-generan en el archivo **create-trigger-function.sql**, ambos ubicados en
-el subdirectorio **source\\management\\sql\\postgresql** del directorio
-raíz de la aplicación.
+disparadores (triggers) y funciones de PostgreSQL. Para las operaciones
+insert, update y delete sobre las tablas que corresponden a las
+entidades del modelo se generan los disparadores before row y after row,
+y sus respectivas funciones; estas funciones ejecutan otras funciones
+que implementan las reglas definidas en el modelo, tales como
+asignaciones de valores por omisión, conversiones y restricciones Check.
+Todos los disparadores se generan en el archivo **create-trigger.sql** y
+todas las funciones se generan en el archivo
+**create-trigger-function.sql**, ambos ubicados en el subdirectorio
+**source\\management\\sql\\postgresql** del directorio raíz de la
+aplicación.
 
 Los nombres de los disparadores y de sus respectivas funciones tienen la
 forma ***tabla*\$*tipo*\_*operacion\_*row**, en donde ***tabla***
 corresponde al nombre de la tabla que corresponde a la entidad;
-***tipo*** corresponde al tipo de disparador (**before** o **after**); y
-***operacion*** corresponde al nombre SQL de la operación (**insert**,
-**update** o **delete**).
+***tipo*** corresponde al tipo de disparador (before o after); y
+***operacion*** corresponde al nombre SQL de la operación (insert,
+update o delete).
 
 Continuando con el ejemplo de la entidad Persona, a continuación, se
 muestran sus disparadores y las respectivas funciones.
@@ -28455,9 +28512,9 @@ siguientes funciones complementarias:
 En el ejemplo anterior se puede ver el orden en el que son ejecutadas
 estas funciones. Cabe resaltar que las funciones complementarias que se
 ejecutan en **before_insert_row** y **before_update_row** tienen el
-mismo nombre, pero diferente lista de parámetros: **(new)** para
-**before_insert_row** y **(new, old)** para **before_update_row**, ya
-que la variable **old** invariablemente tiene el valor NULL en
+mismo nombre, pero diferente lista de parámetros: **(**new**)** para
+**before_insert_row** y **(**new, old**)** para **before_update_row**,
+ya que la variable old invariablemente tiene el valor NULL en
 disparadores **before_insert_row**. De modo que no son 4 sino 8
 funciones complementarias; esto permite codificar reglas diferentes para
 cada operación. Para definir una función complementaria para una
@@ -28486,17 +28543,17 @@ entidad, se deben seguir los siguientes pasos:
     convierten en instrucciones cuando el valor del correspondiente
     elemento de la anotación es TRUE.
 
-##### *Generación de sufijos de identificadores de triggers*
+##### *Generación de sufijos de identificadores de* triggers
 
-Adalid genera los identificadores de los *triggers* SQL a partir de los
+Adalid genera los identificadores de los triggers SQL a partir de los
 identificadores especificados en el modelo de la aplicación,
 convirtiendo de formato Java a formato SQL y concatenando el
 identificador generado para la tabla con un sufijo diferente para cada
-tipo de *trigger*.
+tipo de trigger.
 
 Los sufijos generados sin utilizar acrónimos son de hasta 18 caracteres;
 y los generados utilizando acrónimos son de 4 caracteres. La siguiente
-tabla muestra los sufijos de *triggers* en PostgreSQL.
+tabla muestra los sufijos de triggers en PostgreSQL.
 
   -----------------------------------------------------------------------
   **Sin utilizar acrónimos**           **Utilizando acrónimos**
@@ -28525,14 +28582,14 @@ acerca del archivo **bootstrapping.properties**.
 ##### *Generación de sufijos de identificadores de funciones utilizadas por triggers*
 
 Adalid genera los identificadores de algunas funciones utilizadas por
-*triggers* SQL a partir de los identificadores especificados en el
-modelo de la aplicación, convirtiendo de formato Java a formato SQL y
+triggers SQL a partir de los identificadores especificados en el modelo
+de la aplicación, convirtiendo de formato Java a formato SQL y
 concatenando el identificador generado para la tabla con un sufijo
 diferente para cada tipo de función.
 
 Los sufijos generados sin utilizar acrónimos son de hasta 14 caracteres;
 y los generados utilizando acrónimos son de 4 caracteres. La siguiente
-tabla muestra los sufijos de funciones de *triggers* en PostgreSQL.
+tabla muestra los sufijos de funciones de triggers en PostgreSQL.
 
   -----------------------------------------------------------------------
   **Sin utilizar acrónimos**          **Utilizando acrónimos**
@@ -28562,12 +28619,12 @@ acerca del archivo **bootstrapping.properties**.
 
 La manera más sencilla, dinámica y eficiente de implementar las reglas
 de negocio, que no pueden ser definidas en el modelo, es mediante
-disparadores (*triggers*) y funciones de Oracle. Para las operaciones
-**insert**, **update** y **delete** sobre las tablas que corresponden a
-las entidades del modelo se generan disparadores compuestos (*compound
-triggers*) y funciones que implementan las reglas definidas en el
-modelo, tales como asignaciones de valores por omisión, conversiones y
-restricciones **Check**. Los disparadores se generan en el archivo
+disparadores (triggers) y funciones de Oracle. Para las operaciones
+insert, update y delete sobre las tablas que corresponden a las
+entidades del modelo se generan disparadores compuestos (compound
+triggers) y funciones que implementan las reglas definidas en el modelo,
+tales como asignaciones de valores por omisión, conversiones y
+restricciones Check. Los disparadores se generan en el archivo
 **create-trigger.sql** y las funciones se generan en el archivo
 **create-trigger-function.sql**, ambos ubicados en el subdirectorio
 **source\\management\\ sql\\oracle** del directorio raíz de la
@@ -28576,17 +28633,16 @@ aplicación.
 Los nombres de los disparadores tienen la forma
 ***tabla*\$*operacion***, en donde ***tabla*** corresponde al nombre de
 la tabla que corresponde a la entidad; y ***operacion*** corresponde al
-nombre SQL de la operación (**insert**, **update** o **delete**). Los
-nombres de las funciones tienen la forma ***tabla*\$*sufijo***, en donde
-***tabla*** corresponde al nombre de la tabla que corresponde a la
-entidad; y ***sufijo*** identifica el momento en el que se ejecuta la
-función, según se muestra en la siguiente tabla.
+nombre SQL de la operación (insert, update o delete). Los nombres de las
+funciones tienen la forma ***tabla*\$*sufijo***, en donde ***tabla***
+corresponde al nombre de la tabla que corresponde a la entidad; y
+***sufijo*** identifica el momento en el que se ejecuta la función,
+según se muestra en la siguiente tabla.
 
   -----------------------------------------------------------------------------
    **Sufijo**  **Momento en el que se ejecuta la función**
   ------------ ----------------------------------------------------------------
-      bir      Antes de insertar la fila (trigger **B**efore **I**nsert
-               **R**ow).
+      bir      Antes de insertar la fila (trigger Before Insert Row).
 
       bv1      Antes de insertar la fila (función bir), justo antes de asignar
                el valor por omisión a las columnas de la fila.
@@ -28597,8 +28653,7 @@ función, según se muestra en la siguiente tabla.
       bix      Antes de insertar la fila (ultima instrucción de la función
                bir).
 
-      bur      Antes de actualizar la fila (trigger **B**efore **U**pdate
-               **R**ow).
+      bur      Antes de actualizar la fila (trigger Before Update Row).
 
       bv2      Antes de actualizar la fila (función bur), justo antes de
                asignar el valor por omisión a las columnas de la fila.
@@ -28617,14 +28672,12 @@ función, según se muestra en la siguiente tabla.
                update), justo después de comprobar las restricciones (checks)
                de la fila.
 
-      bdr      Antes de eliminar la fila (trigger **B**efore **D**elete
-               **R**ow).
+      bdr      Antes de eliminar la fila (trigger Before Delete Row).
 
       bdx      Antes de eliminar la fila (ultima instrucción de la función
                bdr).
 
-      air      Después de insertar la fila (trigger **A**fter **I**nsert
-               **R**ow).
+      air      Después de insertar la fila (trigger After Insert Row).
 
       aia      Después de insertar la fila (actualización de agregaciones en la
                función air).
@@ -28632,14 +28685,13 @@ función, según se muestra en la siguiente tabla.
       aix      Después de insertar la fila (ultima instrucción de la función
                air).
 
-      ais      Después de insertar todas las filas (trigger **A**fter
-               **I**nsert **S**tatement).
+      ais      Después de insertar todas las filas (trigger After Insert
+               Statement).
 
       aiy      Después de insertar todas las filas (primera instrucción de la
                función ais).
 
-      aur      Después de actualizar la fila (trigger **A**fter **U**pdate
-               **R**ow).
+      aur      Después de actualizar la fila (trigger After Update Row).
 
       aua      Después de actualizar la fila (actualización de agregaciones en
                la función aur).
@@ -28647,20 +28699,19 @@ función, según se muestra en la siguiente tabla.
       aux      Después de actualizar la fila (ultima instrucción de la función
                aur).
 
-      aus      Después de actualizar todas las filas (trigger **A**fter
-               **U**pdate **S**tatement).
+      aus      Después de actualizar todas las filas (trigger After Update
+               Statement).
 
       auy      Después de actualizar todas las filas (primera instrucción de la
                función aus).
 
-      adr      Después de eliminar la fila (trigger **A**fter **D**elete
-               **R**ow).
+      adr      Después de eliminar la fila (trigger After Delete Row).
 
       adx      Después de eliminar la fila (ultima instrucción de la función
                adr).
 
-      ads      Después de eliminar todas las filas (trigger **A**fter
-               **D**elete **S**tatement).
+      ads      Después de eliminar todas las filas (trigger After Delete
+               Statement).
   -----------------------------------------------------------------------------
 
 Existen al menos dos maneras de implementar reglas de negocio mediante
@@ -28695,18 +28746,17 @@ para una entidad, se deben seguir los siguientes pasos:
 La segunda manera de implementar reglas de negocio mediante disparadores
 es codificar funciones para complementar las funciones generadas. Las
 funciones con sufijo **bir**, **bur**, **bdr**, **air**, **aur,**
-**adr**, **ais** y **aus**, ejecutan las funciones *stub* (sustituto
+**adr**, **ais** y **aus**, ejecutan las funciones stub (sustituto
 temporal de código aún no desarrollado) con sufijo **bix**, **bux**,
 **bdx**, **aix**, **aux**, **adx**, **aiy** y **auy**, respectivamente.
-Todas estas funciones *stub* se pueden reemplazar para complementar las
+Todas estas funciones stub se pueden reemplazar para complementar las
 funciones que las ejecutan. Adicionalmente, las funciones con sufijo
-**bir**, ejecutan las funciones *stub* con sufijo **bv1** y **av1**; las
-funciones con sufijo **bur**, ejecutan las funciones *stub* con sufijo
-**bv2** y **av2**; y en la sección **after statement** de los
-disparadores de **insert** y **update** se ejecutan las funciones *stub*
-con sufijo **bc1** y **ac1**. Todas estas funciones *stub* también se
-pueden reemplazar para complementar las funciones y disparadores que las
-ejecutan.
+**bir**, ejecutan las funciones stub con sufijo **bv1** y **av1**; las
+funciones con sufijo **bur**, ejecutan las funciones stub con sufijo
+**bv2** y **av2**; y en la sección after statement de los disparadores
+de insert y update se ejecutan las funciones stub con sufijo **bc1** y
+**ac1**. Todas estas funciones stub también se pueden reemplazar para
+complementar las funciones y disparadores que las ejecutan.
 
 Para definir una función complementaria para una entidad, se deben
 seguir los siguientes pasos:
@@ -28909,7 +28959,7 @@ campo corresponde a un elemento de la anotación
                                                          predeterminado**
   ------------ ----------------------------------------- ------------------
   second       Especifica uno o más segundos en un       \"0\"
-               minuto
+               minuto                                    
 
   minute       Especifica uno o más minutos en una hora  \"0\"
 
@@ -28924,13 +28974,13 @@ campo corresponde a un elemento de la anotación
   year         Especifica uno o más años                 \"\*\"
 
   timezone     Especifica la zona horaria para evaluar   \"\"
-               la programación
+               la programación                           
 
   info         Especifica información asociada al        \"\"
-               temporizador
+               temporizador                              
 
   persistent   Especifica si el temporizador que se crea false
-               es persistente
+               es persistente                            
   -------------------------------------------------------------------------
 
 A continuación, se muestra el código utilizado para definir el horario
@@ -28962,9 +29012,9 @@ seguir los siguientes pasos:
 
 -   Crear una clase EJB con el nombre **TareaUsuarioSchedulerImpl**, en
     el paquete creado en el paso anterior. La clase
-    **TareaUsuarioSchedulerImpl** debe ser un *bean* de sesión sin
-    estado, por lo que debe decorarse con la anotación **\@Stateless**,
-    y debe implementar la interfaz
+    **TareaUsuarioSchedulerImpl** debe ser un bean de sesión sin estado,
+    por lo que debe decorarse con la anotación **\@Stateless**, y debe
+    implementar la interfaz
     ***root*.ejb.core.mail.TareaUsuarioSchedulerLocal**.
 
 -   Codificar los métodos de la interfaz **TareaUsuarioSchedulerLocal**
@@ -29122,7 +29172,7 @@ de tareas se deben seguir los siguientes pasos:
     **src\\main\\java** del módulo EJB de la aplicación.
 
 -   Crear una clase EJB con el nombre **CorreoTareaWriterImpl**, en el
-    paquete creado en el paso anterior. La clase debe ser un *bean* de
+    paquete creado en el paso anterior. La clase debe ser un bean de
     sesión sin estado, por lo que debe decorarse con la anotación
     **\@Stateless**, y debe implementar la interfaz
     ***root*.ejb.core.mail. CorreoTareaWriterLocal**.
@@ -29264,10 +29314,9 @@ siguientes pasos:
     **src\\main\\java** del módulo EJB de la aplicación.
 
 -   Crear una clase EJB con el nombre **TexterImpl**, en el paquete
-    creado en el paso anterior. La clase debe ser un *bean* de sesión
-    sin estado, por lo que debe decorarse con la anotación
-    **\@Stateless**, y debe implementar la interfaz
-    ***root*.ejb.core.sms.TexterLocal**.
+    creado en el paso anterior. La clase debe ser un bean de sesión sin
+    estado, por lo que debe decorarse con la anotación **\@Stateless**,
+    y debe implementar la interfaz ***root*.ejb.core.sms.TexterLocal**.
 
 -   Codificar el método **sendMessages** de la interfaz **TexterLocal**
     en la clase creada en el paso anterior.
@@ -29286,9 +29335,9 @@ los siguientes pasos:
     **src\\main\\java** del módulo EJB de la aplicación.
 
 -   Crear una clase EJB con el nombre **MensajeTextoTareaWriterImpl**,
-    en el paquete creado en el paso anterior. La clase debe ser un
-    *bean* de sesión sin estado, por lo que debe decorarse con la
-    anotación **\@Stateless**, y debe implementar la interfaz
+    en el paquete creado en el paso anterior. La clase debe ser un bean
+    de sesión sin estado, por lo que debe decorarse con la anotación
+    **\@Stateless**, y debe implementar la interfaz
     ***root*.ejb.core.sms. MensajeTextoTareaWriterLocal**.
 
 -   Codificar los métodos de la interfaz
@@ -29384,7 +29433,7 @@ tareas. Para enviar tales correos se deben seguir los siguientes pasos:
 
 -   Crear una clase EJB con el nombre **CorreoWriterImpl**, en el
     paquete creado en el paso anterior. La clase **CorreoWriterImpl**
-    debe ser un *bean* de sesión sin estado, razón por la cual debe
+    debe ser un bean de sesión sin estado, razón por la cual debe
     decorarse con la anotación **\@Stateless**, y debe implementar la
     interfaz ***root*.ejb.core.mail.CorreoWriterLocal**.
 
@@ -29634,7 +29683,7 @@ return paginaAsistida.procesar(true);
 
 En el ejemplo anterior, la clase asistente **AsistenteCliente34**
 ejecuta dos métodos no asistidos de la clase de la página, **aplicar** y
-**procesar**, utilizando **true** como argumento para el parámetro
+**procesar**, utilizando true como argumento para el parámetro
 **sinAsistencia**. Eso es lo mismo que hace la implementación por
 default de estos métodos, por lo que se obtendría el mismo resultado
 simplemente omitiendo su implementación en la clase asistente. Salvo los
@@ -29642,8 +29691,8 @@ métodos getPaginaAsistida y setPaginaAsistida, todos los métodos de las
 interfaces de asistencia tienen una implementación por default. De esta
 forma se pueden sustituir o complementar solo algunos métodos, y dejar
 que el resto ejecute el método generado en la interfaz de asistencia
-que, por lo general, hace *callback* al correspondiente método en la
-clase de la página.
+que, por lo general, hace callback al correspondiente método en la clase
+de la página.
 
 La forma más rápida y sencilla de comenzar la programación de una clase
 asistente es copiar una de las plantillas de asistentes de página que se
@@ -29657,9 +29706,8 @@ clase asistente de esta forma, se deben seguir los siguientes pasos:
     Web de la aplicación. Se recomienda utilizar el mismo nombre del
     paquete de la clase que se va a copiar.
 
--   Copiar una de las clases que se generan en paquetes **assistants**
-    del subdirectorio **srx\\more\\java** del módulo Web de la
-    aplicación.
+-   Copiar una de las clases que se generan en paquetes assistants del
+    subdirectorio **srx\\more\\java** del módulo Web de la aplicación.
 
 -   Modificar los métodos de la interfaz de asistencia en la clase
     copiada en el paso anterior.
@@ -29669,7 +29717,7 @@ clase asistente de esta forma, se deben seguir los siguientes pasos:
 También es posible construir asistentes que sean utilizados por más de
 una página. Al ejecutar una página, ésta busca primero un asistente cuyo
 nombre sea el nombre de la clase de la página con el prefijo asistente.
-En el ejemplo anterior, no se especifica el nombre del *bean* JSF
+En el ejemplo anterior, no se especifica el nombre del bean JSF
 (elemento value de la anotación \@Named) y, por default, su valor es
 asistenteCliente34, el cual satisface la primera búsqueda hecha por la
 página Cliente34. Si la página no consigue un asistente con ese nombre,
@@ -29730,8 +29778,8 @@ genera una clase Java con el mismo nombre (en algún paquete creado en el
 directorio src\\more\\java), la cual implementa los métodos utilizados
 por la página. Por lo general, la clase generada será una clase concreta
 y estará decorada con las anotaciones \@Named y \@ViewScoped; el nombre
-del *bean* JSF será el nombre de la clase (y de la página) con la
-primera letra en minúscula.
+del bean JSF será el nombre de la clase (y de la página) con la primera
+letra en minúscula.
 
 En algunos casos podría ser necesario complementar o modificar el
 comportamiento de las páginas generadas. Esto se puede lograr agregando
@@ -29740,8 +29788,8 @@ páginas generadas. Esas clases se deben agregar en algún paquete creado
 en el directorio src\\main\\java. Las clases agregadas deben estar
 decoradas con las anotaciones \@Named y \@ViewScoped y deben incluir los
 métodos postConstruct y preDestroy. La anotación \@Named debe
-especificar nombre del *bean* JSF (el nombre de la clase extendida con
-la primera letra en minúscula). Por ejemplo, para extender la clase
+especificar nombre del bean JSF (el nombre de la clase extendida con la
+primera letra en minúscula). Por ejemplo, para extender la clase
 RastroFuncion11 generada en el paquete
 xyz101.web.consulta.recursos.auditoria.pages, la clase agregada sería
 así:
@@ -29828,25 +29876,25 @@ Para cada página Web generada (archivo con extensión .xhtml generado en
 algún subdirectorio de src\\main\\webapp\\views\\base\\crop) también se
 genera una clase Java con el mismo nombre (en algún paquete creado en el
 directorio src\\more\\java), la cual implementa los métodos utilizados
-por la página. Todas las clases Java (*beans* JSF) de páginas de
-consulta y registro de una misma entidad extienden una clase, conocida
-como *arquetipo de entidad*, que contiene los métodos comunes a las
+por la página. Todas las clases Java (beans JSF) de páginas de consulta
+y registro de una misma entidad extienden una clase, conocida como
+*arquetipo de entidad*, que contiene los métodos comunes a las
 diferentes presentaciones (Tabular, Árbol y Forma, con o sin pestañas) y
 formatos de página (Independiente, Maestro/Detalle) de esa entidad; de
-manera que, en la mayoría de los casos, en lugar de extender el *bean*
-JSF de la página, se puede extender el *arquetipo*.
+manera que, en la mayoría de los casos, en lugar de extender el bean JSF
+de la página, se puede extender el *arquetipo*.
 
 Las clases que extienden arquetipos deben ser clases abstractas y se
 deben agregar en algún paquete creado en el directorio src\\main\\java.
 El nombre del paquete debe ser el nombre del paquete del arquetipo
 extendido más un sufijo, y el nombre de la clase debe ser el mismo
 nombre de la clase extendida, con o sin un sufijo. Además, es necesario
-que los *beans* JSF de páginas generadas extiendan los arquetipos
+que los beans JSF de páginas generadas extiendan los arquetipos
 agregados en lugar de los generados; esto se logra agregando atributos a
 la entidad, ejecutando el método [addAttribute](#método-addattribute-1)
 en el método **addAttributes** del proyecto maestro. En el siguiente
 ejemplo se muestra como agregar los atributos necesarios para que los
-*beans* JSF de las páginas de la entidad RastroFuncion utilicen el
+beans JSF de las páginas de la entidad RastroFuncion utilicen el
 arquetipo ArquetipoPaginaRastroFuncion**X** del paquete
 ***root***.web.archetypes.**ext** (donde ***root*** corresponde al
 paquete raíz del proyecto generado), el cual extiende el arquetipo
@@ -29878,28 +29926,28 @@ EntityAttributeKeys.PAGE_ARCHETYPE_PACKAGE_NAME_SUFFIX,
 
 }
 
-#### Agregar *snippets* a páginas Web
+#### Agregar snippets a páginas Web
 
 En algunos casos podría ser necesario agregar código a los archivos
 xhtml de las páginas Web.
 
-Los archivos xhtml de las páginas generadas utilizan un *layout* que
-permite incluir otros archivos de código xhtml (*snippets*) en el
+Los archivos xhtml de las páginas generadas utilizan un layout que
+permite incluir otros archivos de código xhtml (snippets) en el
 encabezado de la página (elemento \<h:head\>) y en la barra de botones
-de acción. Se pueden agregar *snippets* a las diferentes vistas
-(páginas) de las entidades, mediante los elementos de las anotaciones
+de acción. Se pueden agregar snippets a las diferentes vistas (páginas)
+de las entidades, mediante los elementos de las anotaciones
 [EntityTableView](#anotación-entitytableview),
 [EntityDetailView](#anotación-entitydetailview),
 [EntityTreeView](#anotación-entitytreeview) y
 [EntityConsoleView](#anotación-entityconsoleview).
 
-Si fuese necesario, los *beans* JSF de las páginas se pueden extender
-como se explica en la sección [Extensión de páginas Web
+Si fuese necesario, los beans JSF de las páginas se pueden extender como
+se explica en la sección [Extensión de páginas Web
 generadas](#extensión-de-páginas-web-generadas) para sobrescribir
-(@Override) los métodos generados que devuelven la ruta de los
-*snippets* agregados. La siguiente tabla muestra los métodos generados
-por cada elemento de las anotaciones **EntityTableView**,
-**EntityDetailView**, **EntityTreeView** y **EntityConsoleView**.
+(@Override) los métodos generados que devuelven la ruta de los snippets
+agregados. La siguiente tabla muestra los métodos generados por cada
+elemento de las anotaciones **EntityTableView**, **EntityDetailView**,
+**EntityTreeView** y **EntityConsoleView**.
 
 +------------------------+-----------------+--------------------------+
 | **Método**             | **Anotación**   | **Elemento**             |
@@ -29932,18 +29980,18 @@ por cada elemento de las anotaciones **EntityTableView**,
 |                        | tityConsoleView |                          |
 +------------------------+-----------------+--------------------------+
 
-Adicionalmente, también se pueden agregar *snippets* para cada parámetro
+Adicionalmente, también se pueden agregar snippets para cada parámetro
 de cada operación y cada propiedad de cada entidad, mediante elementos
 de las anotaciones [ParameterField](#anotación-parameterfield) y
 [PropertyField](#anotación-propertyfield).
 
-Si fuese necesario, los *beans* JSF de las páginas de ejecución de
+Si fuese necesario, los beans JSF de las páginas de ejecución de
 operaciones de negocio se pueden extender como se explica en la sección
 [Extensión de páginas Web
 generadas](#extensión-de-páginas-web-generadas) para sobrescribir
-(@Override) los métodos generados que devuelven la ruta de los
-*snippets* agregados a parámetros mediante el elemento **snippet** de la
-anotación **ParameterField**. El nombre de los métodos generados es
+(@Override) los métodos generados que devuelven la ruta de los snippets
+agregados a parámetros mediante el elemento snippet de la anotación
+**ParameterField**. El nombre de los métodos generados es
 get***ParámetroOperación***SnippetFileName(), donde ***Parámetro***
 corresponde al nombre del parámetro y ***Operación*** al nombre de la
 operación. Por ejemplo, el nombre del método correspondiente al
@@ -29955,8 +30003,8 @@ extender como se explica en la sección [Extensión de arquetipos de
 entidad de páginas Web
 generadas](#extensión-de-arquetipos-de-entidad-de-páginas-web-generadas)
 para sobrescribir (@Override) los métodos generados que devuelven la
-ruta de los *snippets* agregados a propiedades. La siguiente tabla
-muestra los métodos generados por cada elemento de la anotación
+ruta de los snippets agregados a propiedades. La siguiente tabla muestra
+los métodos generados por cada elemento de la anotación
 **PropertyField**. En todos los casos, ***Propiedad*** corresponde al
 nombre de la propiedad.
 
@@ -29974,32 +30022,32 @@ nombre de la propiedad.
   get***Propiedad***WritingDetailSnippetFileName()   writingDetailSnippet
   ------------------------------------------------------------------------------------
 
-Los *snippets* se deben agregar en el subdirectorio
+Los snippets se deben agregar en el subdirectorio
 resources/snippets/custom-made del directorio src/main/webapp del módulo
 Web, o en algún subdirectorio de resources/snippets/custom-made. Los
 métodos anteriores deben devolver una ruta relativa a src/main/webapp;
 por lo tanto, el valor devuelto debe comenzar por
-/resources/snippets/custom-made/. Además, los *snippets* deben ser
+/resources/snippets/custom-made/. Además, los snippets deben ser
 archivos xhtml; por lo tanto, el valor devuelto debe terminar con
 .xhtml.
 
-#### Agregar componentes compuestos para los *snippets*
+#### Agregar componentes compuestos para los snippets
 
 En algunos casos podría ser conveniente definir y utilizar componentes
-compuestos en los *snippets*. Un componente compuesto debe residir
-dentro de una biblioteca de recursos. En una aplicación generada con
-**jee2**, los componentes compuestos se deben agregar en el
-subdirectorio resources/ezcomp/custom-made del directorio
-src/main/webapp del módulo Web; las páginas generadas definen el
-*namespace* XML **ezcustom** para esa librería.
+compuestos en los snippets. Un componente compuesto debe residir dentro
+de una biblioteca de recursos. En una aplicación generada con **jee2**,
+los componentes compuestos se deben agregar en el subdirectorio
+resources/ezcomp/custom-made del directorio src/main/webapp del módulo
+Web; las páginas generadas definen el namespace XML **ezcustom** para
+esa librería.
 
-#### Agregar un *layout* de páginas Web personalizado
+#### Agregar un layout de páginas Web personalizado
 
-En algunos casos podría ser necesario agregar un *layout* de páginas Web
-personalizado. El nombre del archivo de *layout* personalizado debe ser
+En algunos casos podría ser necesario agregar un layout de páginas Web
+personalizado. El nombre del archivo de layout personalizado debe ser
 **fullPageLayout.xhtml** y se debe agregar en el subdirectorio
 src\\main\\webapp\\templates\\custom-made; adicionalmente, especifique
-**true** en el atributo CUSTOM_LAYOUT descrito en la sección [Atributos
+true en el atributo CUSTOM_LAYOUT descrito en la sección [Atributos
 extraordinarios predefinidos para los proyectos
 maestros](#atributos-extraordinarios-predefinidos-para-los-proyectos-maestros).
 
@@ -30071,8 +30119,8 @@ welcomePageBanner.width = 250;
 
 #### Agregar archivos CSS
 
-El *layout* de páginas Web generado incluye los archivos **styles.css**
-y **variations.css** del subdirectorio
+El layout de páginas Web generado incluye los archivos **styles.css** y
+**variations.css** del subdirectorio
 src\\main\\webapp\\resources\\css\\base. El archivo **styles.css**
 contiene las reglas que aplican para todos los temas; y el archivo
 **variations.css** no contiene reglas.
@@ -30083,7 +30131,7 @@ se debe copiar el archivo **variations.css** al subdirectorio
 src\\main\\webapp\\resources\\css\\custom-made, y en ese archivo definir
 las nuevas reglas.
 
-Adicionalmente, el *layout* generado incluye un archivo **css**
+Adicionalmente, el layout generado incluye un archivo **css**
 correspondiente al tema seleccionado. Para algunos temas, comunitarios y
 Premium, se generan sus correspondientes archivos **css** en el
 subdirectorio src\\main\\webapp\\resources\\css\\base\\themes. Para los
@@ -30100,11 +30148,11 @@ definir las nuevas reglas.
 
 En algunos casos podría ser necesario agregar páginas Web al proyecto.
 Los archivos xhtml se deben agregar en algún subdirectorio de
-src\\main\\webapp\\views\\custom-made del módulo Web; y los *backing
-beans* (archivos java) se deben agregar en algún paquete creado en el
+src\\main\\webapp\\views\\custom-made del módulo Web; y los backing
+beans (archivos java) se deben agregar en algún paquete creado en el
 subdirectorio src\\main\\java del módulo Web. Por lo general, los
-archivos xhtml agregados utilizarán el *layout* predeterminado; de ser
-así, es necesario agregar al menos un *backing bean* para cada archivo
+archivos xhtml agregados utilizarán el layout predeterminado; de ser
+así, es necesario agregar al menos un backing bean para cada archivo
 xhtml, que implemente los métodos de la interfaz PaginaAbstracta. La
 forma más rápida y sencilla de hacerlo es extendiendo
 PaginaBaseAbstracta\<Recurso\>.
@@ -30129,10 +30177,10 @@ instancias de las páginas especiales generadas.
   paginaCalendarioProcesos   Procesos calendarizados     CalendarioProcesos
 
   paginaDistribucionTareas   Gráficos de distribución de DistribucionTareas
-                             tareas
+                             tareas                      
 
   paginaIndicadoresGestion   Tablero de indicadores de   IndicadoresGestion
-                             gestión
+                             gestión                     
 
   paginaMapaSitio            Mapa del Sitio              Mapa
   ---------------------------------------------------------------------------
@@ -30143,15 +30191,15 @@ utilizar alguna de las otras páginas, los usuarios necesitan una
 autorización explícita. Estos atributos se pueden alterar utilizando los
 métodos **setStartOption** y **setPublicView** de cada instancia.
 
-#### Agregar un *dashboard* como página de inicio
+#### Agregar un dashboard como página de inicio
 
-Un *dashboard* es una página de gestión de la información que muestra de
+Un dashboard es una página de gestión de la información que muestra de
 manera visual los indicadores clave de desempeño (KPI), métricas y datos
 fundamentales para hacer un seguimiento del estado de una empresa, un
 departamento, una campaña o un proceso específico. Para agregar un
-*dashboard* como página de inicio se deben seguir los siguientes pasos:
+dashboard como página de inicio se deben seguir los siguientes pasos:
 
--   Agregar la página especial del *dashboard* utilizando los métodos
+-   Agregar la página especial del dashboard utilizando los métodos
     [addSpecialPage](#método-addspecialpage) y
     [SpecialPage.of](#método-specialpage.of) del proyecto maestro. Por
     ejemplo:
@@ -30182,14 +30230,14 @@ departamento, una campaña o un proceso específico. Para agregar un
     inicio; en el ejemplo anterior, ese archivo sería Dashboard.xhtml.
 
 -   En algún paquete creado en el subdirectorio src\\main\\java del
-    módulo Web del proyecto generado, agregar los *backing beans*
-    (archivos java) necesarios para la página del *dashboard*. Por lo
-    general, el archivo xhtml de esa página utilizará el *layout*
-    predeterminado; de ser así, es necesario agregar al menos un
-    *backing bean* que implemente los métodos de la interfaz
-    PaginaAbstracta. La forma más rápida y sencilla de hacerlo es
-    extendiendo PaginaBaseAbstracta\<Recurso\>. El siguiente ejemplo
-    muestra el archivo del *backing bean* Dashboard.java.
+    módulo Web del proyecto generado, agregar los backing beans
+    (archivos java) necesarios para la página del dashboard. Por lo
+    general, el archivo xhtml de esa página utilizará el layout
+    predeterminado; de ser así, es necesario agregar al menos un backing
+    bean que implemente los métodos de la interfaz PaginaAbstracta. La
+    forma más rápida y sencilla de hacerlo es extendiendo
+    PaginaBaseAbstracta\<Recurso\>. El siguiente ejemplo muestra el
+    archivo del backing bean Dashboard.java.
 
 \@Named
 
@@ -30345,9 +30393,9 @@ addPageHelpEmbeddedDocumentAttribute(\"Personalizacion\",
 
 #### Establecer la visibilidad y la etiqueta de los botones de la barra de botones de acción
 
-El *layout* de páginas Web predeterminado incluye una barra de botones
-de acción en la región superior de la página. La barra se define en el
-*snippet* northForm30.xhtml que se encuentra en el módulo Web de la
+El layout de páginas Web predeterminado incluye una barra de botones de
+acción en la región superior de la página. La barra se define en el
+snippet northForm30.xhtml que se encuentra en el módulo Web de la
 aplicación generada. Los botones que muestra la barra varían dependiendo
 del tipo de página, y aquellos botones que no pueden ser utilizados en
 un momento dado son ocultados o inhabilitados automáticamente. También
@@ -30573,12 +30621,12 @@ Si el proyecto generado permite cambiar el tema de interfaz gráfica (vea
 el método [setThemeSwitchingEnabled](#método-setthemeswitchingenabled)),
 se debe especificar la lista de temas disponibles. Por omisión la lista
 solo contiene los temas de libre distribución que se encuentran en el
-*jar* de PrimeFaces. Para utilizar otros temas, por ejemplo, alguno de
-los temas [*Premium*](https://www.primefaces.org/store/templates.xhtml),
-se deben seguir los siguientes pasos:
+jar de PrimeFaces. Para utilizar otros temas, por ejemplo, alguno de los
+temas [*Premium*](https://www.primefaces.org/store/templates.xhtml), se
+deben seguir los siguientes pasos:
 
 -   Agregar las dependencias necesarias al archivo pom.xml del módulo
-    Web. Si todos los temas se encuentran en un mismo **jar**, se puede
+    Web. Si todos los temas se encuentran en un mismo jar, se puede
     agregar la dependencia mediante los métodos
     [setThemeArtifactId](#método-setthemeartifactid),
     [setThemeGroupId](#método-setthemegroupid) y
@@ -30653,7 +30701,7 @@ se deben seguir los siguientes pasos:
 > jar que contiene el tema de interfaz gráfica en su repositorio local,
 > siguiendo las instrucciones descritas en las guías de Maven
 > (<https://maven.apache.org/guides/mini/guide-3rd-party-jars-local.html>);
-> así ocurre con los temas *Premium*.
+> así ocurre con los temas Premium.
 
 -   En casos especiales, por ejemplo, si fuese necesario incluir el
     elemento exclusions en alguna dependencia, habría que agregar tales
@@ -30726,7 +30774,7 @@ En el método addThemes() puede agregar temas y/o listas de temas,
 utilizando los métodos addTheme(String artifact, String name) y/o
 addThemes(ThemesList list), respectivamente. Las clases PrimeOne, Luna y
 Nova son listas de los temas de libre distribución que se encuentran en
-el *jar* de PrimeFaces. Estas clases son generadas en el paquete
+el jar de PrimeFaces. Estas clases son generadas en el paquete
 ***root*.web.app.themes** del módulo Web de la aplicación, donde
 ***root*** corresponde al paquete raíz del proyecto generado. Puede
 utilizar estas clases como modelo para construir otras clases de listas
@@ -31141,7 +31189,7 @@ segmentos dinámicos, en los siguientes eventos:
 
 -   **Al restaurar** la página, lo cual ocurre al regresar a una página
     previamente abierta, haciendo clic en uno de los hipervínculos del
-    componente *Migas de Pan* (Breadcrumbs*)*.
+    componente *Migas de Pan* (Breadcrumbs).
 
 -   En las páginas de procesamiento, **al retornar** a la página desde
     el diálogo de búsqueda de un parámetro de instancia (parámetro
@@ -31228,7 +31276,7 @@ NO.
   **Evento**    **Condiciones para retornar IF**
   ------------- -----------------------------------------------------------
   Al            Ninguna, siempre retorna IF.
-  Inicializar
+  Inicializar   
 
   Al Restaurar  Ninguna, siempre retorna IF.
 
@@ -31275,7 +31323,7 @@ operaciones de instancia. Si se necesita sincronizar los permisos del
 usuario actual sobre las funciones que ejecuta la página, y que le hayan
 sido otorgados sobre conjuntos de segmentos dinámicos, después de
 ejecutar una operación de negocio, se debe ejecutar el método
-revisarCredencialesUsuario() del *bean* JSF de la página; y para una
+revisarCredencialesUsuario() del bean JSF de la página; y para una
 sincronización completa se debe ejecutar el método
 UsuarioUtils.sincronizar.
 
@@ -31290,7 +31338,7 @@ ejecutan operaciones de negocio de clase. Si se necesita sincronizar los
 permisos del usuario actual sobre las funciones que ejecuta la página, y
 que le hayan sido otorgados sobre conjuntos de segmentos dinámicos,
 después de ejecutar una operación de negocio, se debe ejecutar el método
-revisarCredencialesUsuario() del *bean* JSF de la página; y para una
+revisarCredencialesUsuario() del bean JSF de la página; y para una
 sincronización completa se debe ejecutar el método
 UsuarioUtils.sincronizar.
 
@@ -31328,7 +31376,7 @@ Los archivos de recursos son manejados con objetos de la clase
 de Java, de manera que el nombre de los archivos debe cumplir con las
 reglas de nomenclatura correspondientes. Los archivos de recursos
 generados son archivos de propiedades y, por lo tanto, tienen extensión
-**properties**.
+properties.
 
 Los archivos son generados en el paquete ***root*.lib.base.bundle.crop**
 de la librería de recursos de la aplicación, donde ***root***
@@ -31424,17 +31472,17 @@ aplicación, y también los archivos adjuntos cargados (uploaded), son
 almacenados en el directorio de contenido estático principal del
 servidor de aplicaciones; por ejemplo, en el subdirectorio **docroot**
 del directorio del dominio GlassFish; o en el subdirectorio
-**welcome‑content** del directorio HOME de WildFly. Por regla general,
-es preferible configurar la aplicación y el servidor de aplicaciones
-para que tales archivos se almacenen en un directorio seguro. El
-directorio es seguro si no se configura como raíz de documentos
-alternativa de la aplicación o del servidor de aplicaciones; de esta
-manera, aún se podrá acceder a su contenido a través de la interfaz
-gráfica de la aplicación, sujeto al control de acceso provisto por la
-aplicación. El directorio principal del servidor (docroot o
-welcome‑content) no es seguro; si se dispone de la URL de un archivo,
-éste sería accesible mediante un navegador (browser) sin siquiera
-iniciar una sesión de trabajo en la aplicación.
+welcome‑content del directorio HOME de WildFly. Por regla general, es
+preferible configurar la aplicación y el servidor de aplicaciones para
+que tales archivos se almacenen en un directorio seguro. El directorio
+es seguro si no se configura como raíz de documentos alternativa de la
+aplicación o del servidor de aplicaciones; de esta manera, aún se podrá
+acceder a su contenido a través de la interfaz gráfica de la aplicación,
+sujeto al control de acceso provisto por la aplicación. El directorio
+principal del servidor (docroot o welcome‑content) no es seguro; si se
+dispone de la URL de un archivo, éste sería accesible mediante un
+navegador (browser) sin siquiera iniciar una sesión de trabajo en la
+aplicación.
 
 Para utilizar un directorio de contenido estático seguro, se deben
 seguir los siguientes pasos:
@@ -31457,9 +31505,9 @@ seguir los siguientes pasos:
     -   ***alias***.alternate.document.root.secured=true
 
     -   ***alias***.media.file.exposure.risk.acceptable=true\
-        Especifique **true** si se desea que la aplicación pueda copiar
+        Especifique true si se desea que la aplicación pueda copiar
         archivos al directorio de contenido estático principal; de lo
-        contrario **false**. Para el correcto funcionamiento de los
+        contrario false. Para el correcto funcionamiento de los
         componentes utilizados para recortar imágenes y para la
         reproducción de archivos de audio y video, es necesario copiar
         temporalmente los archivos al directorio de contenido estático
@@ -31515,7 +31563,7 @@ para personalizar una plantilla se deben seguir los siguientes pasos:
 
 -   Modificar la plantilla copiada en el paso anterior.
 
-Adalid utiliza *Apache Velocity Engine* como motor de plantillas, de
+Adalid utiliza Apache Velocity Engine como motor de plantillas, de
 manera que las plantillas deben ser elaboradas utilizando el lenguaje de
 plantillas de Velocity. Para más información sobre Velocity, consulte la
 página [The Apache Velocity Project](http://velocity.apache.org/).
@@ -31525,15 +31573,14 @@ página [The Apache Velocity Project](http://velocity.apache.org/).
 Los servicios Web generados son construidos utilizando JAX-RS. JAX-RS es
 el API de Java para servicios web RESTful. Los servicios web RESTful son
 servicios web ligeros y poco acoplados, particularmente adecuados para
-crear un API para clientes por Internet. *Representational State
-Transfer* (REST) es un estilo arquitectónico de aplicación
-cliente-servidor centrado en la transferencia de representaciones de
-recursos a través de solicitudes y respuestas. En el estilo
-arquitectónico REST, los datos y la funcionalidad se consideran recursos
-y se accede a ellos mediante identificadores uniformes de recursos
-(URI), generalmente enlaces en la Web. Los recursos están representados
-por documentos y se actúa utilizando un conjunto de operaciones simples
-y bien definidas.
+crear un API para clientes por Internet. Representational State Transfer
+(REST) es un estilo arquitectónico de aplicación cliente-servidor
+centrado en la transferencia de representaciones de recursos a través de
+solicitudes y respuestas. En el estilo arquitectónico REST, los datos y
+la funcionalidad se consideran recursos y se accede a ellos mediante
+identificadores uniformes de recursos (URI), generalmente enlaces en la
+Web. Los recursos están representados por documentos y se actúa
+utilizando un conjunto de operaciones simples y bien definidas.
 
 Dependiendo de las opciones seleccionadas, el proyecto generado puede
 incluir servicios para ejecutar operaciones de negocio y para
@@ -31561,17 +31608,17 @@ Los servicios para ejecutar operaciones de negocio responden a
 solicitudes HTTP POST.
 
 La ruta relativa de estos servicios es
-**/services/process/*entidad*/*método***.
+**/**services**/**process**/*entidad*/*método***.
 
 Por ejemplo, la ruta relativa para ejecutar el método
 **solicitarVerificacion** de la entidad **DocumentoCliente** sería
-**/services/process/documentoCliente/solicitarVerificacion**.
+**/**services**/**process**/documentoCliente/solicitarVerificacion**.
 
-Los métodos consumen y producen un objeto de la clase **Message**
+Los métodos consumen y producen un objeto de la clase Message
 correspondiente a la operación, representados mediante XML o JSON. Estos
 objetos se transmiten como entidades en los cuerpos de las solicitudes y
 las respuestas HTTP (HTTP request and response entity bodies). Los
-campos **condicion** y **mensaje** de los objetos **Message** producidos
+campos **condicion** y **mensaje** de los objetos Message producidos
 contienen información sobre el resultado de la ejecución de la
 operación.
 
@@ -31581,7 +31628,7 @@ entidad **DocumentoCliente** consume y produce un objeto de la clase
 
 El paquete ***root*.lib.data.jms.business.message**, donde ***root***
 corresponde al paquete raíz del proyecto generado, contiene la
-definición de todas las clases **Message**.
+definición de todas las clases Message.
 
 ### Servicios para ejecutar operaciones de consulta y registro (CRUD)
 
@@ -31591,10 +31638,11 @@ Los servicios para obtener una instancia de una clase de entidad
 persistente mediante su clave primaria responden a solicitudes HTTP GET.
 
 La ruta relativa de estos servicios es
-**/services/facade/*entidad*/*clave***.
+**/**services**/**facade**/*entidad*/*clave***.
 
 Por ejemplo, la ruta relativa para obtener el cliente cuya clave
-primaria es 123456789 sería **/services/facade/*cliente/123456789***.
+primaria es 123456789 sería
+**/**services**/**facade**/*cliente/123456789***.
 
 Los servicios producen un objeto de la correspondiente clase de entidad,
 representado mediante XML o JSON. Este objeto se transmite como entidad
@@ -31614,21 +31662,21 @@ entidad persistente mediante criterios de búsqueda responden a
 solicitudes HTTP GET.
 
 La ruta relativa de estos servicios es
-**/services/facade/*entidad*?criteria=*criterios*&max=*cantidad***.
+**/**services**/**facade**/*entidad*?criteria=*criterios*&max=*cantidad***.
 
 Los criterios de búsqueda y la cantidad de instancias a retornar se
-especifican mediante los parámetros **criteria** y **max**,
-respectivamente. Ambos son opcionales. Si no se especifica ninguno, el
-servicio producirá una lista con todas las instancias de la entidad. Si
-se especifica el parámetro **criteria**, la lista producida incluye solo
-las instancias que satisfacen los criterios de búsqueda especificados.
-Los criterios se deben especificar con la sintaxis de la cláusula WHERE
-de SQL. Si se especifica el parámetro **max**, la lista producida
-incluye solo la cantidad de instancias especificada.
+especifican mediante los parámetros criteria y max, respectivamente.
+Ambos son opcionales. Si no se especifica ninguno, el servicio producirá
+una lista con todas las instancias de la entidad. Si se especifica el
+parámetro criteria, la lista producida incluye solo las instancias que
+satisfacen los criterios de búsqueda especificados. Los criterios se
+deben especificar con la sintaxis de la cláusula WHERE de SQL. Si se
+especifica el parámetro max, la lista producida incluye solo la cantidad
+de instancias especificada.
 
 Por ejemplo, la ruta relativa para obtener los 10 primeros clientes con
 un límite de crédito mayor que 5000 sería
-**/services/facade/cliente?criteria=limite_credito\>5000&max=10**.
+**/**services**/**facade**/cliente?criteria=limite_credito\>5000&max=10**.
 
 Los servicios producen una lista de objetos de la correspondiente clase
 de entidad, representados mediante XML o JSON. La lista se transmite
@@ -31649,10 +31697,11 @@ persistente responden a solicitudes HTTP POST. Estos servicios no se
 generan para entidades abstractas.
 
 La ruta relativa de estos servicios es
-**/services/facade/*entidad*/*clave***.
+**/**services**/**facade**/*entidad*/*clave***.
 
 Por ejemplo, la ruta relativa para agregar el cliente cuya clave
-primaria es 123456789 sería **/services/facade/*cliente/123456789***.
+primaria es 123456789 sería
+**/**services**/**facade**/*cliente/123456789***.
 
 Los servicios consumen un objeto de la correspondiente clase de entidad,
 representado mediante XML o JSON. Este objeto se transmite como entidad
@@ -31671,10 +31720,11 @@ Los servicios para agregar una lista de instancias de una clase de
 entidad persistente responden a solicitudes HTTP POST. Estos servicios
 no se generan para entidades abstractas.
 
-La ruta relativa de estos servicios es **/services/facade/*entidad***.
+La ruta relativa de estos servicios es
+**/**services**/**facade**/*entidad***.
 
 Por ejemplo, la ruta relativa para agregar clientes sería
-**/services/facade/cliente**.
+**/**services**/**facade**/cliente**.
 
 Los servicios consumen una lista de objetos de la correspondiente clase
 de entidad, representados mediante XML o JSON. La lista se transmite
@@ -31695,10 +31745,11 @@ persistente responden a solicitudes HTTP PUT. Estos servicios no se
 generan para entidades abstractas.
 
 La ruta relativa de estos servicios es
-**/services/facade/*entidad*/*clave***.
+**/**services**/**facade**/*entidad*/*clave***.
 
 Por ejemplo, la ruta relativa para actualizar el cliente cuya clave
-primaria es 123456789 sería **/services/facade/*cliente/123456789***.
+primaria es 123456789 sería
+**/**services**/**facade**/*cliente/123456789***.
 
 Los servicios consumen y producen un objeto de la correspondiente clase
 de entidad, representado mediante XML o JSON. Estos objetos se
@@ -31721,10 +31772,11 @@ Los servicios para actualizar una lista de instancias de una clase de
 entidad persistente responden a solicitudes HTTP PUT. Estos servicios no
 se generan para entidades abstractas.
 
-La ruta relativa de estos servicios es **/services/facade/*entidad***.
+La ruta relativa de estos servicios es
+**/**services**/**facade**/*entidad***.
 
 Por ejemplo, la ruta relativa para actualizar clientes sería
-**/services/facade/cliente**.
+**/**services**/**facade**/cliente**.
 
 Los servicios consumen y producen una lista de objetos de la
 correspondiente clase de entidad, representados mediante XML o JSON. Las
@@ -31748,10 +31800,11 @@ Los servicios para eliminar una instancia de una clase de entidad
 persistente responden a solicitudes HTTP DELETE.
 
 La ruta relativa de estos servicios es
-**/services/facade/*entidad*/*clave***
+**/**services**/**facade**/*entidad*/*clave***
 
 Por ejemplo, la ruta relativa para eliminar el cliente cuya clave
-primaria es 123456789 sería **/services/facade/*cliente/123456789***.
+primaria es 123456789 sería
+**/**services**/**facade**/*cliente/123456789***.
 
 #### Servicios para eliminar una lista de instancias de una clase de entidad
 
@@ -31763,7 +31816,7 @@ La ruta relativa de estos servicios es
 
 Por ejemplo, la ruta relativa para eliminar tres clientes, cuyas claves
 primarias son 123, 456 y 789, respectivamente, sería
-**/services/facade/cliente?id=*123*&id=*456*&id=*789***.
+**/**services**/**facade**/cliente?id=*123*&id=*456*&id=*789***.
 
 ### Códigos de estado HTTP
 
@@ -31921,8 +31974,8 @@ Dada la naturaleza militarizada de las aplicaciones generadas con
 **jee2**, éstas utilizan la autenticación básica de HTTP para controlar
 el acceso a sus servicios Web. Con este método, el remitente coloca un
 nombre de usuario y contraseña separados por dos puntos y precedidos por
-la palabra clave **Basic** (con un espacio al final) en el encabezado
-**Authorization** de la solicitud. El nombre de usuario y la contraseña
+la palabra clave Basic (con un espacio al final) en el encabezado
+Authorization de la solicitud. El nombre de usuario y la contraseña
 están codificados con Base64, que es una técnica de codificación que
 convierte el nombre de usuario y la contraseña en un conjunto de 64
 caracteres para garantizar una transmisión segura. El código Java sería
@@ -32015,7 +32068,7 @@ de datos, ejecute la clase *root‑package*.meta.util.SQLWriter del
 proyecto **meta**, donde *root‑package* corresponde al nombre del
 paquete raíz especificado al crear el meta‑proyecto con el arquetipo.
 
-SQLWriter es una *helper class* que utiliza la clase
+SQLWriter es una helper class que utiliza la clase
 adalid.util.sql.SqlWriter, la cual a su vez utiliza la plataforma
 **meta‑java‑sql**. El constructor de adalid.util.sql.SqlWriter requiere
 los siguientes argumentos: manejador (dbms), servidor (host), puerto
@@ -32034,13 +32087,13 @@ ejemplo:
         5432, postgres, postgres, zxcvbnm, public
 
 -   Para conectarse a Oracle XE 21c y generar a partir del esquema
-    zxcvbnm de la base de datos de tipo \"*pluggable*\" XEPDB1:
+    zxcvbnm de la base de datos de tipo \"pluggable\" XEPDB1:
 
     -   *root‑package*.meta.util.SQLWriter.args=oracle, localhost, 1521,
         XYZ2AP112, oracle, XEPDB1, zxcvbnm
 
 **ADVERTENCIA**: para conectarse a una base de datos se utiliza el
-correspondiente driver JDBC. Revise las dependencias de *Runtime* en el
+correspondiente driver JDBC. Revise las dependencias de Runtime en el
 archivo **pom.xml** del meta‑proyecto; asegúrese de que el driver sea
 compatible con la versión del manejador de base de datos al que se va a
 conectar.
@@ -32056,7 +32109,7 @@ siguiente manera:
         postgres, postgres, zxcvbnm, public
 
 -   Para conectarse a Oracle XE 21c y generar a partir del esquema
-    zxcvbnm de la base de datos de tipo \"*pluggable*\" (pluggable
+    zxcvbnm de la base de datos de tipo \"pluggable\" (pluggable
     database) XEPDB1:
 
     -   adalid.util.sql.SqlWriter.oracle.args=localhost, 1521,
@@ -32078,7 +32131,7 @@ datos; excluye aquellas cuyo nombre comienza por ZYX\_.
 # Apéndice 8: Generación del archivo zip de instalación
 
 Para generar el archivo zip para instalar la aplicación generada en
-otros computadores, ejecute el script **release** que se encuentra en el
+otros computadores, ejecute el script release que se encuentra en el
 directorio de scripts de desarrollo:
 
 -   En ambiente Linux:\
@@ -32141,17 +32194,16 @@ destacan:
     referenciados por la expresión de valor inicial de un parámetro.
 
 -   Nuevo método **addSelectSegment** para agregar segmentos de
-    selección para las operaciones **select**, **export** y **report**
-    de las vistas (páginas) de consulta, registro y procesamiento de la
-    entidad.
+    selección para las operaciones select, export y report de las vistas
+    (páginas) de consulta, registro y procesamiento de la entidad.
 
--   Nuevo elemento **main** en las anotaciones **ManyToOne** y
-    **OneToOne**, para indicar si la relación con la entidad
-    referenciada corresponde, o no, a la relación principal con esa
-    entidad. El elemento **main**, junto con el elemento **displayMode**
-    de la anotación **EntityReferenceSearch**, se usa para determinar
-    las vistas (páginas) para buscar, mostrar el detalle y agregar una
-    nueva instancia de la entidad referenciada por una propiedad o un
+-   Nuevo elemento main en las anotaciones **ManyToOne** y **OneToOne**,
+    para indicar si la relación con la entidad referenciada corresponde,
+    o no, a la relación principal con esa entidad. El elemento main,
+    junto con el elemento **displayMode** de la anotación
+    **EntityReferenceSearch**, se usa para determinar las vistas
+    (páginas) para buscar, mostrar el detalle y agregar una nueva
+    instancia de la entidad referenciada por una propiedad o un
     parámetro.
 
 -   Nuevo elemento **menu** en la anotación **ManyToOne** para
@@ -32243,7 +32295,7 @@ destacan:
     **ProcessOperation**, para controlar la asunción automática de
     responsabilidad de tareas.
 
--   Nuevos elementos **confirmation** en las anotaciones
+-   Nuevos elementos confirmation en las anotaciones
     **EntityInsertOperation**, **EntityUpdateOperation**,
     **EntityDeleteOperation** y **OperationClass**, para especificar si
     las vistas (páginas) de registro y procesamiento deben solicitar, o
@@ -32251,7 +32303,7 @@ destacan:
     operaciones.
 
 -   Nuevos métodos para especificar el valor predeterminado del elemento
-    **confirmation** de las anotaciones **EntityInsertOperation**,
+    confirmation de las anotaciones **EntityInsertOperation**,
     **EntityUpdateOperation**, **EntityDeleteOperation** y
     **OperationClass**:
 
@@ -32266,7 +32318,7 @@ destacan:
 
     -   **setLocalizedConfirmationMessage**
 
--   Nuevos elementos **type**, **symbol**, **symbolPosition** y
+-   Nuevos elementos type, **symbol**, **symbolPosition** y
     **symbolSeparator** en la anotación **NumericField** para
     especificar el patrón de análisis y otros atributos que se
     utilizarán al formatear y analizar el valor de la propiedad o
@@ -32350,7 +32402,7 @@ destacan:
     para especificar la URL de un sitio Web donde buscar el valor de la
     propiedad.
 
--   Nuevas clases de artefactos, **Step** y **StepField**, para definir
+-   Nuevas clases de artefactos, Step y **StepField**, para definir
     grupos de propiedades de escritura y generar formularios de entrada
     de datos *paso‑a‑paso*, como se describe en la sección [Definición
     de grupos de propiedades](#definición-de-grupos-de-propiedades).
@@ -32424,8 +32476,7 @@ Las mejoras aplican a los métodos para la generación de:
 -   Claves primarias de tablas del catálogo de **jee2** (método
     [enableDictionary](#generación-de-datos)).
 
--   Identificadores de *triggers* y funciones de *triggers* en
-    PostgreSQL.
+-   Identificadores de triggers y funciones de triggers en PostgreSQL.
 
 -   Identificadores de los demás artefactos en Oracle y PostgreSQL.
 
@@ -32443,7 +32494,7 @@ entidad; en otras palabras, todas sus propiedades son primitivas. En
 contraposición, una *entidad profunda* es una entidad que si hace
 referencia a otras entidades. El uso de entidades superficiales permite
 reducir la memoria necesaria para generar la aplicación. Vea la sección
-**Uso de Entidades Superficiales** de las anotaciones **Allocation** de
+**Uso de Entidades Superficiales** de las anotaciones Allocation de
 [propiedades](#uso-de-entidades-superficiales) y
 [parámetros](#uso-de-entidades-superficiales-1).
 
@@ -32451,9 +32502,8 @@ Las *cadenas de asignación* (allocation strings) ofrecen control total
 para especificar las entidades que son referenciadas por otra entidad u
 operación, y, por lo tanto, deben ser construidas al generar la
 aplicación. Mediante su uso se pueden complementar, o sustituir
-totalmente, las anotaciones **Allocation**. Vea la descripción del
-método **addAllocationStrings** de
-[entidades](#método-addallocationstrings) y
+totalmente, las anotaciones Allocation. Vea la descripción del método
+**addAllocationStrings** de [entidades](#método-addallocationstrings) y
 [operaciones](#método-addallocationstrings-1).
 
 ### Versión 4.1
@@ -32685,7 +32735,7 @@ Adicionalmente:
     la cantidad máxima de caracteres de propiedades **StringProperty**
     que son indexadas.
 
--   Nuevo elemento **acronym** en la anotación **MasterProject** para
+-   Nuevo elemento acronym en la anotación **MasterProject** para
     especificar el acrónimo del proyecto. El acrónimo se utiliza para
     identificar el origen de los mensajes de texto.
 
@@ -32729,9 +32779,9 @@ comunitarios de la librería all-themes. El tema predeterminado es Saga.
 
 **ADVERTENCIA**: las versiones 8, 10 y 11 de PrimeFaces incluyen cambios
 que pueden hacer fallar las aplicaciones a las que se hayan agregado
-*layouts* o *snippets* personalizados. Revise la documentación de
-PrimeFaces para obtener información al respecto, comenzando por las
-siguientes páginas:
+layouts o snippets personalizados. Revise la documentación de PrimeFaces
+para obtener información al respecto, comenzando por las siguientes
+páginas:
 
 -   [Migration guide 7.0 🡪
     8.0](https://primefaces.github.io/primefaces/11_0_0/#/../migrationguide/8_0)
@@ -32742,13 +32792,13 @@ siguientes páginas:
 -   [Migration guide 10.0 🡪
     11.0](https://primefaces.github.io/primefaces/11_0_0/#/../migrationguide/11_0_0)
 
-Las plantillas del *layout* y de los *snippets* propios de **jee2** han
-sido corregidas para que los componentes generados funcionan
-correctamente con la versión 11. En particular, el *layout* de páginas
-Web (archivo fullPageLayout.xhtml) ahora utiliza el componente
+Las plantillas del layout y de los snippets propios de **jee2** han sido
+corregidas para que los componentes generados funcionan correctamente
+con la versión 11. En particular, el layout de páginas Web (archivo
+fullPageLayout.xhtml) ahora utiliza el componente
 [Layout](https://www.primefaces.org/showcase-ext/views/layout.jsf) de
 [PrimeFaces Extensions](https://primefaces-extensions.github.io/); si
-tiene *layouts* personalizados en sus aplicaciones, ese archivo puede
+tiene layouts personalizados en sus aplicaciones, ese archivo puede
 servirle de orientación para corregirlos.
 
 Adicionalmente:
@@ -32819,7 +32869,7 @@ Adicionalmente:
     para una propiedad.
 
 -   Nuevas funciones predefinidas que se pueden especificar como valor
-    del elemento **function** de la anotación **CharacterDataGen**.
+    del elemento function de la anotación **CharacterDataGen**.
 
 **ADVERTENCIA**: se modificó el valor predeterminado del atributo
 **max** de la anotación **FileReference**. Hasta la versión anterior ese
@@ -32860,7 +32910,7 @@ destacan:
         Extensions.
 
     -   **VERSION_GOOGLE_GSON**: versión de Google Gson (librería
-        requerida por los componentes de *layout* de PrimeFaces
+        requerida por los componentes de layout de PrimeFaces
         Extensions).
 
 -   Nuevo elemento TOGGLE en la enumeración **BooleanDisplayType**, para
@@ -32943,15 +32993,15 @@ destacan:
     las vistas (páginas) de una entidad y de un conjunto de entidades.
 
 -   Nuevo método **setApplicationConsolePath** para establecer la parte
-    intermedia del *path* de las vistas (páginas) de procesamiento de
-    una entidad y de un conjunto de entidades.
+    intermedia del path de las vistas (páginas) de procesamiento de una
+    entidad y de un conjunto de entidades.
 
 -   Nuevo método **setApplicationReadingPath** para establecer la parte
-    intermedia del *path* de las vistas (páginas) de consulta de una
+    intermedia del path de las vistas (páginas) de consulta de una
     entidad y de un conjunto de entidades.
 
 -   Nuevo método **setApplicationWritingPath** para establecer la parte
-    intermedia del *path* de las vistas (páginas) de registro de una
+    intermedia del path de las vistas (páginas) de registro de una
     entidad y de un conjunto de entidades.
 
 -   Nuevo método **setBplCodeGenEnabled** para especificar si se debe, o
@@ -33091,30 +33141,30 @@ destacan:
     del Maestro en las vistas (páginas) Maestro/Detalle.
 
 -   Nuevo elemento **masterHeadingSnippet** en la anotación
-    **PropertyField**, para especificar la ruta y el nombre del
-    *snippet* de la propiedad en el encabezado del Maestro en las vistas
-    (páginas) Maestro/Detalle.
+    **PropertyField**, para especificar la ruta y el nombre del snippet
+    de la propiedad en el encabezado del Maestro en las vistas (páginas)
+    Maestro/Detalle.
 
 -   Nuevos elementos **readingViewAboveDetailSnippet**,
     **readingViewBelowDetailSnippet**, **writingViewAboveDetailSnippet**
     y **writingViewBelowDetailSnippet**, en la anotación
     **EntityDetailView**, para especificar la ruta y el nombre de los
-    *snippets* ubicados encima y debajo del detalle en las vistas
+    snippets ubicados encima y debajo del detalle en las vistas
     (páginas) de consulta y/o registro detallado la entidad.
 
 -   Nuevos elementos **readingViewAboveTableSnippet**,
     **readingViewBelowTableSnippet**, **writingViewAboveTableSnippet** y
     **writingViewBelowTableSnippet**, en la anotación
     **EntityTableView**, para especificar la ruta y el nombre de los
-    *snippets* ubicados encima y debajo de la tabla en las vistas
+    snippets ubicados encima y debajo de la tabla en las vistas
     (páginas) de consulta y/o registro tabular la entidad.
 
 -   Nuevos elementos **readingViewAboveTreeSnippet**,
     **readingViewBelowTreeSnippet**, **writingViewAboveTreeSnippet** y
     **writingViewBelowTreeSnippet**, en la anotación **EntityTreeView**,
-    para especificar la ruta y el nombre de los *snippets* ubicados
-    encima y debajo del árbol en las vistas (páginas) de consulta y/o
-    registro jerárquico la entidad.
+    para especificar la ruta y el nombre de los snippets ubicados encima
+    y debajo del árbol en las vistas (páginas) de consulta y/o registro
+    jerárquico la entidad.
 
 -   Nuevos objetos predefinidos de la clase **ImageFile** para
     configurar la sustitución de archivos de imágenes predefinidos.
@@ -33132,7 +33182,7 @@ destacan:
 La versión 4.9 ofrece correcciones y mejoras, entre las que destacan:
 
 -   Nuevos elementos en la anotación **ManyToOne**, para especificar la
-    ruta y el nombre de *snippets* de la referencia en el encabezado del
+    ruta y el nombre de snippets de la referencia en el encabezado del
     Maestro en las vistas (páginas) Maestro/Detalle:
 
     -   **aboveMasterHeadingSnippet**
@@ -33142,8 +33192,8 @@ La versión 4.9 ofrece correcciones y mejoras, entre las que destacan:
     -   **insideMasterHeadingSnippet**
 
 -   Nueva anotación **EntityMasterView**, para especificar la ruta y el
-    nombre de *snippets* de la entidad en el encabezado del Maestro en
-    las vistas (páginas) Maestro/Detalle.
+    nombre de snippets de la entidad en el encabezado del Maestro en las
+    vistas (páginas) Maestro/Detalle.
 
 -   Nuevo elemento **menu** en la anotación **OneToOne** para
     especificar si las vistas (páginas) Maestro/Detalle generadas deben
@@ -33163,21 +33213,21 @@ La versión 4.9 ofrece correcciones y mejoras, entre las que destacan:
 -   Nuevo elemento **descending** en la anotación
     **EntityReferenceSearch**, para especificar si las opciones de la
     lista desplegable o del grupo de botones de radio se muestran
-    ordenadas de forma descendente. Su valor predeterminado es **false**
+    ordenadas de forma descendente. Su valor predeterminado es false
     (orden ascendente).
 
 -   Nuevo atributo extraordinario de proyecto maestro,
     **DATA_TABLE_SHOW_GRID_LINES**, para establecer si las páginas de
     presentación tabular de la interfaz gráfica de la aplicación
     generada deben mostrar los bordes de las celdas de la tabla. El
-    valor predeterminado es **false**.
+    valor predeterminado es false.
 
 -   Nuevo atributo extraordinario de proyecto maestro,
     **DATA_TABLE_SHOW_STRIPED_ROWS**, para establecer si las páginas de
     presentación tabular de la interfaz gráfica de la aplicación
     generada deben alternar el color de fondo de las filas de la tabla
     para separar visualmente el contenido. El valor predeterminado es
-    **false**.
+    false.
 
 -   Nuevo atributo extraordinario de proyecto maestro,
     **DATA_TABLE_SIZE**, para establecer el tamaño de las filas de la
@@ -33208,72 +33258,71 @@ destacan:
 -   Soporte para la versión 13 de PrimeFaces.
 
 -   Nuevo elemento **quickFilter** en la anotación **EntityTableView**,
-    para especificar si las vistas generadas incluyen, o no, un
-    *snippet* para suministrar criterios de búsqueda para la consulta
-    (como, por ejemplo, el *snippet* genérico
-    Constants.QUICK_FILTER_SNIPPET).
+    para especificar si las vistas generadas incluyen, o no, un snippet
+    para suministrar criterios de búsqueda para la consulta (como, por
+    ejemplo, el snippet genérico Constants.QUICK_FILTER_SNIPPET).
 
 -   Nueva opción NO_ACTION para el elemento **onload** de la anotación
     **EntitySelectOperation**, para no consultar ni solicitar criterios
     de búsqueda al comenzar las vistas de consulta y registro. La opción
-    NO_ACTION suele utilizarse si la vista incluye un *snippet* para
+    NO_ACTION suele utilizarse si la vista incluye un snippet para
     suministrar criterios de búsqueda para la consulta.
 
 -   Nuevo método **setProjectFilterSnippetPath**, para establecer la
-    ruta del *snippet* para suministrar criterios de búsqueda en las
+    ruta del snippet para suministrar criterios de búsqueda en las
     vistas de las entidades del proyecto maestro.
 
 -   Nuevos elementos en la anotación **EntityCollectionField**:
 
     -   **readingViewRowActionSnippet**, para especificar la ruta y el
-        nombre del *snippet* de la columna de botones de acción de las
+        nombre del snippet de la columna de botones de acción de las
         filas de la colección en vistas de consulta.
 
     -   **readingViewRowStatusSnippet**, para especificar la ruta y el
-        nombre del *snippet* de la columna de iconos de estado de las
+        nombre del snippet de la columna de iconos de estado de las
         filas de la colección en vistas de consulta.
 
     -   **readingViewRowNumberSnippet**, para especificar la ruta y el
-        nombre del *snippet* de la columna de números de secuencia de
-        las filas de la colección en vistas de consulta.
+        nombre del snippet de la columna de números de secuencia de las
+        filas de la colección en vistas de consulta.
 
     -   **writingViewRowActionSnippet**, para especificar la ruta y el
-        nombre del *snippet* de la columna de botones de acción de las
+        nombre del snippet de la columna de botones de acción de las
         filas de la colección en vistas de registro.
 
     -   **writingViewRowStatusSnippet**, para especificar la ruta y el
-        nombre del *snippet* de la columna de iconos de estado de las
+        nombre del snippet de la columna de iconos de estado de las
         filas de la colección en vistas de registro.
 
     -   **writingViewRowNumberSnippet**, para especificar la ruta y el
-        nombre del *snippet* de la columna de números de secuencia de
-        las filas de la colección en vistas de registro.
+        nombre del snippet de la columna de números de secuencia de las
+        filas de la colección en vistas de registro.
 
 -   Nuevos elementos en la anotación **EntityTableView**:
 
     -   **readingViewRowActionSnippet**, para especificar la ruta y el
-        nombre del *snippet* de la columna de botones de acción de las
+        nombre del snippet de la columna de botones de acción de las
         filas de la tabla en vistas de consulta.
 
     -   **readingViewRowStatusSnippet**, para especificar la ruta y el
-        nombre del *snippet* de la columna de iconos de estado de las
+        nombre del snippet de la columna de iconos de estado de las
         filas de la tabla en vistas de consulta.
 
     -   **readingViewRowNumberSnippet**, para especificar la ruta y el
-        nombre del *snippet* de la columna de números de secuencia de
-        las filas de la tabla en vistas de consulta.
+        nombre del snippet de la columna de números de secuencia de las
+        filas de la tabla en vistas de consulta.
 
     -   **writingViewRowActionSnippet**, para especificar la ruta y el
-        nombre del *snippet* de la columna de botones de acción de las
+        nombre del snippet de la columna de botones de acción de las
         filas de la tabla en vistas de registro.
 
     -   **writingViewRowStatusSnippet**, para especificar la ruta y el
-        nombre del *snippet* de la columna de iconos de estado de las
+        nombre del snippet de la columna de iconos de estado de las
         filas de la tabla en vistas de registro.
 
     -   **writingViewRowNumberSnippet**, para especificar la ruta y el
-        nombre del *snippet* de la columna de números de secuencia de
-        las filas de la tabla en vistas de registro.
+        nombre del snippet de la columna de números de secuencia de las
+        filas de la tabla en vistas de registro.
 
 -   Nuevo atributo extraordinario de proyecto maestro,
     **TASK_MAIL_ADDRESS**, para establecer la dirección de correo
@@ -33387,7 +33436,7 @@ destacan:
     WildFly 26, o anterior, será eliminado en la versión 6.0 de la
     plataforma **jee2**.
 
--   Los *layout* de páginas Web generados ya no utilizan Primefaces
+-   Los layout de páginas Web generados ya no utilizan Primefaces
     Extensions y, por lo tanto, esas dependencias ya no son agregadas
     automáticamente. Si sus proyectos requieren Primefaces Extensions,
     las dependencias necesarias deberán ser agregadas utilizando el
@@ -33396,10 +33445,10 @@ destacan:
 -   La versión 13 de PrimeFaces ya no es compatible con el navegador
     Internet Explorer de Microsoft.
 
--   Si se han agregado *snippets* con componentes de PrimeFaces a sus
+-   Si se han agregado snippets con componentes de PrimeFaces a sus
     aplicaciones, lea la [guía de migración de
     PrimeFaces](https://primefaces.github.io/primefaces/13_0_0/#/../migrationguide/13_0_0)
-    y asegúrese de que los componentes utilizados en esos *snippets* no
+    y asegúrese de que los componentes utilizados en esos snippets no
     hayan sido eliminados y no tengan cambios que afecten negativamente
     sus aplicaciones.
 
@@ -33418,21 +33467,20 @@ destacan:
 
 -   Nuevo elemento **createViaAPI** en la anotación **PropertyField**
     para especificar si la propiedad es, o no, requerida por la
-    operación **insert** del API REST de la aplicación.
+    operación insert del API REST de la aplicación.
 
 -   Nuevo elemento **updateViaAPI** en la anotación **PropertyField**
     para especificar si la propiedad es, o no, requerida por la
-    operación **update** del API REST de la aplicación.
+    operación update del API REST de la aplicación.
 
 -   Nuevo elemento **responsiveMode** en la anotación
-    **EntityTableView** para especificar el modo *responsive* de la
-    tabla. De manera predeterminada las tablas no son *responsive*.
+    **EntityTableView** para especificar el modo responsive de la tabla.
+    De manera predeterminada las tablas no son responsive.
 
 -   Nuevo elemento **responsivePriority** en la anotación
     **PropertyField** para especificar la prioridad de la columna
     correspondiente a la propiedad en las vistas (páginas) de consulta y
-    registro tabular, cuando el modo *responsive* de la tabla es
-    PRIORITY.
+    registro tabular, cuando el modo responsive de la tabla es PRIORITY.
 
 -   Nueva firma del método **setDeleteFilter**, para especificar si el
     filtro de selección de la operación delete que se implementa en las
@@ -33453,7 +33501,7 @@ destacan:
     parámetro en las vistas (páginas) de la aplicación.
 
 -   Nuevo elemento **KNOB** en la enumeración **NumericFieldType**, para
-    especificar el uso de botones giratorios (*knobs*) para números
+    especificar el uso de botones giratorios (knobs) para números
     enteros (propiedades ByteProperty, ShortProperty e IntegerProperty o
     parámetros ByteParameter, ShortParameter e IntegerParameter), en la
     anotación **NumericField**. Nuevo elemento **step** en la anotación
@@ -33493,19 +33541,19 @@ destacan:
 La versión 5.2 ofrece numerosas correcciones y mejoras, casi en su
 totalidad en las plantillas de los componentes de la interfaz Web, para
 dar a los servicios y módulos genéricos de la aplicación una interfaz
-*responsive*.
+responsive.
 
 Para meta‑programación se agregó:
 
 -   Nuevo método **setTableResponsiveMode**, para establecer el modo
-    *responsive* de las vistas (páginas) de consulta y/o registro
-    tabular de la entidad. Este método cumple la misma función que el
-    elemento **responsiveMode** de la anotación **EntityTableView**,
-    introducido en la versión 5.1.
+    responsive de las vistas (páginas) de consulta y/o registro tabular
+    de la entidad. Este método cumple la misma función que el elemento
+    **responsiveMode** de la anotación **EntityTableView**, introducido
+    en la versión 5.1.
 
 -   Nuevo método **setDefaultEntityTableViewResponsiveMode**, para
-    establecer el modo *responsive* predeterminado de las vistas
-    (páginas) de consulta y/o registro tabular del proyecto.
+    establecer el modo responsive predeterminado de las vistas (páginas)
+    de consulta y/o registro tabular del proyecto.
 
 ### Versión 5.3
 
@@ -33526,7 +33574,7 @@ destacan:
     longitud *ilimitada*, es decir, su **maxLength** es 0.
 
 -   Nuevo elemento AUTO en la enumeración **TableResponsiveMode**, para
-    establecer el modo *responsive* de las vistas (páginas) de consulta
+    establecer el modo responsive de las vistas (páginas) de consulta
     y/o registro tabular de la entidad. Al igual que el elemento
     PRIORITY introducido en la versión 5.1, el elemento AUTO se utiliza
     para mostrar las columnas de la tabla dependiendo de su prioridad,

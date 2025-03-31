@@ -1,81 +1,75 @@
-# Proyecto Adalid, Plataforma jee2, versión 6.0
-# Guía de Instalación y Configuración en ambiente Windows
+# Proyecto Adalid, Plataforma jee2, versión 6.1 Guía de Instalación y Configuración en ambiente Windows
 
-## Tabla de Contenido
+# Tabla de Contenido
 
-[Archivos necesarios para la instalación de Adalid y
-jee2](#archivos-necesarios-para-la-instalación-de-adalid-y-jee2)
+[Archivos necesarios para la instalación de Adalid y jee2
+2](#archivos-necesarios-para-la-instalación-de-adalid-y-jee2)
 
-[Requisitos para la instalación](#requisitos-para-la-instalación)
+[Requisitos para la instalación 2](#requisitos-para-la-instalación)
 
-[Instalación de librerías de terceras
-partes](#instalación-de-librerías-de-terceras-partes)
+[Instalación de librerías de terceras partes
+3](#instalación-de-librerías-de-terceras-partes)
 
-[Instalación de la librería HttpComponents
-Client](#instalación-de-la-librería-httpcomponents-client)
+[Instalación de Adalid 4](#instalación-de-adalid)
 
-[Instalación de utilitarios para
-Windows](#instalación-de-utilitarios-para-windows)
+[Instalación de complementos para NetBeans
+5](#instalación-de-complementos-para-netbeans)
 
-[Instalación de Adalid](#instalación-de-adalid)
+[Configuración de NetBeans para meta-proyectos
+7](#configuración-de-netbeans-para-meta-proyectos)
 
-[Instalación de complementos para
-NetBeans](#instalación-de-complementos-para-netbeans)
+[Creación de meta-proyectos con meta-jee2-archetype
+9](#creación-de-meta-proyectos-con-meta-jee2-archetype)
 
-[Creación de meta-proyectos con
-meta-jee2-archetype](#creación-de-meta-proyectos-con-meta-jee2-archetype)
+[Actualización de meta-proyectos creados con una versión anterior
+12](#actualización-de-meta-proyectos-creados-con-una-versión-anterior)
 
-[Configuración de NetBeans para
-meta-proyectos](#configuración-de-netbeans-para-meta-proyectos)
+[Extensión de meta-proyectos creados con meta-jee2-archetype
+12](#extensión-de-meta-proyectos-creados-con-meta-jee2-archetype)
 
-[Actualización de meta-proyectos creados con la versión
-anterior](#actualización-de-meta-proyectos-creados-con-la-versión-anterior)
-
-[Extensión de meta-proyectos creados con
-meta-jee2-archetype](#extensión-de-meta-proyectos-creados-con-meta-jee2-archetype)
-
-[Configuración de NetBeans para proyectos generados con
-jee2](#configuración-de-netbeans-para-proyectos-generados-con-jee2)
+[Configuración de NetBeans para proyectos generados con jee2
+13](#configuración-de-netbeans-para-proyectos-generados-con-jee2)
 
 [Configuración de eclipse para proyectos generados con la plataforma
-jee2](#configuración-de-eclipse-para-proyectos-generados-con-la-plataforma-jee2)
+jee2
+14](#configuración-de-eclipse-para-proyectos-generados-con-la-plataforma-jee2)
 
-[Generación de proyectos con la plataforma
-jee2](#generación-de-proyectos-con-la-plataforma-jee2)
+[Generación de proyectos con la plataforma jee2
+14](#generación-de-proyectos-con-la-plataforma-jee2)
 
-[Configuración de proyectos generados con la plataforma
-jee2](#configuración-de-proyectos-generados-con-la-plataforma-jee2)
+[Configuración de proyectos generados con la plataforma jee2
+16](#configuración-de-proyectos-generados-con-la-plataforma-jee2)
 
-[Configuración de PostgreSQL para proyectos generados con
-jee2](#configuración-de-postgresql-para-proyectos-generados-con-jee2)
+[Configuración de PostgreSQL para proyectos generados con jee2
+18](#configuración-de-postgresql-para-proyectos-generados-con-jee2)
 
-[Configuración de Oracle para proyectos generados con
-jee2](#configuración-de-oracle-para-proyectos-generados-con-jee2)
+[Configuración de Oracle para proyectos generados con jee2
+18](#configuración-de-oracle-para-proyectos-generados-con-jee2)
 
-[Configuración de GlassFish para proyectos generados con
-jee2](#configuración-de-glassfish-para-proyectos-generados-con-jee2)
+[Configuración de GlassFish para proyectos generados con jee2
+19](#configuración-de-glassfish-para-proyectos-generados-con-jee2)
 
-[Configuración de WildFly para proyectos generados con
-jee2](#configuración-de-wildfly-para-proyectos-generados-con-jee2)
+[Configuración de WildFly para proyectos generados con jee2
+21](#configuración-de-wildfly-para-proyectos-generados-con-jee2)
 
-[Ejecución de proyectos generados con
-jee2](#ejecución-de-proyectos-generados-con-jee2)
+[Ejecución de proyectos generados con jee2
+23](#ejecución-de-proyectos-generados-con-jee2)
 
-[Biblioteca](#biblioteca)
+[Biblioteca 24](#biblioteca)
 
 # Archivos necesarios para la instalación de Adalid y jee2
 
 Para instalar **Adalid** y su plataforma **jee2** son necesarios los
 siguientes archivos:
 
--   adalid-6.0.0.zip
+-   adalid-6.1.0.zip
 
--   third‑party‑6.0.zip
+-   third‑party‑6.1.zip
 
 Estos archivos se encuentran en el directorio raíz del disco de
-instalación. El archivo third‑party‑6.0.zip también se puede descargar
+instalación. El archivo third‑party‑6.1.zip también se puede descargar
 de Google Drive con [este
-hipervínculo](https://drive.google.com/file/d/1_K7WRW4gUN7WP6_-FSLPcBWRYOevH55P/view?usp=sharing).
+hipervínculo](https://drive.google.com/file/d/1Ht195TPfz8okpI9nvxAQ8R3ztCA63JCg/view?usp=sharing).
 
 # Requisitos para la instalación
 
@@ -116,36 +110,16 @@ superiores.
 Para instalar las librerías de terceras partes siga los siguientes
 pasos:
 
--   Descomprimir el archivo **third‑party‑6.0.zip** en la raíz de la
+-   Descomprimir el archivo **third‑party‑6.1.zip** en la raíz de la
     unidad **C:**\
     \
-    Esta acción crea el directorio **C:\\third‑party‑6.0**.\
+    Esta acción crea el directorio **C:\\third‑party‑6.1**.\
     \
     **Nota**: si previamente ha instalado Adalid en **C:\\**, antes de
     ejecutar este paso debe eliminar o renombrar el directorio
-    **third‑party‑6.0** de la versión anterior.
+    **third‑party‑6.1** de la versión anterior.
 
-## Instalación de la librería HttpComponents Client
-
-Para utilizar GlassFish como servidor de aplicaciones, es necesario
-instalar la librería **HttpComponents Client** de Apache. Siga los
-siguientes pasos:
-
--   Si no dispone del archivo zip de la librería, descárguelo de la
-    [página de descargas de
-    Apache](https://hc.apache.org/downloads.cgi). La versión recomendada
-    para GlassFish 5.1 es la **4.5.13**.
-
--   Para instalar, descomprima el zip de la librería en el directorio
-    **C:\\third‑party‑6.0\\lib**.**\
-    **Esta acción debe crear el directorio
-    **C:\\third‑party‑6.0\\lib\\httpcomponents-client-*versión***, donde
-    ***versión*** corresponde a la versión de la librería; por ejemplo:
-    **4.5.13**. Los scripts de instalación generados podrán utilizar
-    cualquier directorio de **C:\\third‑party‑6.0\\lib** cuyo nombre
-    comience por **httpcomponents-client**.
-
-## Instalación de utilitarios para Windows
+### Instalación de utilitarios para Windows
 
 Para trabajar en Windows, se recomienda instalar el utilitario
 **dos2unix** de SourceForge. Siga los siguientes pasos:
@@ -155,14 +129,14 @@ Para trabajar en Windows, se recomienda instalar el utilitario
     SourceForge](http://sourceforge.net/projects/dos2unix/).
 
 -   Para instalar, cree el subdirectorio **dos2unix** en el directorio
-    **C:\\third‑party‑6.0\\tools**. **\
+    **C:\\third‑party‑6.1\\tools**. **\
     **Luego descomprima el zip del utilitario en **dos2unix**. Esta
     acción debe crear los subdirectorios **bin** y **share** en
-    **C:\\third‑party‑6.0\\tools\\dos2unix**. Los scripts de instalación
+    **C:\\third‑party‑6.1\\tools\\dos2unix**. Los scripts de instalación
     generados podrán utilizar cualquier directorio de
-    **C:\\third‑party‑6.0\\tools** cuyo nombre comience por
+    **C:\\third‑party‑6.1\\tools** cuyo nombre comience por
     **dos2unix**. Por ejemplo,
-    **C:\\third‑party‑6.0\\tools\\dos2unix-7.5.2-win64**.
+    **C:\\third‑party‑6.1\\tools\\dos2unix-7.5.2-win64**.
 
 # Instalación de Adalid
 
@@ -188,7 +162,7 @@ Para instalar Adalid siga los siguientes pasos:
 
 <!-- -->
 
--   Descomprimir el archivo **adalid-6.0.0.zip** en **C:\\workspace**.\
+-   Descomprimir el archivo **adalid-6.1.0.zip** en **C:\\workspace**.\
     \
     Esta acción crea el directorio **C:\\workspace\\adalid\
     \
@@ -219,7 +193,7 @@ NetBeans. Para instalar estos complementos siga los siguientes pasos:
     De regreso en la ventana **Plugins**, haga clic en el botón
     **Install**.\
     \
-    [[/documentacion/instalacion-windows/media/image1.png]]
+    ![](./instalacion-windows/media/image1.png)
 
 -   Agregar las plantillas de archivos.\
     \
@@ -257,7 +231,7 @@ NetBeans. Para instalar estos complementos siga los siguientes pasos:
     que se encuentran en
     **C:\\workspace\\adalid\\source\\development\\resources\\freemarker\\file-templates\\entities**.\
     \
-    [[/documentacion/instalacion-windows/media/image2.png]]
+    ![](./instalacion-windows/media/image2.png)
 
 -   Agregar la plantilla de licencia.\
     \
@@ -271,9 +245,34 @@ NetBeans. Para instalar estos complementos siga los siguientes pasos:
     seleccione el archivo **license‑GNU.txt** y haga clic en el botón
     **Add**.\
     \
-    [[/documentacion/instalacion-windows/media/image3.png]]
+    ![](./instalacion-windows/media/image3.png)
 
 -   Reiniciar NetBeans.
+
+# Configuración de NetBeans para meta-proyectos
+
+**A partir de la versión 6 los meta-proyectos requieren JDK 21**. Aun
+cuando la plataforma Java predeterminada de NetBeans sea JDK 21, es
+decir, "JDK 21 (Default)", se debe definir la plataforma "JDK 21" y
+configurar los meta‑proyectos para que utilicen esa plataforma. La
+plataforma se define con el "Java Platform Manager" de NetBeans. La
+configuración se hace en la ventana de propiedades de cada
+meta‑proyecto, en el elemento "Java Platform" de la categoría
+"Build/Compile". Al configurar el meta‑proyecto, se agrega el elemento
+netbeans.hint.jdkPlatform a su archivo nb‑configuration.xml; el valor de
+netbeans.hint.jdkPlatform es el nombre de la plataforma, con un guion
+bajo en lugar del espacio en blanco; es decir, JDK_21.
+
+![](./instalacion-windows/media/image4.png)
+
+![](./instalacion-windows/media/image5.png)
+
+La clase *root‑package*.meta.util.config.CopyNetBeansFiles, en donde
+*root‑package* corresponde al nombre del paquete raíz que se especificó
+al crear el meta‑proyecto con el arquetipo, sirve para copiar archivos
+de configuración de NetBeans del directorio de ejemplos al directorio
+raíz del proyecto. Podrá copiar el archivo nb‑configuration.xml y/o el
+archivo nbactions.xml.
 
 # Creación de meta-proyectos con meta-jee2-archetype
 
@@ -286,7 +285,7 @@ siguiente tabla.
   ---------------- ------------------------------------------------------
   Artifact Id      **meta‑jee2‑archetype**
 
-  Version          **6.0.0**
+  Version          **6.1.0**
 
   Repository       <https://repo.maven.apache.org/maven2/>
   -----------------------------------------------------------------------
@@ -314,7 +313,7 @@ Por ejemplo, utilizando NetBeans se deben ejecutar los siguientes pasos:
 
     -   Haga clic en el botón **Next**.
 
-[[/documentacion/instalacion-windows/media/image4.png]]
+![](./instalacion-windows/media/image6.png)
 
 -   En el paso 2, **Maven Archetype**
 
@@ -327,13 +326,13 @@ Por ejemplo, utilizando NetBeans se deben ejecutar los siguientes pasos:
 
         -   **Artifact ID**: meta‑jee2‑archetype
 
-        -   **Version**: **6.0.0**
+        -   **Version**: **6.1.0**
 
         -   **Repository**: <http://repo.maven.apache.org/maven2/>
 
     -   Haga clic en el botón **Next**.
 
-[[/documentacion/instalacion-windows/media/image5.png]]
+![](./instalacion-windows/media/image7.png)
 
 -   En el paso 3, **Name and Location**
 
@@ -348,7 +347,7 @@ Por ejemplo, utilizando NetBeans se deben ejecutar los siguientes pasos:
 
     -   En el campo **Project Location**, escriba la ruta del directorio
         **workspace** creado en la [Instalación de
-        Adalid](#instalación-de-la-librería-httpcomponents-client).
+        Adalid](#instalación-de-utilitarios-para-windows).
 
     -   En el campo **Group Id**, escriba el nombre de su grupo. El
         nombre tiene que cumplir con las convenciones de nomenclatura de
@@ -366,36 +365,50 @@ Por ejemplo, utilizando NetBeans se deben ejecutar los siguientes pasos:
     -   Haga clic en el botón **Finish**; esta acción genera el meta
         proyecto en el directorio **workspace**.
 
-[[/documentacion/instalacion-windows/media/image6.png]]
+![](./instalacion-windows/media/image8.png)
 
-# Configuración de NetBeans para meta-proyectos
+# Actualización de meta-proyectos creados con una versión anterior
 
-**Los meta-proyectos requieren JDK 21**. Aun cuando la plataforma Java
-predeterminada de NetBeans sea JDK 21, es decir, "JDK 21 (Default)", se
-recomienda definir la plataforma "JDK 21" y configurar los
-meta‑proyectos para que utilicen esa plataforma. La plataforma se define
-con el "Java Platform Manager" de NetBeans. La configuración se hace en
-la ventana de propiedades de cada meta‑proyecto, en el elemento "Java
-Platform" de la categoría "Build/Compile". Al configurar el
-meta‑proyecto, se agrega el elemento netbeans.hint.jdkPlatform a su
-archivo nb‑configuration.xml; el valor de netbeans.hint.jdkPlatform es
-el nombre de la plataforma, con un guion bajo en lugar del espacio en
-blanco; es decir, JDK_21.
+Para incorporar los cambios introducidos en esta versión, compare los
+archivos de configuración e internacionalización de los meta‑proyectos
+creados con versiones anteriores con los generados por el arquetipo de
+esta versión. Específicamente, compare:
 
-[[/documentacion/instalacion-windows/media/image7.png]]
+-   \\pom.xml
 
-[[/documentacion/instalacion-windows/media/image8.png]]
+-   \\nbactions.xml
 
-La clase *root‑package*.meta.util.config.CopyNetBeansFiles, en donde
-*root‑package* corresponde al nombre del paquete raíz que se especificó
-al crear el meta‑proyecto con el arquetipo, sirve para copiar archivos
-de configuración de NetBeans del directorio de ejemplos al directorio
-raíz del proyecto. Podrá copiar el archivo nb‑configuration.xml y/o el
-archivo nbactions.xml.
+-   \\nb-configuration.xml
 
-# Actualización de meta-proyectos creados con la versión anterior
+-   src\\main\\resources\\ assembly-lib.xml
 
-Actualice la dependencia Maven correspondiente a Adalid.
+-   src\\main\\resources\\bootstrapping.properties
+
+-   src\\main\\resources\\log4j.properties
+
+-   src\\main\\resources\\private.properties
+
+-   \\src\\main\\resources\\adalid\\util\\Runner.properties
+
+-   \\src\\main\\resources\\configuration\\NetBeans\\nbactions.xml
+
+-   \\src\\main\\resources\\configuration\\NetBeans\\nb-configuration.xml
+
+Sin restar importancia a los cambios introducidos en los demás archivos,
+los más importantes están en los archivos pom.xml y private.properties.
+En el archivo pom.xml:
+
+-   Actualice la propiedad maven.compiler.release para utilizar Java JDK
+    21.
+
+\<properties\>
+
+\<maven.compiler.release\>21\</maven.compiler.release\>
+
+\</properties\>
+
+-   Actualice las versiones de dependencias y plugins, comenzando por la
+    dependencia de Adalid.
 
 \<dependency\>
 
@@ -403,11 +416,19 @@ Actualice la dependencia Maven correspondiente a Adalid.
 
 \<artifactId\>adalid-alfa\</artifactId\>
 
-\<version\>6.0.0\</version\>
+\<version\>6.1.0\</version\>
 
 \</dependency\>
 
-Actualice también la dependencia Java (JDK). Utilice Java JDK 17.
+En el archivo private.properties actualice el valor de las propiedades
+correspondientes a variables de ambiente (propiedades cuyo nombre
+comienza con environment.variable). Alternativamente, elimine todas esas
+propiedades para utilizar los valores predeterminados de la nueva
+versión.
+
+Por último, se recomienda comparar y actualizar, o incluso reemplazar,
+las clases generadas en el paquete util con las generadas por el
+arquetipo de esta versión.
 
 # Extensión de meta-proyectos creados con meta-jee2-archetype
 
@@ -453,7 +474,7 @@ Note también que, para utilizar la plataforma predeterminada de
 NetBeans, JDK 21 (Default) en la siguiente imagen, se debe eliminar la
 propiedad netbeans.hint.jdkPlatform de nb‑configuration.xml.
 
-[[/documentacion/instalacion-windows/media/image7.png]]
+![](./instalacion-windows/media/image4.png)
 
 ***Servidor de aplicaciones***
 
@@ -474,7 +495,7 @@ generados con la plataforma **jee2** necesitan utilizar la configuración
 completa y, por lo tanto, al agregar el servidor a NetBeans es necesario
 especificar el archivo de configuración **standalone‑full.xml**.
 
-[[/documentacion/instalacion-windows/media/image9.png]]
+![](./instalacion-windows/media/image9.png)
 
 # Configuración de eclipse para proyectos generados con la plataforma jee2
 
@@ -547,12 +568,12 @@ siguientes pasos:
     **ADVERTENCIA**: en Windows la variable SQLPATH de Oracle tiene un
     límite de 255 caracteres; si la ruta del directorio **workspace**
     (creado en la [Instalación de
-    Adalid](#instalación-de-la-librería-httpcomponents-client)) es
-    larga, o si el alias del proyecto es largo, la variable SQLPATH
-    podría exceder ese límite y, como consecuencia, algunos scripts
-    podrían fallar. Por lo tanto, para generar aplicaciones que utilicen
-    Oracle como manejador de base de datos, es preferible utilizar un
-    alias de máximo 10 caracteres de longitud.
+    Adalid](#instalación-de-utilitarios-para-windows)) es larga, o si el
+    alias del proyecto es largo, la variable SQLPATH podría exceder ese
+    límite y, como consecuencia, algunos scripts podrían fallar. Por lo
+    tanto, para generar aplicaciones que utilicen Oracle como manejador
+    de base de datos, es preferible utilizar un alias de máximo 10
+    caracteres de longitud.
 
 -   Especificar la variante de la plataforma **jee2** a utilizar para
     generar el proyecto, mediante el argumento del método build en la
@@ -720,7 +741,7 @@ Para configurar GlassFish para los proyectos generados con la plataforma
     desplegaría la aplicación, respectivamente; el subdirectorio del
     dominio predeterminado es **domain1**.\
     \
-    [[/documentacion/instalacion-windows/media/image10.png]]
+    ![](./instalacion-windows/media/image10.png)
 
 <!-- -->
 
@@ -817,20 +838,24 @@ Para configurar WildFly para los proyectos generados con la plataforma
     debe cambiar:\
     \
     **‑Xms64m** al menos por **‑Xms1g**\
-    **‑Xmx512m** al menos por **‑Xmx1g**\
-    **‑XX:MetaspaceSize=96m** al menos por **‑XX:MetaspaceSize=192m**\
+    **‑Xmx512m** al menos por **‑Xmx4g**\
+    **‑XX:MetaspaceSize=96m** al menos por **‑XX:MetaspaceSize=384m**\
     **‑XX:MaxMetaspaceSize=256m** al menos por
-    **‑XX:MaxMetaspaceSize=512m**\
+    **‑XX:MaxMetaspaceSize=1g**\
     **\
     **Agregue los parámetros de su configuración regional; por ejemplo:\
     \
     **-Duser.language=es\
     -Duser.country=VE\
     **\
-    Adicionalmente se recomienda agregar las siguientes opciones:\
+    Adicionalmente se recomienda agregar:\
     \
-    **-XX:+UseParallelGC -XX:+AggressiveOpts
-    -XX:+UseFastAccessorMethods**
+    **-XX:+UseParallelGC**
+
+> **Nota**: si utiliza NetBeans, puede ajustar los parámetros de la JVM
+> en la ventana Servers.
+>
+> ![](./instalacion-windows/media/image11.png)
 
 -   Ejecutar el script **install.bat**. Los scripts de instalación son
     generados en un subdirectorio de
@@ -870,21 +895,24 @@ los siguientes pasos:
     de Sesión** de la aplicación. Si esto no sucede, inicie el navegador
     y abra la página **http://localhost:8080/xyz2ap101‑web/**.\
     \
-    [[/documentacion/instalacion-windows/media/image11.png]]
+    ![](./instalacion-windows/media/image12.png)
 
 -   Iniciar sesión en la aplicación\
     \
     Utilice el usuario **admin** y la contraseña **sesamo**. Al comenzar
     la sesión de trabajo se abre la página del **Menú Principal**.\
     \
-    [[/documentacion/instalacion-windows/media/image12.png]]
+    ![](./instalacion-windows/media/image13.png)
 
 # Biblioteca
+
+La documentación de esta versión se puede descargar de [Google
+Drive](https://drive.google.com/drive/folders/1Xu7Da1KBeoT-o80qSGTkYxfUZ30_qpGl?usp=sharing).
 
 ### Guía de Instalación y Configuración en ambientes Linux
 
 [Descargar
-PDF](https://drive.google.com/file/d/17OA2XQHRtylT9BXY0hIThAKBQT6YeDsc/view?usp=sharing)
+PDF](https://drive.google.com/file/d/1KqiveD-i8N4XbmeMqaAln5d9o79pMTek/view?usp=sharing)
 
 -   Archivos necesarios para la instalación de Adalid y jee2
 
@@ -924,7 +952,7 @@ PDF](https://drive.google.com/file/d/17OA2XQHRtylT9BXY0hIThAKBQT6YeDsc/view?usp=
 ### Guía de Instalación y Configuración en ambientes Windows
 
 [Descargar
-PDF](https://drive.google.com/file/d/1-bFBnlx9dzZWk2ZMwRzTBEFbLv5YElP9/view?usp=sharing)
+PDF](https://drive.google.com/file/d/1JPc3u25N0LzVMpdNBAEbEHDdm7erZKEC/view?usp=sharing)
 
 -   Archivos necesarios para la instalación de Adalid y jee2
 
@@ -968,7 +996,7 @@ PDF](https://drive.google.com/file/d/1-bFBnlx9dzZWk2ZMwRzTBEFbLv5YElP9/view?usp=
 ### Guía de Meta-Programación
 
 [Descargar
-PDF](https://drive.google.com/file/d/19wqUTso57ftK04DNdglmLIe2f1jEl7lS/view?usp=sharing)
+PDF](https://drive.google.com/file/d/1wfU1f1X3cvrZop4DvueTSIaHLoXzq2mm/view?usp=sharing)
 
 -   Meta programación de entidades
 
@@ -997,7 +1025,7 @@ PDF](https://drive.google.com/file/d/19wqUTso57ftK04DNdglmLIe2f1jEl7lS/view?usp=
 ### Guía de Operación
 
 [Descargar
-PDF](https://drive.google.com/file/d/12eVLisCouPEo1OxqZa9QmtF8fCP1tBR7/view?usp=sharing)
+PDF](https://drive.google.com/file/d/1UEyPgaCLNaVLr_f258Pc9-tF_WDhZwK6/view?usp=sharing)
 
 -   Interfaz de Usuario
 
@@ -1010,7 +1038,7 @@ PDF](https://drive.google.com/file/d/12eVLisCouPEo1OxqZa9QmtF8fCP1tBR7/view?usp=
 ### Manual de Referencia
 
 [Descargar
-PDF](https://drive.google.com/file/d/1hZ6JowU75ujoUw5EETHSXVshBLJ077ZT/view?usp=sharing)
+PDF](https://drive.google.com/file/d/1nldO7m0QxbpAqterUAkjaJDaxee44R11/view?usp=sharing)
 
 -   Archivos bootstrapping.properties
 
@@ -1021,7 +1049,7 @@ PDF](https://drive.google.com/file/d/1hZ6JowU75ujoUw5EETHSXVshBLJ077ZT/view?usp=
 ### Uso de Servicios en la Nube
 
 [Descargar
-PDF](https://drive.google.com/file/d/1rGOWCcqm0smrwsJtErWovdqS_foZhoiv/view?usp=sharing)
+PDF](https://drive.google.com/file/d/1w2_EqJ7xXspT_QbshbXDhm8ZgjvGOD8B/view?usp=sharing)
 
 -   Uso de Google reCAPTCHA
 
@@ -1034,7 +1062,7 @@ PDF](https://drive.google.com/file/d/1rGOWCcqm0smrwsJtErWovdqS_foZhoiv/view?usp=
 ### Guía de Complementos Extraoficiales
 
 [Descargar
-PDF](https://drive.google.com/file/d/1AV4tmpM9vc9Yg7eHfZ6Q8qcmCfTORkw5/view?usp=sharing)
+PDF](https://drive.google.com/file/d/1H62IRuLelRMktXB9ZjP7hY-h_tgK4b9R/view?usp=sharing)
 
 -   Definición y generación de máquinas de estado
 
