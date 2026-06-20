@@ -54,34 +54,34 @@ A continuación se describen los atributos básicos de las entidades.
 
 Los siguientes son los atributos requeridos para definir una entidad.
 
--   **entityName**: nombre de la entidad.
+- **entityName**: nombre de la entidad.
 
--   **entityClass** {ENUMERATION, STANDARD}: clase de recurso.
-    Especifique ENUMERATION o STANDARD si la entidad es una enumeración
-    o una entidad estándar, respectivamente. Las enumeraciones son
-    entidades cuyas instancias son definidas en el modelo, y a las que
-    la aplicación generada no permite eliminar ni agregar más instancias
-    (podría permitir modificarlas). Las entidades estándar son aquellas
-    a las que la aplicación generada si permite agregar, modificar y/o
-    eliminar instancias.
+- **entityClass** {ENUMERATION, STANDARD}: clase de recurso. Especifique
+  ENUMERATION o STANDARD si la entidad es una enumeración o una entidad
+  estándar, respectivamente. Las enumeraciones son entidades cuyas
+  instancias son definidas en el modelo, y a las que la aplicación
+  generada no permite eliminar ni agregar más instancias (podría
+  permitir modificarlas). Las entidades estándar son aquellas a las que
+  la aplicación generada si permite agregar, modificar y/o eliminar
+  instancias.
 
--   **entityType** {CONFIGURATION, OPERATION}: tipo de recurso.
-    Especifique CONFIGURATION u OPERATION si la entidad es de
-    configuración u operación, respectivamente. Las entidades de
-    configuración son aquellas cuyas instancias de agregan, en su
-    mayoría, durante la puesta en marcha de la aplicación, y a las que
-    posteriormente los usuarios agregan, modifican y/o eliminan
-    instancias con poca frecuencia. Las entidades de operación son
-    aquellas a las que los usuarios agregan, modifican y/o eliminan
-    instancias como parte de la operación diaria de la aplicación. Este
-    atributo solo aplica a entidades estándar. Todas las enumeraciones
-    son entidades de configuración.
+- **entityType** {CONFIGURATION, OPERATION}: tipo de recurso.
+  Especifique CONFIGURATION u OPERATION si la entidad es de
+  configuración u operación, respectivamente. Las entidades de
+  configuración son aquellas cuyas instancias de agregan, en su mayoría,
+  durante la puesta en marcha de la aplicación, y a las que
+  posteriormente los usuarios agregan, modifican y/o eliminan instancias
+  con poca frecuencia. Las entidades de operación son aquellas a las que
+  los usuarios agregan, modifican y/o eliminan instancias como parte de
+  la operación diaria de la aplicación. Este atributo solo aplica a
+  entidades estándar. Todas las enumeraciones son entidades de
+  configuración.
 
--   **description**: breve descripción de la entidad.
+- **description**: breve descripción de la entidad.
 
 #### Atributos requeridos si la entidad extiende otra entidad
 
--   **baseEntity**: nombre de la entidad extendida.
+- **baseEntity**: nombre de la entidad extendida.
 
 ## Definición de propiedades
 
@@ -111,54 +111,52 @@ Los siguientes son los atributos requeridos para definir una entidad.
 
 Los siguientes son los atributos requeridos para definir una propiedad.
 
--   **entityName**: nombre de la entidad a la que pertenece la
-    propiedad.
+- **entityName**: nombre de la entidad a la que pertenece la propiedad.
 
--   **propertyName**: nombre de la propiedad.
+- **propertyName**: nombre de la propiedad.
 
--   **propertyType**: tipo de dato. Si la propiedad es una referencia a
-    una entidad, especifique el nombre de la entidad referenciada. Si la
-    propiedad es una primitiva, especifique uno de los siguientes tipos:
+- **propertyType**: tipo de dato. Si la propiedad es una referencia a
+  una entidad, especifique el nombre de la entidad referenciada. Si la
+  propiedad es una primitiva, especifique uno de los siguientes tipos:
 
-    -   **BigDecimal:** para definir números decimales, con signo y
-        precisión variable.
+  - **BigDecimal:** para definir números decimales, con signo y
+    precisión variable.
 
-    -   **Binary:** para definir "objetos binarios" (archivos MS Office,
-        PDF, imágenes, vídeos, etc.).
+  - **Binary:** para definir "objetos binarios" (archivos MS Office,
+    PDF, imágenes, vídeos, etc.).
 
-    -   **Boolean:** para definir booleanos (TRUE o FALSE).
+  - **Boolean:** para definir booleanos (TRUE o FALSE).
 
-    -   **Date:** para definir fechas.
+  - **Date:** para definir fechas.
 
-    -   **Integer:** para definir números enteros, con signo, entre
-        -2.147.483.648 y 2.147.483.647.
+  - **Integer:** para definir números enteros, con signo, entre
+    -2.147.483.648 y 2.147.483.647.
 
-    -   **Long:** para definir números enteros, con signo, entre
-        -9.223.372.036.854.775.808 y 9.223.372.036.854.775.807.
+  - **Long:** para definir números enteros, con signo, entre
+    -9.223.372.036.854.775.808 y 9.223.372.036.854.775.807.
 
-    -   **String:** para definir cadenas de caracteres de longitud
-        variable.
+  - **String:** para definir cadenas de caracteres de longitud variable.
 
-    -   **Time:** para definir horas.
+  - **Time:** para definir horas.
 
-    -   **Timestamp:** para definir sellos de tiempo (*timestamps*).
+  - **Timestamp:** para definir sellos de tiempo (*timestamps*).
 
--   **required** {TRUE, FALSE}: indica si la el valor de la propiedad
-    es, o no, obligatoriamente requerido para la ejecución de las
-    operaciones **insert** y **update** de la entidad.
+- **required** {TRUE, FALSE}: indica si la el valor de la propiedad es,
+  o no, obligatoriamente requerido para la ejecución de las operaciones
+  **insert** y **update** de la entidad.
 
--   **description**: breve descripción de la propiedad.
+- **description**: breve descripción de la propiedad.
 
 #### Atributos requeridos si la propiedad es BigDecimal
 
--   **precision:** cantidad de dígitos significativos de la propiedad.
+- **precision:** cantidad de dígitos significativos de la propiedad.
 
--   **scale:** cantidad de decimales de la propiedad.
+- **scale:** cantidad de decimales de la propiedad.
 
 #### Atributos requeridos si la propiedad es String
 
--   **length:** cantidad máxima de caracteres que pueden tener los
-    valores de la propiedad.
+- **length:** cantidad máxima de caracteres que pueden tener los valores
+  de la propiedad.
 
 ## Definición de instancias
 
@@ -172,12 +170,11 @@ Los siguientes son los atributos requeridos para definir una propiedad.
 
 Los siguientes son los atributos requeridos para definir una instancia.
 
--   **entityName**: nombre de la entidad a la que pertenece la
-    instancia.
+- **entityName**: nombre de la entidad a la que pertenece la instancia.
 
--   **instanceName**: nombre de la instancia.
+- **instanceName**: nombre de la instancia.
 
--   **description**: breve descripción de la instancia.
+- **description**: breve descripción de la instancia.
 
 ### Definición de valores de otras propiedades de la instancia
 
@@ -192,15 +189,15 @@ llamadas porcentajeDescuento y montoLimite, entonces los valores de las
 propiedades adicionales se especificarían como se ilustra en la
 siguiente tabla:
 
-  ------------------------------------------------------------------------
-  **instanceName**              **porcentajeDescuento**    **montoLimite**
-  ---------------------- ------------------------------ ------------------
-  Efectivo                                           10         10,000,000
+  --------------------------------------------------------------
+  **instanceName**     **porcentajeDescuento**   **montoLimite**
+  ------------------ ------------------------- -----------------
+  Efectivo                                  10        10,000,000
 
-  Cheque                                              5         50,000,000
+  Cheque                                     5        50,000,000
 
-  Tarjeta de Crédito                                  0        100,000,000
-  ------------------------------------------------------------------------
+  Tarjeta de Crédito                         0       100,000,000
+  --------------------------------------------------------------
 
 La clave primaria de **Efectivo** será 1; la de **Cheque**, 2; y la de
 **Tarjeta de Crédito**, 3. Tal como se mencionó antes, la aplicación
@@ -226,24 +223,23 @@ A continuación se describen los atributos básicos de las operaciones.
 
 Los siguientes son los atributos requeridos para definir una operación.
 
--   **entityName**: nombre de la entidad a la que pertenece la
-    operación.
+- **entityName**: nombre de la entidad a la que pertenece la operación.
 
--   **operationName**: nombre de la operación.
+- **operationName**: nombre de la operación.
 
--   **operationClass** {EXPORT, REPORT, PROCESS}: clase de operación.
-    Especifique EXPORT o REPORT si la operación genera un archivo o un
-    informe, respectivamente. Para las demás operaciones especifique
-    PROCESS.
+- **operationClass** {EXPORT, REPORT, PROCESS}: clase de operación.
+  Especifique EXPORT o REPORT si la operación genera un archivo o un
+  informe, respectivamente. Para las demás operaciones especifique
+  PROCESS.
 
--   **operationType** {INSTANCE, CLASS}: tipo de operación. Especifique
-    INSTANCE o CLASS si la operación es una operación de instancia o de
-    clase, respectivamente. Las operaciones de instancia son operaciones
-    que actúan sobre una instancia específica de la entidad a la que
-    pertenece la operación; las operaciones de clase pueden actuar sobre
-    un número indeterminado de instancias de esa entidad.
+- **operationType** {INSTANCE, CLASS}: tipo de operación. Especifique
+  INSTANCE o CLASS si la operación es una operación de instancia o de
+  clase, respectivamente. Las operaciones de instancia son operaciones
+  que actúan sobre una instancia específica de la entidad a la que
+  pertenece la operación; las operaciones de clase pueden actuar sobre
+  un número indeterminado de instancias de esa entidad.
 
--   **description**: breve descripción de la operación.
+- **description**: breve descripción de la operación.
 
 ## Definición de parámetros
 
@@ -264,56 +260,54 @@ operaciones PROCESS son utilizados arbitrariamente por esas operaciones.
 
 Los siguientes son los atributos requeridos para definir un parámetro.
 
--   **entityName**: nombre de la entidad a la que pertenece la
-    operación.
+- **entityName**: nombre de la entidad a la que pertenece la operación.
 
--   **operationName**: nombre de la operación a la que pertenece el
-    parámetro.
+- **operationName**: nombre de la operación a la que pertenece el
+  parámetro.
 
--   **parameterName**: nombre del parámetro.
+- **parameterName**: nombre del parámetro.
 
--   **parameterType**: tipo de dato. Si el parámetro es una referencia a
-    una entidad, especifique el nombre de la entidad referenciada. Si el
-    parámetro es una primitiva, especifique uno de los siguientes tipos:
+- **parameterType**: tipo de dato. Si el parámetro es una referencia a
+  una entidad, especifique el nombre de la entidad referenciada. Si el
+  parámetro es una primitiva, especifique uno de los siguientes tipos:
 
-    -   **BigDecimal:** para definir números decimales, con signo y
-        precisión variable.
+  - **BigDecimal:** para definir números decimales, con signo y
+    precisión variable.
 
-    -   **Binary:** para definir "objetos binarios" (archivos MS Office,
-        PDF, imágenes, vídeos, etc.).
+  - **Binary:** para definir "objetos binarios" (archivos MS Office,
+    PDF, imágenes, vídeos, etc.).
 
-    -   **Boolean:** para definir booleanos (TRUE o FALSE).
+  - **Boolean:** para definir booleanos (TRUE o FALSE).
 
-    -   **Date:** para definir fechas.
+  - **Date:** para definir fechas.
 
-    -   **Integer:** para definir números enteros, con signo, entre
-        -2.147.483.648 y 2.147.483.647.
+  - **Integer:** para definir números enteros, con signo, entre
+    -2.147.483.648 y 2.147.483.647.
 
-    -   **Long:** para definir números enteros, con signo, entre
-        -9.223.372.036.854.775.808 y 9.223.372.036.854.775.807.
+  - **Long:** para definir números enteros, con signo, entre
+    -9.223.372.036.854.775.808 y 9.223.372.036.854.775.807.
 
-    -   **String:** para definir cadenas de caracteres de longitud
-        variable.
+  - **String:** para definir cadenas de caracteres de longitud variable.
 
-    -   **Time:** para definir horas.
+  - **Time:** para definir horas.
 
-    -   **Timestamp:** para definir sellos de tiempo (*timestamps*).
+  - **Timestamp:** para definir sellos de tiempo (*timestamps*).
 
--   **required** {TRUE, FALSE}: indica si el valor del parámetro es, o
-    no, obligatoriamente requerido para la ejecución de la operación.
+- **required** {TRUE, FALSE}: indica si el valor del parámetro es, o no,
+  obligatoriamente requerido para la ejecución de la operación.
 
--   **description**: breve descripción del parámetro.
+- **description**: breve descripción del parámetro.
 
 #### Atributos requeridos si el parámetro es BigDecimal
 
--   **precision:** cantidad de dígitos significativos del parámetro.
+- **precision:** cantidad de dígitos significativos del parámetro.
 
--   **scale:** cantidad de decimales del parámetro.
+- **scale:** cantidad de decimales del parámetro.
 
 #### Atributos requeridos si el parámetro es String
 
--   **precision:** cantidad máxima de caracteres que pueden tener los
-    valores del parámetro.
+- **precision:** cantidad máxima de caracteres que pueden tener los
+  valores del parámetro.
 
 # Definición de máquinas de estado
 
@@ -324,11 +318,11 @@ estado especial **inexistente** se define automáticamente para cada
 entidad. El resto de los estados debe ser definido explícitamente. Los
 siguientes son los atributos requeridos para definir un estado.
 
--   **entityName**: nombre de la entidad a la que corresponde el estado.
+- **entityName**: nombre de la entidad a la que corresponde el estado.
 
--   **stateName**: nombre del estado.
+- **stateName**: nombre del estado.
 
--   **description**: breve descripción del estado.
+- **description**: breve descripción del estado.
 
 ## Definición de transiciones de operaciones
 
@@ -339,17 +333,17 @@ de la instancia. Una operación puede llevar a cabo una, ninguna o más de
 una transición. Los siguientes son los atributos requeridos para definir
 una transición.
 
--   **entityName**: nombre de la entidad a la que corresponde la
-    transición.
+- **entityName**: nombre de la entidad a la que corresponde la
+  transición.
 
--   **operationName**: nombre de la operación a la que corresponde la
-    transición.
+- **operationName**: nombre de la operación a la que corresponde la
+  transición.
 
--   **initialState**: nombre del estado inicial de la transición.
+- **initialState**: nombre del estado inicial de la transición.
 
--   **finalState**: nombre del estado final de la transición.
+- **finalState**: nombre del estado final de la transición.
 
--   **description**: breve descripción de la transición.
+- **description**: breve descripción de la transición.
 
 ## Definición de disparadores de operaciones
 
@@ -359,24 +353,24 @@ operación(es) sobre una instancia de la entidad cuando dicha instancia
 llega a un estado determinado. Los siguientes son los atributos
 requeridos para definir un disparador.
 
--   **entityName**: nombre de la entidad a la que corresponde el
-    disparador.
+- **entityName**: nombre de la entidad a la que corresponde el
+  disparador.
 
--   **operationName**: nombre de la operación a la que corresponde el
-    disparador.
+- **operationName**: nombre de la operación a la que corresponde el
+  disparador.
 
--   **stateName**: nombre del estado final de alguna transición.
+- **stateName**: nombre del estado final de alguna transición.
 
--   **description**: breve descripción del disparador.
+- **description**: breve descripción del disparador.
 
 # Definición de módulos
 
 Un módulo es una lista de entidades funcionalmente relacionadas. Los
 siguientes son los atributos requeridos para definir un estado.
 
--   **moduleName**: nombre del módulo.
+- **moduleName**: nombre del módulo.
 
--   **description**: breve descripción del módulo.
+- **description**: breve descripción del módulo.
 
 Junto con estos atributos se debe especificar la lista de entidades que
 integran el módulo.

@@ -1,4 +1,4 @@
-# Proyecto Adalid, Plataforma jee2, versión 6.1 Manual de Referencia
+# Proyecto Adalid, Plataforma jee2, versión 6.4 Manual de Referencia
 
 # Tabla de Contenido
 
@@ -118,17 +118,17 @@ meta-data de la aplicación. El diccionario es un conjunto de archivos de
 propiedades (extensión .properties), uno para una de las siguientes
 entidades:
 
--   ClaseRecurso
+- ClaseRecurso
 
--   DominioParametro
+- DominioParametro
 
--   Funcion
+- Funcion
 
--   FuncionParametro
+- FuncionParametro
 
--   Pagina
+- Pagina
 
--   Parametro
+- Parametro
 
 El valor por omisión de esta propiedad es System.lineSeparator(); se
 puede especificar CRLF (\\r\\n) o LF (\\n) como fin de línea.
@@ -142,17 +142,17 @@ contienen meta-data de la aplicación. El diccionario es un conjunto de
 archivos de propiedades (extensión .properties), uno para una de las
 siguientes entidades:
 
--   ClaseRecurso
+- ClaseRecurso
 
--   DominioParametro
+- DominioParametro
 
--   Funcion
+- Funcion
 
--   FuncionParametro
+- FuncionParametro
 
--   Pagina
+- Pagina
 
--   Parametro
+- Parametro
 
 El valor por omisión de esta propiedad es resources; sin embargo, los
 meta-proyectos generados con el arquetipo de la versión 4.0 en adelante
@@ -271,21 +271,22 @@ utilizar acrónimos son de hasta 18 caracteres; y los generados
 utilizando acrónimos son de 4 caracteres. La siguiente tabla muestra los
 sufijos de *triggers* en PostgreSQL.
 
-  -----------------------------------------------------------------------
-  **Sin utilizar acrónimos**           **Utilizando acrónimos**
-  ------------------------------------ ----------------------------------
-  \$before_insert_row                  \$bir
+  ---------------------------------------
+  **Sin utilizar        **Utilizando
+  acrónimos**           acrónimos**
+  --------------------- -----------------
+  \$before_insert_row   \$bir
 
-  \$before_update_row                  \$bur
+  \$before_update_row   \$bur
 
-  \$before_delete_row                  \$bdr
+  \$before_delete_row   \$bdr
 
-  \$after_insert_row                   \$air
+  \$after_insert_row    \$air
 
-  \$after_update_row                   \$aur
+  \$after_update_row    \$aur
 
-  \$after_delete_row                   \$adr
-  -----------------------------------------------------------------------
+  \$after_delete_row    \$adr
+  ---------------------------------------
 
 El valor por omisión de esta propiedad es false; sin embargo, los
 meta-proyectos generados con el arquetipo de la versión 4.0 en adelante
@@ -308,21 +309,22 @@ son de hasta 14 caracteres; y los generados utilizando acrónimos son de
 4 caracteres. La siguiente tabla muestra los sufijos de funciones de
 *triggers* en PostgreSQL.
 
-  -----------------------------------------------------------------------
-  **Sin utilizar acrónimos**          **Utilizando acrónimos**
-  ----------------------------------- -----------------------------------
-  \$after_check                       \$ack
+  -----------------------------------
+  **Sin utilizar    **Utilizando
+  acrónimos**       acrónimos**
+  ----------------- -----------------
+  \$after_check     \$ack
 
-  \$after_value                       \$adv
+  \$after_value     \$adv
 
-  \$before_check                      \$bck
+  \$before_check    \$bck
 
-  \$before_value                      \$bdv
+  \$before_value    \$bdv
 
-  \$default_value                     \$dvx
+  \$default_value   \$dvx
 
-  \$initial_value                     \$ivx
-  -----------------------------------------------------------------------
+  \$initial_value   \$ivx
+  -----------------------------------
 
 El valor por omisión de esta propiedad es false; sin embargo, los
 meta-proyectos generados con el arquetipo de la versión 4.0 en adelante
@@ -419,26 +421,25 @@ del directorio inicial del usuario (*user home directory*), determinado
 por la propiedad **user.home** de la plataforma Java. El valor de
 **WORKSPACE** se determina de la siguiente manera:
 
--   Primero se busca un archivo de nombre **workspace**; la búsqueda
-    comienza en el directorio de trabajo del usuario (**user.dir**) y
-    continúa, ascendentemente, hasta conseguir el archivo o llegar al
-    directorio raíz. Si se consigue el archivo, el valor de la variable
-    **WORKSPACE** será la ruta del directorio que lo contiene.
-    **Advertencia**: en Linux esta búsqueda distingue mayúsculas y
-    minúsculas.
+- Primero se busca un archivo de nombre **workspace**; la búsqueda
+  comienza en el directorio de trabajo del usuario (**user.dir**) y
+  continúa, ascendentemente, hasta conseguir el archivo o llegar al
+  directorio raíz. Si se consigue el archivo, el valor de la variable
+  **WORKSPACE** será la ruta del directorio que lo contiene.
+  **Advertencia**: en Linux esta búsqueda distingue mayúsculas y
+  minúsculas.
 
--   Si la búsqueda anterior no consigue el archivo, entonces se procede
-    de la misma manera a buscar un directorio de nombre **workspace**.
-    Si se consigue, el valor de la variable **WORKSPACE** será la ruta
-    de ese directorio.
+- Si la búsqueda anterior no consigue el archivo, entonces se procede de
+  la misma manera a buscar un directorio de nombre **workspace**. Si se
+  consigue, el valor de la variable **WORKSPACE** será la ruta de ese
+  directorio.
 
--   Por último, si la búsqueda anterior tampoco da resultado, entonces
-    el valor de la variable **WORKSPACE** será
-    **\$USER_HOME/workspace**; como ya se mencionó, el valor de la
-    variable **USER_HOME** es la ruta del directorio inicial del
-    usuario. Ese directorio suele ser **/home/*usuario*** en Linux, y
-    **C:\\Users\\*usuario*** en Windows; en ambos casos, ***usuario***
-    corresponde al código del usuario.
+- Por último, si la búsqueda anterior tampoco da resultado, entonces el
+  valor de la variable **WORKSPACE** será **\$USER_HOME/workspace**;
+  como ya se mencionó, el valor de la variable **USER_HOME** es la ruta
+  del directorio inicial del usuario. Ese directorio suele ser
+  **/home/*usuario*** en Linux, y **C:\\Users\\*usuario*** en Windows;
+  en ambos casos, ***usuario*** corresponde al código del usuario.
 
 ### Observaciones
 
@@ -780,14 +781,14 @@ directorios cuyos archivos deben ser eliminados.
 El valor de las propiedades de los archivos de propiedades de
 plataformas puede contener referencias a las siguientes variables:
 
--   **project**: instancia del proyecto que se genera.
+- **project**: instancia del proyecto que se genera.
 
--   **rootFolderSlashedPath**: ruta que se especifica mediante la
-    propiedad **root.folder** del archivo **bootstrapping.properties**
-    del meta‑proyecto.
+- **rootFolderSlashedPath**: ruta que se especifica mediante la
+  propiedad **root.folder** del archivo **bootstrapping.properties** del
+  meta‑proyecto.
 
--   Variables definidas mediante propiedades **.string** en este mismo
-    archivo
+- Variables definidas mediante propiedades **.string** en este mismo
+  archivo
 
 El valor de las propiedades **file.resource.loader.path**,
 **do.isolated.delete** y **do.cascaded.delete** puede comenzar con una
@@ -945,22 +946,21 @@ de una variable, entonces el nombre del método que se utiliza para esa
 variable será el primero de los siguientes nombres que coincida con el
 de un método sin parámetros del objeto correspondiente:
 
--   **get*Plural*List**, donde ***Plural*** es el sustantivo plural del
-    nombre de la variable. Para determinar el sustantivo plural se asume
-    que el nombre de la variable es un sustantivo simple del idioma
-    inglés.
+- **get*Plural*List**, donde ***Plural*** es el sustantivo plural del
+  nombre de la variable. Para determinar el sustantivo plural se asume
+  que el nombre de la variable es un sustantivo simple del idioma
+  inglés.
 
--   **get*Plural***, donde ***Plural*** es el sustantivo plural del
-    nombre de la variable. Para determinar el sustantivo plural se asume
-    que el nombre de la variable es un sustantivo simple del idioma
-    inglés.
+- **get*Plural***, donde ***Plural*** es el sustantivo plural del nombre
+  de la variable. Para determinar el sustantivo plural se asume que el
+  nombre de la variable es un sustantivo simple del idioma inglés.
 
--   **get*Singular***, donde ***Singular*** es el sustantivo singular
-    del nombre de la variable. Para determinar el sustantivo singular se
-    asume que el nombre de la variable es un sustantivo simple del
-    idioma inglés.
+- **get*Singular***, donde ***Singular*** es el sustantivo singular del
+  nombre de la variable. Para determinar el sustantivo singular se asume
+  que el nombre de la variable es un sustantivo simple del idioma
+  inglés.
 
--   **get*Variable***, donde ***Variable*** es el nombre de la variable.
+- **get*Variable***, donde ***Variable*** es el nombre de la variable.
 
 Por ejemplo, para la siguiente propiedad **for‑each**:
 
@@ -1242,16 +1242,16 @@ envolventes predeterminadas.
 El valor de las propiedades de los archivos de propiedades de plantillas
 puede contener referencias a las siguientes variables:
 
--   **project**: instancia del proyecto que se genera.
+- **project**: instancia del proyecto que se genera.
 
--   **rootFolderSlashedPath**: ruta que se especifica mediante la
-    propiedad **root.folder** del archivo **bootstrapping.properties**
-    del meta‑proyecto.
+- **rootFolderSlashedPath**: ruta que se especifica mediante la
+  propiedad **root.folder** del archivo **bootstrapping.properties** del
+  meta‑proyecto.
 
--   Variables definidas mediante la propiedad **for-each**.
+- Variables definidas mediante la propiedad **for-each**.
 
--   Variables definidas mediante propiedades **.string**, en este mismo
-    archivo y en el archivo de propiedades de la plataforma.
+- Variables definidas mediante propiedades **.string**, en este mismo
+  archivo y en el archivo de propiedades de la plataforma.
 
 El valor de las propiedades **template**, **path**, **execute-command**
 y **execute-directory** puede comenzar con una referencia a la variable

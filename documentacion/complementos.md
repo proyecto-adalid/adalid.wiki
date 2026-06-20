@@ -131,27 +131,26 @@ notificaciones.
 En el diagrama anterior se puede apreciar que la relación entre
 operaciones y estados es *de muchos a muchos* (many-to-many), es decir:
 
--   Una misma operación puede ser ejecutada en diferentes estados
-    (iniciales); por ejemplo, la operación **disolver** se puede
-    ejecutar en los estados **registrado**, **confirmado** y
-    **objetado**.
+- Una misma operación puede ser ejecutada en diferentes estados
+  (iniciales); por ejemplo, la operación **disolver** se puede ejecutar
+  en los estados **registrado**, **confirmado** y **objetado**.
 
--   Una misma operación puede realizar transiciones a diferentes estados
-    (finales); por ejemplo, la operación **generarPago** puede realizar
-    transiciones del estado **aprobado** a los estados **pagoPendiente**
-    o **pagoExonerado**.
+- Una misma operación puede realizar transiciones a diferentes estados
+  (finales); por ejemplo, la operación **generarPago** puede realizar
+  transiciones del estado **aprobado** a los estados **pagoPendiente** o
+  **pagoExonerado**.
 
--   Además, aunque es menos frecuente, un mismo estado puede ser el
-    resultado de dos o más operaciones; de esto no hay un ejemplo en el
-    diagrama anterior.
+- Además, aunque es menos frecuente, un mismo estado puede ser el
+  resultado de dos o más operaciones; de esto no hay un ejemplo en el
+  diagrama anterior.
 
 En cambio, la relación entre disparadores y estados es *de uno a muchos*
 (one-to-many), es decir:
 
--   Un estado puede tener varios disparadores, uno para cada operación
-    que "pueda y deba" ser ejecutada en ese estado.
+- Un estado puede tener varios disparadores, uno para cada operación que
+  "pueda y deba" ser ejecutada en ese estado.
 
--   Un disparador solo pertenece a un estado.
+- Un disparador solo pertenece a un estado.
 
 La siguiente tabla resume las transiciones de la máquina de estado de la
 entidad **GrupoInscripcion**.
@@ -268,54 +267,53 @@ entidad **GrupoInscripcion**.
 He aquí algunas pautas para la definición de estados, transiciones y
 disparadores:
 
--   Debe existir al menos un estado en el cual colocar las nuevas
-    instancias de la entidad. En UML se le conoce como el estado
-    predeterminado y es el estado final de la transición inicial. Aunque
-    usualmente es una sola, en las máquinas de estado de Adalid, puede
-    haber más de una transición inicial, una para cada posible estado en
-    el que la operación **insert** de la entidad pueda agregar nuevas
-    instancias.
+- Debe existir al menos un estado en el cual colocar las nuevas
+  instancias de la entidad. En UML se le conoce como el estado
+  predeterminado y es el estado final de la transición inicial. Aunque
+  usualmente es una sola, en las máquinas de estado de Adalid, puede
+  haber más de una transición inicial, una para cada posible estado en
+  el que la operación **insert** de la entidad pueda agregar nuevas
+  instancias.
 
--   La mayoría de los estados se puede identificar a partir del Modelo
-    de Procesos de Negocio o BPM, por las siglas en inglés de Business
-    Process Model. Por regla general, cada vez que en el BPM el control
-    del proceso pasa de un actor a otro, hay una transición a otro
-    estado; la transición es realizada por la operación que corresponde
-    a la última de las tareas que el primero de los actores debe
-    realizar hasta ese momento; y el estado es un estado inicial de la
-    operación que corresponde a la primera de las tareas que debe llevar
-    a cabo el segundo actor. Adicionalmente, se suele agregar un
-    disparador a la máquina de estados para que el Gestor de Tareas
-    notifique al segundo actor que la entidad está lista para que lleve
-    a cabo sus tareas. Por eso es importante que en el BPM se definan
-    los actores con suficiente nivel de detalle, de modo que, asumiendo
-    que el BPM se representa con BPMN, a cada salto de *carril de*
-    *piscina* (pool lane) le corresponda una transición a otro estado.
-    En algunos casos, la operación para realizar la transición podría ni
-    siquiera estar definida en el BPM; esto suele ocurrir cuando la
-    culminación de las tareas queda a criterio del usuario; por ejemplo,
-    si el usuario debe registrar cierta información de manera opcional;
-    en esos casos, se debe agregar una nueva operación que usualmente es
-    muy simple, ya que solo debe realizar la transición cuando el
-    usuario decida que su tarea está terminada. Por otra parte, para
-    cada carril se debe definir al menos un rol en el Módulo de Control
-    de Acceso; y en ese rol se deben autorizar las operaciones que debe
-    ejecutar el actor al que corresponde el carril.
+- La mayoría de los estados se puede identificar a partir del Modelo de
+  Procesos de Negocio o BPM, por las siglas en inglés de Business
+  Process Model. Por regla general, cada vez que en el BPM el control
+  del proceso pasa de un actor a otro, hay una transición a otro estado;
+  la transición es realizada por la operación que corresponde a la
+  última de las tareas que el primero de los actores debe realizar hasta
+  ese momento; y el estado es un estado inicial de la operación que
+  corresponde a la primera de las tareas que debe llevar a cabo el
+  segundo actor. Adicionalmente, se suele agregar un disparador a la
+  máquina de estados para que el Gestor de Tareas notifique al segundo
+  actor que la entidad está lista para que lleve a cabo sus tareas. Por
+  eso es importante que en el BPM se definan los actores con suficiente
+  nivel de detalle, de modo que, asumiendo que el BPM se representa con
+  BPMN, a cada salto de *carril de* *piscina* (pool lane) le corresponda
+  una transición a otro estado. En algunos casos, la operación para
+  realizar la transición podría ni siquiera estar definida en el BPM;
+  esto suele ocurrir cuando la culminación de las tareas queda a
+  criterio del usuario; por ejemplo, si el usuario debe registrar cierta
+  información de manera opcional; en esos casos, se debe agregar una
+  nueva operación que usualmente es muy simple, ya que solo debe
+  realizar la transición cuando el usuario decida que su tarea está
+  terminada. Por otra parte, para cada carril se debe definir al menos
+  un rol en el Módulo de Control de Acceso; y en ese rol se deben
+  autorizar las operaciones que debe ejecutar el actor al que
+  corresponde el carril.
 
--   También puede darse el caso de que, aún sin cambiar de actor, sea
-    necesario definir nuevos estados y transiciones. Si, por ejemplo,
-    fuese necesario esperar un periodo de tiempo entre una tarea y la
-    siguiente, o esperar que ocurra un evento fuera de la máquina de
-    estados (quizá incluso fuera de la aplicación), se debería colocar
-    la entidad en un estado que indique que se encuentra en ese periodo
-    de espera y, posteriormente, colocarla en otro estado que indique
-    que esa espera ha concluido; de esta manera, las estadísticas del
-    tiempo para realizar la tarea antes del periodo de espera no se
-    distorsionan. Usualmente, mediante procesos de negocio
-    calendarizados se evalúa continuamente la entidad hasta que concluye
-    la espera, se realiza la transición al siguiente estado (espera
-    concluida) y, mediante un disparador, se notifica al actor que debe
-    realizar la siguiente tarea.
+- También puede darse el caso de que, aún sin cambiar de actor, sea
+  necesario definir nuevos estados y transiciones. Si, por ejemplo,
+  fuese necesario esperar un periodo de tiempo entre una tarea y la
+  siguiente, o esperar que ocurra un evento fuera de la máquina de
+  estados (quizá incluso fuera de la aplicación), se debería colocar la
+  entidad en un estado que indique que se encuentra en ese periodo de
+  espera y, posteriormente, colocarla en otro estado que indique que esa
+  espera ha concluido; de esta manera, las estadísticas del tiempo para
+  realizar la tarea antes del periodo de espera no se distorsionan.
+  Usualmente, mediante procesos de negocio calendarizados se evalúa
+  continuamente la entidad hasta que concluye la espera, se realiza la
+  transición al siguiente estado (espera concluida) y, mediante un
+  disparador, se notifica al actor que debe realizar la siguiente tarea.
 
 ## Generación diagramas de estado UML
 
@@ -363,85 +361,83 @@ efectúan las transiciones; y los nombres de las instancias deben incluir
 el participio pasado del verbo, en singular o plural, masculino o
 femenino, que mejor identifique al estado; por ejemplo:
 
--   SOLICITUD_REGISTRADA
+- SOLICITUD_REGISTRADA
 
--   SOLICITUD_APROBADA
+- SOLICITUD_APROBADA
 
--   SOLICITUD_RECHAZADA
+- SOLICITUD_RECHAZADA
 
--   SOLICITUD_CORREGIDA
+- SOLICITUD_CORREGIDA
 
--   SERVICIO_INSTALADO
+- SERVICIO_INSTALADO
 
 Algunos verbos tienen un significado especial al momento de generar las
 correspondientes operaciones, transiciones y disparadores. Estos son:
 
-  -----------------------------------------------------------------------
-  **Participio pasado incluido en el nombre del     **Significado**
-  estado**                                          
-  ------------------------------------------------- ---------------------
-  ACEPTADA, ACEPTADAS, ACEPTADO, ACEPTADOS          Aceptación
-
-  APROBADA, APROBADAS, APROBADO, APROBADOS          
-
-  OTORGADA, OTORGADAS, OTORGADO, OTORGADOS          
-
-  RECHAZADA, RECHAZADAS, RECHAZADO, RECHAZADOS      Rechazo
-
-  DENEGADA, DENEGADAS, DENEGADO, DENEGADOS          
-
-  NEGADA, NEGADAS, NEGADO, NEGADOS                  
-
-  CORREGIDA, CORREGIDAS, CORREGIDO, CORREGIDOS      Corrección
-
-  ENMENDADA, ENMENDADAS, ENMENDADO, ENMENDADOS      
-
-  RECTIFICADA, RECTIFICADAS, RECTIFICADO,           
-  RECTIFICADOS                                      
-  -----------------------------------------------------------------------
++-------------------------------------------------+--------------------+
+| **Participio pasado incluido en el nombre del   | **Significado**    |
+| estado**                                        |                    |
++:================================================+====================+
+| ACEPTADA, ACEPTADAS, ACEPTADO, ACEPTADOS        | Aceptación         |
++-------------------------------------------------+                    |
+| APROBADA, APROBADAS, APROBADO, APROBADOS        |                    |
++-------------------------------------------------+                    |
+| OTORGADA, OTORGADAS, OTORGADO, OTORGADOS        |                    |
++-------------------------------------------------+--------------------+
+| RECHAZADA, RECHAZADAS, RECHAZADO, RECHAZADOS    | Rechazo            |
++-------------------------------------------------+                    |
+| DENEGADA, DENEGADAS, DENEGADO, DENEGADOS        |                    |
++-------------------------------------------------+                    |
+| NEGADA, NEGADAS, NEGADO, NEGADOS                |                    |
++-------------------------------------------------+--------------------+
+| CORREGIDA, CORREGIDAS, CORREGIDO, CORREGIDOS    | Corrección         |
++-------------------------------------------------+                    |
+| ENMENDADA, ENMENDADAS, ENMENDADO, ENMENDADOS    |                    |
++-------------------------------------------------+                    |
+| RECTIFICADA, RECTIFICADAS, RECTIFICADO,         |                    |
+| RECTIFICADOS                                    |                    |
++-------------------------------------------------+--------------------+
 
 Si los estados son los mencionados en el ejemplo anterior, se generan
 las siguientes operaciones:
 
--   aprobarSolicitud
+- aprobarSolicitud
 
--   rechazarSolicitud
+- rechazarSolicitud
 
--   corregirSolicitud
+- corregirSolicitud
 
--   instalarServicio
+- instalarServicio
 
 ...y las siguientes transiciones:
 
--   insert.addTransition(null, solicitudRegistrada);
+- insert.addTransition(null, solicitudRegistrada);
 
--   aprobarSolicitud.addTransition(solicitudRegistrada,
-    solicitudAprobada);
+- aprobarSolicitud.addTransition(solicitudRegistrada,
+  solicitudAprobada);
 
--   rechazarSolicitud.addTransition(solicitudRegistrada,
-    solicitudRechazada);
+- rechazarSolicitud.addTransition(solicitudRegistrada,
+  solicitudRechazada);
 
--   corregirSolicitud.addTransition(solicitudRechazada,
-    solicitudCorregida);
+- corregirSolicitud.addTransition(solicitudRechazada,
+  solicitudCorregida);
 
--   aprobarSolicitud.addTransition(solicitudCorregida,
-    solicitudAprobada);
+- aprobarSolicitud.addTransition(solicitudCorregida, solicitudAprobada);
 
--   rechazarSolicitud.addTransition(solicitudCorregida,
-    solicitudRechazada);
+- rechazarSolicitud.addTransition(solicitudCorregida,
+  solicitudRechazada);
 
--   instalarServicio.addTransition(solicitudAprobada,
-    servicioInstalado);
+- instalarServicio.addTransition(solicitudAprobada, servicioInstalado);
 
 ...y los siguientes disparadores:
 
--   aprobarSolicitud.addTriggerOn(solicitudRegistrada);
+- aprobarSolicitud.addTriggerOn(solicitudRegistrada);
 
--   corregirSolicitud.addTriggerOn(solicitudRechazada);
+- corregirSolicitud.addTriggerOn(solicitudRechazada);
 
--   aprobarSolicitud.addTriggerOn(solicitudCorregida);
+- aprobarSolicitud.addTriggerOn(solicitudCorregida);
 
--   instalarServicio.addTriggerOn(solicitudAprobada);
+- instalarServicio.addTriggerOn(solicitudAprobada);
 
 Como se puede observar, cuando un estado de **Aceptación** es seguido
 por uno de **Rechazo**, se produce una bifurcación; y si el estado de
@@ -478,15 +474,15 @@ se almacenan en el subdirectorio
 El paquete *root‑package*.meta.util.extra también incluye clases que
 permiten generar diagramas de un solo tipo; éstas son:
 
--   MetaDataUmlActivity, para generar solo diagramas de actividad
+- MetaDataUmlActivity, para generar solo diagramas de actividad
 
--   MetaDataUmlClass, para generar solo diagramas de clase.
+- MetaDataUmlClass, para generar solo diagramas de clase.
 
--   MetaDataUmlMap, para generar solo mapas mentales.
+- MetaDataUmlMap, para generar solo mapas mentales.
 
--   MetaDataUmlState, para generar solo diagramas de estado (vea la
-    sección [Generación diagramas de estado
-    UML](#generación-diagramas-de-estado-uml) en el capítulo anterior).
+- MetaDataUmlState, para generar solo diagramas de estado (vea la
+  sección [Generación diagramas de estado
+  UML](#generación-diagramas-de-estado-uml) en el capítulo anterior).
 
 A partir de la versión 6.0, el paquete *root‑package*.meta.util.extra
 también incluye la clase RunPlantUML, la cual genera archivos de imagen
