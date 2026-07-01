@@ -19,4 +19,3 @@
 + [Guía de Complementos Extraoficiales](documentacion/complementos.md)
 + [Guía de Operación](documentacion/operacion.md)
 + [Manual de Referencia](documentacion/referencia.md)
-+ [Módulo adalid.jee2.shared.lib.md)](documentacion/adalid.jee2.shared.lib.md)
