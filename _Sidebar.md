@@ -1,22 +1,22 @@
 ﻿### 📖 Proyecto Adalid, Plataforma jee2
 
-+ [🏠 Inicio](Home)
++ [🏠 Inicio](Home.md)
 
 ### 📀 Instalación y Configuración 
-+ [Linux](documentacion/instalacion-linux)
-+ [Windows](documentacion/instalacion-windows)
++ [Linux](documentacion/instalacion-linux.md)
++ [Windows](documentacion/instalacion-windows.md)
 
 ### 📠 Meta-programación
-+ [Especificación Básica](documentacion/especificacion-basica)
-+ [Meta-programación de Entidades](documentacion/meta-programacion-entidades)
-+ [Meta-programación de Operaciones](documentacion/meta-programacion-operaciones)
-+ [Meta-programación de Proyectos](documentacion/meta-programacion-proyectos)
-+ [Generación de Datos](documentacion/meta-programacion-datos)
-+ [Apéndices](documentacion/meta-programacion-apendices)
++ [Especificación Básica](documentacion/especificacion-basica.md)
++ [Meta-programación de Entidades](documentacion/meta-programacion-entidades.md)
++ [Meta-programación de Operaciones](documentacion/meta-programacion-operaciones.md)
++ [Meta-programación de Proyectos](documentacion/meta-programacion-proyectos.md)
++ [Generación de Datos](documentacion/meta-programacion-datos.md)
++ [Apéndices](documentacion/meta-programacion-apendices.md)
 
 ### 🛡 Otros
-+ [Uso de Servicios en la Nube](documentacion/servicios)
-+ [Guía de Complementos Extraoficiales](documentacion/complementos)
-+ [Guía de Operación](documentacion/operacion)
-+ [Manual de Referencia](documentacion/referencia)
-+ [Módulo adalid.jee2.shared.lib)](documentacion/adalid.jee2.shared.lib)
++ [Uso de Servicios en la Nube](documentacion/servicios.md)
++ [Guía de Complementos Extraoficiales](documentacion/complementos.md)
++ [Guía de Operación](documentacion/operacion.md)
++ [Manual de Referencia](documentacion/referencia.md)
++ [Módulo adalid.jee2.shared.lib.md)](documentacion/adalid.jee2.shared.lib.md)
