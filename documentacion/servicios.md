@@ -1,66 +1,68 @@
-# Proyecto Adalid, Plataforma jee2, versión 6.4 Uso de Servicios en la Nube
+Proyecto Adalid, Plataforma jee2, versión 6.4\
+Uso de Servicios en la Nube
+==============================================
 
 # Tabla de Contenido
 
-[Uso de Google reCAPTCHA 2](#uso-de-google-recaptcha)
+[Uso de Google reCAPTCHA](#uso-de-google-recaptcha)
 
-[Generación y Refinación de la Aplicación
-2](#generación-y-refinación-de-la-aplicación)
+[Generación y Refinación de la
+Aplicación](#generación-y-refinación-de-la-aplicación)
 
-[Configuración del Servidor de Aplicaciones
-2](#configuración-del-servidor-de-aplicaciones)
+[Configuración del Servidor de
+Aplicaciones](#configuración-del-servidor-de-aplicaciones)
 
-[Uso de Google Maps Embed 4](#uso-de-google-maps-embed)
+[Uso de Google Maps Embed](#uso-de-google-maps-embed)
 
-[Generación y Refinación de la Aplicación
-4](#generación-y-refinación-de-la-aplicación-1)
+[Generación y Refinación de la
+Aplicación](#generación-y-refinación-de-la-aplicación-1)
 
-[Configuración del Servidor de Aplicaciones
-4](#configuración-del-servidor-de-aplicaciones-1)
+[Configuración del Servidor de
+Aplicaciones](#configuración-del-servidor-de-aplicaciones-1)
 
-[Uso de Google Sign-In (Acceso con Google)
-5](#uso-de-google-sign-in-acceso-con-google)
+[Uso de Google Sign-In (Acceso con
+Google)](#uso-de-google-sign-in-acceso-con-google)
 
-[Generación y Refinación de la Aplicación
-5](#generación-y-refinación-de-la-aplicación-2)
+[Generación y Refinación de la
+Aplicación](#generación-y-refinación-de-la-aplicación-2)
 
-[Configuración del Servidor de Aplicaciones
-5](#configuración-del-servidor-de-aplicaciones-2)
+[Configuración del Servidor de
+Aplicaciones](#configuración-del-servidor-de-aplicaciones-2)
 
-[Uso de Google Authenticator (Autenticador de Google)
-6](#uso-de-google-authenticator-autenticador-de-google)
+[Uso de Google Authenticator (Autenticador de
+Google)](#uso-de-google-authenticator-autenticador-de-google)
 
-[Generación y Refinación de la Aplicación
-6](#generación-y-refinación-de-la-aplicación-3)
+[Generación y Refinación de la
+Aplicación](#generación-y-refinación-de-la-aplicación-3)
 
-[Configuración del Servidor de Aplicaciones
-6](#configuración-del-servidor-de-aplicaciones-3)
+[Configuración del Servidor de
+Aplicaciones](#configuración-del-servidor-de-aplicaciones-3)
 
-[Uso de Google Cloud Storage 8](#uso-de-google-cloud-storage)
+[Uso de Google Cloud Storage](#uso-de-google-cloud-storage)
 
-[Generación y Refinación de la Aplicación
-8](#generación-y-refinación-de-la-aplicación-4)
+[Generación y Refinación de la
+Aplicación](#generación-y-refinación-de-la-aplicación-4)
 
-[Configuración del Servidor de Aplicaciones
-8](#configuración-del-servidor-de-aplicaciones-4)
+[Configuración del Servidor de
+Aplicaciones](#configuración-del-servidor-de-aplicaciones-4)
 
-[Uso de Telemo SMS 10](#uso-de-telemo-sms)
+[Uso de Telemo SMS](#uso-de-telemo-sms)
 
-[Generación y Refinación de la Aplicación
-10](#generación-y-refinación-de-la-aplicación-5)
+[Generación y Refinación de la
+Aplicación](#generación-y-refinación-de-la-aplicación-5)
 
-[Configuración del Servidor de Aplicaciones
-10](#configuración-del-servidor-de-aplicaciones-5)
+[Configuración del Servidor de
+Aplicaciones](#configuración-del-servidor-de-aplicaciones-5)
 
-[Uso de Twilio SMS 11](#uso-de-twilio-sms)
+[Uso de Twilio SMS](#uso-de-twilio-sms)
 
-[Instalación de Twilio SMS 11](#instalación-de-twilio-sms)
+[Instalación de Twilio SMS](#instalación-de-twilio-sms)
 
-[Generación y Refinación de la Aplicación
-11](#generación-y-refinación-de-la-aplicación-6)
+[Generación y Refinación de la
+Aplicación](#generación-y-refinación-de-la-aplicación-6)
 
-[Configuración del Servidor de Aplicaciones
-11](#configuración-del-servidor-de-aplicaciones-6)
+[Configuración del Servidor de
+Aplicaciones](#configuración-del-servidor-de-aplicaciones-6)
 
 # Uso de Google reCAPTCHA
 
@@ -87,17 +89,20 @@ aplicación generada con la plataforma **jee2** de Adalid, es necesario:
   método **configureGenerator** del proyecto Maestro, como se muestra a
   continuación:
 
-> setInternetAccessAllowed(true);\
-> setProjectRecaptchaEnabled(true);\
-> setProjectRecaptchaSiteVerificationEnabled(true);
+``` java
+setInternetAccessAllowed(true);
+setProjectRecaptchaEnabled(true);
+setProjectRecaptchaSiteVerificationEnabled(true);
+```
 
 - Generar la aplicación indicando la clave de sitio de Google reCAPTCHA
   previamente obtenida para su sitio. En caso de no especificar la clave
   de sitio, se utilizará la clave de sitio de prueba de reCAPTCHA
-  (6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI), la cual se puede utilizar
-  en combinación con la clave secreta de prueba (vea [Configuración del
-  Servidor de Aplicaciones](#configuración-del-servidor-de-aplicaciones)
-  más adelante). Con las claves de prueba el widget nunca presenta un
+  `(6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI)`, la cual se puede
+  utilizar en combinación con la clave secreta de prueba (vea
+  [Configuración del Servidor de
+  Aplicaciones](#configuración-del-servidor-de-aplicaciones) más
+  adelante). Con las claves de prueba el widget nunca presenta un
   desafío (CAPTCHA) y todas las solicitudes de verificación son
   aprobadas. Por favor utilice esas claves solo para pruebas.\
   \
@@ -105,7 +110,9 @@ aplicación generada con la plataforma **jee2** de Adalid, es necesario:
   **setGoogleRecaptchaSiteKey**, en el método **configureGenerator** del
   proyecto Maestro, como se muestra a continuación:
 
-> setGoogleRecaptchaSiteKey(\"6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI\");
+``` java
+setGoogleRecaptchaSiteKey("6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI");
+```
 
 ## Configuración del Servidor de Aplicaciones
 
@@ -137,19 +144,19 @@ escoger una de las siguientes opciones:
   aplicaciones tenga acceso. Para determinar la ruta del archivo se
   evalúan las siguientes opciones en orden:
 
-  a.  Si la propiedad del sistema ***alias*.credentials.dir** está
+  1.  Si la propiedad del sistema ***alias*.credentials.dir** está
       definida y contiene la ruta de un directorio legible, se utiliza
       esa ruta.
 
-  b.  Si la propiedad del sistema **application.credentials.dir** está
+  2.  Si la propiedad del sistema **application.credentials.dir** está
       definida y contiene la ruta de un directorio legible, se utiliza
       esa ruta.
 
-  c.  Si ninguna de las condiciones anteriores se cumple, entonces se
+  3.  Si ninguna de las condiciones anteriores se cumple, entonces se
       utiliza la ruta del subdirectorio **credenciales** del directorio
       de trabajo del usuario (*user working directory*) del servidor de
       aplicaciones. En Java, el directorio de trabajo del usuario
-      corresponde al valor de la propiedad del sistema user.dir; por
+      corresponde al valor de la propiedad del sistema `user.dir`; por
       defecto, en GlassFish es **GLASSFISH_HOME/domains/domain1/config**
       y en WildFly es **JBOSS_HOME/bin**.
 
@@ -162,11 +169,11 @@ un archivo del directorio de configuración del servidor.
 En el subdirectorio **setup/config/google** del directorio
 **management** de la aplicación generada se encuentra un archivo
 **google.recaptcha.secret.key** que contiene la clave secreta de prueba
-de reCAPTCHA (6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe), la cual se
+de reCAPTCHA `(6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe)`, la cual se
 puede utilizar en combinación con la clave de sitio de prueba de
 reCAPTCHA. Con las claves de prueba el *widget* nunca presenta un
 desafío (CAPTCHA) y todas las solicitudes de verificación son aprobadas.
-[Utilice esas claves solo para pruebas]{.underline}.
+<u>Utilice esas claves solo para pruebas</u>.
 
 # Uso de Google Maps Embed
 
@@ -187,7 +194,7 @@ necesario:
   **configureGenerator** del proyecto Maestro, como se muestra a
   continuación:
 
-> setInternetAccessAllowed(true);
+> `setInternetAccessAllowed(true);`
 
 ## Configuración del Servidor de Aplicaciones
 
@@ -215,19 +222,19 @@ escoger una de las siguientes opciones:
   tenga acceso. Para determinar la ruta del archivo se evalúan las
   siguientes opciones en orden:
 
-  a.  Si la propiedad del sistema ***alias*.credentials.dir** está
+  1.  Si la propiedad del sistema ***alias*.credentials.dir** está
       definida y contiene la ruta de un directorio legible, se utiliza
       esa ruta.
 
-  b.  Si la propiedad del sistema **application.credentials.dir** está
+  2.  Si la propiedad del sistema **application.credentials.dir** está
       definida y contiene la ruta de un directorio legible, se utiliza
       esa ruta.
 
-  c.  Si ninguna de las condiciones anteriores se cumple, entonces se
+  3.  Si ninguna de las condiciones anteriores se cumple, entonces se
       utiliza la ruta del subdirectorio **credenciales** del directorio
       de trabajo del usuario (*user working directory*) del servidor de
       aplicaciones. En Java, el directorio de trabajo del usuario
-      corresponde al valor de la propiedad del sistema user.dir; por
+      corresponde al valor de la propiedad del sistema `user.dir`; por
       defecto, en GlassFish es **GLASSFISH_HOME/domains/domain1/config**
       y en WildFly es **JBOSS_HOME/bin**.
 
@@ -259,14 +266,14 @@ necesario:
   **configureGenerator** del proyecto Maestro, como se muestra a
   continuación:
 
-> setInternetAccessAllowed(true);
+> `setInternetAccessAllowed(true);`
 
 - Generar la aplicación indicando que permite acceso con Google. Para
   ello utilice el método **setGoogleSignInEnabled** en el método
   **configureGenerator** del proyecto Maestro, como se muestra a
   continuación:
 
-> setGoogleSignInEnabled(true);
+> `setGoogleSignInEnabled(true);`
 >
 > Una aplicación permite acceso con Google solo si su tipo de dominio de
 > seguridad es JDBC.
@@ -297,19 +304,19 @@ proyecto. Para ello debe escoger una de las siguientes opciones:
   tenga acceso. Para determinar la ruta del archivo se evalúan las
   siguientes opciones en orden:
 
-  a.  Si la propiedad del sistema ***alias*.credentials.dir** está
+  1.  Si la propiedad del sistema ***alias*.credentials.dir** está
       definida y contiene la ruta de un directorio legible, se utiliza
       esa ruta.
 
-  b.  Si la propiedad del sistema **application.credentials.dir** está
+  2.  Si la propiedad del sistema **application.credentials.dir** está
       definida y contiene la ruta de un directorio legible, se utiliza
       esa ruta.
 
-  c.  Si ninguna de las condiciones anteriores se cumple, entonces se
+  3.  Si ninguna de las condiciones anteriores se cumple, entonces se
       utiliza la ruta del subdirectorio **credenciales** del directorio
       de trabajo del usuario (*user working directory*) del servidor de
       aplicaciones. En Java, el directorio de trabajo del usuario
-      corresponde al valor de la propiedad del sistema user.dir; por
+      corresponde al valor de la propiedad del sistema `user.dir`; por
       defecto, en GlassFish es **GLASSFISH_HOME/domains/domain1/config**
       y en WildFly es **JBOSS_HOME/bin**.
 
@@ -333,7 +340,7 @@ para obtener códigos de verificación, es necesario:
   **setGoogleAuthenticatorEnabled** en el método **configureGenerator**
   del proyecto Maestro, como se muestra a continuación:
 
-> setGoogleAuthenticatorEnabled(true);
+> `setGoogleAuthenticatorEnabled(true);`
 
 ## Configuración del Servidor de Aplicaciones
 
@@ -356,19 +363,19 @@ Authenticator. Para ello debe escoger una de las siguientes opciones:
   determinar la ruta del archivo se evalúan las siguientes opciones en
   orden:
 
-  a.  Si la propiedad del sistema ***alias*.credentials.dir** está
+  1.  Si la propiedad del sistema ***alias*.credentials.dir** está
       definida y contiene la ruta de un directorio legible, se utiliza
       esa ruta.
 
-  b.  Si la propiedad del sistema **application.credentials.dir** está
+  2.  Si la propiedad del sistema **application.credentials.dir** está
       definida y contiene la ruta de un directorio legible, se utiliza
       esa ruta.
 
-  c.  Si ninguna de las condiciones anteriores se cumple, entonces se
+  3.  Si ninguna de las condiciones anteriores se cumple, entonces se
       utiliza la ruta del subdirectorio **credenciales** del directorio
       de trabajo del usuario (*user working directory*) del servidor de
       aplicaciones. En Java, el directorio de trabajo del usuario
-      corresponde al valor de la propiedad del sistema user.dir; por
+      corresponde al valor de la propiedad del sistema `user.dir`; por
       defecto, en GlassFish es **GLASSFISH_HOME/domains/domain1/config**
       y en WildFly es **JBOSS_HOME/bin**.
 
@@ -393,28 +400,20 @@ Authenticator.
 Si no dispone de un archivo con una clave AES-GCM, puede utilizar Java
 para generarlo. Por ejemplo:
 
+``` java
 public class AESKeyGenerator {
-
-public static void main(String\[\] args) throws Exception {
-
-KeyGenerator keyGen = KeyGenerator.getInstance(\"AES\");
-
-keyGen.init(256);
-
-SecretKey secretKey = keyGen.generateKey();
-
-String base64Key =\
-Base64.getEncoder().encodeToString(secretKey.getEncoded());
-
-Path path = Paths.get(\"aes.key\");
-
-Files.write(path, base64Key.getBytes());
-
-System.out.println(\"Clave AES generada y guardada en \" + path);
-
+    public static void main(String[] args) throws Exception {
+        KeyGenerator keyGen = KeyGenerator.getInstance("AES");
+        keyGen.init(256);
+        SecretKey secretKey = keyGen.generateKey();
+        String base64Key =
+            Base64.getEncoder().encodeToString(secretKey.getEncoded());
+        Path path = Paths.get("aes.key");
+        Files.write(path, base64Key.getBytes());
+        System.out.println("Clave AES generada y guardada en " + path);
+    }
 }
-
-}
+```
 
 # Uso de Google Cloud Storage
 
@@ -435,21 +434,21 @@ necesario:
   **configureGenerator** del proyecto Maestro, como se muestra a
   continuación:
 
-> setInternetAccessAllowed(true);
+> `setInternetAccessAllowed(true);`
 
 - Generar la aplicación indicando que permite almacenar archivos en
   Google Cloud Storage. Para ello utilice el método
   **setGoogleCloudStorageEnabled** en el método **configureGenerator**
   del proyecto Maestro, como se muestra a continuación:
 
-> setGoogleCloudStorageEnabled(true);
+> `setGoogleCloudStorageEnabled(true);`
 
 - Opcionalmente, especificar el nombre del [bucket de Cloud
   Storage](https://cloud.google.com/storage/docs/buckets?hl=es-419).
   Para ello utilice el método **setGoogleCloudStorageBucket** en el
   método **configureGenerator** del proyecto Maestro; por ejemplo:
 
-> setGoogleCloudStorageBucket(\"c2bfd017-62cf-be4e-34cc-97b9769b4238\");
+> `setGoogleCloudStorageBucket("c2bfd017-62cf-be4e-34cc-97b9769b4238");`
 
 Si no se especifica, el nombre del bucket será generado, dando formato
 de UUID al hash MD5 del alias del proyecto. Si no existe el bucket con
@@ -479,19 +478,19 @@ de las siguientes opciones:
   aplicaciones tenga acceso. Para determinar la ruta del archivo se
   evalúan las siguientes opciones en orden:
 
-  a.  Si la propiedad del sistema ***alias*.credentials.dir** está
+  1.  Si la propiedad del sistema ***alias*.credentials.dir** está
       definida y contiene la ruta de un directorio legible, se utiliza
       esa ruta.
 
-  b.  Si la propiedad del sistema **application.credentials.dir** está
+  2.  Si la propiedad del sistema **application.credentials.dir** está
       definida y contiene la ruta de un directorio legible, se utiliza
       esa ruta.
 
-  c.  Si ninguna de las condiciones anteriores se cumple, entonces se
+  3.  Si ninguna de las condiciones anteriores se cumple, entonces se
       utiliza la ruta del subdirectorio **credenciales** del directorio
       de trabajo del usuario (*user working directory*) del servidor de
       aplicaciones. En Java, el directorio de trabajo del usuario
-      corresponde al valor de la propiedad del sistema user.dir; por
+      corresponde al valor de la propiedad del sistema `user.dir`; por
       defecto, en GlassFish es **GLASSFISH_HOME/domains/domain1/config**
       y en WildFly es **JBOSS_HOME/bin**.
 
@@ -512,7 +511,7 @@ ello utilice los métodos **setInternetAccessAllowed**,
 **configureGenerator** del proyecto Maestro, como se muestra a
 continuación:
 
-setInternetAccessAllowed(true);
+`setInternetAccessAllowed(true);`
 
 setProjectTextingEnabled(true);
 
@@ -537,7 +536,7 @@ siguientes opciones:
 - Añadir la propiedad **telemo.sms.credentials** a las propiedades del
   sistema del servidor de aplicaciones; el valor de la propiedad sería
   su clave de sitio y su clave encriptada, separadas por una barra
-  oblicua (/); por ejemplo: XYZ/f47bb98d6ba744e98106f47225f32290.
+  oblicua (/); por ejemplo: `XYZ/f47bb98d6ba744e98106f47225f32290`.
 
 <!-- -->
 
@@ -554,19 +553,19 @@ siguientes opciones:
   servidor de aplicaciones tenga acceso. Para determinar la ruta del
   archivo se evalúan las siguientes opciones en orden:
 
-  a.  Si la propiedad del sistema ***alias*.credentials.dir** está
+  1.  Si la propiedad del sistema ***alias*.credentials.dir** está
       definida y contiene la ruta de un directorio legible, se utiliza
       esa ruta.
 
-  b.  Si la propiedad del sistema **application.credentials.dir** está
+  2.  Si la propiedad del sistema **application.credentials.dir** está
       definida y contiene la ruta de un directorio legible, se utiliza
       esa ruta.
 
-  c.  Si ninguna de las condiciones anteriores se cumple, entonces se
+  3.  Si ninguna de las condiciones anteriores se cumple, entonces se
       utiliza la ruta del subdirectorio **credenciales** del directorio
       de trabajo del usuario (*user working directory*) del servidor de
       aplicaciones. En Java, el directorio de trabajo del usuario
-      corresponde al valor de la propiedad del sistema user.dir; por
+      corresponde al valor de la propiedad del sistema `user.dir`; por
       defecto, en GlassFish es **GLASSFISH_HOME/domains/domain1/config**
       y en WildFly es **JBOSS_HOME/bin**.
 
@@ -608,7 +607,7 @@ utilice los métodos **setInternetAccessAllowed**,
 **configureGenerator** del proyecto Maestro, como se muestra a
 continuación:
 
-setInternetAccessAllowed(true);
+`setInternetAccessAllowed(true);`
 
 setProjectTextingEnabled(true);
 
@@ -636,7 +635,7 @@ siguientes opciones:
   el número telefónico, el identificador de su cuenta y el token de
   autenticación, separados por una barra oblicua (/). Por ejemplo:\
   \
-  19036647850**/**AC53db671c190a0d9966f63d13a216b2a6**/**f47bb98d6ba744e98106f47225f32290.\
+  `19036647850/AC53db671c190a0d9966f63d13a216b2a6/f47bb98d6ba744e98106f47225f32290`.\
   \
   El número telefónico debe ser un número que tenga entre 8 y 15
   dígitos, comenzando con un código de país (de 1 a 3 dígitos), seguido
@@ -657,19 +656,19 @@ siguientes opciones:
   servidor de aplicaciones tenga acceso. Para determinar la ruta del
   archivo se evalúan las siguientes opciones en orden:
 
-  a.  Si la propiedad del sistema ***alias*.credentials.dir** está
+  1.  Si la propiedad del sistema ***alias*.credentials.dir** está
       definida y contiene la ruta de un directorio legible, se utiliza
       esa ruta.
 
-  b.  Si la propiedad del sistema **application.credentials.dir** está
+  2.  Si la propiedad del sistema **application.credentials.dir** está
       definida y contiene la ruta de un directorio legible, se utiliza
       esa ruta.
 
-  c.  Si ninguna de las condiciones anteriores se cumple, entonces se
+  3.  Si ninguna de las condiciones anteriores se cumple, entonces se
       utiliza la ruta del subdirectorio **credenciales** del directorio
       de trabajo del usuario (*user working directory*) del servidor de
       aplicaciones. En Java, el directorio de trabajo del usuario
-      corresponde al valor de la propiedad del sistema user.dir; por
+      corresponde al valor de la propiedad del sistema `user.dir`; por
       defecto, en GlassFish es **GLASSFISH_HOME/domains/domain1/config**
       y en WildFly es **JBOSS_HOME/bin**.
 

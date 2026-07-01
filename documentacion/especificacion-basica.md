@@ -1,36 +1,38 @@
-# Proyecto Adalid, Plataforma jee2 Especificación de requisitos para el prototipo
+Proyecto Adalid, Plataforma jee2\
+Especificación de requisitos para el prototipo
+==============================================
 
 # Tabla de Contenido
 
-[Introducción 2](#introducción)
+[Introducción](#introducción)
 
-[Definición de entidades 3](#definición-de-entidades)
+[Definición de entidades](#definición-de-entidades)
 
-[Definición de atributos 3](#definición-de-atributos)
+[Definición de atributos](#definición-de-atributos)
 
-[Definición de propiedades 3](#definición-de-propiedades)
+[Definición de propiedades](#definición-de-propiedades)
 
-[Definición de instancias 4](#definición-de-instancias)
+[Definición de instancias](#definición-de-instancias)
 
-[Definición de operaciones de negocio
-6](#definición-de-operaciones-de-negocio)
+[Definición de operaciones de
+negocio](#definición-de-operaciones-de-negocio)
 
-[Definición de atributos 6](#definición-de-atributos-1)
+[Definición de atributos](#definición-de-atributos-1)
 
-[Definición de parámetros 6](#definición-de-parámetros)
+[Definición de parámetros](#definición-de-parámetros)
 
-[Definición de máquinas de estado 8](#definición-de-máquinas-de-estado)
+[Definición de máquinas de estado](#definición-de-máquinas-de-estado)
 
-[Definición de estados de la entidad
-8](#definición-de-estados-de-la-entidad)
+[Definición de estados de la
+entidad](#definición-de-estados-de-la-entidad)
 
-[Definición de transiciones de operaciones
-8](#definición-de-transiciones-de-operaciones)
+[Definición de transiciones de
+operaciones](#definición-de-transiciones-de-operaciones)
 
-[Definición de disparadores de operaciones
-8](#definición-de-disparadores-de-operaciones)
+[Definición de disparadores de
+operaciones](#definición-de-disparadores-de-operaciones)
 
-[Definición de módulos 9](#definición-de-módulos)
+[Definición de módulos](#definición-de-módulos)
 
 # Introducción
 
@@ -122,7 +124,7 @@ Los siguientes son los atributos requeridos para definir una propiedad.
   - **BigDecimal:** para definir números decimales, con signo y
     precisión variable.
 
-  - **Binary:** para definir "objetos binarios" (archivos MS Office,
+  - **Binary:** para definir “objetos binarios” (archivos MS Office,
     PDF, imágenes, vídeos, etc.).
 
   - **Boolean:** para definir booleanos (TRUE o FALSE).
@@ -161,10 +163,10 @@ Los siguientes son los atributos requeridos para definir una propiedad.
 ## Definición de instancias
 
 > Normalmente solo las entidades que representan una enumeración tienen
-> instancias definidas; más aún, [toda enumeración debe tener al menos
-> una instancia]{.underline}, ya que las instancias corresponden a los
-> elementos de la enumeración. Las instancias generan filas en la tabla
-> de la base de datos que corresponde a la entidad.
+> instancias definidas; más aún, <u>toda enumeración debe tener al menos
+> una instancia</u>, ya que las instancias corresponden a los elementos
+> de la enumeración. Las instancias generan filas en la tabla de la base
+> de datos que corresponde a la entidad.
 
 ### Atributos requeridos
 
@@ -183,28 +185,24 @@ el que se definen las instancias de la entidad (la clave de la primera
 instancia definida será 1, la siguiente será 2, etc.); y el valor de la
 clave de negocio es el nombre de la instancia. Si la entidad tiene otras
 propiedades, se debe especificar el valor de cada propiedad adicional
-para cada instancia. Por ejemplo, si la entidad FormaPago es una
+para cada instancia. Por ejemplo, si la entidad `FormaPago` es una
 enumeración que tiene tres instancias y dos propiedades adicionales
-llamadas porcentajeDescuento y montoLimite, entonces los valores de las
-propiedades adicionales se especificarían como se ilustra en la
+llamadas `porcentajeDescuento` y `montoLimite`, entonces los valores de
+las propiedades adicionales se especificarían como se ilustra en la
 siguiente tabla:
 
-  --------------------------------------------------------------
-  **instanceName**     **porcentajeDescuento**   **montoLimite**
-  ------------------ ------------------------- -----------------
-  Efectivo                                  10        10,000,000
-
-  Cheque                                     5        50,000,000
-
-  Tarjeta de Crédito                         0       100,000,000
-  --------------------------------------------------------------
+| `instanceName`     | `porcentajeDescuento` | `montoLimite` |
+|--------------------|----------------------:|--------------:|
+| Efectivo           |                    10 |    10,000,000 |
+| Cheque             |                     5 |    50,000,000 |
+| Tarjeta de Crédito |                     0 |   100,000,000 |
 
 La clave primaria de **Efectivo** será 1; la de **Cheque**, 2; y la de
 **Tarjeta de Crédito**, 3. Tal como se mencionó antes, la aplicación
 generada no permite modificar el valor de las propiedades clave primaria
 y código; pero podría permitir modificar el valor de las propiedades
 adicionales; en este ejemplo, permitiría modificar el valor de
-porcentajeDescuento y montoLimite.
+`porcentajeDescuento` y `montoLimite`.
 
 # Definición de operaciones de negocio
 
@@ -274,7 +272,7 @@ Los siguientes son los atributos requeridos para definir un parámetro.
   - **BigDecimal:** para definir números decimales, con signo y
     precisión variable.
 
-  - **Binary:** para definir "objetos binarios" (archivos MS Office,
+  - **Binary:** para definir “objetos binarios” (archivos MS Office,
     PDF, imágenes, vídeos, etc.).
 
   - **Boolean:** para definir booleanos (TRUE o FALSE).

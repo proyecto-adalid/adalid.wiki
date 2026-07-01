@@ -1,46 +1,47 @@
-# Proyecto Adalid, Plataforma jee2, versión 6.4 Guía de Operación
+Proyecto Adalid, Plataforma jee2, versión 6.4\
+Guía de Operación
+==============================================
 
 # Tabla de Contenido
 
-[Interfaz de Usuario 2](#interfaz-de-usuario)
+[Interfaz de Usuario](#interfaz-de-usuario)
 
-[Componentes comunes 3](#componentes-comunes)
+[Componentes comunes](#componentes-comunes)
 
-[Páginas especiales 9](#páginas-especiales)
+[Páginas especiales](#páginas-especiales)
 
-[Páginas para gestión de entidades
-9](#páginas-para-gestión-de-entidades)
+[Páginas para gestión de entidades](#páginas-para-gestión-de-entidades)
 
-[Servicios básicos de la plataforma jee2
-25](#servicios-básicos-de-la-plataforma-jee2)
+[Servicios básicos de la plataforma
+jee2](#servicios-básicos-de-la-plataforma-jee2)
 
-[Inicio de Sesión 25](#inicio-de-sesión)
+[Inicio de Sesión](#inicio-de-sesión)
 
-[Menú de Inicio 31](#menú-de-inicio)
+[Menú de Inicio](#menú-de-inicio)
 
-[Mapa del Sitio 32](#mapa-del-sitio)
+[Mapa del Sitio](#mapa-del-sitio)
 
-[Favoritos 33](#favoritos)
+[Favoritos](#favoritos)
 
-[Gestión de Tareas 34](#gestión-de-tareas)
+[Gestión de Tareas](#gestión-de-tareas)
 
-[Personalización 39](#personalización)
+[Personalización](#personalización)
 
-[Final de Sesión 49](#final-de-sesión)
+[Final de Sesión](#final-de-sesión)
 
-[Servicios complementarios de la plataforma jee2
-50](#servicios-complementarios-de-la-plataforma-jee2)
+[Servicios complementarios de la plataforma
+jee2](#servicios-complementarios-de-la-plataforma-jee2)
 
-[Gestión de Vistas 50](#gestión-de-vistas)
+[Gestión de Vistas](#gestión-de-vistas)
 
-[Gestión de Filtros de Búsqueda 58](#gestión-de-filtros-de-búsqueda)
+[Gestión de Filtros de Búsqueda](#gestión-de-filtros-de-búsqueda)
 
-[Módulos genéricos de la plataforma jee2
-62](#módulos-genéricos-de-la-plataforma-jee2)
+[Módulos genéricos de la plataforma
+jee2](#módulos-genéricos-de-la-plataforma-jee2)
 
-[Control de Acceso 62](#control-de-acceso)
+[Control de Acceso](#control-de-acceso)
 
-[Auditoría 100](#auditoría)
+[Auditoría](#auditoría)
 
 # Interfaz de Usuario
 
@@ -184,7 +185,7 @@ Si la interfaz es *responsiva*, este componente aparece y desaparece
 automáticamente, según las dimensiones de la ventana del navegador.
 
 La siguiente imagen muestra el **Encabezado de Página** de la página
-[Consulta de Clientes]{.underline}.
+<u>Consulta de Clientes</u>.
 
 ![](./operacion/media/image1.png)
 
@@ -197,8 +198,8 @@ Si la interfaz es *responsiva*, este componente aparece y desaparece
 automáticamente, según las dimensiones de la ventana del navegador.
 
 La siguiente imagen muestra el componente **Migas de Pan** después de
-navegar desde la página [Consulta de Clientes]{.underline} hasta la
-página [Consulta de Renglones de Pedido]{.underline}.
+navegar desde la página <u>Consulta de Clientes</u> hasta la página
+<u>Consulta de Renglones de Pedido</u>.
 
 ![](./operacion/media/image2.png)
 
@@ -207,7 +208,7 @@ intercalación, que permiten regresar rápidamente a una página
 previamente abierta. El primero de los hipervínculos abre la página de
 inicio de la aplicación, que por lo general es el [Menú de
 Inicio](#menú-de-inicio). El último hipervínculo corresponde a la página
-actual ([Renglones]{.underline} en el ejemplo anterior) y, por lo tanto,
+actual (<u>Renglones</u> en el ejemplo anterior) y, por lo tanto,
 siempre estará inhabilitado.
 
 Si la interfaz es *responsiva*, cuando desaparecen las **Migas de Pan**,
@@ -227,174 +228,45 @@ u ocultos, según las dimensiones de la pantalla del dispositivo.
 La siguiente tabla muestra cada uno de los botones que pueden aparecer
 en la barra.
 
-  ------------------------------------------------------------------------------------------------------------------------
-               **Botón**               **Nombre**          **Función**
-  ------------------------------------ ------------------- ---------------------------------------------------------------
-   ![](./operacion/media/image3.png)   **Migas**           Mostrar la lista de páginas abiertas anteriormente. Si la
-                                                           interfaz es *responsiva*, las [Migas de Pan](#migas-de-pan)
-                                                           aparecen y desaparecen automáticamente según las dimensiones de
-                                                           la ventana del navegador. Cuando las migas desaparecen, en su
-                                                           lugar aparece este botón. De esta manera, siempre hay una
-                                                           manera de regresar a las páginas abiertas.
-
-   ![](./operacion/media/image4.png)   **Inicio**          Abrir la página de inicio la aplicación. Cada usuario puede
-                                                           elegir su página de inicio, como se explica en la sección
-                                                           [Cambiar configuración](#cambiar-configuración). Por lo
-                                                           general, si el usuario tiene notificaciones de tareas
-                                                           pendientes, la página de inicio predeterminada sería la página
-                                                           [Consulta de Tareas](#consulta-de-tareas); de lo contrario, la
-                                                           página [Menú de Inicio](#menú-de-inicio).
-
-   ![](./operacion/media/image5.png)   **Favoritos**       Abrir la página [Favoritos](#favoritos). En esa página se
-                                                           despliega la lista de hipervínculos de *lugares favoritos* del
-                                                           usuario; esto es, las páginas de la aplicación que el usuario
-                                                           ha agregado a su lista de páginas favoritas.
-
-   ![](./operacion/media/image6.png)   **Agregar           Agregar la página actual a la lista de páginas favoritas.
-                                       Favorito**          
-
-   ![](./operacion/media/image7.png)   **Tareas**          Abrir la página [Consulta de Tareas](#consulta-de-tareas), para
-                                                           consultar y ejecutar operaciones sobre las notificaciones de
-                                                           tareas.
-
-   ![](./operacion/media/image8.png)   **Funciones**       Abrir la página [Bitácora de
-                                                           Funciones](#bitácora-de-funciones), para consultar los rastros
-                                                           de auditoría de la ejecución de operaciones de registro y
-                                                           procesos de negocio.
-
-   ![](./operacion/media/image9.png)   **Informes**        Abrir la página [Bitácora de Informes](#bitácora-de-informes),
-                                                           para consultar los rastros de auditoría de la generación de
-                                                           informes y archivos.
-
-   ![](./operacion/media/image10.png)  **Procesos**        Abrir la página [Bitácora de Procesos](#bitácora-de-procesos),
-                                                           para consultar los rastros de auditoría de los procesos de
-                                                           negocio.
-
-   ![](./operacion/media/image11.png)  **Abrir**           Mostrar la lista de páginas relacionadas. En la lista se puede
-                                                           seleccionar una página para abrirla. Solo aparece en [páginas
-                                                           de Consulta y Registro](#páginas-de-consulta-y-registro).
-
-   ![](./operacion/media/image12.png)  **Ejecutar**        Mostrar la lista de funciones de negocio de la página. En la
-                                                           lista se puede seleccionar una función para ejecutarla sobre
-                                                           el(los) registro(s) seleccionado(s). Solo aparece en [páginas
-                                                           de Consulta y Registro](#páginas-de-consulta-y-registro). La
-                                                           lista incluye solo funciones de instancia de la entidad. Las
-                                                           funciones de instancia son aquellas que operan sobre un solo
-                                                           registro y, por lo general, tienen como primer parámetro
-                                                           obligatorio la referencia al registro con el que operan. El
-                                                           contenido de la lista depende de la presentación de la página.
-                                                           En [páginas de presentación
-                                                           Tabular](#páginas-de-presentación-tabular) incluye solo
-                                                           funciones cuyo único parámetro obligatorio y sin valor
-                                                           predeterminado sea la referencia al registro, de manera que
-                                                           pueda ser ejecutada con cada una de los registros (filas de la
-                                                           tabla) seleccionados, utilizando valores predeterminados para
-                                                           los demás parámetros de la función (si los tiene). En [páginas
-                                                           de presentación Forma](#páginas-de-presentación-forma), la
-                                                           lista incluye todas las funciones de instancia de la entidad;
-                                                           aquellas cuyo único parámetro obligatorio y sin valor
-                                                           predeterminado sea la referencia al registro, se ejecutan
-                                                           utilizando valores predeterminados para los demás parámetros de
-                                                           la función (si los tiene); para ejecutar las demás funciones se
-                                                           abre la [Consola de Procesamiento](#consolas-de-procesamiento).
-                                                           Note que, en la lista, la etiqueta de esas funciones termina
-                                                           con puntos suspensivos; además, su texto de ayuda (que aparece
-                                                           al apuntar con el ratón), indica que se abrirá la Consola para
-                                                           ejecutar la función.
-
-   ![](./operacion/media/image13.png)  **Procesar**        Ejecutar el proceso seleccionado. Solo aparece en [Consolas de
-                                                           Procesamiento](#consolas-de-procesamiento).
-
-   ![](./operacion/media/image14.png)  **Filtrar**         Mostrar el diálogo para especificar los [criterios de
-                                                           búsqueda](#diálogo-de-criterios-de-búsqueda) de la consulta.
-                                                           Solo aparece en [páginas de presentación
-                                                           Tabular](#páginas-de-presentación-tabular).
-
-   ![](./operacion/media/image15.png)  **Guardar**         Mostrar el diálogo para [guardar el resultado de la
-                                                           consulta](#diálogo-para-guardar-el-resultado-de-la-consulta).
-                                                           Solo aparece en [páginas de presentación
-                                                           Tabular](#páginas-de-presentación-tabular).
-
-   ![](./operacion/media/image16.png)  **Refrescar**       Volver a consultar, utilizando los criterios de búsqueda de la
-                                                           última consulta. Solo aparece en [páginas de Consulta y
-                                                           Registro](#páginas-de-consulta-y-registro).
-
-   ![](./operacion/media/image17.png)  **Primera**         Mostrar el primer registro del resultado de la consulta. Solo
-                                                           aparece en [páginas de presentación
-                                                           Forma](#páginas-de-presentación-forma).
-
-   ![](./operacion/media/image18.png)  **Anterior**        Mostrar el registro anterior. Solo aparece en [páginas de
-                                                           presentación Forma](#páginas-de-presentación-forma).
-
-   ![](./operacion/media/image19.png)  **Siguiente**       Mostrar el registro siguiente. Solo aparece en [páginas de
-                                                           presentación Forma](#páginas-de-presentación-forma).
-
-   ![](./operacion/media/image20.png)  **Última**          Mostrar el último registro del resultado de la consulta. Solo
-                                                           aparece en [páginas de presentación
-                                                           Forma](#páginas-de-presentación-forma).
-
-   ![](./operacion/media/image21.png)  **Agregar**         Agregar un nuevo registro. Solo aparece en [páginas de
-                                                           Registro](#páginas-de-consulta-y-registro).
-
-   ![](./operacion/media/image22.png)  **Agregar           Agregar un nuevo registro. Solo aparece en [páginas de
-                                       extensión**         Registro](#páginas-de-consulta-y-registro) de entidades que son
-                                                           extendidas al menos por otra entidad.
-
-   ![](./operacion/media/image23.png)  **Agregar           Abrir la página que permite seleccionar uno o más registros
-                                       selección**         para agregar. Solo aparece en [páginas de
-                                                           Registro](#páginas-de-consulta-y-registro) que tengan
-                                                           habilitada la función de *Adición Rápida*.
-
-   ![](./operacion/media/image24.png)  **Agregar con       Abrir la página que permite agregar un nuevo registro
-                                       operación**         utilizando una operación de negocio. Solo aparece en [páginas
-                                                           de Registro](#páginas-de-consulta-y-registro) de entidades que
-                                                           tengan al menos una operación de negocio para agregar
-                                                           registros.
-
-   ![](./operacion/media/image25.png)  **Editar**          Editar el(los) registro(s) seleccionado(s). Solo aparece en
-                                                           [páginas de Registro](#páginas-de-consulta-y-registro).
-
-   ![](./operacion/media/image26.png)  **Eliminar**        Eliminar el(los) registro(s) seleccionado(s). Solo aparece en
-                                                           [páginas de Registro](#páginas-de-consulta-y-registro).
-
-   ![](./operacion/media/image27.png)  **Descartar**       Descartar los cambios realizados a los registros agregados o
-                                                           editados. Solo aparece en [páginas de
-                                                           Registro](#páginas-de-consulta-y-registro).
-
-   ![](./operacion/media/image28.png)  **Aplicar**         Validar los cambios realizados a los campos de la página.
-
-   ![](./operacion/media/image29.png)  **Aplicar y         Validar los cambios realizados a los campos de la página y
-                                       Retornar**          retornar a la página que contiene la colección. Solo aparece en
-                                                           [páginas de Registro](#páginas-de-consulta-y-registro) de
-                                                           colecciones.
-
-   ![](./operacion/media/image30.png)  **Confirmar**       Confirmar (guardar en la base de datos) los cambios realizados
-                                                           a los registros agregados o editados. Solo aparece en [páginas
-                                                           de Registro](#páginas-de-consulta-y-registro).
-
-   ![](./operacion/media/image31.png)  **Principio**       Ir al principio de la página.
-
-   ![](./operacion/media/image32.png)  **Final**           Ir al final de la página.
-
-   ![](./operacion/media/image33.png)  **Retornar**        Retornar el(los) registro(s) seleccionado(s). Solo aparece en
-                                                           diálogos de búsqueda.
-
-   ![](./operacion/media/image34.png)  **Cerrar**          Cerrar el diálogo sin retornar ningún registro. Solo aparece en
-                                                           diálogos.
-
-   ![](./operacion/media/image35.png)  **Ayuda**           Mostrar la ayuda para la página actual.
-
-   ![](./operacion/media/image36.png)  **Tutorial**        Mostrar el tutorial para la página actual.
-
-   ![](./operacion/media/image37.png)  **Documentación**   Abrir la página de documentación de la aplicación.
-
-   ![](./operacion/media/image38.png)  **Ayuda de la       Mostrar la ayuda para la barra de botones de acción.
-                                       Barra**             
-
-   ![](./operacion/media/image39.png)  **Finalizar**       Finalizar la sesión de trabajo.
-  ------------------------------------------------------------------------------------------------------------------------
-
-[]{#_MENÚ_DE_PÁGINAS .anchor}
+| **Botón** | **Nombre** | **Función** |
+|:--:|:---|----|
+| ![](./operacion/media/image3.png) | **Migas** | Mostrar la lista de páginas abiertas anteriormente. Si la interfaz es *responsiva*, las [Migas de Pan](#migas-de-pan) aparecen y desaparecen automáticamente según las dimensiones de la ventana del navegador. Cuando las migas desaparecen, en su lugar aparece este botón. De esta manera, siempre hay una manera de regresar a las páginas abiertas. |
+| ![](./operacion/media/image4.png) | **Inicio** | Abrir la página de inicio la aplicación. Cada usuario puede elegir su página de inicio, como se explica en la sección [Cambiar configuración](#cambiar-configuración). Por lo general, si el usuario tiene notificaciones de tareas pendientes, la página de inicio predeterminada sería la página [Consulta de Tareas](#consulta-de-tareas); de lo contrario, la página [Menú de Inicio](#menú-de-inicio). |
+| ![](./operacion/media/image5.png) | **Favoritos** | Abrir la página [Favoritos](#favoritos). En esa página se despliega la lista de hipervínculos de *lugares favoritos* del usuario; esto es, las páginas de la aplicación que el usuario ha agregado a su lista de páginas favoritas. |
+| ![](./operacion/media/image6.png) | **Agregar Favorito** | Agregar la página actual a la lista de páginas favoritas. |
+| ![](./operacion/media/image7.png) | **Tareas** | Abrir la página [Consulta de Tareas](#consulta-de-tareas), para consultar y ejecutar operaciones sobre las notificaciones de tareas. |
+| ![](./operacion/media/image8.png) | **Funciones** | Abrir la página [Bitácora de Funciones](#bitácora-de-funciones), para consultar los rastros de auditoría de la ejecución de operaciones de registro y procesos de negocio. |
+| ![](./operacion/media/image9.png) | **Informes** | Abrir la página [Bitácora de Informes](#bitácora-de-informes), para consultar los rastros de auditoría de la generación de informes y archivos. |
+| ![](./operacion/media/image10.png) | **Procesos** | Abrir la página [Bitácora de Procesos](#bitácora-de-procesos), para consultar los rastros de auditoría de los procesos de negocio. |
+| ![](./operacion/media/image11.png) | **Abrir** | Mostrar la lista de páginas relacionadas. En la lista se puede seleccionar una página para abrirla. Solo aparece en [páginas de Consulta y Registro](#páginas-de-consulta-y-registro). |
+| ![](./operacion/media/image12.png) | **Ejecutar** | Mostrar la lista de funciones de negocio de la página. En la lista se puede seleccionar una función para ejecutarla sobre el(los) registro(s) seleccionado(s). Solo aparece en [páginas de Consulta y Registro](#páginas-de-consulta-y-registro). La lista incluye solo funciones de instancia de la entidad. Las funciones de instancia son aquellas que operan sobre un solo registro y, por lo general, tienen como primer parámetro obligatorio la referencia al registro con el que operan. El contenido de la lista depende de la presentación de la página. En [páginas de presentación Tabular](#páginas-de-presentación-tabular) incluye solo funciones cuyo único parámetro obligatorio y sin valor predeterminado sea la referencia al registro, de manera que pueda ser ejecutada con cada una de los registros (filas de la tabla) seleccionados, utilizando valores predeterminados para los demás parámetros de la función (si los tiene). En [páginas de presentación Forma](#páginas-de-presentación-forma), la lista incluye todas las funciones de instancia de la entidad; aquellas cuyo único parámetro obligatorio y sin valor predeterminado sea la referencia al registro, se ejecutan utilizando valores predeterminados para los demás parámetros de la función (si los tiene); para ejecutar las demás funciones se abre la [Consola de Procesamiento](#consolas-de-procesamiento). Note que, en la lista, la etiqueta de esas funciones termina con puntos suspensivos; además, su texto de ayuda (que aparece al apuntar con el ratón), indica que se abrirá la Consola para ejecutar la función. |
+| ![](./operacion/media/image13.png) | **Procesar** | Ejecutar el proceso seleccionado. Solo aparece en [Consolas de Procesamiento](#consolas-de-procesamiento). |
+| ![](./operacion/media/image14.png) | **Filtrar** | Mostrar el diálogo para especificar los [criterios de búsqueda](#diálogo-de-criterios-de-búsqueda) de la consulta. Solo aparece en [páginas de presentación Tabular](#páginas-de-presentación-tabular). |
+| ![](./operacion/media/image15.png) | **Guardar** | Mostrar el diálogo para [guardar el resultado de la consulta](#diálogo-para-guardar-el-resultado-de-la-consulta). Solo aparece en [páginas de presentación Tabular](#páginas-de-presentación-tabular). |
+| ![](./operacion/media/image16.png) | **Refrescar** | Volver a consultar, utilizando los criterios de búsqueda de la última consulta. Solo aparece en [páginas de Consulta y Registro](#páginas-de-consulta-y-registro). |
+| ![](./operacion/media/image17.png) | **Primera** | Mostrar el primer registro del resultado de la consulta. Solo aparece en [páginas de presentación Forma](#páginas-de-presentación-forma). |
+| ![](./operacion/media/image18.png) | **Anterior** | Mostrar el registro anterior. Solo aparece en [páginas de presentación Forma](#páginas-de-presentación-forma). |
+| ![](./operacion/media/image19.png) | **Siguiente** | Mostrar el registro siguiente. Solo aparece en [páginas de presentación Forma](#páginas-de-presentación-forma). |
+| ![](./operacion/media/image20.png) | **Última** | Mostrar el último registro del resultado de la consulta. Solo aparece en [páginas de presentación Forma](#páginas-de-presentación-forma). |
+| ![](./operacion/media/image21.png) | **Agregar** | Agregar un nuevo registro. Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro). |
+| ![](./operacion/media/image22.png) | **Agregar extensión** | Agregar un nuevo registro. Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro) de entidades que son extendidas al menos por otra entidad. |
+| ![](./operacion/media/image23.png) | **Agregar selección** | Abrir la página que permite seleccionar uno o más registros para agregar. Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro) que tengan habilitada la función de *Adición Rápida*. |
+| ![](./operacion/media/image24.png) | **Agregar con operación** | Abrir la página que permite agregar un nuevo registro utilizando una operación de negocio. Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro) de entidades que tengan al menos una operación de negocio para agregar registros. |
+| ![](./operacion/media/image25.png) | **Editar** | Editar el(los) registro(s) seleccionado(s). Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro). |
+| ![](./operacion/media/image26.png) | **Eliminar** | Eliminar el(los) registro(s) seleccionado(s). Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro). |
+| ![](./operacion/media/image27.png) | **Descartar** | Descartar los cambios realizados a los registros agregados o editados. Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro). |
+| ![](./operacion/media/image28.png) | **Aplicar** | Validar los cambios realizados a los campos de la página. |
+| ![](./operacion/media/image29.png) | **Aplicar y Retornar** | Validar los cambios realizados a los campos de la página y retornar a la página que contiene la colección. Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro) de colecciones. |
+| ![](./operacion/media/image30.png) | **Confirmar** | Confirmar (guardar en la base de datos) los cambios realizados a los registros agregados o editados. Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro). |
+| ![](./operacion/media/image31.png) | **Principio** | Ir al principio de la página. |
+| ![](./operacion/media/image32.png) | **Final** | Ir al final de la página. |
+| ![](./operacion/media/image33.png) | **Retornar** | Retornar el(los) registro(s) seleccionado(s). Solo aparece en diálogos de búsqueda. |
+| ![](./operacion/media/image34.png) | **Cerrar** | Cerrar el diálogo sin retornar ningún registro. Solo aparece en diálogos. |
+| ![](./operacion/media/image35.png) | **Ayuda** | Mostrar la ayuda para la página actual. |
+| ![](./operacion/media/image36.png) | **Tutorial** | Mostrar el tutorial para la página actual. |
+| ![](./operacion/media/image37.png) | **Documentación** | Abrir la página de documentación de la aplicación. |
+| ![](./operacion/media/image38.png) | **Ayuda de la Barra** | Mostrar la ayuda para la barra de botones de acción. |
+| ![](./operacion/media/image39.png) | **Finalizar** | Finalizar la sesión de trabajo. |
 
 El botón **Tareas** puede aparecer decorado con el número de tareas
 actualmente asignadas al usuario; y los botones **Informes** y
@@ -429,17 +301,12 @@ Principal**.
 
 La siguiente tabla muestra la imagen del icono del Mensaje Principal.
 
-  -----------------------------------------------------------------------------------------------------
-               **Imagen**              **Descripción**
-  ------------------------------------ ----------------------------------------------------------------
-   ![](./operacion/media/image42.png)  Mensaje informativo
-
-   ![](./operacion/media/image43.png)  Advertencia
-
-   ![](./operacion/media/image44.png)  Error
-
-   ![](./operacion/media/image45.png)  Error severo
-  -----------------------------------------------------------------------------------------------------
+|             **Imagen**             | **Descripción**     |
+|:----------------------------------:|:--------------------|
+| ![](./operacion/media/image42.png) | Mensaje informativo |
+| ![](./operacion/media/image43.png) | Advertencia         |
+| ![](./operacion/media/image44.png) | Error               |
+| ![](./operacion/media/image45.png) | Error severo        |
 
 En algunos casos, cuando todos los mensajes emitidos por la aplicación
 sean informativos, el **Mensaje Principal** podría mostrar uno o varios
@@ -494,30 +361,67 @@ la entidad referenciada y uno o más botones de acción.
 
 La siguiente tabla muestra la imagen de los botones de referencias.
 
-  -------------------------------------------------------------------------------------------------------------------------------------------------------
-               **Imagen**               **Nombre**    **Función**
-  ------------------------------------- ------------- ---------------------------------------------------------------------------------------------------
-   ![](./operacion/media/image49.png)\  **Agregar**   Comenzar un diálogo de inserción, abriendo la página de registro detallado de la entidad
-                    \                                 referenciada. Puede devolver el código de la instancia agregada a la página que hace la referencia
-   ![](./operacion/media/image50.png)                 tocando o clicando el botón **Retornar** de la [Barra de Botones de
-                                                      Acción](#barra-de-botones-de-acción). El botón **Agregar** solo está disponible al agregar o
-                                                      editar.
-
-   ![](./operacion/media/image51.png)   **Buscar**    Comenzar un diálogo de búsqueda, abriendo la página de consulta o registro de la entidad
-                                                      referenciada. Puede devolver el código de la instancia seleccionada a la página que hace la
-                                                      referencia tocando o clicando el botón **Retornar** de la [Barra de Botones de Acción de la
-                                                      Fila](#casilla-de-selección-barra-de-botones-de-acción-iconos-de-información-y-número-de-la-fila)
-                                                      en [páginas de presentación Tabular](#páginas-de-presentación-tabular), o en el botón **Retornar**
-                                                      de la [Barra de Botones de Acción](#barra-de-botones-de-acción) en [páginas de presentación
-                                                      Forma](#páginas-de-presentación-forma). El botón **Buscar** solo está disponible al agregar o
-                                                      editar.
-
-   ![](./operacion/media/image52.png)   **Ver         Abrir la página de consulta detallada de la entidad referenciada.
-                                        detalle**     
-
-   ![](./operacion/media/image53.png)   **Dar un      Mostrar el cuadro de consulta rápida de la entidad referenciada.
-                                        vistazo**     
-  -------------------------------------------------------------------------------------------------------------------------------------------------------
+<table data-custom-style="Tablaconcuadrcula">
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 14%" />
+<col style="width: 72%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Imagen</strong></th>
+<th style="text-align: left;"><strong>Nombre</strong></th>
+<th><strong>Función</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img
+src="./operacion/media/image49.png" /><br />
+<br />
+<img src="./operacion/media/image50.png" /></td>
+<td style="text-align: left;"><strong>Agregar</strong></td>
+<td>Comenzar un diálogo de inserción, abriendo la página de registro
+detallado de la entidad referenciada. Puede devolver el código de la
+instancia agregada a la página que hace la referencia tocando o clicando
+el botón <strong>Retornar</strong> de la <a
+href="#barra-de-botones-de-acción">Barra de Botones de Acción</a>. El
+botón <strong>Agregar</strong> solo está disponible al agregar o
+editar.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><img
+src="./operacion/media/image51.png" /></td>
+<td style="text-align: left;"><strong>Buscar</strong></td>
+<td>Comenzar un diálogo de búsqueda, abriendo la página de consulta o
+registro de la entidad referenciada. Puede devolver el código de la
+instancia seleccionada a la página que hace la referencia tocando o
+clicando el botón <strong>Retornar</strong> de la <a
+href="#casilla-de-selección-barra-de-botones-de-acción-iconos-de-información-y-número-de-la-fila">Barra
+de Botones de Acción de la Fila</a> en <a
+href="#páginas-de-presentación-tabular">páginas de presentación
+Tabular</a>, o en el botón <strong>Retornar</strong> de la <a
+href="#barra-de-botones-de-acción">Barra de Botones de Acción</a> en <a
+href="#páginas-de-presentación-forma">páginas de presentación Forma</a>.
+El botón <strong>Buscar</strong> solo está disponible al agregar o
+editar.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><img
+src="./operacion/media/image52.png" /></td>
+<td style="text-align: left;"><strong>Ver detalle</strong></td>
+<td>Abrir la página de consulta detallada de la entidad
+referenciada.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><img
+src="./operacion/media/image53.png" /></td>
+<td style="text-align: left;"><strong>Dar un vistazo</strong></td>
+<td>Mostrar el cuadro de consulta rápida de la entidad
+referenciada.</td>
+</tr>
+</tbody>
+</table>
 
 ## Páginas especiales
 
@@ -566,11 +470,11 @@ registro. Los formatos disponibles son:
 - **Maestro/Detalle**: páginas que muestran información solo de los
   registros (detalles) relacionados con otro registro (maestro)
   previamente seleccionado. En la aplicación de ejemplo showcase102, las
-  páginas [Pedidos por Cliente]{.underline} y [Renglones por
-  Pedido]{.underline} son páginas Maestro/Detalle. La primera muestra
-  los pedidos de un cliente (el cliente es el maestro y los pedidos, el
-  detalle). La segunda muestra los renglones de un pedido (el pedido es
-  el maestro y los renglones, el detalle).
+  páginas <u>Pedidos por Cliente</u> y <u>Renglones por Pedido</u> son
+  páginas Maestro/Detalle. La primera muestra los pedidos de un cliente
+  (el cliente es el maestro y los pedidos, el detalle). La segunda
+  muestra los renglones de un pedido (el pedido es el maestro y los
+  renglones, el detalle).
 
 Hay tres presentaciones disponibles, tanto para páginas de consulta como
 de registro. Las presentaciones disponibles son:
@@ -598,8 +502,8 @@ tabla que muestra una fila para cada registro y una columna para cada
 propiedad visible del registro. Pueden ser páginas de formato
 Independiente o Maestro/Detalle.
 
-La siguiente imagen muestra la página [Consulta de Clientes]{.underline}
-de la aplicación showcase102. Es una página de formato Independiente y
+La siguiente imagen muestra la página <u>Consulta de Clientes</u> de la
+aplicación showcase102. Es una página de formato Independiente y
 presentación **Tabular** que trabaja con registros de la entidad
 **Cliente**.
 
@@ -634,16 +538,14 @@ aplicación define los campos de búsqueda utilizando criterios similares
 a los que utiliza para determinar las propiedades visibles.
 
 La siguiente imagen muestra el diálogo de **Criterios de búsqueda** de
-la página de [Consulta de Clientes]{.underline} de la aplicación
-showcase102.
+la página de <u>Consulta de Clientes</u> de la aplicación showcase102.
 
 ![](./operacion/media/image55.png)
 
-El primer elemento del diálogo es siempre [filtro]{.underline}, una
-lista desplegable que permite seleccionar un filtro de búsqueda
-previamente definido por el usuario final (vea la sección [Gestión de
-Filtros de Búsqueda](#gestión-de-filtros-de-búsqueda) de este mismo
-documento).
+El primer elemento del diálogo es siempre <u>filtro</u>, una lista
+desplegable que permite seleccionar un filtro de búsqueda previamente
+definido por el usuario final (vea la sección [Gestión de Filtros de
+Búsqueda](#gestión-de-filtros-de-búsqueda) de este mismo documento).
 
 Para definir un nuevo filtro, toque o clique el botón
 ![](./operacion/media/image56.png) que se encuentra inmediatamente a la
@@ -655,42 +557,41 @@ criterios del filtro seleccionado, toque o clique el botón
 ![](./operacion/media/image59.png).
 
 En las páginas de algunas entidades, el diálogo incluye la lista
-desplegable [segmento]{.underline} después de [filtro]{.underline}. Los
-segmentos son filtros definidos por el diseñador de la aplicación.
+desplegable <u>segmento</u> después de <u>filtro</u>. Los segmentos son
+filtros definidos por el diseñador de la aplicación.
 
-Después de [filtro]{.underline} y [segmento]{.underline} están los
-campos de búsqueda predefinidos. Para cada campo puede seleccionar un
-operador de comparación en la correspondiente lista desplegable. Salvo
-en el caso de campos lógicos (en el ejemplo: [crédito
-analizado]{.underline}, [crédito aprobado]{.underline} y [crédito
-auditado]{.underline}), el operador de comparación requiere un valor. El
-componente que se utiliza para especificar ese valor se encuentra a
-continuación de la lista desplegable del operador de comparación; ese
-componente puede ser otra lista desplegable (en el ejemplo: [tipo de
-cliente]{.underline} y [país]{.underline}), o un cuadro de texto. En el
-caso de cuadros de texto para referencias a entidades, el valor debe ser
-el código de la entidad; puede escribirlo o buscarlo, tocando o clicando
-el botón ![](./operacion/media/image51.png) que se encuentra
+Después de <u>filtro</u> y <u>segmento</u> están los campos de búsqueda
+predefinidos. Para cada campo puede seleccionar un operador de
+comparación en la correspondiente lista desplegable. Salvo en el caso de
+campos lógicos (en el ejemplo: <u>crédito analizado</u>, <u>crédito
+aprobado</u> y <u>crédito auditado</u>), el operador de comparación
+requiere un valor. El componente que se utiliza para especificar ese
+valor se encuentra a continuación de la lista desplegable del operador
+de comparación; ese componente puede ser otra lista desplegable (en el
+ejemplo: <u>tipo de cliente</u> y <u>país</u>), o un cuadro de texto. En
+el caso de cuadros de texto para referencias a entidades, el valor debe
+ser el código de la entidad; puede escribirlo o buscarlo, tocando o
+clicando el botón ![](./operacion/media/image51.png) que se encuentra
 inmediatamente a la derecha del cuadro de texto (en el ejemplo:
-[actividad económica]{.underline}, [ejecutivo]{.underline} y
-[jurisdicción]{.underline}). En el caso de campos de tipo temporal, es
-decir, fechas, horas y *timestamps*[^1] (en el ejemplo:
-[inicio]{.underline}), el valor no necesariamente tiene que ser una
-fecha, una hora o un *timestamp*; también puede ser un **sumando o
-sustraendo temporal**, es decir, un intervalo de tiempo para sumar o
-restar a la fecha actual o al *timestamp* actual. Los intervalos se
-representan mediante un número entero, positivo (sin signo o precedido
-del signo más) o negativo (precedido del signo menos), seguido por una
-letra que identifica la unidad de tiempo del intervalo. Las letras
-válidas son: **D** (días), **M** (meses), **A** (años), **Y** (años),
-**h** (horas), **m** (minutos), y **s** (segundos). Los intervalos
-definidos con letras mayúsculas (**D**, **M**, **A**, **Y**) se suman o
-restan (según el signo del número) a la fecha actual. Los intervalos
-definidos con letras minúsculas (**h**, **m**, **s**) se suman o restan
-(según el signo del número) al *timestamp* actual. Por ejemplo, para
-obtener los clientes con fecha de inicio en los últimos 3 meses, en el
-campo [inicio]{.underline} se especificaría el operador de comparación
-**Es mayor que** y el valor -**3M** (con signo negativo).
+<u>actividad económica</u>, <u>ejecutivo</u> y <u>jurisdicción</u>). En
+el caso de campos de tipo temporal, es decir, fechas, horas y
+*timestamps*[^1] (en el ejemplo: <u>inicio</u>), el valor no
+necesariamente tiene que ser una fecha, una hora o un *timestamp*;
+también puede ser un **sumando o sustraendo temporal**, es decir, un
+intervalo de tiempo para sumar o restar a la fecha actual o al
+*timestamp* actual. Los intervalos se representan mediante un número
+entero, positivo (sin signo o precedido del signo más) o negativo
+(precedido del signo menos), seguido por una letra que identifica la
+unidad de tiempo del intervalo. Las letras válidas son: **D** (días),
+**M** (meses), **A** (años), **Y** (años), **h** (horas), **m**
+(minutos), y **s** (segundos). Los intervalos definidos con letras
+mayúsculas (**D**, **M**, **A**, **Y**) se suman o restan (según el
+signo del número) a la fecha actual. Los intervalos definidos con letras
+minúsculas (**h**, **m**, **s**) se suman o restan (según el signo del
+número) al *timestamp* actual. Por ejemplo, para obtener los clientes
+con fecha de inicio en los últimos 3 meses, en el campo <u>inicio</u> se
+especificaría el operador de comparación **Es mayor que** y el valor
+-**3M** (con signo negativo).
 
 El resultado de la consulta será el conjunto de registros que cumplen
 con todos los criterios especificados.
@@ -763,8 +664,8 @@ definidas por el usuario final (vea la sección [Gestión de
 Vistas](#gestión-de-vistas) de este mismo documento).
 
 La siguiente imagen muestra el diálogo para **Guardar el resultado de la
-consulta** de la página de [Registro de Clientes]{.underline} de la
-aplicación showcase102.
+consulta** de la página de <u>Registro de Clientes</u> de la aplicación
+showcase102.
 
 ![](./operacion/media/image63.png)
 
@@ -789,27 +690,26 @@ A continuación, se describe cada uno de los elementos del diálogo.
 
 - **formato**: lista desplegable que permite seleccionar el formato de
   informe o archivo en el que desea guardar el resultado de la consulta.
-  [Los informes se pueden guardar en los siguientes
-  formatos]{.underline}: PDF, RTF, ODT, ODS, HTML, DOCX, PPTX y XLSX;
-  seleccione PDF (siglas en inglés de *Portable Document Format*,
-  «formato de documento portátil») para generar archivos que puedan ser
-  abiertos con Adobe Acrobat u otra aplicación similar; seleccione RTF
-  (siglas en inglés de *Rich Text Format*, «formato de texto
-  enriquecido») para generar archivos de texto estándar que contengan
-  \"texto enriquecido\"; seleccione ODT para generar archivos que puedan
-  ser abiertos con OpenOffice Writer u otro programa similar; seleccione
-  ODS para generar archivos que puedan ser abiertos con OpenOffice Calc
-  u otro programa similar; seleccione HTML para generar archivos de
-  texto escritos con lenguaje de marcado de hipertexto (HTML),
-  típicamente páginas web; seleccione DOCX para generar archivos que
-  puedan ser abiertos con Microsoft Word u otro programa similar;
-  seleccione PPTX para generar archivos que puedan ser abiertos con
-  Microsoft PowerPoint u otro programa similar; seleccione XLSX para
-  generar archivos que puedan ser abiertos con Microsoft Excel u otro
-  programa similar. [Los archivos se pueden guardar en los siguientes
-  formatos]{.underline}: CSV y TSV; seleccione CSV para generar archivos
-  de valores separados por coma o punto y coma, dependiendo de la
-  configuración regional; seleccione TSV para generar archivos de
+  <u>Los informes se pueden guardar en los siguientes formatos</u>: PDF,
+  RTF, ODT, ODS, HTML, DOCX, PPTX y XLSX; seleccione PDF (siglas en
+  inglés de *Portable Document Format*, «formato de documento portátil»)
+  para generar archivos que puedan ser abiertos con Adobe Acrobat u otra
+  aplicación similar; seleccione RTF (siglas en inglés de *Rich Text
+  Format*, «formato de texto enriquecido») para generar archivos de
+  texto estándar que contengan "texto enriquecido"; seleccione ODT para
+  generar archivos que puedan ser abiertos con OpenOffice Writer u otro
+  programa similar; seleccione ODS para generar archivos que puedan ser
+  abiertos con OpenOffice Calc u otro programa similar; seleccione HTML
+  para generar archivos de texto escritos con lenguaje de marcado de
+  hipertexto (HTML), típicamente páginas web; seleccione DOCX para
+  generar archivos que puedan ser abiertos con Microsoft Word u otro
+  programa similar; seleccione PPTX para generar archivos que puedan ser
+  abiertos con Microsoft PowerPoint u otro programa similar; seleccione
+  XLSX para generar archivos que puedan ser abiertos con Microsoft Excel
+  u otro programa similar. <u>Los archivos se pueden guardar en los
+  siguientes formatos</u>: CSV y TSV; seleccione CSV para generar
+  archivos de valores separados por coma o punto y coma, dependiendo de
+  la configuración regional; seleccione TSV para generar archivos de
   valores separados por tabulaciones.
 
 - **tipo**: lista desplegable que permite seleccionar el tipo de informe
@@ -842,8 +742,8 @@ A continuación, se describe cada uno de los elementos del diálogo.
   asignado. De esta manera puede prevenir la generación de un archivo o
   informe de mayor tamaño que el esperado. El límite especificado debe
   estar en el rango que aparece a la derecha del cuadro de texto (en el
-  ejemplo, 1:10.000, es decir, de 1 a 10.000). El límite predefinido es
-  1.000 registros.
+  ejemplo, `1:10.000`, es decir, de 1 a 10.000). El límite predefinido
+  es 1.000 registros.
 
 - **Expiración**: fecha de expiración del acceso directo al archivo del
   informe almacenado en el servidor que se incluye como código QR en la
@@ -881,7 +781,7 @@ rápida. Si la interfaz es *responsiva*, este panel aparece y desaparece
 automáticamente, según las dimensiones de la ventana del navegador.
 
 La siguiente imagen muestra el panel de criterios de búsqueda rápida de
-la página [Consulta de Usuarios]{.underline}.
+la página <u>Consulta de Usuarios</u>.
 
 ![](./operacion/media/image64.png)
 
@@ -895,7 +795,7 @@ a las acciones disponibles. Estas acciones son:
   botón ![](./operacion/media/image60.png) de cada criterio permite
   descartar solo ese criterio.
 
-- **Mas criterios...**: mostrar el [diálogo de criterios de
+- **Mas criterios…**: mostrar el [diálogo de criterios de
   búsqueda](#diálogo-de-criterios-de-búsqueda) de la página.
 
 ##### BARRA DE BOTONES DE ACCIÓN DE LA TABLA
@@ -909,32 +809,14 @@ La siguiente imagen ilustra la barra de botones de acción de la tabla.
 
 La siguiente tabla muestra cada uno de los elementos de la barra.
 
-  -----------------------------------------------------------------------
-                **Imagen**               **Función**
-  -------------------------------------- --------------------------------
-    ![](./operacion/media/image66.png)   Ir a la primera página.
-
-    ![](./operacion/media/image67.png)   Ir a la página anterior.
-
-    ![](./operacion/media/image68.png)   Estos nueve botones permiten ir
-                                         rápidamente de la página actual
-                                         a una cualquiera de las ***m***
-                                         páginas anteriores o ***n***
-                                         páginas siguientes, donde
-                                         ***m*** y ***n*** varían en
-                                         función de la página actual.
-
-    ![](./operacion/media/image69.png)   Ir a la siguiente página.
-
-    ![](./operacion/media/image70.png)   Ir a la última página.
-
-    ![](./operacion/media/image71.png)   Seleccionar el número de filas
-                                         por cada página de la tabla.
-                                         Salvo casos especiales, la
-                                         aplicación conserva la selección
-                                         realizada por cada usuario en
-                                         cada página.
-  -----------------------------------------------------------------------
+| **Imagen** | **Función** |
+|:--:|:---|
+| ![](./operacion/media/image66.png) | Ir a la primera página. |
+| ![](./operacion/media/image67.png) | Ir a la página anterior. |
+| ![](./operacion/media/image68.png) | Estos nueve botones permiten ir rápidamente de la página actual a una cualquiera de las ***m*** páginas anteriores o ***n*** páginas siguientes, donde ***m*** y ***n*** varían en función de la página actual. |
+| ![](./operacion/media/image69.png) | Ir a la siguiente página. |
+| ![](./operacion/media/image70.png) | Ir a la última página. |
+| ![](./operacion/media/image71.png) | Seleccionar el número de filas por cada página de la tabla. Salvo casos especiales, la aplicación conserva la selección realizada por cada usuario en cada página. |
 
 ##### BOTÓN DE SELECCIÓN DE COLUMNAS DE LA TABLA
 
@@ -977,12 +859,12 @@ componente aparece y desaparece automáticamente, según las dimensiones
 de la ventana del navegador.
 
 La barra muestra un cuadro de texto para las columnas que corresponden a
-referencias a otras entidades ([tipo de cliente]{.underline},
-[ejecutivo]{.underline} y [país]{.underline}), propiedades alfanuméricas
-([código]{.underline} y [nombre]{.underline}), propiedades numéricas y
-propiedades temporales[^2] ([inicio]{.underline}). La barra muestra una
-lista desplegable para las columnas que corresponden a propiedades
-lógicas ([crédito aprobado]{.underline}).
+referencias a otras entidades (<u>tipo de cliente</u>, <u>ejecutivo</u>
+y <u>país</u>), propiedades alfanuméricas (<u>código</u> y
+<u>nombre</u>), propiedades numéricas y propiedades temporales[^2]
+(<u>inicio</u>). La barra muestra una lista desplegable para las
+columnas que corresponden a propiedades lógicas (<u>crédito
+aprobado</u>).
 
 El operador de comparación predeterminado para referencias a otras
 entidades y propiedades alfanuméricas es **Comienza por**; para
@@ -993,78 +875,140 @@ comparación mediante el uso de caracteres especiales.
 
 La siguiente tabla ilustra el uso de caracteres especiales para filtrar.
 
-+----------------------+--------------+------------------------------------------+
-| **Tipo de dato**     | **Valor**    | **Comparación**                          |
-+:=====================+==============+:=========================================+
-| Referencias a otras  | ***x*\***    | El valor de la propiedad comienza por    |
-| entidades y          |              | ***x\***                                 |
-| propiedades          |              | Es equivalente a escribir solo ***x***,  |
-| alfanuméricas        |              | sin el asterisco                         |
-|                      +--------------+------------------------------------------+
-|                      | **\**x***    | El valor de la propiedad termina en      |
-|                      |              | ***x***                                  |
-|                      +--------------+------------------------------------------+
-|                      | **\**x*\***  | El valor de la propiedad contiene        |
-|                      |              | ***x***                                  |
-|                      +--------------+------------------------------------------+
-|                      | **!*x*\***   | El valor de la propiedad no comienza por |
-|                      |              | ***x***                                  |
-|                      +--------------+------------------------------------------+
-|                      | **!\**x***   | El valor de la propiedad no termina en   |
-|                      |              | ***x***                                  |
-|                      +--------------+------------------------------------------+
-|                      | **!\**x*\*** | El valor de la propiedad no contiene     |
-|                      |              | ***x***                                  |
-|                      +--------------+------------------------------------------+
-|                      | **=x**       | El valor de la propiedad es igual a      |
-|                      |              | ***x***                                  |
-|                      +--------------+------------------------------------------+
-|                      | **\>*x***    | El valor de la propiedad es mayor que    |
-|                      |              | ***x***                                  |
-|                      +--------------+------------------------------------------+
-|                      | **\>=*x***   | El valor de la propiedad es mayor o      |
-|                      |              | igual a ***x***                          |
-|                      +--------------+------------------------------------------+
-|                      | **\<*x***    | El valor de la propiedad es menor que    |
-|                      |              | ***x***                                  |
-|                      +--------------+------------------------------------------+
-|                      | **\<=*x***   | El valor de la propiedad es menor o      |
-|                      |              | igual a ***x***                          |
-|                      +--------------+------------------------------------------+
-|                      | **\<\>*x***  | El valor de la propiedad no es igual a   |
-|                      |              | ***x***                                  |
-|                      +--------------+------------------------------------------+
-|                      | **!=*x***    | El valor de la propiedad no es igual a   |
-|                      |              | ***x***                                  |
-|                      +--------------+------------------------------------------+
-|                      | **!*x***     | El valor de la propiedad no es igual a   |
-|                      |              | ***x***                                  |
-+----------------------+--------------+------------------------------------------+
-| Propiedades          | **=x**       | El valor de la propiedad es igual a      |
-| numéricas y          |              | ***x\***                                 |
-| temporales           |              | Es equivalente a solo escribir ***x***   |
-|                      +--------------+------------------------------------------+
-|                      | **\>*x***    | El valor de la propiedad es mayor que    |
-|                      |              | ***x***                                  |
-|                      +--------------+------------------------------------------+
-|                      | **\>=*x***   | El valor de la propiedad es mayor o      |
-|                      |              | igual a ***x***                          |
-|                      +--------------+------------------------------------------+
-|                      | **\<*x***    | El valor de la propiedad es menor que    |
-|                      |              | ***x***                                  |
-|                      +--------------+------------------------------------------+
-|                      | **\<=*x***   | El valor de la propiedad es menor o      |
-|                      |              | igual a ***x***                          |
-|                      +--------------+------------------------------------------+
-|                      | **\<\>*x***  | El valor de la propiedad no es igual a   |
-|                      |              | ***x***                                  |
-|                      +--------------+------------------------------------------+
-|                      | **!=*x***    | El valor de la propiedad no es igual a   |
-|                      |              | ***x***                                  |
-|                      +--------------+------------------------------------------+
-|                      | **!*x***     | El valor de la propiedad no es igual a   |
-|                      |              | ***x***                                  |
-+----------------------+--------------+------------------------------------------+
+<table data-custom-style="Tablaconcuadrcula">
+<colgroup>
+<col style="width: 31%" />
+<col style="width: 7%" />
+<col style="width: 60%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Tipo de dato</strong></th>
+<th><strong>Valor</strong></th>
+<th style="text-align: left;"><strong>Comparación</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td rowspan="14" style="text-align: left;">Referencias a otras entidades
+y propiedades alfanuméricas</td>
+<td><strong><em>x</em>*</strong></td>
+<td style="text-align: left;">El valor de la propiedad comienza por
+<em><strong>x<br />
+</strong></em>Es equivalente a escribir solo
+<em><strong>x</strong></em>, sin el asterisco</td>
+</tr>
+<tr>
+<td><strong>*<em>x</em></strong></td>
+<td style="text-align: left;">El valor de la propiedad termina en
+<em><strong>x</strong></em></td>
+</tr>
+<tr>
+<td><strong>*<em>x</em>*</strong></td>
+<td style="text-align: left;">El valor de la propiedad contiene
+<em><strong>x</strong></em></td>
+</tr>
+<tr>
+<td><strong>!<em>x</em>*</strong></td>
+<td style="text-align: left;">El valor de la propiedad no comienza por
+<em><strong>x</strong></em></td>
+</tr>
+<tr>
+<td><strong>!*<em>x</em></strong></td>
+<td style="text-align: left;">El valor de la propiedad no termina en
+<em><strong>x</strong></em></td>
+</tr>
+<tr>
+<td><strong>!*<em>x</em>*</strong></td>
+<td style="text-align: left;">El valor de la propiedad no contiene
+<em><strong>x</strong></em></td>
+</tr>
+<tr>
+<td><strong>=x</strong></td>
+<td style="text-align: left;">El valor de la propiedad es igual a
+<em><strong>x</strong></em></td>
+</tr>
+<tr>
+<td><strong>&gt;<em>x</em></strong></td>
+<td style="text-align: left;">El valor de la propiedad es mayor que
+<em><strong>x</strong></em></td>
+</tr>
+<tr>
+<td><strong>&gt;=<em>x</em></strong></td>
+<td style="text-align: left;">El valor de la propiedad es mayor o igual
+a <em><strong>x</strong></em></td>
+</tr>
+<tr>
+<td><strong>&lt;<em>x</em></strong></td>
+<td style="text-align: left;">El valor de la propiedad es menor que
+<em><strong>x</strong></em></td>
+</tr>
+<tr>
+<td><strong>&lt;=<em>x</em></strong></td>
+<td style="text-align: left;">El valor de la propiedad es menor o igual
+a <em><strong>x</strong></em></td>
+</tr>
+<tr>
+<td><strong>&lt;&gt;<em>x</em></strong></td>
+<td style="text-align: left;">El valor de la propiedad no es igual a
+<em><strong>x</strong></em></td>
+</tr>
+<tr>
+<td><strong>!=<em>x</em></strong></td>
+<td style="text-align: left;">El valor de la propiedad no es igual a
+<em><strong>x</strong></em></td>
+</tr>
+<tr>
+<td><strong>!<em>x</em></strong></td>
+<td style="text-align: left;">El valor de la propiedad no es igual a
+<em><strong>x</strong></em></td>
+</tr>
+<tr>
+<td rowspan="8" style="text-align: left;">Propiedades numéricas y
+temporales</td>
+<td><strong>=x</strong></td>
+<td style="text-align: left;">El valor de la propiedad es igual a
+<em><strong>x<br />
+</strong></em>Es equivalente a solo escribir
+<em><strong>x</strong></em></td>
+</tr>
+<tr>
+<td><strong>&gt;<em>x</em></strong></td>
+<td style="text-align: left;">El valor de la propiedad es mayor que
+<em><strong>x</strong></em></td>
+</tr>
+<tr>
+<td><strong>&gt;=<em>x</em></strong></td>
+<td style="text-align: left;">El valor de la propiedad es mayor o igual
+a <em><strong>x</strong></em></td>
+</tr>
+<tr>
+<td><strong>&lt;<em>x</em></strong></td>
+<td style="text-align: left;">El valor de la propiedad es menor que
+<em><strong>x</strong></em></td>
+</tr>
+<tr>
+<td><strong>&lt;=<em>x</em></strong></td>
+<td style="text-align: left;">El valor de la propiedad es menor o igual
+a <em><strong>x</strong></em></td>
+</tr>
+<tr>
+<td><strong>&lt;&gt;<em>x</em></strong></td>
+<td style="text-align: left;">El valor de la propiedad no es igual a
+<em><strong>x</strong></em></td>
+</tr>
+<tr>
+<td><strong>!=<em>x</em></strong></td>
+<td style="text-align: left;">El valor de la propiedad no es igual a
+<em><strong>x</strong></em></td>
+</tr>
+<tr>
+<td><strong>!<em>x</em></strong></td>
+<td style="text-align: left;">El valor de la propiedad no es igual a
+<em><strong>x</strong></em></td>
+</tr>
+</tbody>
+</table>
 
 En el caso de referencias a otras entidades y propiedades de tipo
 alfanumérico, no importa si la cadena de caracteres **x** está escrita
@@ -1073,7 +1017,7 @@ asteriscos o signos de admiración, éstos deben escribirse entre barras
 diagonales para evitar que se utilicen para determinar el operador de
 comparación; por ejemplo, para buscar Clientes cuyo código comience por
 un asterisco, en el cuadro de texto correspondiente se debe escribir:
-/\*/\* (en lugar de \*\*).
+`/*/*` (en lugar de `**`).
 
 En el caso de propiedades de tipo temporal, el valor de **x** no
 necesariamente tiene que ser una fecha, una hora o un *timestamp*.
@@ -1108,8 +1052,8 @@ Si la interfaz es *responsiva*, las columnas de la casilla de selección
 y la barra de botones de acción aparecen y desaparecen automáticamente,
 según las dimensiones de la ventana del navegador.
 
-La siguiente imagen ilustra las primeras columnas de la página [Consulta
-de Usuarios]{.underline} de la aplicación showcase102.
+La siguiente imagen ilustra las primeras columnas de la página
+<u>Consulta de Usuarios</u> de la aplicación showcase102.
 
 ![](./operacion/media/image75.png)
 
@@ -1140,7 +1084,7 @@ aparece y desaparece automáticamente, según las dimensiones de la
 ventana del navegador
 
 Las siguientes imágenes ilustran las primeras columnas de la página
-[Registro de Usuarios]{.underline} de la aplicación showcase102, antes y
+<u>Registro de Usuarios</u> de la aplicación showcase102, antes y
 después de editar la primera fila.
 
 ![](./operacion/media/image76.png)
@@ -1150,28 +1094,13 @@ después de editar la primera fila.
 La siguiente tabla muestra cada uno de los botones de la barra de
 botones de acción de la fila.
 
-  ---------------------------------------------------------------------------------------------------------------------
-               **Botón**               **Nombre**      **Función**
-  ------------------------------------ --------------- ----------------------------------------------------------------
-   ![](./operacion/media/image78.png)  **Menú**        Abrir el menú de contexto. Este menú incluye una lista de
-                                                       páginas relacionadas y una lista de funciones de negocio de la
-                                                       entidad. En la lista de páginas se puede seleccionar una página
-                                                       para abrirla y en la lista de funciones se puede seleccionar una
-                                                       función para ejecutarla.
-
-   ![](./operacion/media/image79.png)  **Editar**      Editar la fila. Este botón solo se muestra en páginas de
-                                                       registro.
-
-   ![](./operacion/media/image80.png)  **Eliminar**    Eliminar la fila. Este botón solo se muestra en páginas de
-                                                       registro.
-
-   ![](./operacion/media/image81.png)  **Descartar**   Descartar los cambios realizados a la fila al agregar o editar.
-                                                       Este botón solo se muestra en páginas de registro.
-
-   ![](./operacion/media/image82.png)  **Retornar**    Retornar la fila. Este botón solo se muestra en diálogos de
-                                                       búsqueda, los cuales comienzan al tocar o clicar un [Botón
-                                                       Buscar](#botones-agregar-buscar-ver-detalle-y-dar-un-vistazo).
-  ---------------------------------------------------------------------------------------------------------------------
+| **Botón** | **Nombre** | **Función** |
+|:--:|----|:---|
+| ![](./operacion/media/image78.png) | **Menú** | Abrir el menú de contexto. Este menú incluye una lista de páginas relacionadas y una lista de funciones de negocio de la entidad. En la lista de páginas se puede seleccionar una página para abrirla y en la lista de funciones se puede seleccionar una función para ejecutarla. |
+| ![](./operacion/media/image79.png) | **Editar** | Editar la fila. Este botón solo se muestra en páginas de registro. |
+| ![](./operacion/media/image80.png) | **Eliminar** | Eliminar la fila. Este botón solo se muestra en páginas de registro. |
+| ![](./operacion/media/image81.png) | **Descartar** | Descartar los cambios realizados a la fila al agregar o editar. Este botón solo se muestra en páginas de registro. |
+| ![](./operacion/media/image82.png) | **Retornar** | Retornar la fila. Este botón solo se muestra en diálogos de búsqueda, los cuales comienzan al tocar o clicar un [Botón Buscar](#botones-agregar-buscar-ver-detalle-y-dar-un-vistazo). |
 
 #### Páginas de presentación Árbol
 
@@ -1180,9 +1109,9 @@ como **Árboles de Consulta** y/o **Árboles de Registro**,
 respectivamente, permiten visualizar los registros presentados de manera
 jerárquica. Son páginas de formato Independiente.
 
-La siguiente imagen muestra la página [Registro jerárquico de
-Jurisdicciones]{.underline} de la aplicación showcase102. Es una página
-de registro de presentación **Árbol**, que trabaja con registros de la
+La siguiente imagen muestra la página <u>Registro jerárquico de
+Jurisdicciones</u> de la aplicación showcase102. Es una página de
+registro de presentación **Árbol**, que trabaja con registros de la
 entidad **Jurisdiccion**.
 
 ![](./operacion/media/image83.png)
@@ -1206,33 +1135,60 @@ se puede seleccionar una función para ejecutarla. El menú también
 incluye botones propios del manejo de nodos de árboles; la siguiente
 tabla muestra tales botones.
 
-+------------------------------------+--------------+----------------------------------------------------------------+
-| **Botón**                          | **Nombre**   | **Función**                                                    |
-+:==================================:+==============+================================================================+
-| ![](./operacion/media/image84.png) | **Contraer** | Contraer el registro para ocultar sus registros subordinados.  |
-|                                    |              | Solo aplica a registros expandidos con registros subordinados. |
-|                                    |              |                                                                |
-|                                    |              | El icono de registros no expandidos es                         |
-|                                    |              | ![](./operacion/media/image85.png)                             |
-|                                    |              |                                                                |
-|                                    |              | El icono de registros expandidos con registros subordinados es |
-|                                    |              | ![](./operacion/media/image86.png)\                            |
-|                                    |              | El icono de registros expandidos sin registros subordinados es |
-|                                    |              | ![](./operacion/media/image87.png)                             |
-+------------------------------------+--------------+----------------------------------------------------------------+
-| ![](./operacion/media/image88.png) | **Expandir** | Expandir el registro para mostrar sus registros subordinados,  |
-|                                    |              | si existen. Solo aplica a registros no expandidos. Al expandir |
-|                                    |              | un registro, su icono cambia. Al contraer un registro, su      |
-|                                    |              | icono no cambia.                                               |
-+------------------------------------+--------------+----------------------------------------------------------------+
-| ![](./operacion/media/image89.png) | **Ocultar**  | Ocultar el registro (sin eliminarlo). Para mostrar nuevamente  |
-|                                    |              | un registro oculto, expanda nuevamente su registro superior    |
-|                                    |              | con el botón **Expandir**.                                     |
-+------------------------------------+--------------+----------------------------------------------------------------+
-| ![](./operacion/media/image82.png) | **Retornar** | Retornar el registro. Este botón solo se muestra en diálogos   |
-|                                    |              | de búsqueda, los cuales comienzan al tocar o clicar un [Botón  |
-|                                    |              | Buscar](#botones-agregar-buscar-ver-detalle-y-dar-un-vistazo). |
-+------------------------------------+--------------+----------------------------------------------------------------+
+<table data-custom-style="Tablaconcuadrcula">
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 12%" />
+<col style="width: 67%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Botón</strong></th>
+<th><strong>Nombre</strong></th>
+<th><strong>Función</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img
+src="./operacion/media/image84.png" /></td>
+<td><strong>Contraer</strong></td>
+<td><p>Contraer el registro para ocultar sus registros subordinados.
+Solo aplica a registros expandidos con registros subordinados.</p>
+<p>El icono de registros no expandidos es <img
+src="./operacion/media/image85.png" /></p>
+<p>El icono de registros expandidos con registros subordinados es <img
+src="./operacion/media/image86.png" /><br />
+El icono de registros expandidos sin registros subordinados es <img
+src="./operacion/media/image87.png" /></p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><img
+src="./operacion/media/image88.png" /></td>
+<td><strong>Expandir</strong></td>
+<td>Expandir el registro para mostrar sus registros subordinados, si
+existen. Solo aplica a registros no expandidos. Al expandir un registro,
+su icono cambia. Al contraer un registro, su icono no cambia.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><img
+src="./operacion/media/image89.png" /></td>
+<td><strong>Ocultar</strong></td>
+<td>Ocultar el registro (sin eliminarlo). Para mostrar nuevamente un
+registro oculto, expanda nuevamente su registro superior con el botón
+<strong>Expandir</strong>.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><img
+src="./operacion/media/image82.png" /></td>
+<td><strong>Retornar</strong></td>
+<td>Retornar el registro. Este botón solo se muestra en diálogos de
+búsqueda, los cuales comienzan al tocar o clicar un <a
+href="#botones-agregar-buscar-ver-detalle-y-dar-un-vistazo">Botón
+Buscar</a>.</td>
+</tr>
+</tbody>
+</table>
 
 Además, en los **Árboles de Registro**, las acciones **Agregar**
 automáticamente abren la página de registro detallado, donde se pueden
@@ -1247,10 +1203,10 @@ registro, mediante un [formulario columnar](#formulario-columnar).
 Pueden ser páginas de formato Independiente o Maestro/Detalle, con o sin
 [pestañas](#pestañas).
 
-La siguiente imagen muestra la página [Consulta detallada de
-Clientes]{.underline} de la aplicación showcase102. Es una página de
-consulta de formato Independiente y presentación **Forma**, que trabaja
-con registros de la entidad **Cliente**.
+La siguiente imagen muestra la página <u>Consulta detallada de
+Clientes</u> de la aplicación showcase102. Es una página de consulta de
+formato Independiente y presentación **Forma**, que trabaja con
+registros de la entidad **Cliente**.
 
 ![](./operacion/media/image90.png)
 
@@ -1265,8 +1221,8 @@ la información suministrada en todos los pasos anteriores antes de
 confirmar. Dependiendo de los datos suministrados, algunos pasos pueden
 ser automáticamente omitidos.
 
-La siguiente imagen muestra el Asistente de la página [Registro
-detallado de Clientes]{.underline}.
+La siguiente imagen muestra el Asistente de la página <u>Registro
+detallado de Clientes</u>.
 
 ![](./operacion/media/image91.png)
 
@@ -1277,9 +1233,9 @@ ejecución de procesos de negocio y otros procesos, tales como generación
 de informes, carga y descarga de archivos, etc. Estas páginas son
 conocidas como **Consolas de Procesamiento**.
 
-La siguiente imagen muestra la página [Procesamiento de
-Clientes]{.underline} de la aplicación showcase102. Es una consola que
-permite ejecutar procesos de negocios de la entidad **Cliente**.
+La siguiente imagen muestra la página <u>Procesamiento de Clientes</u>
+de la aplicación showcase102. Es una consola que permite ejecutar
+procesos de negocios de la entidad **Cliente**.
 
 ![](./operacion/media/image92.png)
 
@@ -1336,7 +1292,7 @@ cuadro de diálogo nativo del sistema operativo donde se puede iniciar la
 sesión mediante el uso de biometría, como huella dactilar o
 reconocimiento facial, o el PIN del dispositivo, eliminando así la
 necesidad y el riesgo de introducir la contraseña. Alternativamente, al
-tocar o clicar el vínculo **O con contraseña...**, la página muestra el
+tocar o clicar el vínculo **O con contraseña…**, la página muestra el
 campo **Contraseña** y el botón para iniciar la sesión con la
 contraseña.
 
@@ -1462,11 +1418,10 @@ aplicación showcase102.
 
 La página **Favoritos** es una [Tabla de
 Registro](#páginas-de-presentación-tabular) especial que trabaja con
-registros de la entidad **PaginaUsuario**, alias
-[Favoritos]{.underline}. Las filas de la tabla contienen hipervínculos
-que permiten abrir páginas de la aplicación. Al tocar o clicar sobre el
-nombre de una página en una fila de la tabla, se abre la página
-correspondiente.
+registros de la entidad **PaginaUsuario**, alias <u>Favoritos</u>. Las
+filas de la tabla contienen hipervínculos que permiten abrir páginas de
+la aplicación. Al tocar o clicar sobre el nombre de una página en una
+fila de la tabla, se abre la página correspondiente.
 
 La página **Favoritos** solo muestra los hipervínculos de las páginas
 que el usuario ha agregado a su lista de páginas favoritas, siempre y
@@ -1498,21 +1453,20 @@ transiciones definidas para la operación. Si el registro alcanzó un
 estado para el cual existe un disparador, entonces el gestor procede a
 notificar a los usuarios que deben ejecutar la operación especificada en
 el disparador. El gestor envía una notificación a todos aquellos
-usuarios que \"pueden y deben\" ejecutar la operación. Además, al
+usuarios que "pueden y deben" ejecutar la operación. Además, al
 notificar se toma en cuenta si la autorización es personalizada y/o
 segmentada. Cuando el usuario recibe una notificación puede asumir la
 responsabilidad de ejecutar la tarea. Automáticamente el gestor de
-tareas oculta la notificación de los demás usuarios que \"pueden y
-deben\" ejecutar la tarea. Si después de asumir una tarea, un usuario
-determina que no puede ejecutarla, puede abandonarla. Automáticamente el
-gestor de tareas vuelve a mostrar la notificación a todos los usuarios
-que \"pueden y deben\" ejecutar la tarea. Además, si cuenta con la
-autorización correspondiente, un usuario podrá asignar o quitar la
-responsabilidad de ejecutar una tarea a otro usuario; y cancelar la
-ejecución de una tarea cuando no sea posible o no sea necesario
-realizarla. El gestor de tareas actualiza automáticamente la condición
-de la tarea a \"ejecutada\" cuando se ejecuta exitosamente la
-correspondiente operación.
+tareas oculta la notificación de los demás usuarios que "pueden y deben"
+ejecutar la tarea. Si después de asumir una tarea, un usuario determina
+que no puede ejecutarla, puede abandonarla. Automáticamente el gestor de
+tareas vuelve a mostrar la notificación a todos los usuarios que "pueden
+y deben" ejecutar la tarea. Además, si cuenta con la autorización
+correspondiente, un usuario podrá asignar o quitar la responsabilidad de
+ejecutar una tarea a otro usuario; y cancelar la ejecución de una tarea
+cuando no sea posible o no sea necesario realizarla. El gestor de tareas
+actualiza automáticamente la condición de la tarea a "ejecutada" cuando
+se ejecuta exitosamente la correspondiente operación.
 
 Las funciones del servicio de gestión de tareas están incluidas en los
 siguientes roles predefinidos:
@@ -1540,8 +1494,8 @@ consulta](#páginas-de-consulta-y-registro):
 - [Consulta detallada de Tareas](#consulta-detallada-de-tareas)
 
 Ambas páginas permiten, además de consultar registros de la entidad
-**TareaUsuario**, alias [Notificaciones de Tareas]{.underline}, ejecutar
-los procesos de negocio propios de la clase.
+**TareaUsuario**, alias <u>Notificaciones de Tareas</u>, ejecutar los
+procesos de negocio propios de la clase.
 
 Las principales propiedades de la entidad **TareaUsuario** son:
 
@@ -1621,14 +1575,14 @@ Los estados de la entidad **TareaUsuario** son:
   asignada a uno de los usuarios notificados.
 
 - **Asumible**: la tarea está disponible y la notificación está dirigida
-  al usuario actual; \"Asumible\" es un sub-estado de \"Disponible\",
-  que se usa para determinar si las operaciones \"Asignar\" y \"Asumir\"
-  están, o no, habilitadas.
+  al usuario actual; "Asumible" es un sub-estado de "Disponible", que se
+  usa para determinar si las operaciones "Asignar" y "Asumir" están, o
+  no, habilitadas.
 
 - **Abandonable**: la tarea está asignada al usuario actual y la
-  notificación está dirigida al usuario actual; \"Abandonable\" es un
-  sub-estado de \"Asignada\", que se usa para determinar si las
-  operaciones \"Relevar\" y \"Abandonar\" están, o no, habilitadas.
+  notificación está dirigida al usuario actual; "Abandonable" es un
+  sub-estado de "Asignada", que se usa para determinar si las
+  operaciones "Relevar" y "Abandonar" están, o no, habilitadas.
 
 - **Pendiente**: la tarea no está ejecutada ni cancelada.
 
@@ -1677,8 +1631,7 @@ Los procesos de negocio de la entidad **TareaUsuario** son:
 
 La página **Consulta de Tareas** es una [Tabla de
 Consulta](#páginas-de-presentación-tabular) que trabaja con registros de
-la entidad **TareaUsuario**, alias [Notificaciones de
-Tareas]{.underline}.
+la entidad **TareaUsuario**, alias <u>Notificaciones de Tareas</u>.
 
 La siguiente imagen muestra la página **Consulta de Tareas** de la
 aplicación showcase102.
@@ -1697,8 +1650,7 @@ correspondiente [Detalle de Consulta](#páginas-de-presentación-forma).
 
 La página **Consulta detallada de Tareas** es un [Detalle de
 Consulta](#páginas-de-presentación-forma) que trabaja con registros de
-la entidad **TareaUsuario**, alias [Notificaciones de
-Tareas]{.underline}.
+la entidad **TareaUsuario**, alias <u>Notificaciones de Tareas</u>.
 
 La siguiente imagen muestra la página **Consulta detallada de Tareas**
 de la aplicación showcase102.
@@ -1779,36 +1731,34 @@ Los parámetros de esta función son:
 - **página de inicio:** especifica la página que se abre cuando el
   usuario inicia una nueva sesión de trabajo. Los valores posibles son:
 
-  - [Predeterminada]{.underline}: abre una página seleccionada por la
+  - <u>Predeterminada</u>: abre una página seleccionada por la
     aplicación. Si el usuario tiene notificaciones de tareas pendientes,
     ésta sería la página [Consulta de Tareas](#consulta-de-tareas); de
     lo contrario, la página [Menú de Inicio](#menú-de-inicio).
 
-  - [Menú]{.underline}: abre la página [Menú de
-    Inicio](#menú-de-inicio).
+  - <u>Menú</u>: abre la página [Menú de Inicio](#menú-de-inicio).
 
-  - [Favoritos]{.underline}: abre la página [Favoritos](#favoritos).
+  - <u>Favoritos</u>: abre la página [Favoritos](#favoritos).
 
-  - [Tareas]{.underline}: abre la página [Consulta de
+  - <u>Tareas</u>: abre la página [Consulta de
     Tareas](#consulta-de-tareas).
 
-  - [Página del menú]{.underline}: abre la página que se especifica en
-    el parámetro **página del menú**. Por lo general, esta sería una
-    página generada que también se puede abrir desde el **Menú de
-    Inicio** de la aplicación.
+  - <u>Página del menú</u>: abre la página que se especifica en el
+    parámetro **página del menú**. Por lo general, esta sería una página
+    generada que también se puede abrir desde el **Menú de Inicio** de
+    la aplicación.
 
-  - [Otra página]{.underline}: abre la página que se especifica en el
-    parámetro **otra página**. Por lo general, esta sería una página
-    especial (no generada), que no se puede abrir desde el **Menú de
-    Inicio** de la aplicación.
+  - <u>Otra página</u>: abre la página que se especifica en el parámetro
+    **otra página**. Por lo general, esta sería una página especial (no
+    generada), que no se puede abrir desde el **Menú de Inicio** de la
+    aplicación.
 
 - **página del menú**: página del menú que se ha de utilizar como página
-  de inicio; se debe especificar si página de inicio es [Página del
-  menú]{.underline}.
+  de inicio; se debe especificar si página de inicio es <u>Página del
+  menú</u>.
 
 - **otra página**: página especial que se ha de utilizar como página de
-  inicio; se debe especificar si página de inicio es [Otra
-  página]{.underline}.
+  inicio; se debe especificar si página de inicio es <u>Otra página</u>.
 
 - **tema**: especifica el tema de la interfaz. Un tema es una serie de
   elementos gráficos que modifican la apariencia externa de la
@@ -1878,7 +1828,7 @@ del dispositivo, eliminando así la necesidad de introducir contraseñas.
 
 Para comenzar, escriba su contraseña actual en el campo **contraseña** y
 un nombre descriptivo en el campo de **nombre del dispositivo** (por
-ejemplo: \"Laptop de la oficina\" o \"Móvil personal\"); el nombre le
+ejemplo: "Laptop de la oficina" o "Móvil personal"); el nombre le
 permitirá identificar fácilmente su passkey en el futuro. Luego toque o
 clique el botón **Procesar** de la [Barra de Botones de
 Acción](#barra-de-botones-de-acción).
@@ -2050,7 +2000,7 @@ los procesos de negocio del servicio Gestión de Vistas.
 
 La gestión de vistas incluye las siguientes [páginas de
 registro](#páginas-de-consulta-y-registro) para la entidad
-**VistaFuncion**, alias [Vistas]{.underline}:
+**VistaFuncion**, alias <u>Vistas</u>:
 
 - [Registro de Vistas](#registro-de-vistas)
 
@@ -2154,7 +2104,7 @@ Los procesos de negocio de la entidad **VistaFuncion** son:
 
 La página **Registro de Vistas** es una [Tabla de
 Registro](#páginas-de-presentación-tabular) que trabaja con registros de
-la entidad **VistaFuncion**, alias [Vistas]{.underline}.
+la entidad **VistaFuncion**, alias <u>Vistas</u>.
 
 La siguiente imagen muestra la página **Registro de Vistas** de la
 aplicación showcase102.
@@ -2165,7 +2115,7 @@ aplicación showcase102.
 
 La página **Registro detallado de Vistas** es un [Detalle de
 Registro](#páginas-de-presentación-forma) que trabaja con registros de
-la entidad **VistaFuncion**, alias [Vistas]{.underline}.
+la entidad **VistaFuncion**, alias <u>Vistas</u>.
 
 La siguiente imagen muestra la página **Registro detallado de Vistas**
 de la aplicación showcase102.
@@ -2176,7 +2126,7 @@ de la aplicación showcase102.
 
 La página **Procesamiento de Vistas** es una [Consola de
 Procesamiento](#consolas-de-procesamiento) que trabaja con registros de
-la entidad **VistaFuncion**, alias [Vistas]{.underline}.
+la entidad **VistaFuncion**, alias <u>Vistas</u>.
 
 La siguiente imagen muestra la página **Procesamiento de Vistas** de la
 aplicación showcase102.
@@ -2187,7 +2137,7 @@ aplicación showcase102.
 
 La gestión de vistas incluye las siguientes [páginas de
 registro](#páginas-de-consulta-y-registro) para la entidad
-**VistaFuncionCol**, alias [Columnas de Vistas]{.underline}:
+**VistaFuncionCol**, alias <u>Columnas de Vistas</u>:
 
 - [Registro de Columnas de Vistas](#registro-de-columnas-de-vistas)
 
@@ -2232,7 +2182,7 @@ Las principales propiedades de la entidad **VistaFuncionCol** son:
 
 La página **Registro de Columnas de Vistas** es una [Tabla de
 Registro](#páginas-de-presentación-tabular) que trabaja con registros de
-la entidad **VistaFuncionCol**, alias [Columnas de Vistas]{.underline}.
+la entidad **VistaFuncionCol**, alias <u>Columnas de Vistas</u>.
 
 La siguiente imagen muestra la página **Registro de Columnas de Vistas**
 de la aplicación showcase102.
@@ -2243,7 +2193,7 @@ de la aplicación showcase102.
 
 La página **Registro detallado de Columnas de Vistas** es un [Detalle de
 Registro](#páginas-de-presentación-forma) que trabaja con registros de
-la entidad **VistaFuncionCol**, alias [Columnas de Vistas]{.underline}.
+la entidad **VistaFuncionCol**, alias <u>Columnas de Vistas</u>.
 
 La siguiente imagen muestra la página **Registro detallado de Columnas
 de Vistas** de la aplicación showcase102.
@@ -2272,7 +2222,7 @@ los procesos de negocio del servicio Gestión de Filtros.
 
 La gestión de filtros de búsqueda incluye las siguientes [páginas de
 registro](#páginas-de-consulta-y-registro) para la entidad
-**FiltroFuncion**, alias [Filtros de Búsqueda]{.underline}:
+**FiltroFuncion**, alias <u>Filtros de Búsqueda</u>:
 
 - [Registro de Filtros de Búsqueda](#registro-de-filtros-de-búsqueda)
 
@@ -2316,7 +2266,7 @@ Los procesos de negocio de la entidad **FiltroFuncion** son:
 
 La página **Registro de Filtros de Búsqueda** es una [Tabla de
 Registro](#páginas-de-presentación-tabular) que trabaja con registros de
-la entidad **FiltroFuncion**, alias [Filtros de Búsqueda]{.underline}.
+la entidad **FiltroFuncion**, alias <u>Filtros de Búsqueda</u>.
 
 La siguiente imagen muestra la página **Registro de Filtros de
 Búsqueda** de la aplicación showcase102.
@@ -2327,8 +2277,7 @@ Búsqueda** de la aplicación showcase102.
 
 La página **Registro detallado de Filtros de Búsqueda** es un [Detalle
 de Registro](#páginas-de-presentación-forma) que trabaja con registros
-de la entidad **FiltroFuncion**, alias [Filtros de
-Búsqueda]{.underline}.
+de la entidad **FiltroFuncion**, alias <u>Filtros de Búsqueda</u>.
 
 La siguiente imagen muestra la página **Registro detallado de Filtros de
 Búsqueda** de la aplicación showcase102.
@@ -2339,7 +2288,7 @@ Búsqueda** de la aplicación showcase102.
 
 La página **Procesamiento de Filtros de Búsqueda** es una [Consola de
 Procesamiento](#consolas-de-procesamiento) que trabaja con registros de
-la entidad **FiltroFuncion**, alias [Filtros de Búsqueda]{.underline}.
+la entidad **FiltroFuncion**, alias <u>Filtros de Búsqueda</u>.
 
 La siguiente imagen muestra la página **Procesamiento de Filtros de
 Búsqueda** de la aplicación showcase102.
@@ -2350,8 +2299,7 @@ Búsqueda** de la aplicación showcase102.
 
 La gestión de filtros de búsqueda incluye las siguientes [páginas de
 registro](#páginas-de-consulta-y-registro) para la entidad
-**FiltroFuncionPar**, alias [Criterios de Filtros de
-Búsqueda]{.underline}:
+**FiltroFuncionPar**, alias <u>Criterios de Filtros de Búsqueda</u>:
 
 - [Registro de Criterios de Filtro de
   Búsqueda](#registro-de-criterios-de-filtro-de-búsqueda)
@@ -2377,12 +2325,11 @@ Las principales propiedades de la entidad **FiltroFuncionPar** son:
 
 - **Valor**: valor de la propiedad de la entidad para la que se
   establece el filtro. Algunos operadores de comparación como, por
-  ejemplo, [Es nulo]{.underline}, [Es verdadero]{.underline} y [Es
-  falso]{.underline}, no necesitan (ni permiten) un valor, ya que el
-  valor está implícito en el operador ([nulo]{.underline},
-  [verdadero]{.underline} y [falso]{.underline}). Cuando la propiedad es
-  una referencia a una entidad, el lugar de **Valor** se debe
-  especificar el código de la entidad referenciada en la propiedad
+  ejemplo, <u>Es nulo</u>, <u>Es verdadero</u> y <u>Es falso</u>, no
+  necesitan (ni permiten) un valor, ya que el valor está implícito en el
+  operador (<u>nulo</u>, <u>verdadero</u> y <u>falso</u>). Cuando la
+  propiedad es una referencia a una entidad, el lugar de **Valor** se
+  debe especificar el código de la entidad referenciada en la propiedad
   **Código**, que se explica más adelante. Para las propiedades de tipo
   de dato numérico, alfanumérico, fecha, hora y *timestamp* (fecha y
   hora) se debe especificar un valor cónsono con el tipo de dato de la
@@ -2409,8 +2356,8 @@ Las principales propiedades de la entidad **FiltroFuncionPar** son:
 
 La página **Registro de Criterios de Filtro de Búsqueda** es una [Tabla
 de Registro](#páginas-de-presentación-tabular) que trabaja con registros
-de la entidad **FiltroFuncionPar**, alias [Criterios de Filtros de
-Búsqueda]{.underline}.
+de la entidad **FiltroFuncionPar**, alias <u>Criterios de Filtros de
+Búsqueda</u>.
 
 La siguiente imagen muestra la página **Registro de Criterios de Filtro
 de Búsqueda** de la aplicación showcase102.
@@ -2421,8 +2368,8 @@ de Búsqueda** de la aplicación showcase102.
 
 La página **Registro detallado de Criterios de Filtro de Búsqueda** es
 un [Detalle de Registro](#páginas-de-presentación-forma) que trabaja con
-registros de la entidad **FiltroFuncionPar**, alias [Criterios de
-Filtros de Búsqueda]{.underline}.
+registros de la entidad **FiltroFuncionPar**, alias <u>Criterios de
+Filtros de Búsqueda</u>.
 
 La siguiente imagen muestra la página **Registro detallado de Criterio
 de Filtros de Búsqueda** de la aplicación showcase102.
@@ -2454,7 +2401,7 @@ registros que le pertenecen, sino también a los que pertenecen a los
 usuarios que supervisa, directa e indirectamente. Por otra parte, al
 asignar una función a un rol se puede especificar si la función es o no
 una tarea de los usuarios asignados al rol; esto permite diferenciar
-quien puede y quien "puede y debe" ejecutar una función.
+quien puede y quien “puede y debe” ejecutar una función.
 
 El módulo de control de acceso provee un mecanismo de autenticación que
 incluye definición de reglas para validar contraseñas, autenticación de
@@ -2535,9 +2482,9 @@ siguientes roles predefinidos:
 
 El módulo de Control de Acceso incluye [páginas de consulta y
 registro](#páginas-de-consulta-y-registro) para la entidad
-**GrupoUsuario**, alias [Grupos de Usuarios]{.underline}. Dado que la
-única diferencia entre las páginas de consulta y las de registro es que
-las primeras trabajan en modalidad **Solo Lectura** y las segundas en
+**GrupoUsuario**, alias <u>Grupos de Usuarios</u>. Dado que la única
+diferencia entre las páginas de consulta y las de registro es que las
+primeras trabajan en modalidad **Solo Lectura** y las segundas en
 modalidad **Lectura y Escritura**, en este documento solo se ilustran
 las páginas de registro. Estas son:
 
@@ -2568,7 +2515,7 @@ Las principales propiedades de la entidad **GrupoUsuario** son:
 
 La página **Registro de Grupos de Usuarios** es una [Tabla de
 Registro](#páginas-de-presentación-tabular) que trabaja con registros de
-la entidad **GrupoUsuario**, alias [Grupos de Usuarios]{.underline}.
+la entidad **GrupoUsuario**, alias <u>Grupos de Usuarios</u>.
 
 La siguiente imagen muestra la página **Registro de Grupos de Usuarios**
 de la aplicación showcase102.
@@ -2579,7 +2526,7 @@ de la aplicación showcase102.
 
 La página **Registro detallado de Grupos de Usuarios** es un [Detalle de
 Registro](#páginas-de-presentación-forma) que trabaja con registros de
-la entidad **GrupoUsuario**, alias [Grupos de Usuarios]{.underline}.
+la entidad **GrupoUsuario**, alias <u>Grupos de Usuarios</u>.
 
 La siguiente imagen muestra la página **Registro detallado de Grupos de
 Usuarios** de la aplicación showcase102.
@@ -2590,7 +2537,7 @@ Usuarios** de la aplicación showcase102.
 
 La página **Registro jerárquico de Grupos de Usuarios** es un [Árbol de
 Registro](#páginas-de-presentación-árbol) que trabaja con registros de
-la entidad **GrupoUsuario**, alias [Grupos de Usuarios]{.underline}.
+la entidad **GrupoUsuario**, alias <u>Grupos de Usuarios</u>.
 
 La siguiente imagen muestra la página **Registro jerárquico de Grupos de
 Usuarios** de la aplicación showcase102.
@@ -2601,11 +2548,11 @@ Usuarios** de la aplicación showcase102.
 
 El módulo de Control de Acceso incluye [páginas de consulta y
 registro](#páginas-de-consulta-y-registro) para la entidad
-**ConjuntoSegmento**, alias [Conjuntos de Segmentos]{.underline}. Dado
-que la única diferencia entre las páginas de consulta y las de registro
-es que las primeras trabajan en modalidad **Solo Lectura** y las
-segundas en modalidad **Lectura y Escritura**, en este documento solo se
-ilustran las páginas de registro. Estas son:
+**ConjuntoSegmento**, alias <u>Conjuntos de Segmentos</u>. Dado que la
+única diferencia entre las páginas de consulta y las de registro es que
+las primeras trabajan en modalidad **Solo Lectura** y las segundas en
+modalidad **Lectura y Escritura**, en este documento solo se ilustran
+las páginas de registro. Estas son:
 
 - [Registro de Conjuntos de
   Segmentos](#registro-de-conjuntos-de-segmentos)
@@ -2648,8 +2595,7 @@ El único proceso de negocio de la entidad **ConjuntoSegmento** es:
 
 La página **Registro de Conjuntos de Segmentos** es una [Tabla de
 Registro](#páginas-de-presentación-tabular) que trabaja con registros de
-la entidad **ConjuntoSegmento**, alias [Conjuntos de
-Segmentos]{.underline}.
+la entidad **ConjuntoSegmento**, alias <u>Conjuntos de Segmentos</u>.
 
 La siguiente imagen muestra la página **Registro de Conjuntos de
 Segmentos** de la aplicación showcase102.
@@ -2660,8 +2606,8 @@ Segmentos** de la aplicación showcase102.
 
 La página **Registro detallado de Conjuntos de Segmentos** es un
 [Detalle de Registro](#páginas-de-presentación-forma) que trabaja con
-registros de la entidad **ConjuntoSegmento**, alias [Conjuntos de
-Segmentos]{.underline}.
+registros de la entidad **ConjuntoSegmento**, alias <u>Conjuntos de
+Segmentos</u>.
 
 La siguiente imagen muestra la página **Registro detallado de Conjuntos
 de Segmentos** de la aplicación showcase102.
@@ -2672,8 +2618,8 @@ de Segmentos** de la aplicación showcase102.
 
 La página **Procesamiento de Conjuntos de Segmentos** es una [Consola de
 Procesamiento](#consolas-de-procesamiento) que trabaja con
-procesamientos de la entidad **ConjuntoSegmento**, alias [Conjuntos de
-Segmentos]{.underline}.
+procesamientos de la entidad **ConjuntoSegmento**, alias <u>Conjuntos de
+Segmentos</u>.
 
 La siguiente imagen muestra la página **Procesamiento de Conjuntos de
 Segmentos** de la aplicación showcase102.
@@ -2684,12 +2630,12 @@ Segmentos** de la aplicación showcase102.
 
 El módulo de Control de Acceso incluye [páginas de consulta y
 registro](#páginas-de-consulta-y-registro) para la entidad
-**ElementoSegmento**, alias [Elementos de Conjuntos de
-Segmentos]{.underline}, una página de cada modalidad. Dado que la única
-diferencia entre la página de consulta y la de registro es que la
-primera trabaja en modalidad **Solo Lectura** y la segunda en modalidad
-**Lectura y Escritura**, en este documento solo se ilustra la página de
-registro. Esta es:
+**ElementoSegmento**, alias <u>Elementos de Conjuntos de Segmentos</u>,
+una página de cada modalidad. Dado que la única diferencia entre la
+página de consulta y la de registro es que la primera trabaja en
+modalidad **Solo Lectura** y la segunda en modalidad **Lectura y
+Escritura**, en este documento solo se ilustra la página de registro.
+Esta es:
 
 - [Registro de Elementos del Conjunto de
   Segmentos](#registro-de-elementos-del-conjunto-de-segmentos)
@@ -2713,8 +2659,8 @@ Las principales propiedades de la entidad **ElementoSegmento** son:
 
 La página **Registro de Elementos del Conjunto de Segmentos** es una
 [Tabla de Registro](#páginas-de-presentación-tabular) que trabaja con
-registros de la entidad **ElementoSegmento**, alias [Elementos de
-Conjuntos de Segmentos]{.underline}.
+registros de la entidad **ElementoSegmento**, alias <u>Elementos de
+Conjuntos de Segmentos</u>.
 
 La siguiente imagen muestra la página **Registro de Elementos del
 Conjunto de Segmentos** de la aplicación showcase102.
@@ -2737,68 +2683,69 @@ los siguientes conjuntos predefinidos que utilizan fabricadores.
 
 #### Fabricadores de conjuntos de usuarios
 
-- UsuariosSupervisados: conjunto de los usuarios supervisados, directa e
-  indirectamente, por el usuario actual. Este conjunto incluye todos los
-  niveles de usuarios supervisados indirectamente y también incluye al
-  usuario actual.
+- `UsuariosSupervisados`: conjunto de los usuarios supervisados, directa
+  e indirectamente, por el usuario actual. Este conjunto incluye todos
+  los niveles de usuarios supervisados indirectamente y también incluye
+  al usuario actual.
 
-- UsuariosSupervisadosDirectamente: conjunto de los usuarios
+- `UsuariosSupervisadosDirectamente`: conjunto de los usuarios
   supervisados directamente por el usuario actual. Este conjunto también
   incluye al usuario actual.
 
-- UsuariosSupervisadosIndirectamente: conjunto de los usuarios
+- `UsuariosSupervisadosIndirectamente`: conjunto de los usuarios
   supervisados, directa e indirectamente, por el usuario actual, pero
   solo hasta el primer nivel de usuarios supervisados indirectamente.
   Este conjunto también incluye al usuario actual.
 
-- UsuariosSupervisadosSinIncluirSupervisor: conjunto de los usuarios
+- `UsuariosSupervisadosSinIncluirSupervisor`: conjunto de los usuarios
   supervisados, directa e indirectamente, por el usuario actual. Este
   conjunto incluye todos los niveles de usuarios supervisados
   indirectamente pero no incluye al usuario actual.
 
-- UsuariosSupervisadosDirectamenteSinIncluirSupervisor: conjunto de los
-  usuarios supervisados directamente por el usuario actual. Este
+- `UsuariosSupervisadosDirectamenteSinIncluirSupervisor`: conjunto de
+  los usuarios supervisados directamente por el usuario actual. Este
   conjunto no incluye al usuario actual.
 
-- UsuariosSupervisadosIndirectamenteSinIncluirSupervisor: conjunto de
+- `UsuariosSupervisadosIndirectamenteSinIncluirSupervisor`: conjunto de
   los usuarios supervisados, directa e indirectamente, por el usuario
   actual, pero solo hasta el primer nivel de usuarios supervisados
   indirectamente. Este conjunto no incluye al usuario actual.
 
-- UsuariosUsuarioActual: conjunto unitario que contiene solo el usuario
-  actual.
+- `UsuariosUsuarioActual`: conjunto unitario que contiene solo el
+  usuario actual.
 
-- UsuariosUsuarioOperacionesCalendarizadas: conjunto unitario que
+- `UsuariosUsuarioOperacionesCalendarizadas`: conjunto unitario que
   contiene solo el usuario que utiliza la aplicación para ejecutar
   procesos calendarizados.
 
 #### Fabricadores de conjuntos de grupos de usuarios
 
-- GrupoDelUsuarioActual: conjunto unitario que contiene solo el grupo al
-  que pertenece el usuario actual.
+- `GrupoDelUsuarioActual`: conjunto unitario que contiene solo el grupo
+  al que pertenece el usuario actual.
 
-- GrupoDelUsuarioActualConSusSubgrupos: conjunto que incluye el grupo al
-  que pertenece el usuario actual y todos sus subgrupos directos o
+- `GrupoDelUsuarioActualConSusSubgrupos`: conjunto que incluye el grupo
+  al que pertenece el usuario actual y todos sus subgrupos directos o
   indirectos (subgrupos de los subgrupos).
 
-- GrupoDelUsuarioActualConSusSubgruposDirectos: conjunto que incluye el
-  grupo al que pertenece el usuario actual y todos sus subgrupos
+- `GrupoDelUsuarioActualConSusSubgruposDirectos`: conjunto que incluye
+  el grupo al que pertenece el usuario actual y todos sus subgrupos
   directos.
 
-- SubgruposDelGrupoDelUsuarioActual: conjunto que incluye todos los
+- `SubgruposDelGrupoDelUsuarioActual`: conjunto que incluye todos los
   subgrupos directos o indirectos (subgrupos de los subgrupos) del grupo
   al que pertenece el usuario actual. Este conjunto no incluye el grupo
   al que pertenece el usuario actual.
 
-- SubgruposDirectosDelGrupoDelUsuarioActual: conjunto que incluye todos
-  los subgrupos directos del grupo al que pertenece el usuario actual.
-  Este conjunto no incluye el grupo al que pertenece el usuario actual.
+- `SubgruposDirectosDelGrupoDelUsuarioActual`: conjunto que incluye
+  todos los subgrupos directos del grupo al que pertenece el usuario
+  actual. Este conjunto no incluye el grupo al que pertenece el usuario
+  actual.
 
-- GruposDelConjuntoConSusSubgrupos: conjunto que incluye todos los
+- `GruposDelConjuntoConSusSubgrupos`: conjunto que incluye todos los
   grupos definidos como elementos del conjunto, y todos los subgrupos
   directos o indirectos (subgrupos de los subgrupos) de esos grupos.
 
-- GruposDelConjuntoConSusSubgruposDirectos: conjunto que incluye todos
+- `GruposDelConjuntoConSusSubgruposDirectos`: conjunto que incluye todos
   los grupos definidos como elementos del conjunto, y todos los
   subgrupos directos de esos grupos.
 
@@ -2946,11 +2893,11 @@ aplicación showcase102.
 
 El módulo de Control de Acceso incluye [páginas de consulta y
 registro](#páginas-de-consulta-y-registro) para la entidad
-**RolFiltroFuncion**, alias [Filtros por Rol]{.underline}, una página de
-cada modalidad. Dado que la única diferencia entre la página de consulta
-y la de registro es que la primera trabaja en modalidad **Solo Lectura**
-y la segunda en modalidad **Lectura y Escritura**, en este documento
-solo se ilustra la página de registro. Esta es:
+**RolFiltroFuncion**, alias <u>Filtros por Rol</u>, una página de cada
+modalidad. Dado que la única diferencia entre la página de consulta y la
+de registro es que la primera trabaja en modalidad **Solo Lectura** y la
+segunda en modalidad **Lectura y Escritura**, en este documento solo se
+ilustra la página de registro. Esta es:
 
 - [Registro de Filtros por Rol](#registro-de-filtros-por-rol)
 
@@ -2970,7 +2917,7 @@ Las principales propiedades de la entidad **RolFiltroFuncion** son:
 
 La página **Registro de Filtros por Rol** es una [Tabla de
 Registro](#páginas-de-presentación-tabular) que trabaja con registros de
-la entidad **RolFiltroFuncion**, alias [Filtros por Rol]{.underline}.
+la entidad **RolFiltroFuncion**, alias <u>Filtros por Rol</u>.
 
 La siguiente imagen muestra la página **Registro de Filtros por Rol** de
 la aplicación showcase102.
@@ -2981,11 +2928,11 @@ la aplicación showcase102.
 
 El módulo de Control de Acceso incluye [páginas de consulta y
 registro](#páginas-de-consulta-y-registro) para la entidad
-**RolFuncion**, alias [Funciones por Rol]{.underline}, una página de
-cada modalidad. Dado que la única diferencia entre la página de consulta
-y la de registro es que la primera trabaja en modalidad **Solo Lectura**
-y la segunda en modalidad **Lectura y Escritura**, en este documento
-solo se ilustra la página de registro. Esta es:
+**RolFuncion**, alias <u>Funciones por Rol</u>, una página de cada
+modalidad. Dado que la única diferencia entre la página de consulta y la
+de registro es que la primera trabaja en modalidad **Solo Lectura** y la
+segunda en modalidad **Lectura y Escritura**, en este documento solo se
+ilustra la página de registro. Esta es:
 
 - [Registro de Funciones por Rol](#registro-de-funciones-por-rol)
 
@@ -3011,7 +2958,7 @@ Las principales propiedades de la entidad **RolFuncion** son:
   *propietario*.
 
 - **Tarea**: indicador de tarea; permite diferenciar quien puede y quien
-  "puede y debe" ejecutar una función. Solo aplica si la función
+  “puede y debe” ejecutar una función. Solo aplica si la función
   corresponde a un proceso de negocio.
 
 El módulo de Control de Acceso ofrece los siguientes esquemas para
@@ -3024,8 +2971,8 @@ administrar los permisos de ejecución de las funciones de la aplicación:
   funciones sobre todas las instancias de la entidad o solo sobre
   aquellas que pertenecen al usuario. Las instancias que no tienen
   propietario asignado se consideran *públicas* (accesibles por todos
-  los usuarios). Si la función está definida como [estrictamente
-  personalizada]{.underline} solamente se puede autorizar con acceso
+  los usuarios). Si la función está definida como <u>estrictamente
+  personalizada</u> solamente se puede autorizar con acceso
   personalizado, es decir, sobre las instancias de la entidad que
   pertenecen al usuario.
 
@@ -3060,23 +3007,22 @@ administrar los permisos de ejecución de las funciones de la aplicación:
   consideran *públicas* (accesibles por todos los usuarios).
 
 Por otra parte, las funciones de la aplicación pueden ser de acceso
-[privado]{.underline}, [público]{.underline}, [protegido]{.underline} o
-[restringido]{.underline}. Las funciones con acceso
-[privado]{.underline} no pueden ser ejecutadas directamente por los
-usuarios del sistema. Son ejecutadas solo por otras funciones, a través
-de la Interfaz de Programación (API). Las funciones con acceso
-[público]{.underline}, [protegido]{.underline} y
-[restringido]{.underline} si pueden ser ejecutadas directamente por los
-usuarios del sistema, a través de la Interfaz de Usuario (UI). Las
-funciones con acceso [público]{.underline} pueden ser ejecutadas por
-todos los usuarios del sistema sobre todas las instancias de la entidad,
-aun cuando no tengan autorización explícita para ello. Las funciones con
-acceso [protegido]{.underline} pueden ser ejecutadas por usuarios
-designados como súper-usuario o por usuarios explícitamente autorizados.
-Al igual que las funciones con acceso protegido, las funciones con
-acceso [restringido]{.underline} pueden ser ejecutadas por usuarios
-designados como súper-usuario o por usuarios explícitamente autorizados;
-pero, a diferencia de las funciones con acceso protegido, las funciones
+<u>privado</u>, <u>público</u>, <u>protegido</u> o <u>restringido</u>.
+Las funciones con acceso <u>privado</u> no pueden ser ejecutadas
+directamente por los usuarios del sistema. Son ejecutadas solo por otras
+funciones, a través de la Interfaz de Programación (API). Las funciones
+con acceso <u>público</u>, <u>protegido</u> y <u>restringido</u> si
+pueden ser ejecutadas directamente por los usuarios del sistema, a
+través de la Interfaz de Usuario (UI). Las funciones con acceso
+<u>público</u> pueden ser ejecutadas por todos los usuarios del sistema
+sobre todas las instancias de la entidad, aun cuando no tengan
+autorización explícita para ello. Las funciones con acceso
+<u>protegido</u> pueden ser ejecutadas por usuarios designados como
+súper-usuario o por usuarios explícitamente autorizados. Al igual que
+las funciones con acceso protegido, las funciones con acceso
+<u>restringido</u> pueden ser ejecutadas por usuarios designados como
+súper-usuario o por usuarios explícitamente autorizados; pero, a
+diferencia de las funciones con acceso protegido, las funciones
 *personalizables*, *supervisables* y *personalizables/segmentables* con
 acceso restringido, también pueden ser ejecutadas por usuarios que no
 tengan autorización explícita: las *personalizables* y
@@ -3088,58 +3034,99 @@ supervisados directamente.
 La siguiente tabla muestra los permisos otorgados para cada combinación
 de esquema, conjunto y acceso personalizado.
 
-+------------------+------------+-----------------+---------------------------------+
-| **Esquema**      | **Con      | **Con Acceso\   | **Instancias (registros)        |
-|                  | Conjunto** | Personalizado** | autorizadas**                   |
-+:================:+:==========:+:===============:+:================================+
-| Personalización  | No aplica  | Sí              | Públicas o propias del usuario  |
-|                  |            +-----------------+---------------------------------+
-|                  |            | No              | Todas                           |
-+------------------+------------+-----------------+---------------------------------+
-| Segmentación     | Sí         | No aplica       | Públicas o de algún segmento    |
-|                  |            |                 | del conjunto                    |
-|                  +------------+                 +---------------------------------+
-|                  | No         |                 | Todas                           |
-+------------------+------------+-----------------+---------------------------------+
-| Supervisión\     | Si         | No aplica       | Públicas o de algún segmento    |
-| (propietario y   |            |                 | del conjunto                    |
-| segmento son la  |            |                 |                                 |
-| misma propiedad) |            |                 |                                 |
-|                  +------------+-----------------+---------------------------------+
-|                  | No         | Sí              | Públicas o propias del usuario  |
-|                  |            |                 | o de sus usuarios supervisados, |
-|                  |            |                 | directa e indirectamente        |
-|                  |            +-----------------+---------------------------------+
-|                  |            | No              | Todas                           |
-+------------------+------------+-----------------+---------------------------------+
-| Personalización\ | Sí         | Si              | Públicas o propias del usuario  |
-| y                |            |                 | que pertenezcan a algún         |
-|                  |            |                 | segmento del conjunto           |
-| Segmentación\    |            |                 |                                 |
-| (propietario y   |            |                 |                                 |
-| segmento son     |            |                 |                                 |
-| propiedades      |            |                 |                                 |
-| diferentes)      |            |                 |                                 |
-|                  |            +-----------------+---------------------------------+
-|                  |            | No              | Públicas o que pertenezcan a    |
-|                  |            |                 | algún segmento del conjunto (de |
-|                  |            |                 | cualquier usuario)              |
-|                  +------------+-----------------+---------------------------------+
-|                  | No         | Sí              | Públicas o propias del usuario  |
-|                  |            |                 | (de cualquier segmento)         |
-|                  |            +-----------------+---------------------------------+
-|                  |            | No              | Todas                           |
-+------------------+------------+-----------------+---------------------------------+
+<table style="width:97%;" data-custom-style="Tablaconcuadrcula">
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 12%" />
+<col style="width: 18%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Esquema</strong></th>
+<th style="text-align: center;"><strong>Con Conjunto</strong></th>
+<th style="text-align: center;"><strong>Con Acceso<br />
+Personalizado</strong></th>
+<th style="text-align: left;"><strong>Instancias (registros)
+autorizadas</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td rowspan="2" style="text-align: center;">Personalización</td>
+<td rowspan="2" style="text-align: center;">No aplica</td>
+<td style="text-align: center;">Sí</td>
+<td style="text-align: left;">Públicas o propias del usuario</td>
+</tr>
+<tr>
+<td style="text-align: center;">No</td>
+<td style="text-align: left;">Todas</td>
+</tr>
+<tr>
+<td rowspan="2" style="text-align: center;">Segmentación</td>
+<td style="text-align: center;">Sí</td>
+<td rowspan="2" style="text-align: center;">No aplica</td>
+<td style="text-align: left;">Públicas o de algún segmento del
+conjunto</td>
+</tr>
+<tr>
+<td style="text-align: center;">No</td>
+<td style="text-align: left;">Todas</td>
+</tr>
+<tr>
+<td rowspan="3" style="text-align: center;">Supervisión<br />
+(propietario y segmento son la misma propiedad)</td>
+<td style="text-align: center;">Si</td>
+<td style="text-align: center;">No aplica</td>
+<td style="text-align: left;">Públicas o de algún segmento del
+conjunto</td>
+</tr>
+<tr>
+<td rowspan="2" style="text-align: center;">No</td>
+<td style="text-align: center;">Sí</td>
+<td style="text-align: left;">Públicas o propias del usuario o de sus
+usuarios supervisados, directa e indirectamente</td>
+</tr>
+<tr>
+<td style="text-align: center;">No</td>
+<td style="text-align: left;">Todas</td>
+</tr>
+<tr>
+<td rowspan="4" style="text-align: center;"><p>Personalización<br />
+y</p>
+<p>Segmentación<br />
+(propietario y segmento son propiedades diferentes)</p></td>
+<td rowspan="2" style="text-align: center;">Sí</td>
+<td style="text-align: center;">Si</td>
+<td style="text-align: left;">Públicas o propias del usuario que
+pertenezcan a algún segmento del conjunto</td>
+</tr>
+<tr>
+<td style="text-align: center;">No</td>
+<td style="text-align: left;">Públicas o que pertenezcan a algún
+segmento del conjunto (de cualquier usuario)</td>
+</tr>
+<tr>
+<td rowspan="2" style="text-align: center;">No</td>
+<td style="text-align: center;">Sí</td>
+<td style="text-align: left;">Públicas o propias del usuario (de
+cualquier segmento)</td>
+</tr>
+<tr>
+<td style="text-align: center;">No</td>
+<td style="text-align: left;">Todas</td>
+</tr>
+</tbody>
+</table>
 
 #### Autorizaciones implícitas de las funciones restringidas
 
-Como se mencionó anteriormente, en los esquemas
-[personalización]{.underline} y
-[personalización/segmentación]{.underline}, las funciones restringidas
-sin autorización explicita, tienen autorización implícita sobre los
-registros propios del usuario; y en el esquema
-[supervisión]{.underline}, sobre registros propios del usuario y de sus
-usuarios supervisados directamente.
+Como se mencionó anteriormente, en los esquemas <u>personalización</u> y
+<u>personalización/segmentación</u>, las funciones restringidas sin
+autorización explicita, tienen autorización implícita sobre los
+registros propios del usuario; y en el esquema <u>supervisión</u>, sobre
+registros propios del usuario y de sus usuarios supervisados
+directamente.
 
 #### Suma de autorizaciones
 
@@ -3200,7 +3187,7 @@ lleva a cabo de la siguiente manera:
 
 La página **Registro de Funciones por Rol** es una [Tabla de
 Registro](#páginas-de-presentación-tabular) que trabaja con registros de
-la entidad **RolFiltroFuncion**, alias [Funciones por Rol]{.underline}.
+la entidad **RolFiltroFuncion**, alias <u>Funciones por Rol</u>.
 
 La siguiente imagen muestra la página **Registro de Funciones por Rol**
 de la aplicación showcase102.
@@ -3211,12 +3198,11 @@ de la aplicación showcase102.
 
 El módulo de Control de Acceso incluye [páginas de consulta y
 registro](#páginas-de-consulta-y-registro) para la entidad
-**RolFuncionPar**, alias [Parámetros de Funciones por Rol]{.underline},
-una página de cada modalidad. Dado que la única diferencia entre la
-página de consulta y la de registro es que la primera trabaja en
-modalidad **Solo Lectura** y la segunda en modalidad **Lectura y
-Escritura**, en este documento solo se ilustra la página de registro.
-Esta es:
+**RolFuncionPar**, alias <u>Parámetros de Funciones por Rol</u>, una
+página de cada modalidad. Dado que la única diferencia entre la página
+de consulta y la de registro es que la primera trabaja en modalidad
+**Solo Lectura** y la segunda en modalidad **Lectura y Escritura**, en
+este documento solo se ilustra la página de registro. Esta es:
 
 - [Registro de Parámetros de Funciones por
   Rol](#registro-de-parámetros-de-funciones-por-rol)
@@ -3245,8 +3231,8 @@ Las principales propiedades de la entidad **RolFuncionPar** son:
 
 La página **Registro de Parámetros de Funciones por Rol** es una [Tabla
 de Registro](#páginas-de-presentación-tabular) que trabaja con registros
-de la entidad **RolFuncionPar**, alias [Parámetros de Funciones por
-Rol]{.underline}.
+de la entidad **RolFuncionPar**, alias <u>Parámetros de Funciones por
+Rol</u>.
 
 La siguiente imagen muestra la página **Registro de Parámetros de
 Funciones por Rol** de la aplicación showcase102.
@@ -3257,7 +3243,7 @@ Funciones por Rol** de la aplicación showcase102.
 
 El módulo de Control de Acceso incluye [páginas de consulta y
 registro](#páginas-de-consulta-y-registro) para la entidad
-**RolPagina**, alias [Favoritos por Rol]{.underline}, una página de cada
+**RolPagina**, alias <u>Favoritos por Rol</u>, una página de cada
 modalidad. Dado que la única diferencia entre la página de consulta y la
 de registro es que la primera trabaja en modalidad **Solo Lectura** y la
 segunda en modalidad **Lectura y Escritura**, en este documento solo se
@@ -3281,7 +3267,7 @@ Las principales propiedades de la entidad **RolPagina** son:
 
 La página **Registro de Favoritos por Rol** es una [Tabla de
 Registro](#páginas-de-presentación-tabular) que trabaja con registros de
-la entidad **RolPagina**, alias [Favoritos por Rol]{.underline}.
+la entidad **RolPagina**, alias <u>Favoritos por Rol</u>.
 
 La siguiente imagen muestra la página **Registro de Favoritos por Rol**
 de la aplicación showcase102.
@@ -3292,12 +3278,11 @@ de la aplicación showcase102.
 
 El módulo de Control de Acceso incluye [páginas de consulta y
 registro](#páginas-de-consulta-y-registro) para la entidad
-**RolPaginaEspecial**, alias [Páginas Especiales por Rol]{.underline},
-una página de cada modalidad. Dado que la única diferencia entre la
-página de consulta y la de registro es que la primera trabaja en
-modalidad **Solo Lectura** y la segunda en modalidad **Lectura y
-Escritura**, en este documento solo se ilustra la página de registro.
-Esta es:
+**RolPaginaEspecial**, alias <u>Páginas Especiales por Rol</u>, una
+página de cada modalidad. Dado que la única diferencia entre la página
+de consulta y la de registro es que la primera trabaja en modalidad
+**Solo Lectura** y la segunda en modalidad **Lectura y Escritura**, en
+este documento solo se ilustra la página de registro. Esta es:
 
 - [Registro de Páginas Especiales por
   Rol](#registro-de-páginas-especiales-por-rol)
@@ -3321,8 +3306,8 @@ Las principales propiedades de la entidad **RolPaginaEspecial** son:
 
 La página **Registro de Páginas Especiales por Rol** es una [Tabla de
 Registro](#páginas-de-presentación-tabular) que trabaja con registros de
-la entidad **RolPaginaEspecial**, alias [Páginas Especiales por
-Rol]{.underline}.
+la entidad **RolPaginaEspecial**, alias <u>Páginas Especiales por
+Rol</u>.
 
 La siguiente imagen muestra la página **Registro de Páginas Especiales
 por Rol** de la aplicación showcase102.
@@ -3333,7 +3318,7 @@ por Rol** de la aplicación showcase102.
 
 El módulo de Control de Acceso incluye [páginas de consulta y
 registro](#páginas-de-consulta-y-registro) para la entidad
-**RolUsuario**, alias [Usuarios por Rol]{.underline}, una página de cada
+**RolUsuario**, alias <u>Usuarios por Rol</u>, una página de cada
 modalidad. Dado que la única diferencia entre la página de consulta y la
 de registro es que la primera trabaja en modalidad **Solo Lectura** y la
 segunda en modalidad **Lectura y Escritura**, en este documento solo se
@@ -3357,7 +3342,7 @@ Las principales propiedades de la entidad **RolUsuario** son:
 
 La página **Registro de Usuarios por Rol** es una [Tabla de
 Registro](#páginas-de-presentación-tabular) que trabaja con registros de
-la entidad **RolUsuario**, alias [Usuarios por Rol]{.underline}.
+la entidad **RolUsuario**, alias <u>Usuarios por Rol</u>.
 
 La siguiente imagen muestra la página **Registro de Usuarios por Rol**
 de la aplicación showcase102.
@@ -3368,11 +3353,11 @@ de la aplicación showcase102.
 
 El módulo de Control de Acceso incluye [páginas de consulta y
 registro](#páginas-de-consulta-y-registro) para la entidad
-**RolVistaFuncion**, alias [Vistas por Rol]{.underline}, una página de
-cada modalidad. Dado que la única diferencia entre la página de consulta
-y la de registro es que la primera trabaja en modalidad **Solo Lectura**
-y la segunda en modalidad **Lectura y Escritura**, en este documento
-solo se ilustra la página de registro. Esta es:
+**RolVistaFuncion**, alias <u>Vistas por Rol</u>, una página de cada
+modalidad. Dado que la única diferencia entre la página de consulta y la
+de registro es que la primera trabaja en modalidad **Solo Lectura** y la
+segunda en modalidad **Lectura y Escritura**, en este documento solo se
+ilustra la página de registro. Esta es:
 
 - [Registro de Vistas por Rol](#registro-de-filtros-por-rol)
 
@@ -3392,7 +3377,7 @@ Las principales propiedades de la entidad **RolVistaFuncion** son:
 
 La página **Registro de Vistas por Rol** es una [Tabla de
 Registro](#páginas-de-presentación-tabular) que trabaja con registros de
-la entidad **RolVistaFuncion**, alias [Vistas por Rol]{.underline}.
+la entidad **RolVistaFuncion**, alias <u>Vistas por Rol</u>.
 
 La siguiente imagen muestra la página **Registro de Vistas por Rol** de
 la aplicación showcase102.
@@ -3404,11 +3389,11 @@ la aplicación showcase102.
 Si, y solo si, el módulo de Control de Acceso compartido por múltiples
 aplicaciones, éste incluye [páginas de consulta y
 registro](#páginas-de-consulta-y-registro) para la entidad
-**RolAplicacion**, alias [Disociaciones por Rol]{.underline}, una página
-de cada modalidad. Dado que la única diferencia entre la página de
-consulta y la de registro es que la primera trabaja en modalidad **Solo
-Lectura** y la segunda en modalidad **Lectura y Escritura**, en este
-documento solo se ilustra la página de registro. Esta es:
+**RolAplicacion**, alias <u>Disociaciones por Rol</u>, una página de
+cada modalidad. Dado que la única diferencia entre la página de consulta
+y la de registro es que la primera trabaja en modalidad **Solo Lectura**
+y la segunda en modalidad **Lectura y Escritura**, en este documento
+solo se ilustra la página de registro. Esta es:
 
 - [Registro de Disociaciones por
   Rol](#registro-de-disociaciones-por-rol)
@@ -3434,7 +3419,7 @@ Las principales propiedades de la entidad **RolAplicacion** son:
 
 La página **Registro de Disociaciones por Rol** es una [Tabla de
 Registro](#páginas-de-presentación-tabular) que trabaja con registros de
-la entidad **RolAplicacion**, alias [Disociaciones por Rol]{.underline}.
+la entidad **RolAplicacion**, alias <u>Disociaciones por Rol</u>.
 
 De manera predeterminada, todos los roles están asociados con todas las
 aplicaciones. Si hubiese roles que no deban ser utilizados por algunas
@@ -3548,23 +3533,23 @@ Las principales propiedades de la entidad **Usuario** son:
 
   - **Límite archivo detalle**: límite de filas al guardar el resultado
     de la consulta, mediante vistas definidas por el usuario, en
-    archivos de tipo \"Detalle\"; si es 0 el usuario no tiene límite.
+    archivos de tipo "Detalle"; si es 0 el usuario no tiene límite.
 
   - **Límite archivo resumen**: límite de filas al guardar el resultado
     de la consulta, mediante vistas definidas por el usuario, en
-    archivos de tipo \"Resumen\"; si es 0 el usuario no tiene límite.
+    archivos de tipo "Resumen"; si es 0 el usuario no tiene límite.
 
   - **Límite informe detalle**: límite de filas al guardar el resultado
     de la consulta, mediante vistas definidas por el usuario, en
-    informes de tipo \"Detalle\"; si es 0 el usuario no tiene límite.
+    informes de tipo "Detalle"; si es 0 el usuario no tiene límite.
 
   - **Límite informe resumen**: límite de filas al guardar el resultado
     de la consulta, mediante vistas definidas por el usuario, en
-    informes de tipo \"Resumen\"; si es 0 el usuario no tiene límite.
+    informes de tipo "Resumen"; si es 0 el usuario no tiene límite.
 
   - **Límite informe gráfico**: límite de filas al guardar el resultado
     de la consulta, mediante vistas definidas por el usuario, en
-    informes de tipo \"Gráfico\"; si es 0 el usuario no tiene límite.
+    informes de tipo "Gráfico"; si es 0 el usuario no tiene límite.
 
 - **Restricciones**
 
@@ -3619,7 +3604,8 @@ Los procesos de negocio de la entidad **Usuario** son:
   autenticación JDBC, el cual utiliza las credenciales almacenadas en la
   base de datos de la aplicación.
 
-- **Designar súper-****auditor**: designa un usuario como súper-auditor.
+- **Designar súper-**<!-- -->**auditor**: designa un usuario como
+  súper-auditor.
 
 - **Anular súper-auditor**: anula la designación de un usuario como
   súper-auditor.
@@ -3695,11 +3681,11 @@ la aplicación showcase102.
 
 El módulo de Control de Acceso incluye [páginas de consulta y
 registro](#páginas-de-consulta-y-registro) para la entidad
-**RolUsuario**, alias [Roles por Usuario]{.underline}, una página de
-cada modalidad. Dado que la única diferencia entre la página de consulta
-y la de registro es que la primera trabaja en modalidad **Solo Lectura**
-y la segunda en modalidad **Lectura y Escritura**, en este documento
-solo se ilustra la página de registro. Esta es:
+**RolUsuario**, alias <u>Roles por Usuario</u>, una página de cada
+modalidad. Dado que la única diferencia entre la página de consulta y la
+de registro es que la primera trabaja en modalidad **Solo Lectura** y la
+segunda en modalidad **Lectura y Escritura**, en este documento solo se
+ilustra la página de registro. Esta es:
 
 - [Registro de Roles por Usuario](#registro-de-roles-por-usuario)
 
@@ -3720,7 +3706,7 @@ Las principales propiedades de la entidad **RolUsuario** son:
 
 La página **Registro de Roles por Usuario** es una [Tabla de
 Registro](#páginas-de-presentación-tabular) que trabaja con registros de
-la entidad **RolUsuario**, alias [Roles por Usuario]{.underline}.
+la entidad **RolUsuario**, alias <u>Roles por Usuario</u>.
 
 La siguiente imagen muestra la página **Registro de Roles por Usuario**
 de la aplicación showcase102.
@@ -3731,11 +3717,11 @@ de la aplicación showcase102.
 
 El módulo de Control de Acceso incluye [páginas de consulta y
 registro](#páginas-de-consulta-y-registro) para la entidad
-**UsuarioModulo**, alias [Módulos por Usuario]{.underline}, una página
-de cada modalidad. Dado que la única diferencia entre la página de
-consulta y la de registro es que la primera trabaja en modalidad **Solo
-Lectura** y la segunda en modalidad **Lectura y Escritura**, en este
-documento solo se ilustra la página de registro. Esta es:
+**UsuarioModulo**, alias <u>Módulos por Usuario</u>, una página de cada
+modalidad. Dado que la única diferencia entre la página de consulta y la
+de registro es que la primera trabaja en modalidad **Solo Lectura** y la
+segunda en modalidad **Lectura y Escritura**, en este documento solo se
+ilustra la página de registro. Esta es:
 
 - [Registro de Módulos por Usuario](#registro-de-módulos-por-usuario)
 
@@ -3752,7 +3738,7 @@ Las principales propiedades de la entidad **UsuarioModulo** son:
 
 La página **Registro de Módulos por Usuario** es una [Tabla de
 Registro](#páginas-de-presentación-tabular) que trabaja con registros de
-la entidad **UsuarioModulo**, alias [Módulos por Usuario]{.underline}.
+la entidad **UsuarioModulo**, alias <u>Módulos por Usuario</u>.
 
 La siguiente imagen muestra la página **Registro de Módulos por
 Usuario** de la aplicación showcase102.
@@ -3762,10 +3748,10 @@ Usuario** de la aplicación showcase102.
 ### Passkeys
 
 El módulo de Control de Acceso incluye una página tabular de consulta y
-registro para la entidad **UsuarioPasskey**, alias
-[Passkeys]{.underline}. Esta página permite, consultar, modificar y
-eliminar registros de la entidad **UsuarioPasskey**. Para agregar se
-debe utilizar la función **Cambiar/Agregar passkey** de la página
+registro para la entidad **UsuarioPasskey**, alias <u>Passkeys</u>. Esta
+página permite, consultar, modificar y eliminar registros de la entidad
+**UsuarioPasskey**. Para agregar se debe utilizar la función
+**Cambiar/Agregar passkey** de la página
 [Personalización](#personalización).
 
 Las principales propiedades de la entidad **UsuarioPasskey** son:
@@ -3795,7 +3781,7 @@ almacenada.
 
 La página **Registro de Passkeys** es una [Tabla de
 Registro](#páginas-de-presentación-tabular) que trabaja con registros de
-la entidad **UsuarioPasskey**, alias [Passkeys]{.underline}.
+la entidad **UsuarioPasskey**, alias <u>Passkeys</u>.
 
 La siguiente imagen muestra la página **Registro de Passkeys** de la
 aplicación showcase102.
@@ -3805,8 +3791,8 @@ aplicación showcase102.
 ### Atributos Ajustables de la Aplicación
 
 El módulo de Control de Acceso incluye una página de registro detallado
-para la entidad **AtributoAplicacionAjustable**, alias [Atributos
-Ajustables de la Aplicación]{.underline}.
+para la entidad **AtributoAplicacionAjustable**, alias <u>Atributos
+Ajustables de la Aplicación</u>.
 
 La página permite modificar el registro de la entidad
 **AtributoAplicacionAjustable**. Los cambios tienen efecto después que
@@ -3831,7 +3817,7 @@ Las principales propiedades de la entidad
 La página **Registro detallado de Atributos Ajustables de la
 Aplicación** es un [Detalle de Registro](#páginas-de-presentación-forma)
 que trabaja con registros de la entidad **AtributoAplicacionAjustable**,
-alias [Atributos Ajustables de la Aplicación]{.underline}.
+alias <u>Atributos Ajustables de la Aplicación</u>.
 
 La siguiente imagen muestra la página **Registro detallado de Atributos
 Ajustables de la Aplicación** de la aplicación showcase102.
@@ -3841,8 +3827,7 @@ Ajustables de la Aplicación** de la aplicación showcase102.
 ### Tipos de Accesos Anómalos
 
 El módulo de Control de Acceso incluye una página de registro para la
-entidad **TipoAccesoAnomalo**, alias [Tipos de Accesos
-Anómalos]{.underline}.
+entidad **TipoAccesoAnomalo**, alias <u>Tipos de Accesos Anómalos</u>.
 
 La página permite modificar los registros de la entidad
 **TipoAccesoAnomalo**. Los cambios tienen efecto después que finaliza el
@@ -3871,8 +3856,8 @@ Las principales propiedades de la entidad **TipoAccesoAnomalo** son:
 
 La página **Registro de Tipos de Accesos Anómalos** es un [Tabla de
 Registro](#páginas-de-presentación-tabular) que trabaja con registros de
-la entidad **TipoAccesoAnomalo**, alias [Tipos de Accesos
-Anómalos]{.underline}.
+la entidad **TipoAccesoAnomalo**, alias <u>Tipos de Accesos
+Anómalos</u>.
 
 La siguiente imagen muestra la página **Registro de Tipos de Accesos
 Anómalos** de la aplicación showcase102.
@@ -3882,11 +3867,11 @@ Anómalos** de la aplicación showcase102.
 ### Asociaciones Usuario/Tipos de Accesos Anómalos
 
 El módulo de Control de Acceso incluye una página de registro para la
-entidad **UsuarioTipoAccesoAnomalo**, alias [Asociaciones Usuario/Tipos
-de Accesos Anómalos]{.underline}. La página permite agregar, modificar y
-eliminar registros de la entidad **UsuarioTipoAccesoAnomalo**. Los
-cambios tienen efecto después que finaliza el período de monitoreo en
-curso.
+entidad **UsuarioTipoAccesoAnomalo**, alias <u>Asociaciones
+Usuario/Tipos de Accesos Anómalos</u>. La página permite agregar,
+modificar y eliminar registros de la entidad
+**UsuarioTipoAccesoAnomalo**. Los cambios tienen efecto después que
+finaliza el período de monitoreo en curso.
 
 Las principales propiedades de la entidad **UsuarioTipoAccesoAnomalo**
 son:
@@ -3908,7 +3893,7 @@ La página muestra la cuenta de **correo electrónico** y el número de
 La página **Registro de Asociaciones Usuario/Tipos de Accesos Anómalos**
 es un [Tabla de Registro](#páginas-de-presentación-tabular) que trabaja
 con registros de la entidad **UsuarioTipoAccesoAnomalo**, alias
-[Asociaciones Usuario/Tipos de Accesos Anómalos]{.underline}.
+<u>Asociaciones Usuario/Tipos de Accesos Anómalos</u>.
 
 La siguiente imagen muestra la página **Registro de Asociaciones
 Usuario/Tipos de Accesos Anómalos** de la aplicación showcase102.
@@ -3918,7 +3903,7 @@ Usuario/Tipos de Accesos Anómalos** de la aplicación showcase102.
 ### Accesos Anómalos
 
 El módulo de Control de Acceso incluye una página de consulta para la
-entidad **AccesoAnomalo**, alias [Accesos Anómalos]{.underline}.
+entidad **AccesoAnomalo**, alias <u>Accesos Anómalos</u>.
 
 Las principales propiedades de la entidad **AccesoAnomalo** son:
 
@@ -3962,8 +3947,8 @@ de la aplicación showcase102.
 ### Páginas Especiales
 
 El módulo de Control de Acceso incluye una página de consulta para la
-entidad **PaginaEspecial**, alias [Páginas Especiales]{.underline}. Esta
-página permite, además de consultar los registros de la entidad
+entidad **PaginaEspecial**, alias <u>Páginas Especiales</u>. Esta página
+permite, además de consultar los registros de la entidad
 **PaginaEspecial**, ejecutar los procesos de negocio de la entidad.
 
 Las principales propiedades de la entidad **PaginaEspecial** son:
@@ -4037,7 +4022,7 @@ carga de archivos en el servidor en las páginas [Consulta de Archivos
 Adjuntos](#consulta-de-archivos-adjuntos) y [Consulta detallada de
 Archivos Adjuntos](#consulta-detallada-de-archivos-adjuntos). Ambas
 páginas trabajan con instancias de la entidad **ArchivoAdjunto**, alias
-[Archivos Adjuntos]{.underline}.
+<u>Archivos Adjuntos</u>.
 
 Las principales propiedades de la entidad **ArchivoAdjunto** son:
 
@@ -4070,7 +4055,7 @@ El único proceso de negocio de la entidad **ArchivoAdjunto** es:
 
 La página **Consulta de Archivos Adjuntos** es una [Tabla de
 Consulta](#páginas-de-presentación-tabular) que trabaja con registros de
-la entidad **ArchivoAdjunto**, alias [Archivos Adjuntos]{.underline}.
+la entidad **ArchivoAdjunto**, alias <u>Archivos Adjuntos</u>.
 
 La siguiente imagen muestra la página **Consulta de Archivos Adjuntos**
 de la aplicación showcase102.
@@ -4081,7 +4066,7 @@ de la aplicación showcase102.
 
 La página **Consulta detallada de Archivos Adjuntos** es un [Detalle de
 Consulta](#páginas-de-presentación-forma) que trabaja con registros de
-la entidad **ArchivoAdjunto**, alias [Archivos Adjuntos]{.underline}.
+la entidad **ArchivoAdjunto**, alias <u>Archivos Adjuntos</u>.
 
 La siguiente imagen muestra la página **Consulta detallada de Archivos
 Adjuntos** de la aplicación showcase102.
@@ -4097,7 +4082,7 @@ Funciones](#consulta-de-rastros-de-auditoría-de-funciones) y [Consulta
 detallada de Rastros de Auditoría de
 Funciones](#consulta-detallada-de-rastros-de-auditoría-de-funciones).
 Ambas páginas trabajan con instancias de la entidad **RastroFuncion**,
-alias [Rastros de Función]{.underline}. Por otra parte, la página
+alias <u>Rastros de Función</u>. Por otra parte, la página
 [Procesamiento de Rastros de Auditoría de
 Funciones](#procesamiento-de-rastros-de-auditoría-de-funciones) permite
 ejecutar todos los procesos de negocio propios de la entidad.
@@ -4173,8 +4158,8 @@ Parámetros](#consulta-de-rastros-de-auditoría-de-parámetros) y [Consulta
 detallada de Rastros de Auditoría de
 Parámetros](#consulta-detallada-de-rastros-de-auditoría-de-parámetros).
 Esta página trabaja con instancias de la entidad **RastroFuncionPar**,
-alias [Parámetros de Rastro de Función]{.underline}. Por otra parte, la
-página [Procesamiento de Rastros de Auditoría de
+alias <u>Parámetros de Rastro de Función</u>. Por otra parte, la página
+[Procesamiento de Rastros de Auditoría de
 Parámetros](#procesamiento-de-rastros-de-auditoría-de-parámetros)
 permite ejecutar todos los procesos de negocio propios de la entidad.
 
@@ -4225,8 +4210,8 @@ Los procesos de negocio de la entidad **RastroFuncionPar** son:
 
 La página **Consulta de Rastros de Auditoría de Funciones** es una
 [Tabla de Consulta](#páginas-de-presentación-tabular) que trabaja con
-registros de la entidad **RastroFuncion**, alias [Rastros de
-Función]{.underline}.
+registros de la entidad **RastroFuncion**, alias <u>Rastros de
+Función</u>.
 
 La siguiente imagen muestra la página **Consulta de Rastros de Auditoría
 de Funciones** de la aplicación showcase102.
@@ -4237,8 +4222,8 @@ de Funciones** de la aplicación showcase102.
 
 La página **Consulta detallada de Rastros de Auditoría de Funciones** es
 un [Detalle de Consulta](#páginas-de-presentación-forma) que trabaja con
-registros de la entidad **RastroFuncion**, alias [Rastros de
-Función]{.underline}.
+registros de la entidad **RastroFuncion**, alias <u>Rastros de
+Función</u>.
 
 La siguiente imagen muestra la página **Consulta detallada de Rastros de
 Auditoría de Funciones** de la aplicación showcase102.
@@ -4249,8 +4234,8 @@ Auditoría de Funciones** de la aplicación showcase102.
 
 La página **Procesamiento de Rastros de Auditoría de Funciones** es una
 [Consola de Procesamiento](#consolas-de-procesamiento) que trabaja con
-registros de la entidad **RastroFuncion**, alias [Rastros de
-Función]{.underline}.
+registros de la entidad **RastroFuncion**, alias <u>Rastros de
+Función</u>.
 
 La siguiente imagen muestra la página **Procesamiento de Rastros de
 Auditoría de Funciones** de la aplicación showcase102.
@@ -4261,8 +4246,8 @@ Auditoría de Funciones** de la aplicación showcase102.
 
 La página **Consulta de Rastros de Auditoría de Parámetros** es una
 [Tabla de Consulta](#páginas-de-presentación-tabular) que trabaja con
-registros de la entidad **RastroFuncionPar**, alias [Parámetros de
-Rastro de Función]{.underline}.
+registros de la entidad **RastroFuncionPar**, alias <u>Parámetros de
+Rastro de Función</u>.
 
 La siguiente imagen muestra la página **Consulta de Rastros de Auditoría
 de Parámetros** de la aplicación showcase102.
@@ -4273,8 +4258,8 @@ de Parámetros** de la aplicación showcase102.
 
 La página **Consulta detallada de Rastros de Auditoría de Parámetros**
 es un [Detalle de Consulta](#páginas-de-presentación-forma) que trabaja
-con registros de la entidad **RastroFuncionPar**, alias [Parámetros de
-Rastro de Función]{.underline}.
+con registros de la entidad **RastroFuncionPar**, alias <u>Parámetros de
+Rastro de Función</u>.
 
 La siguiente imagen muestra la página **Consulta detallada de Rastros de
 Auditoría de Parámetros** de la aplicación showcase102.
@@ -4285,8 +4270,8 @@ Auditoría de Parámetros** de la aplicación showcase102.
 
 La página **Procesamiento de Rastros de Auditoría de Parámetros** es una
 [Consola de Procesamiento](#consolas-de-procesamiento) que trabaja con
-registros de la entidad **RastroFuncionPar**, alias [Parámetros de
-Rastro de Función]{.underline}.
+registros de la entidad **RastroFuncionPar**, alias <u>Parámetros de
+Rastro de Función</u>.
 
 La siguiente imagen muestra la página **Procesamiento de Rastros de
 Auditoría de Parámetros** de la aplicación showcase102.
@@ -4313,7 +4298,7 @@ Auditoría de Informes](#consulta-de-rastros-de-auditoría-de-informes) y
 [Consulta detallada de Rastros de Auditoría de
 Informes](#consulta-detallada-de-rastros-de-auditoría-de-informes).
 Ambas páginas trabajan con instancias de la entidad **RastroInforme**,
-alias [Rastros de Informe]{.underline}. Por otra parte, la página
+alias <u>Rastros de Informe</u>. Por otra parte, la página
 [Procesamiento de Rastros de Auditoría de
 Informes](#procesamiento-de-rastros-de-auditoría-de-informes) permite
 ejecutar todos los procesos de negocio propios de la entidad.
@@ -4411,7 +4396,7 @@ Los procesos de negocio de la entidad **RastroInforme** son:
 
 La página **Consulta de Rastros de Auditoría de Informes** es una [Tabla
 de Consulta](#páginas-de-presentación-tabular) que trabaja con registros
-de la entidad **RastroInforme**, alias [Rastros de Informe]{.underline}.
+de la entidad **RastroInforme**, alias <u>Rastros de Informe</u>.
 
 La siguiente imagen muestra la página **Consulta de Rastros de Auditoría
 de Informes** de la aplicación showcase102.
@@ -4422,8 +4407,8 @@ de Informes** de la aplicación showcase102.
 
 La página **Consulta detallada de Rastros de Auditoría de Informes** es
 un [Detalle de Consulta](#páginas-de-presentación-forma) que trabaja con
-registros de la entidad **RastroInforme**, alias [Rastros de
-Informe]{.underline}.
+registros de la entidad **RastroInforme**, alias <u>Rastros de
+Informe</u>.
 
 La siguiente imagen muestra la página **Consulta detallada de Rastros de
 Auditoría de Informes** de la aplicación showcase102.
@@ -4434,8 +4419,8 @@ Auditoría de Informes** de la aplicación showcase102.
 
 La página **Procesamiento de Rastros de Auditoría de Informes** es una
 [Consola de Procesamiento](#consolas-de-procesamiento) que trabaja con
-registros de la entidad **RastroInforme**, alias [Rastros de
-Informe]{.underline}.
+registros de la entidad **RastroInforme**, alias <u>Rastros de
+Informe</u>.
 
 La siguiente imagen muestra la página **Procesamiento de Rastros de
 Auditoría de Informes** de la aplicación showcase102.
@@ -4462,7 +4447,7 @@ Procesos](#consulta-de-rastros-de-auditoría-de-procesos) y [Consulta
 detallada de Rastros de Auditoría de
 Procesos](#consulta-detallada-de-rastros-de-auditoría-de-procesos).
 Ambas páginas trabajan con instancias de la entidad **RastroProceso**,
-alias [Rastros de Proceso]{.underline}.
+alias <u>Rastros de Proceso</u>.
 
 Las principales propiedades de la entidad **RastroProceso** son:
 
@@ -4526,7 +4511,7 @@ Las principales propiedades de la entidad **RastroProceso** son:
 
 La página **Consulta de Rastros de Auditoría de Procesos** es una [Tabla
 de Consulta](#páginas-de-presentación-tabular) que trabaja con registros
-de la entidad **RastroProceso**, alias [Rastros de Proceso]{.underline}.
+de la entidad **RastroProceso**, alias <u>Rastros de Proceso</u>.
 
 La siguiente imagen muestra la página **Consulta de Rastros de Auditoría
 de Procesos** de la aplicación showcase102.
@@ -4537,8 +4522,8 @@ de Procesos** de la aplicación showcase102.
 
 La página **Consulta detallada de Rastros de Auditoría de Procesos** es
 un [Detalle de Consulta](#páginas-de-presentación-forma) que trabaja con
-registros de la entidad **RastroProceso**, alias [Rastros de
-Proceso]{.underline}.
+registros de la entidad **RastroProceso**, alias <u>Rastros de
+Proceso</u>.
 
 La siguiente imagen muestra la página **Consulta detallada de Rastros de
 Auditoría de Procesos** de la aplicación showcase102.
@@ -4557,7 +4542,7 @@ Activos](#consulta-de-rastros-de-auditoría-de-procesos) y [Consulta
 detallada de Rastros de Auditoría de Procesos Nativos
 Activos](#consulta-detallada-de-rastros-de-auditoría-de-procesos). Ambas
 páginas trabajan con instancias de la entidad **RastroProcesoNativo**,
-alias [Rastros de Proceso Nativo]{.underline}.
+alias <u>Rastros de Proceso Nativo</u>.
 
 Las principales propiedades de la entidad **RastroProcesoNativo** son:
 
@@ -4583,7 +4568,7 @@ Las principales propiedades de la entidad **RastroProcesoNativo** son:
 La página **Consulta de Rastros de Auditoría de Procesos Nativos
 Activos** es una [Tabla de Consulta](#páginas-de-presentación-tabular)
 que trabaja con registros de la entidad **RastroProcesoNativo**, alias
-[Rastros de Proceso Nativo]{.underline}.
+<u>Rastros de Proceso Nativo</u>.
 
 La siguiente imagen muestra la página **Consulta de Rastros de Auditoría
 de Procesos Nativos Activos** de la aplicación showcase102.
@@ -4595,8 +4580,8 @@ de Procesos Nativos Activos** de la aplicación showcase102.
 La página **Consulta detallada de Rastros de Auditoría de Procesos
 Nativos Activos** es un [Detalle de
 Consulta](#páginas-de-presentación-forma) que trabaja con registros de
-la entidad **RastroProcesoNativo**, alias [Rastros de Proceso
-Nativo]{.underline}.
+la entidad **RastroProcesoNativo**, alias <u>Rastros de Proceso
+Nativo</u>.
 
 La siguiente imagen muestra la página **Consulta detallada de Rastros de
 Auditoría de Procesos Nativos Activos** de la aplicación showcase102.
@@ -4621,8 +4606,8 @@ acceder a determinadas funciones y recursos.
 
 ### Entidad
 
-Representación informática de una "cosa", \"objeto\" o "evento" del
-mundo real con existencia independiente, es decir, que se diferencia
+Representación informática de una “cosa”, "objeto" o “evento” del mundo
+real con existencia independiente, es decir, que se diferencia
 unívocamente de otro, incluso siendo de la misma clase.
 
 ### Entidades de Configuración
@@ -4694,7 +4679,7 @@ Para que un usuario estándar pueda ejecutar una función de acceso
 restringido es necesario asociar el usuario a algún rol que cuente con
 la autorización correspondiente.
 
-[^1]: Los *timestamps* con campos que tienen fecha y hora
+[^1]:  Los *timestamps* con campos que tienen fecha y hora
 
-[^2]: Las propiedades temporales pueden ser de tipo fecha, hora o
+[^2]:  Las propiedades temporales pueden ser de tipo fecha, hora o
     *timestamp* (fecha y hora).

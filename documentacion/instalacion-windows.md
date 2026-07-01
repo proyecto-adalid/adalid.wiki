@@ -1,61 +1,62 @@
-# Proyecto Adalid, Plataforma jee2, versión 6.4 Guía de Instalación y Configuración en ambiente Windows
+Proyecto Adalid, Plataforma jee2, versión 6.4\
+Guía de Instalación y Configuración en ambiente Windows
+=======================================================
 
 # Tabla de Contenido
 
-[Archivos necesarios para la instalación de Adalid y jee2
-2](#archivos-necesarios-para-la-instalación-de-adalid-y-jee2)
+[Archivos necesarios para la instalación de Adalid y
+jee2](#archivos-necesarios-para-la-instalación-de-adalid-y-jee2)
 
-[Requisitos para la instalación 2](#requisitos-para-la-instalación)
+[Requisitos para la instalación](#requisitos-para-la-instalación)
 
-[Instalación de librerías de terceras partes
-3](#instalación-de-librerías-de-terceras-partes)
+[Instalación de librerías de terceras
+partes](#instalación-de-librerías-de-terceras-partes)
 
-[Instalación de Adalid 4](#instalación-de-adalid)
+[Instalación de Adalid](#instalación-de-adalid)
 
-[Instalación de complementos para NetBeans
-5](#instalación-de-complementos-para-netbeans)
+[Instalación de complementos para
+NetBeans](#instalación-de-complementos-para-netbeans)
 
-[Configuración de NetBeans para meta-proyectos
-7](#configuración-de-netbeans-para-meta-proyectos)
+[Configuración de NetBeans para
+meta-proyectos](#configuración-de-netbeans-para-meta-proyectos)
 
-[Creación de meta-proyectos con meta-jee2-archetype
-9](#creación-de-meta-proyectos-con-meta-jee2-archetype)
+[Creación de meta-proyectos con
+meta-jee2-archetype](#creación-de-meta-proyectos-con-meta-jee2-archetype)
 
-[Actualización de meta-proyectos creados con una versión anterior
-12](#actualización-de-meta-proyectos-creados-con-una-versión-anterior)
+[Actualización de meta-proyectos creados con una versión
+anterior](#actualización-de-meta-proyectos-creados-con-una-versión-anterior)
 
-[Extensión de meta-proyectos creados con meta-jee2-archetype
-12](#extensión-de-meta-proyectos-creados-con-meta-jee2-archetype)
+[Extensión de meta-proyectos creados con
+meta-jee2-archetype](#extensión-de-meta-proyectos-creados-con-meta-jee2-archetype)
 
-[Configuración de NetBeans para proyectos generados con jee2
-13](#configuración-de-netbeans-para-proyectos-generados-con-jee2)
+[Configuración de NetBeans para proyectos generados con
+jee2](#configuración-de-netbeans-para-proyectos-generados-con-jee2)
 
 [Configuración de eclipse para proyectos generados con la plataforma
-jee2
-14](#configuración-de-eclipse-para-proyectos-generados-con-la-plataforma-jee2)
+jee2](#configuración-de-eclipse-para-proyectos-generados-con-la-plataforma-jee2)
 
-[Generación de proyectos con la plataforma jee2
-14](#generación-de-proyectos-con-la-plataforma-jee2)
+[Generación de proyectos con la plataforma
+jee2](#generación-de-proyectos-con-la-plataforma-jee2)
 
-[Configuración de proyectos generados con la plataforma jee2
-16](#configuración-de-proyectos-generados-con-la-plataforma-jee2)
+[Configuración de proyectos generados con la plataforma
+jee2](#configuración-de-proyectos-generados-con-la-plataforma-jee2)
 
-[Configuración de PostgreSQL para proyectos generados con jee2
-18](#configuración-de-postgresql-para-proyectos-generados-con-jee2)
+[Configuración de PostgreSQL para proyectos generados con
+jee2](#configuración-de-postgresql-para-proyectos-generados-con-jee2)
 
-[Configuración de Oracle para proyectos generados con jee2
-18](#configuración-de-oracle-para-proyectos-generados-con-jee2)
+[Configuración de Oracle para proyectos generados con
+jee2](#configuración-de-oracle-para-proyectos-generados-con-jee2)
 
-[Configuración de GlassFish para proyectos generados con jee2
-19](#configuración-de-glassfish-para-proyectos-generados-con-jee2)
+[Configuración de GlassFish para proyectos generados con
+jee2](#configuración-de-glassfish-para-proyectos-generados-con-jee2)
 
-[Configuración de WildFly para proyectos generados con jee2
-21](#configuración-de-wildfly-para-proyectos-generados-con-jee2)
+[Configuración de WildFly para proyectos generados con
+jee2](#configuración-de-wildfly-para-proyectos-generados-con-jee2)
 
-[Ejecución de proyectos generados con jee2
-24](#ejecución-de-proyectos-generados-con-jee2)
+[Ejecución de proyectos generados con
+jee2](#ejecución-de-proyectos-generados-con-jee2)
 
-[Biblioteca 25](#biblioteca)
+[Biblioteca](#biblioteca)
 
 # Archivos necesarios para la instalación de Adalid y jee2
 
@@ -112,7 +113,7 @@ pasos:
 - Descomprimir el archivo **third‑party‑6.4.zip** en la raíz de la
   unidad **C:**\
   \
-  Esta acción crea el directorio **C:\\third‑party‑6.4**.\
+  Esta acción crea el directorio **C:\third‑party‑6.4**.\
   \
   **Nota**: si previamente ha instalado Adalid en **C:\\**, antes de
   ejecutar este paso debe eliminar o renombrar el directorio
@@ -128,36 +129,35 @@ SourceForge. Siga los siguientes pasos:
   Technologies](http://www.softtreetech.com/24x7/archive/47.htm).
 
 - Descomprima y copie el archivo **FileTouch.exe** en
-  **C:\\third‑party‑6.4\\tools\\FileTouch**.
+  **C:\third‑party‑6.4\tools\FileTouch**.
 
 - Descargue el zip de **dos2unix** de la [página de descargas de
   SourceForge](http://sourceforge.net/projects/dos2unix/).
 
 - Cree el subdirectorio **dos2unix** en el directorio
-  **C:\\third‑party‑6.4\\tools**. **\**
+  **C:\third‑party‑6.4\tools**. **\**
   Luego descomprima el zip del utilitario en **dos2unix**. Esta acción
   debe crear los subdirectorios **bin** y **share** en
-  **C:\\third‑party‑6.4\\tools\\dos2unix**. Los scripts de instalación
+  **C:\third‑party‑6.4\tools\dos2unix**. Los scripts de instalación
   generados podrán utilizar cualquier directorio de
-  **C:\\third‑party‑6.4\\tools** cuyo nombre comience por **dos2unix**.
-  Por ejemplo, **C:\\third‑party‑6.4\\tools\\dos2unix-7.5.3-win64**.
+  **C:\third‑party‑6.4\tools** cuyo nombre comience por **dos2unix**.
+  Por ejemplo, **C:\third‑party‑6.4\tools\dos2unix-7.5.3-win64**.
 
 - Descargue el zip de **dos2unix** de la [página de descargas de
   SourceForge](http://sourceforge.net/projects/dos2unix/).
 
 - Descomprima y copie el archivo **fart.exe** en
-  **C:\\third‑party‑6.4\\tools\\fart**.
+  **C:\third‑party‑6.4\tools\\fart**.
 
 # Instalación de Adalid
 
 Para instalar Adalid siga los siguientes pasos:
 
-- Crear el directorio **workspace**\
-  \
-  **Nota**: el directorio **workspace** puede ser creado en cualquier
-  directorio [cuya ruta no contenga espacios en blanco]{.underline}; en
-  lo sucesivo se da por hecho que el directorio **workspace** se
-  encuentra en la raíz de la unidad **C**.\
+- Crear el directorio **workspace**<!-- -->`  `<!-- -->**Nota**: el
+  directorio **workspace** puede ser creado en cualquier directorio
+  <u>cuya ruta no contenga espacios en blanco</u>; en lo sucesivo se da
+  por hecho que el directorio **workspace** se encuentra en la raíz de
+  la unidad **C**.\
   \
   **ADVERTENCIA**: en Windows la variable SQLPATH de Oracle tiene un
   límite de 255 caracteres; si la ruta del directorio **workspace** es
@@ -172,11 +172,11 @@ Para instalar Adalid siga los siguientes pasos:
 
 <!-- -->
 
-- Descomprimir el archivo **adalid-6.4.0.zip** en **C:\\workspace**.\
+- Descomprimir el archivo **adalid-6.4.0.zip** en
+  **C:\workspace**.`  `Esta acción crea el directorio
+  **C:\workspace\adalid\
   \
-  Esta acción crea el directorio **C:\\workspace\\adalid\
-  \
-  Nota**: si previamente ha instalado Adalid en **C:\\workspace**, antes
+  Nota**: si previamente ha instalado Adalid en **C:\workspace**, antes
   de ejecutar este paso debe eliminar o renombrar el directorio
   **adalid** de la versión anterior.
 
@@ -194,10 +194,10 @@ NetBeans. Para instalar estos complementos siga los siguientes pasos:
   En la ventana **Plugins**, seleccione la pestaña **Downloaded**.\
   \
   En la pestaña **Downloaded**, haga clic en el botón **Add
-  Plugins\...**\
+  Plugins...**\
   \
   En la ventana **Add Plugins**, busque el directorio
-  **C:\\workspace\\adalid\\lib**, seleccione el archivo
+  **C:\workspace\adalid\lib**, seleccione el archivo
   **adalid‑code‑templates.nbm** y haga clic en el botón **Open**.\
   \
   De regreso en la ventana **Plugins**, haga clic en el botón
@@ -228,30 +228,28 @@ NetBeans. Para instalar estos complementos siga los siguientes pasos:
   En la ventana **Template Manager**, seleccione la carpeta **Adalid**
   en la lista de plantillas (debería estar muy cerca del comienzo de la
   lista, ya que ésta se encuentra en orden alfabético) y haga clic en el
-  botón **Add\...**\
+  botón **Add...**\
   \
   En la ventana **Add Existing Template**, busque el directorio
-  **C:\\workspace\\adalid\\source\\
-  development\\resources\\freemarker\\file-templates\\entities**,
-  seleccione uno cualquiera de los archivos y haga clic en el botón
-  **Add**.\
+  **C:\workspace\adalid\source\\
+  development\resources\freemarker\file-templates\entities**, seleccione
+  uno cualquiera de los archivos y haga clic en el botón **Add**.\
   \
   Repita los pasos anteriores para agregar el resto de las plantillas
   que se encuentran en
-  **C:\\workspace\\adalid\\source\\development\\resources\\freemarker\\file-templates\\entities**.\
+  **C:\workspace\adalid\source\development\resources\freemarker\file-templates\entities**.\
   \
   ![](./instalacion-windows/media/image2.png)
 
 - Agregar la plantilla de licencia.\
   \
   En la ventana **Template Manager**, seleccione la carpeta **Licenses**
-  en la lista de plantillas y haga clic en el botón **Add\...**\
+  en la lista de plantillas y haga clic en el botón **Add...**\
   \
   En la ventana **Add Existing Template**, busque el directorio
-  **C:\\workspace\\adalid\\source\\
-  development\\resources\\freemarker\\file-templates\\licenses**,
-  seleccione el archivo **license‑GNU.txt** y haga clic en el botón
-  **Add**.\
+  **C:\workspace\adalid\source\\
+  development\resources\freemarker\file-templates\licenses**, seleccione
+  el archivo **license‑GNU.txt** y haga clic en el botón **Add**.\
   \
   ![](./instalacion-windows/media/image3.png)
 
@@ -261,12 +259,12 @@ NetBeans. Para instalar estos complementos siga los siguientes pasos:
 
 **A partir de la versión 6 los meta-proyectos requieren JDK 21**. Aun
 cuando la plataforma Java predeterminada de NetBeans sea JDK 21, es
-decir, "JDK 21 (Default)", se debe definir la plataforma "JDK 21" y
+decir, “JDK 21 (Default)”, se debe definir la plataforma “JDK 21” y
 configurar los meta‑proyectos para que utilicen esa plataforma. La
-plataforma se define con el "Java Platform Manager" de NetBeans. La
+plataforma se define con el “Java Platform Manager” de NetBeans. La
 configuración se hace en la ventana de propiedades de cada
-meta‑proyecto, en el elemento "Java Platform" de la categoría
-"Build/Compile". Al configurar el meta‑proyecto, se agrega el elemento
+meta‑proyecto, en el elemento “Java Platform” de la categoría
+“Build/Compile”. Al configurar el meta‑proyecto, se agrega el elemento
 netbeans.hint.jdkPlatform a su archivo nb‑configuration.xml; el valor de
 netbeans.hint.jdkPlatform es el nombre de la plataforma, con un guion
 bajo en lugar del espacio en blanco; es decir, JDK_21.
@@ -275,8 +273,8 @@ bajo en lugar del espacio en blanco; es decir, JDK_21.
 
 ![](./instalacion-windows/media/image5.png)
 
-La clase *root‑package*.meta.util.config.CopyNetBeansFiles, en donde
-*root‑package* corresponde al nombre del paquete raíz que se especificó
+La clase `root‑package.meta.util.config.CopyNetBeansFiles`, en donde
+`root‑package` corresponde al nombre del paquete raíz que se especificó
 al crear el meta‑proyecto con el arquetipo, sirve para copiar archivos
 de configuración de NetBeans del directorio de ejemplos al directorio
 raíz del proyecto. Podrá copiar el archivo nb‑configuration.xml y/o el
@@ -288,21 +286,43 @@ Utilice el IDE para crear un meta‑proyecto utilizando el arquetipo
 **meta‑jee2‑archetype**, cuyas coordenadas Maven se muestran en la
 siguiente tabla.
 
-  -----------------------------------------------------------------------
-  Group Id         **org.proyecto-adalid.meta**
-  ---------------- ------------------------------------------------------
-  Artifact Id      **meta‑jee2‑archetype**
-
-  Version          **6.4.0**
-
-  Repository       <https://repo.maven.apache.org/maven2/>
-  -----------------------------------------------------------------------
+<table data-custom-style="Tablaconcuadrcula">
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 76%" />
+</colgroup>
+<thead>
+<tr>
+<th><div class="sourceCode" id="cb1"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Group</span> Id</span></code></pre></div></th>
+<th><strong>org.proyecto-adalid.meta</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="sourceCode" id="cb2"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>Artifact Id</span></code></pre></div></td>
+<td><strong>meta‑jee2‑archetype</strong></td>
+</tr>
+<tr>
+<td><div class="sourceCode" id="cb3"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>Version</span></code></pre></div></td>
+<td><strong>6.4.0</strong></td>
+</tr>
+<tr>
+<td><div class="sourceCode" id="cb4"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>Repository</span></code></pre></div></td>
+<td><a
+href="https://repo.maven.apache.org/maven2/">https://repo.maven.apache.org/maven2/</a></td>
+</tr>
+</tbody>
+</table>
 
 Por ejemplo, utilizando NetBeans se deben ejecutar los siguientes pasos:
 
 - En el menú de barra de NetBeans, seleccione **File**.
 
-- En el menú desplegable **File** seleccione **New Project...**
+- En el menú desplegable **File** seleccione **New Project…**
 
   - Esta acción da inicio a la secuencia de pasos para la creación de
     proyectos:
@@ -379,60 +399,58 @@ archivos de configuración e internacionalización de los meta‑proyectos
 creados con versiones anteriores con los generados por el arquetipo de
 esta versión. Específicamente, compare:
 
-- \\pom.xml
+- \pom.xml
 
-- \\nbactions.xml
+- \nbactions.xml
 
-- \\nb-configuration.xml
+- \nb-configuration.xml
 
-- src\\main\\resources\\ assembly-lib.xml
+- src\main\resources\\ assembly-lib.xml
 
-- src\\main\\resources\\bootstrapping.properties
+- src\main\resources\bootstrapping.properties
 
-- src\\main\\resources\\log4j.properties
+- src\main\resources\log4j.properties
 
-- src\\main\\resources\\private.properties
+- src\main\resources\private.properties
 
-- \\src\\main\\resources\\adalid\\util\\Runner.properties
+- \src\main\resources\adalid\util\Runner.properties
 
-- \\src\\main\\resources\\configuration\\NetBeans\\nbactions.xml
+- \src\main\resources\configuration\NetBeans\nbactions.xml
 
-- \\src\\main\\resources\\configuration\\NetBeans\\nb-configuration.xml
+- \src\main\resources\configuration\NetBeans\nb-configuration.xml
 
 Sin restar importancia a los cambios introducidos en los demás archivos,
 los más importantes están en los archivos pom.xml y private.properties.
 En el archivo pom.xml:
 
-- Actualice la propiedad maven.compiler.release para utilizar Java JDK
+- Actualice la propiedad `maven.compiler.release` para utilizar Java JDK
   21.
 
-\<properties\>
-
-\<maven.compiler.release\>21\</maven.compiler.release\>
-
-\</properties\>
+``` java
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+    </properties>
+```
 
 - Actualice las versiones de dependencias y plugins, comenzando por la
   dependencia de Adalid.
 
-\<dependency\>
-
-\<groupId\>org.proyecto-adalid\</groupId\>
-
-\<artifactId\>adalid-alfa\</artifactId\>
-
-\<version\>6.4.0\</version\>
-
-\</dependency\>
+``` java
+        <dependency>
+            <groupId>org.proyecto-adalid</groupId>
+            <artifactId>adalid-alfa</artifactId>
+            <version>6.4.0</version>
+        </dependency>
+```
 
 En el archivo private.properties actualice el valor de las propiedades
 correspondientes a variables de ambiente (propiedades cuyo nombre
-comienza con environment.variable). Alternativamente, elimine todas esas
-propiedades para utilizar los valores predeterminados de la nueva
+comienza con `environment.variable`). Alternativamente, elimine todas
+esas propiedades para utilizar los valores predeterminados de la nueva
 versión.
 
 Por último, se recomienda comparar y actualizar, o incluso reemplazar,
-las clases generadas en el paquete util con las generadas por el
+las clases generadas en el paquete `util` con las generadas por el
 arquetipo de esta versión.
 
 # Extensión de meta-proyectos creados con meta-jee2-archetype
@@ -459,25 +477,26 @@ Meta‑Programación](#GuiaMetaProgramacion).
 ***Plataforma Java***
 
 Los proyectos generados incluyen los archivos de configuración de
-NetBeans (archivos nb‑configuration.xml) de cada uno de los módulos
+NetBeans (archivos `nb‑configuration.xml`) de cada uno de los módulos
 (EJB, Web, etc.) de la aplicación. Esos archivos contienen la definición
-de la propiedad netbeans.hint.jdkPlatform, la cual identifica la
+de la propiedad `netbeans.hint.jdkPlatform`, la cual identifica la
 plataforma Java utilizada por los módulos. El valor generado para la
-propiedad es JDK\_*versión-mayor*; El valor de *versión-mayor* se deriva
+propiedad es `JDK_versión-mayor`; El valor de `versión-mayor` se deriva
 de la versión de Java que se establece en las clases **Maestro**,
-mediante la instrucción putEnvironmentVariable, tal como se explica en
+mediante la instrucción `putEnvironmentVariable`, tal como se explica en
 la sección [Generación de proyectos con la plataforma
 jee2](#generación-de-proyectos-con-la-plataforma-jee2); la versión debe
 coincidir con la versión de Java utilizada por el servidor de
 aplicaciones (GlassFish o WildFly). A partir de la versión 6.0 se debe
-utilizar Java JDK 21. Puede modificar los archivos nb‑configuration.xml
-generados, ya que esos archivos solo se generan si no existen. Por otra
-parte, mediante el Java Platform Manager de NetBeans, puede definir la
-plataforma JDK 21. Note que, en lugar de un guion bajo, en el nombre de
-la plataforma tiene un espacio en blanco entre JDK y *versión-mayor*.
-Note también que, para utilizar la plataforma predeterminada de
-NetBeans, JDK 21 (Default) en la siguiente imagen, se debe eliminar la
-propiedad netbeans.hint.jdkPlatform de nb‑configuration.xml.
+utilizar Java JDK 21. Puede modificar los archivos
+`nb‑configuration.xml` generados, ya que esos archivos solo se generan
+si no existen. Por otra parte, mediante el Java Platform Manager de
+NetBeans, puede definir la plataforma `JDK 21`. Note que, en lugar de un
+guion bajo, en el nombre de la plataforma tiene un espacio en blanco
+entre `JDK` y `versión-mayor`. Note también que, para utilizar la
+plataforma predeterminada de NetBeans, `JDK 21 (Default)` en la
+siguiente imagen, se debe eliminar la propiedad
+`netbeans.hint.jdkPlatform` de `nb‑configuration.xml`.
 
 ![](./instalacion-windows/media/image4.png)
 
@@ -532,17 +551,17 @@ siguientes pasos:
   Abra el meta‑proyecto creado con el arquetipo
   **meta‑jee2‑archetype**.\
   \
-  El paquete *root‑package*.meta.proyecto, donde *root‑package*
+  El paquete `root‑package.meta.proyecto`, donde `root‑package`
   corresponde al nombre del paquete raíz que se especificó al crear el
   meta‑proyecto con el arquetipo, incluye una clase **Maestro** por cada
   variante de la plataforma **jee2**:\
   \
-  Maestro101, para generar proyectos con PostgreSQL y GlassFish.\
-  Maestro102, para generar proyectos con PostgreSQL y WildFly\
-  Maestro111, para generar proyectos con Oracle y GlassFish\
-  Maestro102, para generar proyectos con Oracle y WildFly.\
+  `Maestro101`, para generar proyectos con PostgreSQL y GlassFish.\
+  `Maestro102`, para generar proyectos con PostgreSQL y WildFly\
+  `Maestro111`, para generar proyectos con Oracle y GlassFish\
+  `Maestro102`, para generar proyectos con Oracle y WildFly.\
   \
-  En las clases **Maestro**, las instrucciones putEnvironmentVariable
+  En las clases **Maestro**, las instrucciones `putEnvironmentVariable`
   establecen la versión de Java, GlassFish, WildFly, Oracle y
   PostgreSQL, etc. No es necesario especificar la versión de cada
   producto. Basta con especificar las versiones de los productos
@@ -557,7 +576,7 @@ siguientes pasos:
 
 - Especificar el nombre del proyecto a generar en la clase **Maestro**.\
   \
-  En las clases **Maestro**, la anotación \@MasterProject establece el
+  En las clases **Maestro**, la anotación `@MasterProject` establece el
   alias del proyecto, el cual se utilizará como nombre del proyecto. Si
   lo desea, puede cambiar el alias para generar el proyecto con un
   nombre diferente. El alias solo puede contener letras minúsculas y
@@ -579,22 +598,19 @@ siguientes pasos:
   de longitud.
 
 - Especificar la variante de la plataforma **jee2** a utilizar para
-  generar el proyecto, mediante el argumento del método build en la
+  generar el proyecto, mediante el argumento del método `build` en la
   siguiente instrucción:\
   \
-  *Maestro*.class.getDeclaredConstructor().newInstance().build(*plataforma*);\
+  `Maestro.class.getDeclaredConstructor().newInstance().build(plataforma);`\
   \
   Las variantes disponibles son:\
   \
-  PLATAFORMA_MAVEN_POSTGRESQL_GLASSFISH\
-  PLATAFORMA_MAVEN_POSTGRESQL_WILDFLY\
-  PLATAFORMA_MAVEN_ORACLE_GLASSFISH\
-  PLATAFORMA_MAVEN_ORACLE_WILDFLY
+  `PLATAFORMA_MAVEN_POSTGRESQL_GLASSFISH PLATAFORMA_MAVEN_POSTGRESQL_WILDFLY PLATAFORMA_MAVEN_ORACLE_GLASSFISH PLATAFORMA_MAVEN_ORACLE_WILDFLY`
 
 - Ejecutar la clase **Maestro**.\
   \
   Esta acción genera el proyecto **xyz2ap101** en el directorio
-  **C:\\workspace\\xyz2ap101\\source\\ xyz2ap101**\
+  **C:\workspace\xyz2ap101\source\\ xyz2ap101**\
   \
   Consulte la documentación del IDE seleccionado para obtener
   información sobre cómo ejecutar una clase de un proyecto.
@@ -611,21 +627,21 @@ siguientes pasos:
 Para configurar los proyectos generados con la plataforma **jee2** siga
 los siguientes pasos:
 
-- Ejecutar el script **C:\\workspace\\xyz2ap101\\home‑setup.bat**.\
+- Ejecutar el script **C:\workspace\xyz2ap101\home‑setup.bat**.\
   \
-  La clase *root‑package*.meta.util.windows.RunHomeSetup del
+  La clase `root‑package.meta.util.windows.RunHomeSetup` del
   meta‑proyecto sirve para ejecutar el script **home‑setup.bat**. El
-  prefijo *root‑package* corresponde al nombre del paquete raíz que se
+  prefijo `root‑package` corresponde al nombre del paquete raíz que se
   especificó al crear el meta‑proyecto con el arquetipo.\
   \
-  Antes de ejecutar RunHomeSetup, revise el valor de su campo DIR; éste
-  debe ser el nombre del directorio raíz del proyecto, generado en el
-  directorio **C:\\workspace**; el valor predeterminado de DIR sería el
-  alias del proyecto; por ejemplo, xyz2ap101.
+  Antes de ejecutar `RunHomeSetup`, revise el valor de su campo `DIR`;
+  éste debe ser el nombre del directorio raíz del proyecto, generado en
+  el directorio **C:\workspace**; el valor predeterminado de `DIR` sería
+  el alias del proyecto; por ejemplo, `xyz2ap101`.
 
 - Revisar y, en caso de ser necesario, ajustar las variables de entorno
   que se establecen en los siguientes archivos del directorio
-  **C:\\workspace\\xyz2ap101\\source\\management**:***\
+  **C:\workspace\xyz2ap101\source\management**:***\
   \*
   variables‑conf.bat\
   variables‑home.bat\
@@ -652,7 +668,7 @@ los siguientes pasos:
 
 - Revisar y, en caso de ser necesario, ajustar las variables en el
   archivo **variables-home.bat** del directorio
-  **C:\\workspace\\xyz2ap101\\source\\development\\resources\\scripts\\windows**.
+  **C:\workspace\xyz2ap101\source\development\resources\scripts\windows**.
 
 Normalmente solo las variables definidas en el script
 **variables‑home.bat** necesitan ser ajustadas a su ambiente de trabajo,
@@ -666,7 +682,7 @@ necesario ajustar el valor de las variables EXPORTER_CLASSPATH y
 REPORTER_CLASSPATH en el archivo **variables‑java.bat**.
 
 Después de modificar los archivos del directorio
-**C:\\workspace\\xyz2ap101\\source\\management**, puede verificar sus
+**C:\workspace\xyz2ap101\source\management**, puede verificar sus
 cambios ejecutando el script **check‑variables.bat** que se encuentra en
 ese mismo directorio. **ADVERTENCIA**: Si ejecuta nuevamente script
 **home‑setup.bat**, los scripts son reemplazados con los scripts
@@ -676,21 +692,21 @@ predefinidos y, por lo tanto, se pierden los cambios realizados.
 
 Por lo general, la base de datos se configura conjuntamente con el
 servidor de aplicaciones, ejecutando el script **install.bat**, según se
-explica más adelante, en las secciones "Configuración de GlassFish para
-proyectos generados con jee2" y "Configuración de WildFly para proyectos
-generados con jee2". Para configurar PostgreSQL para los proyectos
+explica más adelante, en las secciones “Configuración de GlassFish para
+proyectos generados con jee2” y “Configuración de WildFly para proyectos
+generados con jee2”. Para configurar PostgreSQL para los proyectos
 generados con la plataforma **jee2**, sin configurar un servidor de
 aplicaciones, siga los siguientes pasos:
 
 - Iniciar PostgreSQL.
 
 - Ejecutar el script
-  **C:\\workspace\\xyz2ap101\\source\\management\\resources\\scripts\\windows\\
-  postgresql\\createdb.bat**.
+  **C:\workspace\xyz2ap101\source\management\resources\scripts\windows\\
+  postgresql\createdb.bat**.
 
 - Ejecutar el script
-  **C:\\workspace\\xyz2ap101\\source\\management\\resources\\scripts\\windows\\
-  postgresql\\makedb.bat**.
+  **C:\workspace\xyz2ap101\source\management\resources\scripts\windows\\
+  postgresql\makedb.bat**.
 
 El servidor de base de datos puede no estar instalado en el mismo
 computador que el servidor de aplicaciones. En esos casos es necesario
@@ -701,21 +717,21 @@ servidor de aplicaciones.
 
 Por lo general, la base de datos se configura conjuntamente con el
 servidor de aplicaciones, ejecutando el script **install.bat**, según se
-explica más adelante, en las secciones "Configuración de GlassFish para
-proyectos generados con jee2" y "Configuración de WildFly para proyectos
-generados con jee2". Para configurar Oracle para los proyectos generados
+explica más adelante, en las secciones “Configuración de GlassFish para
+proyectos generados con jee2” y “Configuración de WildFly para proyectos
+generados con jee2”. Para configurar Oracle para los proyectos generados
 con la plataforma **jee2**, sin configurar un servidor de aplicaciones,
 siga los siguientes pasos:
 
 - Iniciar Oracle.
 
 - Ejecutar el script
-  **C:\\workspace\\xyz1ap101\\source\\management\\resources\\scripts\\windows\\
-  oracle\\createdb.bat**.
+  **C:\workspace\xyz1ap101\source\management\resources\scripts\windows\\
+  oracle\createdb.bat**.
 
 - Ejecutar el script
-  **C:\\workspace\\xyz1ap101\\source\\management\\resources\\scripts\\windows\\
-  oracle\\makedb.bat**.
+  **C:\workspace\xyz1ap101\source\management\resources\scripts\windows\\
+  oracle\makedb.bat**.
 
 El servidor de base de datos puede no estar instalado en el mismo
 computador que el servidor de aplicaciones. En esos casos es necesario
@@ -730,8 +746,8 @@ Para configurar GlassFish para los proyectos generados con la plataforma
 - Detener GlassFish y hacer una copia de respaldo de los siguientes
   archivos:\
   \
-  ***domain1*\\config\\default‑web.xml\
-  *domain1*\\config\\domain.xml**\
+  ***domain1*\config\default‑web.xml\
+  *domain1*\config\domain.xml**\
   \
   **Nota**: utilizando NetBeans, puede conocer la ruta y el nombre del
   subdirectorio ***domain1***.\
@@ -749,31 +765,32 @@ Para configurar GlassFish para los proyectos generados con la plataforma
 <!-- -->
 
 - Copiar el archivo **log4j.properties** del directorio
-  **C:\\workspace\\xyz2ap101\\source\\
-  management\\setup\\config\\log4j\\glassfish** al subdirectorio
-  **config** del subdirectorio **domain1**. En la propiedad
+  **C:\workspace\xyz2ap101\source\\
+  management\setup\config\log4j\glassfish** al subdirectorio **config**
+  del subdirectorio **domain1**. En la propiedad
   **log4j.appender.rolling.file**, reemplace GLASSFISH_HOME con la ruta
   completa del directorio de inicio de GlassFish, usando barras oblicuas
-  en lugar de barras oblicuas invertidas; por ejemplo C:/glassfish-7.0.
+  en lugar de barras oblicuas invertidas; por ejemplo
+  `C:/`<!-- -->`glassfish-7.0`.
 
 - Ejecutar el script **install.bat**. Los scripts de instalación son
   generados en un subdirectorio de
-  **C:\\workspace\\xyz2ap101\\source\\management\\resources\\scripts\\windows\\release**;
+  **C:\workspace\xyz2ap101\source\management\resources\scripts\windows\release**;
   el nombre del subdirectorio depende de la base de datos. Ejecute
-  **oracle\\glassfish\\install.bat** o
-  **postgresql\\glassfish\\install.bat**, dependiendo de la base de
-  datos seleccionada para generar su aplicación.\
+  **oracle\glassfish\install.bat** o
+  **postgresql\glassfish**<!-- -->**\\install.bat**, dependiendo de la
+  base de datos seleccionada para generar su aplicación.\
   \
-  La clase *root‑package*.meta.util.windows.RunSetupScript del
+  La clase `root‑package.meta.util.windows.RunSetupScript` del
   meta‑proyecto sirve para ejecutar el script **install.bat**. El
-  prefijo *root‑package* corresponde al nombre del paquete raíz que se
+  prefijo `root‑package` corresponde al nombre del paquete raíz que se
   especificó al crear el meta‑proyecto con el arquetipo.\
   \
-  Antes de ejecutar RunSetupScript, revise el valor de su campo DIR;
+  Antes de ejecutar `RunSetupScript`, revise el valor de su campo `DIR`;
   éste debe ser la ruta del directorio de scripts de instalación del
-  proyecto, relativa al directorio **C:\\workspace**; para el proyecto
-  **xyz2ap101**, el valor predeterminado de DIR sería
-  xyz2ap101/source/management/resources/scripts/windows/release.
+  proyecto, relativa al directorio **C:\workspace**; para el proyecto
+  **xyz2ap101**, el valor predeterminado de `DIR` sería
+  `xyz2ap101/source/management/resources/scripts/windows/release`.
 
 # Configuración de WildFly para proyectos generados con jee2
 
@@ -789,32 +806,32 @@ Para configurar WildFly para los proyectos generados con la plataforma
 <!-- -->
 
 - Ejecutar el script **before-install-or-upgrade.bat** generado en
-  **C:\\workspace\\xyz2ap101\\source\\
-  management\\resources\\scripts\\windows\\release\\jboss**. Este script
-  crea copias de respaldo de los archivos de WildFly que deben ser
+  **C:\workspace\xyz2ap101\source\\
+  management\resources\scripts\windows\release\jboss**. Este script crea
+  copias de respaldo de los archivos de WildFly que deben ser
   modificados; éstos son:\
   \
-  ***JBOSS_HOME*\\bin\\jboss-cli.xml\
-  *JBOSS_HOME*\\bin\\standalone.conf.bat\
-  *JBOSS_HOME*\\modules\\system\\layers\\base\\org\\eclipse\\persistence\\main\\module.xml\
-  *JBOSS_HOME*\\standalone\\configuration\\standalone‑full.xml\
+  ***JBOSS_HOME*\bin\jboss-cli.xml\
+  *JBOSS_HOME*\bin\standalone.conf.bat\
+  *JBOSS_HOME*\modules\system\layers\base\org\eclipse\persistence\main\module.xml\
+  *JBOSS_HOME*\standalone\configuration\standalone‑full.xml\
   \**
   Las copias se crean en el directorio
   **JBOSS_HOME\\*aaaammdd*-*hhmm*-before-xyz2ap101**, donde
   ***aaaammdd*** y ***hhmm*** corresponden a la fecha y hora de
   ejecución del script.\
   \
-  La clase *root‑package*.meta.util.windows.RunSetupScript del
+  La clase `root‑package.meta.util.windows.RunSetupScript` del
   meta‑proyecto sirve para ejecutar el script
-  **before-install-or-upgrade.bat**. El prefijo *root‑package*
+  **before-install-or-upgrade.bat**. El prefijo `root‑package`
   corresponde al nombre del paquete raíz que se especificó al crear el
   meta‑proyecto con el arquetipo.\
   \
-  Antes de ejecutar RunSetupScript, revise el valor de su campo DIR;
+  Antes de ejecutar `RunSetupScript`, revise el valor de su campo `DIR`;
   éste debe ser la ruta del directorio de scripts de instalación del
-  proyecto, relativa al directorio **C:\\workspace**; para el proyecto
-  **xyz2ap101**, el valor predeterminado de DIR sería
-  xyz2ap101/source/management/resources/scripts/windows/release.
+  proyecto, relativa al directorio **C:\workspace**; para el proyecto
+  **xyz2ap101**, el valor predeterminado de `DIR` sería
+  `xyz2ap101/source/management/resources/scripts/windows/release`.
 
 <!-- -->
 
@@ -823,81 +840,76 @@ Para configurar WildFly para los proyectos generados con la plataforma
   **resolve-parameter-values** en **true** en el archivo
   **jboss-cli.xml**.
 
-> \<resolve-parameter-values\>true\</resolve-parameter-values\>
+``` java
+<resolve-parameter-values>true</resolve-parameter-values>
+```
 
 Ajustar los parámetros de la JVM en el archivo **standalone.conf.bat**.
 Si utiliza NetBeans, puede ajustar los parámetros de la JVM en las
 propiedades del servidor WildFly. Se recomienda dar a WildFly tanta
 memoria como sea posible sin afectar negativamente los demás procesos
-que ejecutan en el mismo servidor. Utilice los argumentos de JVM
-**-Xms** y **-Xmx** para configurar el mínimo y el máximo de memoria RAM
-disponible para WildFly. En ambientes de producción se recomienda
-configurarlos con el mismo valor. Utilice los argumentos
-**‑XX:MetaspaceSize** y **‑XX:MaxMetaspaceSize** para configurar el
-mínimo y el máximo de Metaspace. En la línea que establece la variable
-**JBOSS_JAVA_SIZING** se debe especificar, al menos:\
+que ejecutan en el mismo servidor. Utilice los argumentos de JVM `-Xms`
+y `-Xmx` para configurar el mínimo y el máximo de memoria RAM disponible
+para WildFly. En ambientes de producción se recomienda configurarlos con
+el mismo valor. Utilice los argumentos `‑XX:MetaspaceSize` y
+`‑XX:MaxMetaspaceSize` para configurar el mínimo y el máximo de
+Metaspace. En la línea que establece la variable `JBOSS_JAVA_SIZING` se
+debe especificar, al menos:\
 \
-**‑Xms2g**\
-**‑Xmx4g**\
-**\
-‑XX:MetaspaceSize=512m**\
-**‑XX:MaxMetaspaceSize=1g**\
-**\**
-Agregue los parámetros de su configuración regional; por ejemplo:\
+`‑Xms2g`\
+`‑Xmx4g`\
+` ‑XX:MetaspaceSize=512m`\
+`‑XX:MaxMetaspaceSize=1g`\
+` `Agregue los parámetros de su configuración regional; por ejemplo:\
 \
-**-Duser.language=es\
--Duser.country=VE\**
+`-Duser.language=es -Duser.country=VE `\
+Adicionalmente se recomienda utilizar el garbage collector `G1GC` (por
+defecto desde Java 9) conjuntamente con `UseStringDeduplication`.\
 \
-Adicionalmente se recomienda utilizar el garbage collector G1GC (por
-defecto desde Java 9) conjuntamente con UseStringDeduplication.\
-\
-**-XX:+UseG1GC -XX:+UseStringDeduplication**\
+`-XX:+UseG1GC -XX:+UseStringDeduplication`\
 \
 En ambientes de desarrollo se recomienda agregar
-jboss.modules.permgen.clearUnused.\
+`jboss.modules.permgen.clearUnused`.\
 \
-**-Djboss.modules.permgen.clearUnused=true\**
+`-Djboss.modules.permgen.clearUnused=true `\
+En ambientes de producción, se recomienda agregar `AlwaysPreTouch`.\
 \
-En ambientes de producción, se recomienda agregar AlwaysPreTouch.\
-\
-**-XX:+AlwaysPreTouch\**
-\
-Alternativamente, el garbage collector ZGC es una buena opción para
+`-XX:+AlwaysPreTouch `\
+Alternativamente, el garbage collector `ZGC` es una buena opción para
 reducir latencia.\
 \
-**-XX:+UseZGC -XX:+AlwaysPreTouch\**
-\
+`-XX:+UseZGC -XX:+AlwaysPreTouch `\
 **Nota**: si utiliza NetBeans, puede ajustar los parámetros de la JVM en
 la ventana Servers.
 
 > ![](./instalacion-windows/media/image11.png)
 
 - Copiar el archivo **log4j.properties** del directorio
-  **C:\\workspace\\xyz2ap101\\source\\
-  management\\setup\\config\\log4j\\wildfly** al subdirectorio
-  **standalone\\configuration** de WildFly. En la propiedad
+  **C:\workspace\xyz2ap101\source\\
+  management\setup\config\log4j\wildfly** al subdirectorio
+  **standalone\configuration** de WildFly. En la propiedad
   **log4j.appender.rolling.file**, reemplace WILDFLY_HOME con la ruta
   completa del directorio de inicio de WildFly, usando barras oblicuas
   en lugar de barras oblicuas invertidas; por ejemplo,
-  C:/wildfly-37.0.1.Final.
+  `C:/wildfly-37.0.1.Final`.
 
 - Ejecutar el script **install.bat**. Los scripts de instalación son
   generados en un subdirectorio de
-  **C:\\workspace\\xyz2ap101\\source\\management\\resources\\scripts\\windows\\release**.
-  Ejecute **oracle\\jboss\\install.bat** o
-  **postgresql\\jboss\\install.bat**, dependiendo de la base de datos
+  **C:\workspace\xyz2ap101\source\management\resources\scripts\windows\release**.
+  Ejecute **oracle\jboss\install.bat** o
+  **postgresql\jboss\install.bat**, dependiendo de la base de datos
   seleccionada para generar su aplicación.\
   \
-  La clase *root‑package*.meta.util.windows.RunSetupScript del
+  La clase `root‑package.meta.util.windows.RunSetupScript` del
   meta‑proyecto sirve para ejecutar el script **install.bat**. El
-  prefijo *root‑package* corresponde al nombre del paquete raíz que se
+  prefijo `root‑package` corresponde al nombre del paquete raíz que se
   especificó al crear el meta‑proyecto con el arquetipo.\
   \
-  Antes de ejecutar RunSetupScript, revise el valor de su campo DIR;
+  Antes de ejecutar `RunSetupScript`, revise el valor de su campo `DIR`;
   éste debe ser la ruta del directorio de scripts de instalación del
-  proyecto, relativa al directorio **C:\\workspace**; para el proyecto
-  **xyz2ap101**, el valor predeterminado de DIR sería
-  xyz2ap101/source/management/resources/scripts/windows/release.
+  proyecto, relativa al directorio **C:\workspace**; para el proyecto
+  **xyz2ap101**, el valor predeterminado de `DIR` sería
+  `xyz2ap101/source/management/resources/scripts/windows/release`.
 
 ## Configuración de Single Sign-On (SSO)
 
@@ -905,13 +917,12 @@ Al configurar WildFly para que las aplicaciones utilicen SSO, es
 necesario especificar UTF-8 como codificación predeterminada del
 contenedor de servlets; por ejemplo:
 
-> \<servlet-container name=\"default\" default-encoding=\"UTF-8\"\>
->
-> \<jsp-config/\>
->
-> \<websockets/\>
->
-> \</servlet-container\>
+``` java
+<servlet-container name="default" default-encoding="UTF-8">
+    <jsp-config/>
+    <websockets/>
+</servlet-container>
+```
 
 # Ejecución de proyectos generados con jee2
 
@@ -928,8 +939,8 @@ los siguientes pasos:
 
 - Iniciar sesión en la aplicación\
   \
-  Utilice el usuario **admin** y la contraseña **sesamo**. Al comenzar
-  la sesión de trabajo se abre la página del **Menú Principal**.\
+  Utilice el usuario admin y la contraseña sesamo. Al comenzar la sesión
+  de trabajo se abre la página del **Menú Principal**.\
   \
   ![](./instalacion-windows/media/image13.png)
 

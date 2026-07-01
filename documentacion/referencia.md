@@ -1,17 +1,18 @@
-# Proyecto Adalid, Plataforma jee2, versión 6.4 Manual de Referencia
+Proyecto Adalid, Plataforma jee2, versión 6.4\
+Manual de Referencia
+==============================================
 
 # Tabla de Contenido
 
-[Archivos de propiedades 2](#archivos-de-propiedades)
+[Archivos de propiedades](#archivos-de-propiedades)
 
-[Archivos bootstrapping.properties
-2](#archivos-bootstrapping.properties)
+[Archivos bootstrapping.properties](#archivos-bootstrapping.properties)
 
-[Archivos de propiedades de plataformas
-8](#archivos-de-propiedades-de-plataformas)
+[Archivos de propiedades de
+plataformas](#archivos-de-propiedades-de-plataformas)
 
-[Archivos de propiedades de plantillas
-12](#archivos-de-propiedades-de-plantillas)
+[Archivos de propiedades de
+plantillas](#archivos-de-propiedades-de-plantillas)
 
 # Archivos de propiedades
 
@@ -20,7 +21,7 @@
 Cada meta‑proyecto debe tener un archivo **bootstrapping.properties**.
 Este archivo contiene las propiedades de arranque necesarias para la
 generación de proyectos[^1] y se encuentra en el subdirectorio
-**src\\main\\resources** del directorio raíz del meta‑proyecto.
+**src\main\resources** del directorio raíz del meta‑proyecto.
 
 ### Propiedad root.folder
 
@@ -53,8 +54,8 @@ otro archivo de configuración, siempre que éste especifique
 **macros/global-macros.vm** en la propiedad **velocimacro.library**.
 
 Para mayor información sobre las propiedades de configuración de
-Velocity, consulte la sección "***Velocity Configuration Keys and
-Values***" de la [Guía del Desarrollador de
+Velocity, consulte la sección “***Velocity Configuration Keys and
+Values***” de la [Guía del Desarrollador de
 Velocity](http://velocity.apache.org/engine/releases/velocity-1.7/developer-guide.html).
 
 ### Propiedad velocity.supplementary.properties.file 
@@ -115,23 +116,35 @@ de propiedades de plantilla](#archivos-de-propiedades-de-plantillas).
 Fin de línea de los archivos del diccionario del catálogo. El catálogo
 es un conjunto de tablas de la base de datos generada que contienen
 meta-data de la aplicación. El diccionario es un conjunto de archivos de
-propiedades (extensión .properties), uno para una de las siguientes
+propiedades (extensión `.properties`), uno para una de las siguientes
 entidades:
 
-- ClaseRecurso
+- ``` java
+  ClaseRecurso
+  ```
 
-- DominioParametro
+- ``` java
+  DominioParametro
+  ```
 
-- Funcion
+- ``` java
+  Funcion
+  ```
 
-- FuncionParametro
+- ``` java
+  FuncionParametro
+  ```
 
-- Pagina
+- ``` java
+  Pagina
+  ```
 
-- Parametro
+- ``` java
+  Parametro
+  ```
 
-El valor por omisión de esta propiedad es System.lineSeparator(); se
-puede especificar CRLF (\\r\\n) o LF (\\n) como fin de línea.
+El valor por omisión de esta propiedad es `System.lineSeparator()`; se
+puede especificar `CRLF` (\r\n) o `LF` (\n) como fin de línea.
 
 ### Propiedad sql.dictionary.path
 
@@ -139,24 +152,36 @@ Ruta, relativa al directorio raíz del meta‑proyecto, del subdirectorio
 donde se almacenan los archivos del diccionario del catálogo. El
 catálogo es un conjunto de tablas de la base de datos generada que
 contienen meta-data de la aplicación. El diccionario es un conjunto de
-archivos de propiedades (extensión .properties), uno para una de las
+archivos de propiedades (extensión `.properties`), uno para una de las
 siguientes entidades:
 
-- ClaseRecurso
+- ``` java
+  ClaseRecurso
+  ```
 
-- DominioParametro
+- ``` java
+  DominioParametro
+  ```
 
-- Funcion
+- ``` java
+  Funcion
+  ```
 
-- FuncionParametro
+- ``` java
+  FuncionParametro
+  ```
 
-- Pagina
+- ``` java
+  Pagina
+  ```
 
-- Parametro
+- ``` java
+  Parametro
+  ```
 
-El valor por omisión de esta propiedad es resources; sin embargo, los
+El valor por omisión de esta propiedad es `resources`; sin embargo, los
 meta-proyectos generados con el arquetipo de la versión 4.0 en adelante
-incluyen esta propiedad con valor src/main/resources.
+incluyen esta propiedad con valor `src/main/resources`.
 
 ### Propiedad sql.identifier.hash.code.affix
 
@@ -181,9 +206,9 @@ numéricos; y los generados utilizando la función *hash* tienen hasta 7
 caracteres alfanuméricos, lo que disminuye considerablemente el riesgo
 de colisiones.
 
-El valor por omisión de esta propiedad es false; sin embargo, los
+El valor por omisión de esta propiedad es `false`; sin embargo, los
 meta-proyectos generados con el arquetipo de la versión 4.0 en adelante
-incluyen esta propiedad con valor true.
+incluyen esta propiedad con valor `true`.
 
 ### Propiedad sql.identifier.hash.pkey.value
 
@@ -195,17 +220,17 @@ El catálogo es un conjunto de tablas de la base de datos generada que
 contienen meta-data de la aplicación. Adalid genera las claves primarias
 de las tablas del catálogo a partir de los identificadores especificados
 en el modelo de la aplicación, convirtiendo los identificadores a
-números enteros *grandes*, de tipo bigint de PostgreSQL y NUMBER(19) de
-Oracle.
+números enteros *grandes*, de tipo `bigint` de PostgreSQL y `NUMBER(19)`
+de Oracle.
 
 Las claves primarias generadas sin utilizar la función *hash* van del 1
 al 9.223.372.036.854.775.807; y las generadas utilizando la función
 *hash* van del ‑9.223.372.036.854.775.808 al 9.223.372.036.854.775.807,
 lo que disminuye a la mitad el riesgo de colisiones.
 
-El valor por omisión de esta propiedad es false; sin embargo, los
+El valor por omisión de esta propiedad es `false`; sin embargo, los
 meta-proyectos generados con el arquetipo de la versión 4.0 en adelante
-incluyen esta propiedad con valor true.
+incluyen esta propiedad con valor `true`.
 
 ### Propiedad sql.identifier.info
 
@@ -220,7 +245,7 @@ se explica más adelante. El mensaje incluye el identificador completo y
 los *recortados*, con afijos generados utilizando y sin utilizar la
 función *hash*.
 
-El valor por omisión de esta propiedad es false.
+El valor por omisión de esta propiedad es `false`.
 
 ### Propiedad sql.identifier.warn
 
@@ -232,7 +257,7 @@ caracteres permitido por el manejador de base de datos (63 para
 PostgreSQL y 30 para Oracle). El mensaje incluye el identificador
 completo y el *recortado*.
 
-El valor por omisión de esta propiedad es false.
+El valor por omisión de esta propiedad es `false`.
 
 ### Propiedad postgresql.identifier.cryptic.constraint.indexes
 
@@ -241,18 +266,19 @@ Uso de identificadores crípticos para índices y restricciones (claves
 
 Adalid genera los identificadores de índices y restricciones SQL a
 partir de los identificadores especificados en el modelo de la
-aplicación. Si el valor de esta propiedad es false, esos identificadores
-se generan concatenando el identificador de la tabla y un sufijo
-numérico; pero, si es true, se genera encriptando la definición completa
-del índice o restricción, de manera que el identificador no cambia si su
-definición no cambia. Cuando se utilizan identificadores crípticos, la
-aplicación generada puede hacer *upgrade* de la base de datos utilizando
-el script **upgradedb2**, el cual solo elimina y vuelve a crear índices
-y restricciones cuya definición haya cambiado.
+aplicación. Si el valor de esta propiedad es `false`, esos
+identificadores se generan concatenando el identificador de la tabla y
+un sufijo numérico; pero, si es `true`, se genera encriptando la
+definición completa del índice o restricción, de manera que el
+identificador no cambia si su definición no cambia. Cuando se utilizan
+identificadores crípticos, la aplicación generada puede hacer *upgrade*
+de la base de datos utilizando el script **upgradedb2**, el cual solo
+elimina y vuelve a crear índices y restricciones cuya definición haya
+cambiado.
 
-El valor por omisión de esta propiedad es false; sin embargo, los
+El valor por omisión de esta propiedad es `false`; sin embargo, los
 meta-proyectos generados con el arquetipo de la versión 5.3 en adelante
-incluyen esta propiedad con valor true.
+incluyen esta propiedad con valor `true`.
 
 ### Propiedad postgresql.identifier.trigger.acronym.as.suffix
 
@@ -271,26 +297,60 @@ utilizar acrónimos son de hasta 18 caracteres; y los generados
 utilizando acrónimos son de 4 caracteres. La siguiente tabla muestra los
 sufijos de *triggers* en PostgreSQL.
 
-  ---------------------------------------
-  **Sin utilizar        **Utilizando
-  acrónimos**           acrónimos**
-  --------------------- -----------------
-  \$before_insert_row   \$bir
+<table style="width:49%;" data-custom-style="Tablaconcuadrcula">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Sin utilizar acrónimos</strong></th>
+<th><strong>Utilizando acrónimos</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="sourceCode" id="cb1"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>$before_insert_row</span></code></pre></div></td>
+<td><div class="sourceCode" id="cb2"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>$bir</span></code></pre></div></td>
+</tr>
+<tr>
+<td><div class="sourceCode" id="cb3"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>$before_update_row</span></code></pre></div></td>
+<td><div class="sourceCode" id="cb4"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>$bur</span></code></pre></div></td>
+</tr>
+<tr>
+<td><div class="sourceCode" id="cb5"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>$before_delete_row</span></code></pre></div></td>
+<td><div class="sourceCode" id="cb6"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>$bdr</span></code></pre></div></td>
+</tr>
+<tr>
+<td><div class="sourceCode" id="cb7"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>$after_insert_row</span></code></pre></div></td>
+<td><div class="sourceCode" id="cb8"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>$air</span></code></pre></div></td>
+</tr>
+<tr>
+<td><div class="sourceCode" id="cb9"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>$after_update_row</span></code></pre></div></td>
+<td><div class="sourceCode" id="cb10"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>$aur</span></code></pre></div></td>
+</tr>
+<tr>
+<td><div class="sourceCode" id="cb11"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>$after_delete_row</span></code></pre></div></td>
+<td><div class="sourceCode" id="cb12"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>$adr</span></code></pre></div></td>
+</tr>
+</tbody>
+</table>
 
-  \$before_update_row   \$bur
-
-  \$before_delete_row   \$bdr
-
-  \$after_insert_row    \$air
-
-  \$after_update_row    \$aur
-
-  \$after_delete_row    \$adr
-  ---------------------------------------
-
-El valor por omisión de esta propiedad es false; sin embargo, los
+El valor por omisión de esta propiedad es `false`; sin embargo, los
 meta-proyectos generados con el arquetipo de la versión 4.0 en adelante
-incluyen esta propiedad con valor true.
+incluyen esta propiedad con valor `true`.
 
 ### Propiedad postgresql.identifier.trigger.function.acronym.as.suffix
 
@@ -309,26 +369,60 @@ son de hasta 14 caracteres; y los generados utilizando acrónimos son de
 4 caracteres. La siguiente tabla muestra los sufijos de funciones de
 *triggers* en PostgreSQL.
 
-  -----------------------------------
-  **Sin utilizar    **Utilizando
-  acrónimos**       acrónimos**
-  ----------------- -----------------
-  \$after_check     \$ack
+<table style="width:48%;" data-custom-style="Tablaconcuadrcula">
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Sin utilizar acrónimos</strong></th>
+<th><strong>Utilizando acrónimos</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="sourceCode" id="cb1"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>$after_check</span></code></pre></div></td>
+<td><div class="sourceCode" id="cb2"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>$ack</span></code></pre></div></td>
+</tr>
+<tr>
+<td><div class="sourceCode" id="cb3"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>$after_value</span></code></pre></div></td>
+<td><div class="sourceCode" id="cb4"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>$adv</span></code></pre></div></td>
+</tr>
+<tr>
+<td><div class="sourceCode" id="cb5"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>$before_check</span></code></pre></div></td>
+<td><div class="sourceCode" id="cb6"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>$bck</span></code></pre></div></td>
+</tr>
+<tr>
+<td><div class="sourceCode" id="cb7"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>$before_value</span></code></pre></div></td>
+<td><div class="sourceCode" id="cb8"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>$bdv</span></code></pre></div></td>
+</tr>
+<tr>
+<td><div class="sourceCode" id="cb9"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>$default_value</span></code></pre></div></td>
+<td><div class="sourceCode" id="cb10"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>$dvx</span></code></pre></div></td>
+</tr>
+<tr>
+<td><div class="sourceCode" id="cb11"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>$initial_value</span></code></pre></div></td>
+<td><div class="sourceCode" id="cb12"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>$ivx</span></code></pre></div></td>
+</tr>
+</tbody>
+</table>
 
-  \$after_value     \$adv
-
-  \$before_check    \$bck
-
-  \$before_value    \$bdv
-
-  \$default_value   \$dvx
-
-  \$initial_value   \$ivx
-  -----------------------------------
-
-El valor por omisión de esta propiedad es false; sin embargo, los
+El valor por omisión de esta propiedad es `false`; sin embargo, los
 meta-proyectos generados con el arquetipo de la versión 4.0 en adelante
-incluyen esta propiedad con valor true.
+incluyen esta propiedad con valor `true`.
 
 ### Propiedad oracle.database.avoid.long.identifiers
 
@@ -337,21 +431,21 @@ tener un identificador pasó de 30 a 128. Esta propiedad especifica si se
 evita, o no, el uso de identificadores *largos* (de más de 30
 caracteres) cuando se genera para Oracle 12.2 o superior.
 
-Especifique true para generar identificadores de hasta 30 caracteres.
-Especifique false u omita la propiedad para generar identificadores tan
-largos como lo permita la versión de Oracle. El valor por omisión de
-esta propiedad es false.
+Especifique `true` para generar identificadores de hasta 30 caracteres.
+Especifique `false` u omita la propiedad para generar identificadores
+tan largos como lo permita la versión de Oracle. El valor por omisión de
+esta propiedad es `false`.
 
 ### Propiedad oracle.database.national.character.set
 
 Esta propiedad especifica si las columnas que contienen datos
 alfanuméricos podrán, o no, almacenar caracteres Unicode.
 
-Especifique true para generar columnas NCHAR, NVARCHAR2 y NCLOB, que
-permiten almacenar caracteres Unicode. Especifique false u omita la
+Especifique `true` para generar columnas NCHAR, NVARCHAR2 y NCLOB, que
+permiten almacenar caracteres Unicode. Especifique `false` u omita la
 propiedad para generar columnas CHAR, VARCHAR2 y CLOB, que no permiten
 almacenar caracteres Unicode. El valor por omisión de esta propiedad es
-false.
+`false`.
 
 ### Propiedad oracle.database.extended.max.string.size
 
@@ -366,10 +460,10 @@ Datatypes](https://gumpx.wordpress.com/tag/database-must-in-upgrade-mode-to-begi
 El valor predeterminado es STANDARD.
 
 Si su base de datos admite este nuevo tamaño máximo, y su parámetro de
-inicialización MAX_STRING_SIZE es EXTENDED, especifique true para
+inicialización MAX_STRING_SIZE es EXTENDED, especifique `true` para
 generar columnas VARCHAR2 y NVARCHAR2 de hasta 32767 bytes. Especifique
-false u omita la propiedad para generar columnas VARCHAR2 y NVARCHAR2 de
-hasta 4000 bytes. El valor por omisión de esta propiedad es false.
+`false` u omita la propiedad para generar columnas VARCHAR2 y NVARCHAR2
+de hasta 4000 bytes. El valor por omisión de esta propiedad es `false`.
 
 ### Propiedad oracle.identifier.cryptic.constraint.indexes
 
@@ -378,24 +472,25 @@ Uso de identificadores crípticos para índices y restricciones (claves
 
 Adalid genera los identificadores de índices y restricciones SQL a
 partir de los identificadores especificados en el modelo de la
-aplicación. Si el valor de esta propiedad es false, esos identificadores
-se generan concatenando el identificador de la tabla y un sufijo
-numérico; pero, si es true, se genera encriptando la definición completa
-del índice o restricción, de manera que el identificador no cambia si su
-definición no cambia. Cuando se utilizan identificadores crípticos, la
-aplicación generada puede hacer *upgrade* de la base de datos utilizando
-el script **upgradedb2**, el cual solo elimina y vuelve a crear índices
-y restricciones cuya definición haya cambiado.
+aplicación. Si el valor de esta propiedad es `false`, esos
+identificadores se generan concatenando el identificador de la tabla y
+un sufijo numérico; pero, si es `true`, se genera encriptando la
+definición completa del índice o restricción, de manera que el
+identificador no cambia si su definición no cambia. Cuando se utilizan
+identificadores crípticos, la aplicación generada puede hacer *upgrade*
+de la base de datos utilizando el script **upgradedb2**, el cual solo
+elimina y vuelve a crear índices y restricciones cuya definición haya
+cambiado.
 
-El valor por omisión de esta propiedad es false; sin embargo, los
+El valor por omisión de esta propiedad es `false`; sin embargo, los
 meta-proyectos generados con el arquetipo de la versión 5.3 en adelante
-incluyen esta propiedad con valor true.
+incluyen esta propiedad con valor `true`.
 
 Los identificadores crípticos tienen más de 30 caracteres y, por lo
-tanto, aún si el valor de esta propiedad es true, no se generan a menos
-que el valor de
+tanto, aún si el valor de esta propiedad es `true`, no se generan a
+menos que el valor de
 [oracle.database.avoid.long.identifiers](#propiedad-oracle.database.avoid.long.identifiers)
-sea false.
+sea `false`.
 
 ### Variables
 
@@ -404,15 +499,11 @@ puede comenzar con una referencia a las variables **USER_DIR**,
 **USER_HOME** o **WORKSPACE**. La notación tales referencias sigue las
 reglas de Velocity, tal como se muestra en la siguiente tabla.
 
-  ------------------------------------------------------------------------
-  **Variable**               **Notación Formal**    **Notación Abreviada**
-  -------------------------- ---------------------- ----------------------
-  USER_DIR                   \${USER_DIR}           \$USER_DIR
-
-  USER_HOME                  \${USER_HOME}          \$USER_HOME
-
-  WORKSPACE                  \${WORKSPACE}          \$WORKSPACE
-  ------------------------------------------------------------------------
+| **Variable** | **Notación Formal** | **Notación Abreviada** |
+|--------------|---------------------|------------------------|
+| USER_DIR     | \${USER_DIR}        | \$USER_DIR             |
+| USER_HOME    | \${USER_HOME}       | \$USER_HOME            |
+| WORKSPACE    | \${WORKSPACE}       | \$WORKSPACE            |
 
 El valor de **USER_DIR** es la ruta del directorio de trabajo del
 usuario (*user working directory*), determinado por la propiedad
@@ -438,8 +529,8 @@ por la propiedad **user.home** de la plataforma Java. El valor de
   valor de la variable **WORKSPACE** será **\$USER_HOME/workspace**;
   como ya se mencionó, el valor de la variable **USER_HOME** es la ruta
   del directorio inicial del usuario. Ese directorio suele ser
-  **/home/*usuario*** en Linux, y **C:\\Users\\*usuario*** en Windows;
-  en ambos casos, ***usuario*** corresponde al código del usuario.
+  **/home/*usuario*** en Linux, y **C:\Users\\*usuario*** en Windows; en
+  ambos casos, ***usuario*** corresponde al código del usuario.
 
 ### Observaciones
 
@@ -449,85 +540,53 @@ ambiente Windows.
 
 ### Archivo bootstrapping.properties para la plataforma jee2
 
-root.folder = \$WORKSPACE
-
-velocity.folder =
-\$WORKSPACE/adalid/source/development/resources/velocity-prime
-
-velocity.folder =
-\$WORKSPACE/adalid/source/development/resources/velocity-oracle
-
-velocity.folder =
-\$WORKSPACE/adalid/source/development/resources/velocity
-
-velocity.properties.file = \\
-
-\$WORKSPACE/adalid/source/development/resources/velocity/velocity.properties
-
-velocity.supplementary.properties.file = \\
-
-\$WORKSPACE/adalid/source/development/resources/velocity/velocity.supplementary.properties
+``` java
+root.folder = $WORKSPACE
+velocity.folder = $WORKSPACE/adalid/source/development/resources/velocity-prime
+velocity.folder = $WORKSPACE/adalid/source/development/resources/velocity-oracle
+velocity.folder = $WORKSPACE/adalid/source/development/resources/velocity
+velocity.properties.file = \
+    $WORKSPACE/adalid/source/development/resources/velocity/velocity.properties
+velocity.supplementary.properties.file = \
+    $WORKSPACE/adalid/source/development/resources/velocity/velocity.supplementary.properties
+```
 
 ### Archivo velocity.properties para la plataforma jee2
 
-runtime.log.logsystem.class =
-org.apache.velocity.runtime.log.Log4JLogChute
-
-runtime.log.logsystem.log4j.logger =
-adalid.commons.velocity.VelocityEngineer
-
+``` java
+runtime.log.logsystem.class = org.apache.velocity.runtime.log.Log4JLogChute
+runtime.log.logsystem.log4j.logger = adalid.commons.velocity.VelocityEngineer
 file.resource.loader.description = Custom Velocity File Resource Loader
-
-file.resource.loader.class =
-adalid.commons.velocity.VelocityFileResourceLoader
-
+file.resource.loader.class = adalid.commons.velocity.VelocityFileResourceLoader
 file.resource.loader.cache = true
-
 velocimacro.library = macros/global-macros.vm
-
 velocimacro.library.autoreload = true
-
 velocimacro.permissions.allow.inline = true
-
 velocimacro.permissions.allow.inline.local.scope = true
-
 velocimacro.permissions.allow.inline.to.replace.global = true
-
 directive.parse.max.depth = 20
-
 input.encoding = ISO-8859-1
-
 output.encoding = ISO-8859-1
+```
 
 ### Archivo velocity.supplementary.properties para la plataforma jee2
 
+``` java
 velocity.document.encoding.classpath=UTF-8
-
 velocity.document.encoding.component=UTF-8
-
 velocity.document.encoding.java=UTF-8
-
 velocity.document.encoding.jrtx=UTF-8
-
 velocity.document.encoding.jrxml=UTF-8
-
 velocity.document.encoding.js=UTF-8
-
 velocity.document.encoding.jsdtscope=UTF-8
-
 velocity.document.encoding.jsp=UTF-8
-
 velocity.document.encoding.jspf=UTF-8
-
 velocity.document.encoding.project=UTF-8
-
 velocity.document.encoding.tld=UTF-8
-
 velocity.document.encoding.userlibraries=UTF-8
-
 velocity.document.encoding.xhtml=UTF-8
-
 velocity.document.encoding.xml=UTF-8
+```
 
 ## Archivos de propiedades de plataformas
 
@@ -559,36 +618,38 @@ especificados.
 
 ### Propiedades .string
 
-Las propiedades **.string** permiten definir variables cuyo valor es una
-cadena de caracteres. Los nombres de estas propiedades tienen la forma
-***identificador*.string**, en donde ***identificador*** corresponde al
-nombre que se da a la variable y debe cumplir con las reglas de
-nomenclatura de Velocity; es decir, debe comenzar por una letra y solo
-puede contener letras, números, guiones y guiones bajos (*underscores*).
-El valor de la propiedad es el valor que se da a la variable.
+Las propiedades **.**<!-- -->**string** permiten definir variables cuyo
+valor es una cadena de caracteres. Los nombres de estas propiedades
+tienen la forma ***identificador*.string**, en donde ***identificador***
+corresponde al nombre que se da a la variable y debe cumplir con las
+reglas de nomenclatura de Velocity; es decir, debe comenzar por una
+letra y solo puede contener letras, números, guiones y guiones bajos
+(*underscores*). El valor de la propiedad es el valor que se da a la
+variable.
 
 Se pueden incluir referencias a variables definidas mediante propiedades
-**.string** en los valores de las propiedades **do.isolated.delete** y
-**do.cascaded.delete** del mismo archivo, en los valores de las
-propiedades de los archivos de propiedades de plantillas que se procesan
-al generar el proyecto y en las plantillas especificadas en tales
-archivos. Siguiendo las reglas de Velocity, la notación formal para las
-referencias a estas variables es **\${*identificador*}** y la notación
-abreviada es **\$*identificador***.
+**.**<!-- -->**string** en los valores de las propiedades
+**do.isolated.delete** y **do.cascaded.delete** del mismo archivo, en
+los valores de las propiedades de los archivos de propiedades de
+plantillas que se procesan al generar el proyecto y en las plantillas
+especificadas en tales archivos. Siguiendo las reglas de Velocity, la
+notación formal para las referencias a estas variables es
+**\${*identificador*}** y la notación abreviada es
+**\$*identificador***.
 
 ### Propiedades .class
 
-Las propiedades **.class** permiten definir variables cuyo valor es una
-clase Java. Los nombres de estas propiedades tienen la forma
-***identificador*.class**, en donde ***identificador*** corresponde al
-nombre que se da a la variable y debe cumplir con las reglas de
-nomenclatura de Velocity; es decir, debe comenzar por una letra y solo
-puede contener letras, números, guiones y guiones bajos (*underscores*).
-El valor de la propiedad es el nombre completo (incluyendo el paquete)
-de una clase Java.
+Las propiedades **.**<!-- -->**class** permiten definir variables cuyo
+valor es una clase Java. Los nombres de estas propiedades tienen la
+forma ***identificador*.class**, en donde ***identificador***
+corresponde al nombre que se da a la variable y debe cumplir con las
+reglas de nomenclatura de Velocity; es decir, debe comenzar por una
+letra y solo puede contener letras, números, guiones y guiones bajos
+(*underscores*). El valor de la propiedad es el nombre completo
+(incluyendo el paquete) de una clase Java.
 
-Las variables definidas mediante propiedades **.class** pueden ser
-utilizadas en las plantillas especificadas en los archivos de
+Las variables definidas mediante propiedades **.**<!-- -->**class**
+pueden ser utilizadas en las plantillas especificadas en los archivos de
 propiedades de plantillas que se procesan al generar el proyecto. Estas
 variables se utilizan para ejecutar los métodos estáticos de la clase
 especificada. Siguiendo las reglas de Velocity, la notación formal para
@@ -601,90 +662,56 @@ nombre de estas variables es el nombre simple (sin el paquete) de la
 clase correspondiente a su valor. La siguiente tabla muestra las
 variables definidas automáticamente.
 
-  ---------------------------------------------------------------------------------------------
-  **Variable**           **Valor**                                   **Notación formal**
-  ---------------------- ------------------------------------------- --------------------------
-  VelocityAid            adalid.commons.velocity.VelocityAid         \${VelocityAid}
-
-  BitUtils               adalid.commons.util.BitUtils                \${StrUtils}
-
-  FilUtils               adalid.commons.util.FilUtils                \${StrUtils}
-
-  ManUtils               adalid.commons.util.ManUtils                \${StrUtils}
-
-  ObjUtils               adalid.commons.util.ObjUtils                \${ObjUtils}
-
-  StrUtils               adalid.commons.util.StrUtils                \${StrUtils}
-
-  TimeUtils              adalid.commons.util.TimeUtils               \${TimeUtils}
-
-  ChoiceFormat           java.text.ChoiceFormat                      \${ChoiceFormat}
-
-  DateFormat             java.text.DateFormat                        \${DateFormat}
-
-  DateFormatSymbols      java.text.DateFormatSymbols                 \${DateFormatSymbols}
-
-  DecimalFormat          java.text.DecimalFormat                     \${DecimalFormat}
-
-  DecimalFormatSymbols   java.text.DecimalFormatSymbols              \${DecimalFormatSymbols}
-
-  MessageFormat          java.text.MessageFormat                     \${MessageFormat}
-
-  NumberFormat           java.text.NumberFormat                      \${NumberFormat}
-
-  SimpleDateFormat       java.text.SimpleDateFormat                  \${SimpleDateFormat}
-
-  Locale                 java.util.Locale                            \${Locale}
-
-  StringUtils            org.apache.commons.lang.StringUtils         \${StringUtils}
-
-  StringEscapeUtils      org.apache.commons.lang.StringEscapeUtils   \${StringEscapeUtils}
-
-  Boolean                java.lang.Boolean                           \${Boolean}
-
-  Byte                   java.lang.Byte                              \${Byte}
-
-  Character              java.lang.Character                         \${Character}
-
-  Double                 java.lang.Double                            \${Double}
-
-  Float                  java.lang.Float                             \${Float}
-
-  Integer                java.lang.Integer                           \${Integer}
-
-  Long                   java.lang.Long                              \${Long}
-
-  Short                  java.lang.Short                             \${Short}
-
-  String                 java.lang.String                            \${String}
-
-  System                 java.lang.System                            \${System}
-
-  BigDecimal             java.math.BigDecimal                        \${BigDecimal}
-
-  BigInteger             java.math.BigInteger                        \${BigInteger}
-
-  Date                   java.sql.Date                               \${Date}
-
-  Time                   java.sql.Time                               \${Time}
-
-  Timestamp              java.sql.Timestamp                          \${Timestamp}
-  ---------------------------------------------------------------------------------------------
+| **Variable** | **Valor** | **Notación formal** |
+|----|----|----|
+| VelocityAid | adalid.commons.velocity.VelocityAid | \${VelocityAid} |
+| BitUtils | adalid.commons.util.BitUtils | \${StrUtils} |
+| FilUtils | adalid.commons.util.FilUtils | \${StrUtils} |
+| ManUtils | adalid.commons.util.ManUtils | \${StrUtils} |
+| ObjUtils | adalid.commons.util.ObjUtils | \${ObjUtils} |
+| StrUtils | adalid.commons.util.StrUtils | \${StrUtils} |
+| TimeUtils | adalid.commons.util.TimeUtils | \${TimeUtils} |
+| ChoiceFormat | java.text.ChoiceFormat | \${ChoiceFormat} |
+| DateFormat | java.text.DateFormat | \${DateFormat} |
+| DateFormatSymbols | java.text.DateFormatSymbols | \${DateFormatSymbols} |
+| DecimalFormat | java.text.DecimalFormat | \${DecimalFormat} |
+| DecimalFormatSymbols | java.text.DecimalFormatSymbols | \${DecimalFormatSymbols} |
+| MessageFormat | java.text.MessageFormat | \${MessageFormat} |
+| NumberFormat | java.text.NumberFormat | \${NumberFormat} |
+| SimpleDateFormat | java.text.SimpleDateFormat | \${SimpleDateFormat} |
+| Locale | java.util.Locale | \${Locale} |
+| StringUtils | org.apache.commons.lang.StringUtils | \${StringUtils} |
+| StringEscapeUtils | org.apache.commons.lang.StringEscapeUtils | \${StringEscapeUtils} |
+| Boolean | java.lang.Boolean | \${Boolean} |
+| Byte | java.lang.Byte | \${Byte} |
+| Character | java.lang.Character | \${Character} |
+| Double | java.lang.Double | \${Double} |
+| Float | java.lang.Float | \${Float} |
+| Integer | java.lang.Integer | \${Integer} |
+| Long | java.lang.Long | \${Long} |
+| Short | java.lang.Short | \${Short} |
+| String | java.lang.String | \${String} |
+| System | java.lang.System | \${System} |
+| BigDecimal | java.math.BigDecimal | \${BigDecimal} |
+| BigInteger | java.math.BigInteger | \${BigInteger} |
+| Date | java.sql.Date | \${Date} |
+| Time | java.sql.Time | \${Time} |
+| Timestamp | java.sql.Timestamp | \${Timestamp} |
 
 ### Propiedades .instance
 
-Las propiedades **.instance** permiten definir variables cuyo valor es
-una instancia de una clase Java. Los nombres de estas propiedades tienen
-la forma ***identificador.*instance**, en donde ***identificador***
-corresponde al nombre que se da a la variable y debe cumplir con las
-reglas de nomenclatura de Velocity; es decir, debe comenzar por una
-letra y solo puede contener letras, números, guiones y guiones bajos
-(*underscores*). El valor de la propiedad es el nombre completo
-(incluyendo el paquete) de una clase Java que tenga un constructor
-público sin parámetros.
+Las propiedades **.**<!-- -->**instance** permiten definir variables
+cuyo valor es una instancia de una clase Java. Los nombres de estas
+propiedades tienen la forma ***identificador.*instance**, en donde
+***identificador*** corresponde al nombre que se da a la variable y debe
+cumplir con las reglas de nomenclatura de Velocity; es decir, debe
+comenzar por una letra y solo puede contener letras, números, guiones y
+guiones bajos (*underscores*). El valor de la propiedad es el nombre
+completo (incluyendo el paquete) de una clase Java que tenga un
+constructor público sin parámetros.
 
-Las variables definidas mediante propiedades **.instance** pueden ser
-utilizadas en las plantillas especificadas en los archivos de
+Las variables definidas mediante propiedades **.**<!-- -->**instance**
+pueden ser utilizadas en las plantillas especificadas en los archivos de
 propiedades de plantillas que se procesan al generar el proyecto. Estas
 variables se utilizan para ejecutar los métodos de la clase
 especificada. Siguiendo las reglas de Velocity, la notación formal para
@@ -700,19 +727,19 @@ la notación formal para las referencias a esta variable es
 
 ### Propiedades .programmer
 
-Las propiedades **.programmer** permiten definir variables cuyo valor es
-una instancia de una clase Java. Los nombres de estas propiedades tienen
-la forma ***identificador*.programmer**, en donde ***identificador***
-corresponde al nombre que se da a la variable y debe cumplir con las
-reglas de nomenclatura de Velocity; es decir, debe comenzar por una
-letra y solo puede contener letras, números, guiones y guiones bajos
-(underscores). El valor de la propiedad es el nombre completo
-(incluyendo el paquete) de una clase Java que implemente la interfaz
-**adalid.commons.interfaces.Programmer** y tenga un constructor público
-sin parámetros.
+Las propiedades **.**<!-- -->**programmer** permiten definir variables
+cuyo valor es una instancia de una clase Java. Los nombres de estas
+propiedades tienen la forma ***identificador*.programmer**, en donde
+***identificador*** corresponde al nombre que se da a la variable y debe
+cumplir con las reglas de nomenclatura de Velocity; es decir, debe
+comenzar por una letra y solo puede contener letras, números, guiones y
+guiones bajos (underscores). El valor de la propiedad es el nombre
+completo (incluyendo el paquete) de una clase Java que implemente la
+interfaz **adalid.commons.interfaces.Programmer** y tenga un constructor
+público sin parámetros.
 
-Las variables definidas mediante propiedades **.programmer** pueden ser
-utilizadas en las plantillas especificadas en los archivos de
+Las variables definidas mediante propiedades **.**<!-- -->**programmer**
+pueden ser utilizadas en las plantillas especificadas en los archivos de
 propiedades de plantillas que se procesan al generar el proyecto. Estas
 variables se utilizan para ejecutar los métodos de la clase
 especificada. Siguiendo las reglas de Velocity, la notación formal para
@@ -721,40 +748,30 @@ notación abreviada es **\$*identificador***.
 
 ### Propiedades .wrapper
 
-Las propiedades **.wrapper** permiten especificar las clases envolventes
-(*wrapper classes*) de las distintas clases de artefactos de Adalid. Los
-nombres de estas propiedades tienen la forma ***wrappable*.wrapper**, en
-donde ***wrappable*** corresponde al nombre completo (incluyendo el
-paquete) de una clase de artefactos de Adalid. El valor de la propiedad
-es el nombre completo (incluyendo el paquete) de una clase Java que
-implemente la interfaz **adalid.commons.interfaces.Wrapper** y tenga un
-constructor con un objeto de la clase identificada por ***wrappable***
-como único parámetro. Todas las clases de artefactos de Adalid tienen
-una clase envolvente predeterminada. Solo para especificar una clase
-envolvente diferente para una clase de artefacto en particular hay
-necesidad de utilizar una propiedad **.wrapper**. La siguiente tabla
-muestra las clases envolventes predeterminadas.
+Las propiedades **.**<!-- -->**wrapper** permiten especificar las clases
+envolventes (*wrapper classes*) de las distintas clases de artefactos de
+Adalid. Los nombres de estas propiedades tienen la forma
+***wrappable*.wrapper**, en donde ***wrappable*** corresponde al nombre
+completo (incluyendo el paquete) de una clase de artefactos de Adalid.
+El valor de la propiedad es el nombre completo (incluyendo el paquete)
+de una clase Java que implemente la interfaz
+**adalid.commons.interfaces.Wrapper** y tenga un constructor con un
+objeto de la clase identificada por ***wrappable*** como único
+parámetro. Todas las clases de artefactos de Adalid tienen una clase
+envolvente predeterminada. Solo para especificar una clase envolvente
+diferente para una clase de artefacto en particular hay necesidad de
+utilizar una propiedad **.wrapper**. La siguiente tabla muestra las
+clases envolventes predeterminadas.
 
-  ---------------------------------------------------------------------------------------
-  **Clase de artefacto**          **Clase envolvente predeterminada**
-  ------------------------------- -------------------------------------------------------
-  Expresiones                     adalid.core.wrappers.ExpressionWrapper
-
-  Campos de Claves de Acceso      adalid.core.wrappers.KeyFieldWrapper
-
-  Operaciones                     adalid.core.wrappers.OperationWrapper
-
-  Entidades Persistentes          adalid.core.wrappers.PersistentEntityReferenceWrapper
-
-  Todas las demás clases de       adalid.core.wrappers.EntityWrapper
-  entidades                       
-
-  Propiedades y Parámetros de     adalid.core.wrappers.DataArtifactWrapper
-  tipo primitivo                  
-
-  Todas las demás clases de       adalid.core.wrappers.ArtifactWrapper
-  artefactos                      
-  ---------------------------------------------------------------------------------------
+| **Clase de artefacto** | **Clase envolvente predeterminada** |
+|:---|----|
+| Expresiones | adalid.core.wrappers.ExpressionWrapper |
+| Campos de Claves de Acceso | adalid.core.wrappers.KeyFieldWrapper |
+| Operaciones | adalid.core.wrappers.OperationWrapper |
+| Entidades Persistentes | adalid.core.wrappers.PersistentEntityReferenceWrapper |
+| Todas las demás clases de entidades | adalid.core.wrappers.EntityWrapper |
+| Propiedades y Parámetros de tipo primitivo | adalid.core.wrappers.DataArtifactWrapper |
+| Todas las demás clases de artefactos | adalid.core.wrappers.ArtifactWrapper |
 
 ### Propiedades do.isolated.delete
 
@@ -787,8 +804,8 @@ plataformas puede contener referencias a las siguientes variables:
   propiedad **root.folder** del archivo **bootstrapping.properties** del
   meta‑proyecto.
 
-- Variables definidas mediante propiedades **.string** en este mismo
-  archivo
+- Variables definidas mediante propiedades **.**<!-- -->**string** en
+  este mismo archivo
 
 El valor de las propiedades **file.resource.loader.path**,
 **do.isolated.delete** y **do.cascaded.delete** puede comenzar con una
@@ -797,7 +814,8 @@ referencias a la variable **project**.
 
 El valor de las propiedades **do.isolated.delete** y
 **do.cascaded.delete** puede contener referencias a las variables
-definidas mediante propiedades **.string** en este mismo archivo.
+definidas mediante propiedades **.**<!-- -->**string** en este mismo
+archivo.
 
 Siguiendo las reglas de Velocity, la notación formal para las
 referencias a una variable es **\${*variable*}** y la notación abreviada
@@ -835,23 +853,14 @@ Codificación de caracteres de la plantilla especificada mediante la
 propiedad **template**. La siguiente tabla muestra los valores que puede
 tomar esta propiedad.
 
-  -------------------------------------------------------------------------
-  **Valor**    **Descripción**
-  ------------ ------------------------------------------------------------
-  US‑ASCII     ASCII de 7 bits, también conocido como ISO646‑US
-
-  ISO‑8859‑1   Alfabeto Latino número 1, también conocido como ISO‑LATIN‑1
-
-  UTF‑8        Formato de transformación Unicode de 8 bits
-
-  UTF‑16       Formato de transformación Unicode de 16 bits
-
-  UTF‑16BE     Formato de transformación Unicode de 16 bits, orden
-               big‑endian
-
-  UTF‑16LE     Formato de transformación Unicode de 16 bits, orden
-               little‑endian
-  -------------------------------------------------------------------------
+| **Valor** | **Descripción** |
+|----|----|
+| US‑ASCII | ASCII de 7 bits, también conocido como ISO646‑US |
+| ISO‑8859‑1 | Alfabeto Latino número 1, también conocido como ISO‑LATIN‑1 |
+| UTF‑8 | Formato de transformación Unicode de 8 bits |
+| UTF‑16 | Formato de transformación Unicode de 16 bits |
+| UTF‑16BE | Formato de transformación Unicode de 16 bits, orden big‑endian |
+| UTF‑16LE | Formato de transformación Unicode de 16 bits, orden little‑endian |
 
 El valor por omisión de esta propiedad es **ISO‑8859‑1**.
 
@@ -883,9 +892,10 @@ se explica en la siguiente sección.
 
 Por ejemplo:
 
-> for‑each = entity
->
-> entity.getter = getEntitiesList
+``` java
+for‑each = entity
+entity.getter = getEntitiesList
+```
 
 En el ejemplo anterior se utiliza el método **getEntitiesList** del
 objeto **project** para obtener una colección de entidades, y se produce
@@ -915,11 +925,11 @@ puede ser explícitamente especificado mediante una propiedad
 
 Por ejemplo:
 
-> for‑each = entity.operation
->
-> entity.getter = getEntitiesList
->
-> operation.getter = getBusinessOperationsList
+``` java
+for‑each = entity.operation
+entity.getter = getEntitiesList
+operation.getter = getBusinessOperationsList
+```
 
 En el ejemplo anterior se ejecuta el método **getEntitiesList** del
 objeto **project** para obtener una colección de entidades; a
@@ -932,19 +942,21 @@ variable **operation**.
 
 ### Propiedades .getter
 
-Las propiedades **.getter** permiten definir los métodos para obtener
-los objetos o colecciones correspondientes a variables especificadas
-mediante la propiedad **for‑each**. Los nombres de estas propiedades
-tienen la forma ***variable*.getter**, en donde ***variable***
-corresponde al nombre de alguna de las variables especificadas mediante
-la propiedad **for‑each**. Los valores de estas propiedades son nombres
-de métodos sin parámetros de los objetos correspondientes.
+Las propiedades **.**<!-- -->**getter** permiten definir los métodos
+para obtener los objetos o colecciones correspondientes a variables
+especificadas mediante la propiedad **for‑each**. Los nombres de estas
+propiedades tienen la forma ***variable*.getter**, en donde
+***variable*** corresponde al nombre de alguna de las variables
+especificadas mediante la propiedad **for‑each**. Los valores de estas
+propiedades son nombres de métodos sin parámetros de los objetos
+correspondientes.
 
 Se debe especificar una sola propiedad **.getter** para cada variable de
-la propiedad **for‑each**. Si no se especifica la propiedad **.getter**
-de una variable, entonces el nombre del método que se utiliza para esa
-variable será el primero de los siguientes nombres que coincida con el
-de un método sin parámetros del objeto correspondiente:
+la propiedad **for‑each**. Si no se especifica la propiedad
+**.**<!-- -->**getter** de una variable, entonces el nombre del método
+que se utiliza para esa variable será el primero de los siguientes
+nombres que coincida con el de un método sin parámetros del objeto
+correspondiente:
 
 - **get*Plural*List**, donde ***Plural*** es el sustantivo plural del
   nombre de la variable. Para determinar el sustantivo plural se asume
@@ -964,7 +976,9 @@ de un método sin parámetros del objeto correspondiente:
 
 Por ejemplo, para la siguiente propiedad **for‑each**:
 
-> for‑each = entity
+``` java
+for‑each = entity
+```
 
 Si no se especifica la propiedad **entity.getter**, entonces el nombre
 del método para la variable **entity** será el primero de los siguientes
@@ -975,15 +989,15 @@ dan como resultado **getEntity**.
 
 ### Propiedades .predicate
 
-Las propiedades **.predicate** permiten definir predicados para filtrar
-las colecciones correspondientes a variables especificadas mediante la
-propiedad **for‑each**. Los nombres de estas propiedades tienen la forma
-***variable*.predicate**, en donde ***variable*** corresponde al nombre
-de alguna de las variables especificadas mediante la propiedad
-**for‑each**. Los valores de estas propiedades son nombres completos
-(incluyendo el paquete) de clases Java que implementen la interfaz
-**org.apache.commons.collections.Predicate** y tengan un constructor
-público sin parámetros.
+Las propiedades **.**<!-- -->**predicate** permiten definir predicados
+para filtrar las colecciones correspondientes a variables especificadas
+mediante la propiedad **for‑each**. Los nombres de estas propiedades
+tienen la forma ***variable*.predicate**, en donde ***variable***
+corresponde al nombre de alguna de las variables especificadas mediante
+la propiedad **for‑each**. Los valores de estas propiedades son nombres
+completos (incluyendo el paquete) de clases Java que implementen la
+interfaz **org.apache.commons.collections.Predicate** y tengan un
+constructor público sin parámetros.
 
 Se pueden especificar tantas propiedades **.predicate** como sea
 necesario para una misma colección. Los predicados se combinan con el
@@ -1009,28 +1023,28 @@ método establecido por la correspondiente propiedad **.predicate.join**.
 
 Método que se utiliza para combinar los predicados definidos para
 filtrar una colección. Solo es relevante cuando se especifica más de una
-propiedad **.predicate** y/o **.not.predicate** para una misma
-colección. Los valores que puede tomar esta propiedad son: **all, any,
-none** y **one**. Si es **all**, se generan archivos para los elementos
-de la colección que cumplan con todos los predicados. Si es **any**, se
-generan archivos para los elementos de la colección que cumplan al menos
-con uno de los predicados. Si es **none**, se generan archivos para los
-elementos de la colección que no cumplan ninguno de los predicados. Si
-es **one**, se generan archivos para los elementos de la colección que
-no cumplan con uno y solo uno de los predicados. El valor por omisión de
-esta propiedad es **all**.
+propiedad **.**<!-- -->**predicate** y/o **.not.predicate** para una
+misma colección. Los valores que puede tomar esta propiedad son: **all,
+any, none** y **one**. Si es **all**, se generan archivos para los
+elementos de la colección que cumplan con todos los predicados. Si es
+**any**, se generan archivos para los elementos de la colección que
+cumplan al menos con uno de los predicados. Si es **none**, se generan
+archivos para los elementos de la colección que no cumplan ninguno de
+los predicados. Si es **one**, se generan archivos para los elementos de
+la colección que no cumplan con uno y solo uno de los predicados. El
+valor por omisión de esta propiedad es **all**.
 
 ### Propiedades .comparator
 
-Las propiedades **.comparator** permiten definir comparadores para
-ordenar las colecciones correspondientes a variables especificadas
-mediante la propiedad **for‑each**. Los nombres de estas propiedades
-tienen la forma ***variable*.comparator**, en donde ***variable***
-corresponde al nombre de alguna de las variables especificadas mediante
-la propiedad **for‑each**. Los valores de estas propiedades son nombres
-completos (incluyendo el paquete) de clases Java que implementen la
-interfaz **java.util.Comparator** y tengan un constructor público sin
-parámetros.
+Las propiedades **.**<!-- -->**comparator** permiten definir
+comparadores para ordenar las colecciones correspondientes a variables
+especificadas mediante la propiedad **for‑each**. Los nombres de estas
+propiedades tienen la forma ***variable*.comparator**, en donde
+***variable*** corresponde al nombre de alguna de las variables
+especificadas mediante la propiedad **for‑each**. Los valores de estas
+propiedades son nombres completos (incluyendo el paquete) de clases Java
+que implementen la interfaz **java.util.Comparator** y tengan un
+constructor público sin parámetros.
 
 Se pueden especificar tantas propiedades **.comparator** como sea
 necesario para una misma colección. Los comparadores se combinan para
@@ -1063,23 +1077,14 @@ propiedad no tiene valor por omisión.
 Codificación de caracteres de los archivos generados. La siguiente tabla
 muestra los valores que puede tomar esta propiedad.
 
-  -------------------------------------------------------------------------
-  **Valor**    **Descripción**
-  ------------ ------------------------------------------------------------
-  US‑ASCII     ASCII de 7 bits, también conocido como ISO646‑US
-
-  ISO‑8859‑1   Alfabeto Latino número 1, también conocido como ISO‑LATIN‑1
-
-  UTF‑8        Formato de transformación Unicode de 8 bits
-
-  UTF‑16       Formato de transformación Unicode de 16 bits
-
-  UTF‑16BE     Formato de transformación Unicode de 16 bits, orden
-               big‑endian
-
-  UTF‑16LE     Formato de transformación Unicode de 16 bits, orden
-               little‑endian
-  -------------------------------------------------------------------------
+| **Valor** | **Descripción** |
+|----|----|
+| US‑ASCII | ASCII de 7 bits, también conocido como ISO646‑US |
+| ISO‑8859‑1 | Alfabeto Latino número 1, también conocido como ISO‑LATIN‑1 |
+| UTF‑8 | Formato de transformación Unicode de 8 bits |
+| UTF‑16 | Formato de transformación Unicode de 16 bits |
+| UTF‑16BE | Formato de transformación Unicode de 16 bits, orden big‑endian |
+| UTF‑16LE | Formato de transformación Unicode de 16 bits, orden little‑endian |
 
 El valor por omisión de esta propiedad es **ISO‑8859‑1**.
 
@@ -1114,35 +1119,37 @@ plataforma Java.
 
 ### Propiedades .string
 
-Las propiedades **.string** permiten definir variables cuyo valor es una
-cadena de caracteres. Los nombres de estas propiedades tienen la forma
-***identificador*.string**, en donde ***identificador*** corresponde al
-nombre que se da a la variable y debe cumplir con las reglas de
-nomenclatura de Velocity; es decir, debe comenzar por una letra y solo
-puede contener letras, números, guiones y guiones bajos (*underscores*).
-El valor de la propiedad es el valor que se da a la variable.
+Las propiedades **.**<!-- -->**string** permiten definir variables cuyo
+valor es una cadena de caracteres. Los nombres de estas propiedades
+tienen la forma ***identificador*.string**, en donde ***identificador***
+corresponde al nombre que se da a la variable y debe cumplir con las
+reglas de nomenclatura de Velocity; es decir, debe comenzar por una
+letra y solo puede contener letras, números, guiones y guiones bajos
+(*underscores*). El valor de la propiedad es el valor que se da a la
+variable.
 
 Se pueden incluir referencias a variables definidas mediante propiedades
-**.string** en los valores de las propiedades **template**, **path**,
-**package**, **file**, **execute-command** y **execute-directory** del
-mismo archivo y en la plantilla especificada mediante la propiedad
-**template**. Siguiendo las reglas de Velocity, la notación formal para
-las referencias a estas variables es **\${*identificador*}** y la
-notación abreviada es **\$*identificador***.
+**.**<!-- -->**string** en los valores de las propiedades **template**,
+**path**, **package**, **file**, **execute-command** y
+**execute-directory** del mismo archivo y en la plantilla especificada
+mediante la propiedad **template**. Siguiendo las reglas de Velocity, la
+notación formal para las referencias a estas variables es
+**\${*identificador*}** y la notación abreviada es
+**\$*identificador***.
 
 ### Propiedades .class
 
-Las propiedades **.class** permiten definir variables cuyo valor es una
-clase Java. Los nombres de estas propiedades tienen la forma
-***identificador*.class**, en donde ***identificador*** corresponde al
-nombre que se da a la variable y debe cumplir con las reglas de
-nomenclatura de Velocity; es decir, debe comenzar por una letra y solo
-puede contener letras, números, guiones y guiones bajos (*underscores*).
-El valor de la propiedad es el nombre completo (incluyendo el paquete)
-de una clase Java.
+Las propiedades **.**<!-- -->**class** permiten definir variables cuyo
+valor es una clase Java. Los nombres de estas propiedades tienen la
+forma ***identificador*.class**, en donde ***identificador***
+corresponde al nombre que se da a la variable y debe cumplir con las
+reglas de nomenclatura de Velocity; es decir, debe comenzar por una
+letra y solo puede contener letras, números, guiones y guiones bajos
+(*underscores*). El valor de la propiedad es el nombre completo
+(incluyendo el paquete) de una clase Java.
 
-Las variables definidas mediante propiedades **.class** pueden ser
-utilizadas en la plantilla especificada mediante la propiedad
+Las variables definidas mediante propiedades **.**<!-- -->**class**
+pueden ser utilizadas en la plantilla especificada mediante la propiedad
 **template**. Estas variables se utilizan para ejecutar los métodos
 estáticos de la clase especificada. Siguiendo las reglas de Velocity, la
 notación formal para las referencias a estas variables es
@@ -1159,18 +1166,18 @@ automáticamente.
 
 ### Propiedades .instance
 
-Las propiedades **.instance** permiten definir variables cuyo valor es
-una instancia de una clase Java. Los nombres de estas propiedades tienen
-la forma ***identificador.*instance**, en donde ***identificador***
-corresponde al nombre que se da a la variable y debe cumplir con las
-reglas de nomenclatura de Velocity; es decir, debe comenzar por una
-letra y solo puede contener letras, números, guiones y guiones bajos
-(*underscores*). El valor de la propiedad es el nombre completo
-(incluyendo el paquete) de una clase Java que tenga un constructor
-público sin parámetros.
+Las propiedades **.**<!-- -->**instance** permiten definir variables
+cuyo valor es una instancia de una clase Java. Los nombres de estas
+propiedades tienen la forma ***identificador.*instance**, en donde
+***identificador*** corresponde al nombre que se da a la variable y debe
+cumplir con las reglas de nomenclatura de Velocity; es decir, debe
+comenzar por una letra y solo puede contener letras, números, guiones y
+guiones bajos (*underscores*). El valor de la propiedad es el nombre
+completo (incluyendo el paquete) de una clase Java que tenga un
+constructor público sin parámetros.
 
-Las variables definidas mediante propiedades **.instance** pueden ser
-utilizadas en la plantilla especificada mediante la propiedad
+Las variables definidas mediante propiedades **.**<!-- -->**instance**
+pueden ser utilizadas en la plantilla especificada mediante la propiedad
 **template**. Estas variables se utilizan para ejecutar los métodos de
 la clase especificada. Siguiendo las reglas de Velocity, la notación
 formal para las referencias a estas variables es **\${*identificador*}**
@@ -1185,19 +1192,19 @@ la notación formal para las referencias a esta variable es
 
 ### Propiedades .programmer
 
-Las propiedades **.programmer** permiten definir variables cuyo valor es
-una instancia de una clase Java. Los nombres de estas propiedades tienen
-la forma ***identificador*.programmer**, en donde ***identificador***
-corresponde al nombre que se da a la variable y debe cumplir con las
-reglas de nomenclatura de Velocity; es decir, debe comenzar por una
-letra y solo puede contener letras, números, guiones y guiones bajos
-(*underscores*). El valor de la propiedad es el nombre completo
-(incluyendo el paquete) de una clase Java que implemente la interfaz
-**adalid.commons.interfaces.Programmer** y tenga un constructor público
-sin parámetros.
+Las propiedades **.**<!-- -->**programmer** permiten definir variables
+cuyo valor es una instancia de una clase Java. Los nombres de estas
+propiedades tienen la forma ***identificador*.programmer**, en donde
+***identificador*** corresponde al nombre que se da a la variable y debe
+cumplir con las reglas de nomenclatura de Velocity; es decir, debe
+comenzar por una letra y solo puede contener letras, números, guiones y
+guiones bajos (*underscores*). El valor de la propiedad es el nombre
+completo (incluyendo el paquete) de una clase Java que implemente la
+interfaz **adalid.commons.interfaces.Programmer** y tenga un constructor
+público sin parámetros.
 
-Las variables definidas mediante propiedades **.programmer** pueden ser
-utilizadas en la plantilla especificada mediante la propiedad
+Las variables definidas mediante propiedades **.**<!-- -->**programmer**
+pueden ser utilizadas en la plantilla especificada mediante la propiedad
 **template**. Estas variables se utilizan para ejecutar los métodos de
 la clase especificada. Siguiendo las reglas de Velocity, la notación
 formal para las referencias a estas variables es **\${*identificador*}**
@@ -1205,15 +1212,16 @@ y la notación abreviada es **\$*identificador***.
 
 ### Propiedades .wrapper
 
-Las propiedades **.wrapper** permiten especificar las clases envolventes
-(*wrapper classes*) de las distintas clases de artefactos de Adalid. Los
-nombres de estas propiedades tienen la forma ***wrappable*.wrapper**, en
-donde ***wrappable*** corresponde al nombre completo (incluyendo el
-paquete) de una clase de artefactos de Adalid. El valor de la propiedad
-es el nombre completo (incluyendo el paquete) de una clase Java que
-implemente la interfaz **adalid.commons.interfaces.Wrapper** y tenga un
-constructor con un objeto de la clase identificada por ***wrappable***
-como único parámetro.
+Las propiedades **.**<!-- -->**wrapper** permiten especificar las clases
+envolventes (*wrapper classes*) de las distintas clases de artefactos de
+Adalid. Los nombres de estas propiedades tienen la forma
+***wrappable*.wrapper**, en donde ***wrappable*** corresponde al nombre
+completo (incluyendo el paquete) de una clase de artefactos de Adalid.
+El valor de la propiedad es el nombre completo (incluyendo el paquete)
+de una clase Java que implemente la interfaz
+**adalid.commons.interfaces.Wrapper** y tenga un constructor con un
+objeto de la clase identificada por ***wrappable*** como único
+parámetro.
 
 Todas las clases de artefactos de Adalid tienen una clase envolvente
 predeterminada. Solo para especificar una clase envolvente diferente
@@ -1221,21 +1229,13 @@ para una clase de artefacto en particular hay necesidad de utilizar una
 propiedad **.wrapper**. La siguiente tabla muestra las clases
 envolventes predeterminadas.
 
-  ---------------------------------------------------------------------------------------
-  **Clase de artefacto**          **Clase envolvente predeterminada**
-  ------------------------------- -------------------------------------------------------
-  Expresiones                     adalid.core.wrappers.ExpressionWrapper
-
-  Campos de Claves de Acceso      adalid.core.wrappers.KeyFieldWrapper
-
-  Entidades Persistentes          adalid.core.wrappers.PersistentEntityReferenceWrapper
-
-  Propiedades y Parámetros de     adalid.core.wrappers.DataArtifactWrapper
-  tipo primitivo                  
-
-  Todas las demás clases de       adalid.core.wrappers.ArtifactWrapper
-  artefactos                      
-  ---------------------------------------------------------------------------------------
+| **Clase de artefacto** | **Clase envolvente predeterminada** |
+|:---|----|
+| Expresiones | adalid.core.wrappers.ExpressionWrapper |
+| Campos de Claves de Acceso | adalid.core.wrappers.KeyFieldWrapper |
+| Entidades Persistentes | adalid.core.wrappers.PersistentEntityReferenceWrapper |
+| Propiedades y Parámetros de tipo primitivo | adalid.core.wrappers.DataArtifactWrapper |
+| Todas las demás clases de artefactos | adalid.core.wrappers.ArtifactWrapper |
 
 ### Variables
 
@@ -1275,6 +1275,6 @@ El carácter separador de ruta (*path separator*) que se utiliza en los
 valores de las propiedades es la barra oblicua (*slash*), aun en
 ambiente Windows.
 
-[^1]: Los meta‑proyectos sirven para modelar aplicaciones y la ejecución
-    de los meta‑proyectos genera proyectos que implementan las
+[^1]:  Los meta‑proyectos sirven para modelar aplicaciones y la
+    ejecución de los meta‑proyectos genera proyectos que implementan las
     aplicaciones modeladas.
