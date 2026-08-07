@@ -4679,7 +4679,7 @@ Para que un usuario estándar pueda ejecutar una función de acceso
 restringido es necesario asociar el usuario a algún rol que cuente con
 la autorización correspondiente.
 
-[^1]:  Los *timestamps* con campos que tienen fecha y hora
+[^1]: Los *timestamps* con campos que tienen fecha y hora
 
-[^2]:  Las propiedades temporales pueden ser de tipo fecha, hora o
+[^2]: Las propiedades temporales pueden ser de tipo fecha, hora o
     *timestamp* (fecha y hora).

@@ -1,204 +1,199 @@
-# Apéndice 1: Meta-entidades predefinidas de jee2
+﻿# Apéndice 1: Meta-entidades predefinidas de jee2
 
 Las siguientes entidades son utilizadas por los servicios básicos, los
 servicios complementarios y los módulos genéricos de Auditoría y Control
 de Acceso; por lo tanto, siempre forman parte de las aplicaciones
 generadas.
 
-1.  
+1.  AccesoAnomalo
 
-2.  AccesoAnomalo
+2.  AccionArchivoCargado
 
-3.  AccionArchivoCargado
+3.  Aplicacion
 
-4.  Aplicacion
+4.  ArchivoAdjunto
 
-5.  ArchivoAdjunto
+5.  AtributoAplicacion
 
-6.  AtributoAplicacion
+6.  AtributoAplicacionAjustable
 
-7.  AtributoAplicacionAjustable
+7.  CampoValorTemporal
 
-8.  CampoValorTemporal
+8.  ClaseFabricador
 
-9.  ClaseFabricador
+9.  ClaseJava
 
-10. ClaseJava
+10. ClaseRecurso
 
-11. ClaseRecurso
+11. CilenteServicioWeb
 
-12. CilenteServicioWeb
+12. ColumnasOcultas
 
-13. ColumnasOcultas
+13. CondicionEjeFun
 
-14. CondicionEjeFun
+14. CondicionTarea
 
-15. CondicionTarea
+15. ConjuntoSegmento
 
-16. ConjuntoSegmento
+16. DialogoDinamicoRemoto
 
-17. DialogoDinamicoRemoto
+17. Dominio
 
-18. Dominio
+18. DominioParametro
 
-19. DominioParametro
+19. ElementoSegmento
 
-20. ElementoSegmento
+20. FiltroFuncion
 
-21. FiltroFuncion
+21. FiltroFuncionPar
 
-22. FiltroFuncionPar
+22. FormatoPaginaInforme
 
-23. FormatoPaginaInforme
+23. Funcion
 
-24. Funcion
+24. FuncionParametro
 
-25. FuncionParametro
+25. GrupoProceso
 
-26. GrupoProceso
+26. GrupoUsuario
 
-27. GrupoUsuario
+27. MensajeAplicacion
 
-28. MensajeAplicacion
+28. Metodo2fa
 
-29. Metodo2fa
+29. ModuloAplicacion
 
-30. ModuloAplicacion
+30. OperadorCom
 
-31. OperadorCom
+31. Pagina
 
-32. Pagina
+32. PaginaEspecial
 
-33. PaginaEspecial
+33. PaginaInicio
 
-34. PaginaInicio
+34. PaginaUsuario
 
-35. PaginaUsuario
+35. Parametro
 
-36. Parametro
+36. RangoAgregacion
 
-37. RangoAgregacion
+37. RangoComparacion
 
-38. RangoComparacion
+38. RastroFuncion
 
-39. RastroFuncion
+39. RastroFuncionPar
 
-40. RastroFuncionPar
+40. RastroInforme
 
-41. RastroInforme
+41. RastroProceso
 
-42. RastroProceso
+42. RastroProcesoNativo
 
-43. RastroProcesoNativo
+43. Recurso
 
-44. Recurso
+44. RecursoValor
 
-45. RecursoValor
+45. Rol
 
-46. Rol
+46. RolAplicacion
 
-47. RolAplicacion
+47. RolFiltroFuncion
 
-48. RolFiltroFuncion
+48. RolFuncion
 
-49. RolFuncion
+49. RolFuncionPar
 
-50. RolFuncionPar
+50. RolPagina
 
-51. RolPagina
+51. RolPaginaEspecial
 
-52. \
-    RolPaginaEspecial
+52. RolUsuario
 
-53. RolUsuario
+53. RolVistaFuncionSegmento
 
-54. RolVistaFuncionSegmento
+54. Segmento
 
-55. Segmento
+55. SeveridadAccesoAnomalo
 
-56. SeveridadAccesoAnomalo
+56. SeveridadMensaje
 
-57. SeveridadMensaje
+57. SubtipoGrafico
 
-58. SubtipoGrafico
+58. TareaUsuario
 
-59. TareaUsuario
+59. TareaUsuarioCorreo
 
-60. TareaUsuarioCorreo
+60. TareaVirtual
 
-61. TareaVirtual
+61. TipoAccesoAnomalo
 
-62. TipoAccesoAnomalo
+62. TipoAgregacion
 
-63. TipoAgregacion
+63. TipoClaseRecurso
 
-64. TipoClaseRecurso
+64. TipoComparacion
 
-65. TipoComparacion
+65. TipoDatoPar
 
-66. TipoDatoPar
+66. TipoDominio
 
-67. TipoDominio
+67. TipoFuncion
 
-68. TipoFuncion
+68. TipoGrafico
 
-69. TipoGrafico
+69. TipoInforme
 
-70. TipoInforme
+70. TipoNodo
 
-71. TipoNodo
+71. TipoPagina
 
-72. TipoPagina
+72. TipoParametro
 
-73. TipoParametro
+73. TipoParametroDom
 
-74. TipoParametroDom
+74. TipoRastroFun
 
-75. TipoRastroFun
+75. TipoRecurso
 
-76. TipoRecurso
+76. TipoRestriccionFormatos
 
-77. TipoRestriccionFormatos
+77. TipoRol
 
-78. TipoRol
+78. TipoUsuario
 
-79. TipoUsuario
+79. TipoValor
 
-80. TipoValor
+80. TipoValorCriterio
 
-81. TipoValorCriterio
+81. TransicionTareaUsuario
 
-82. TransicionTareaUsuario
+82. Usuario
 
-83. Usuario
+83. UsuarioFuncion
 
-84. UsuarioFuncion
+84. UsuarioFuncionPar
 
-85. UsuarioFuncionPar
+85. UsuarioModulo
 
-86. UsuarioModulo
+86. UsuarioPasskey
 
-87. UsuarioPasskey
+87. UsuarioPassword
 
-88. UsuarioPassword
+88. UsuarioSegmento
 
-89. UsuarioSegmento
+89. UsuarioTipoAccesoAnomalo
 
-90. UsuarioTipoAccesoAnomalo
+90. VersionAdalid
 
-91. VersionAdalid
+91. VistaFuncion
 
-92. VistaFuncion
-
-93. VistaFuncionCol
+92. VistaFuncionCol
 
 ### Entidades opcionales
 
 Las siguientes entidades son utilizadas solo por el módulo de Control de
 Pruebas; por lo tanto, solo forman parte de las aplicaciones generadas
 que incluyen ese módulo.
-
-94. 
 
 <!-- -->
 
@@ -249,8 +244,6 @@ que incluyen ese módulo.
 Las siguientes entidades son utilizadas por el servicio de importación
 de archivos CSV y solo forman parte de las aplicaciones que las incluyan
 explícitamente en alguno de sus módulos.
-
-95. 
 
 <!-- -->
 
@@ -425,7 +418,7 @@ script **createdb** y luego el script **makedb**. Alternativamente, si
 se desea crear la base de datos de la aplicación con datos generados, se
 puede ejecutar solo el script **maketestdb**. Para más información sobre
 la generación de datos vea el capítulo [Generación de
-datos](#generación-de-datos).
+datos](meta-programacion-datos#generación-de-datos).
 
 Si después de crear la base de datos se hacen cambios al modelo de la
 aplicación, entonces se debe crear nuevamente la base de datos. En este
@@ -682,7 +675,7 @@ script **createdb** y luego el script **makedb**. Si se desea crear la
 base de datos de la aplicación con datos generados, se puede ejecutar el
 script **maketestdb** en lugar de **makedb**. Para más información sobre
 la generación de datos vea el capítulo [Generación de
-datos](#generación-de-datos).
+datos](meta-programacion-datos#generación-de-datos).
 
 Si después de crear la base de datos se hacen cambios al modelo de la
 aplicación, entonces se debe crear nuevamente la base de datos,
@@ -1179,7 +1172,7 @@ aplicación sin perder la refinación.
 El generador **jee2** genera una aplicación empresarial (enterprise
 application). El nombre de esta aplicación, y el del directorio donde se
 genera, es el **alias** del proyecto generado (vea [Método
-setAlias](#método-setalias)). La aplicación empresarial está integrada
+setAlias](meta-programacion-proyectos#método-setalias)). La aplicación empresarial está integrada
 por los siguientes módulos Java EE y librerías Java SE:
 
 - Un módulo EJB que contiene los componentes de negocio de la
@@ -1264,8 +1257,8 @@ integrada por:
 - Una librería Java SE para generar el directorio de dependencias
   necesarias al utilizar procesos nativos del sistema operativo para
   exportar archivos y generar informes (vea los métodos
-  [setExporterShellEnabled](#método-setexportershellenabled) y
-  [setReporterShellEnabled](#método-setreportershellenabled)). El nombre
+  [setExporterShellEnabled](meta-programacion-proyectos#método-setexportershellenabled) y
+  [setReporterShellEnabled](meta-programacion-proyectos#método-setreportershellenabled)). El nombre
   de la librería, y el del directorio donde se genera, es el **alias**
   del proyecto generado con el sufijo **‑lib‑dir**.
 
@@ -1387,7 +1380,7 @@ modificados y las modificaciones no se pierdan al regenerar la
 aplicación (a menos que se elimine el archivo antes de regenerar). Para
 especificar los archivos que no se deben regenerar si ya existen se
 utiliza el método
-[addFilePreservationPattern](#método-addfilepreservationpattern).
+[addFilePreservationPattern](meta-programacion-proyectos#método-addfilepreservationpattern).
 
 **ADVERTENCIA**: a partir de la versión 4.7 la clave de sitio se puede
 establecer mediante el método **setGoogleRecaptchaSiteKey** y, por lo
@@ -1422,7 +1415,7 @@ funciones stub. Los nombres de las funciones de control tienen la forma
 SQL de la entidad a la cual pertenece la operación; y ***operacion***
 corresponde al nombre SQL de la operación. El nombre de las funciones
 stub depende del valor del atributo **overloading** de la operación (vea
-[Anotación ProcessOperationClass](#anotación-processoperationclass)). Si
+[Anotación ProcessOperationClass](meta-programacion-operaciones#anotación-processoperationclass)). Si
 el valor de **overloading** es TRUE, el nombre de la función stub será
 igual al de la función de control; para diferenciar la firma, la función
 stub pierde el parámetro **\_super\$**, que es el primero de los
@@ -1480,8 +1473,8 @@ MESSAGE](https://www.postgresql.org/docs/12/plpgsql-errors-and-messages.html).
 
 Si no se produce una excepción, el usuario recibirá el mensaje
 informativo de operación exitosa establecido mediante los métodos
-[setDefaultSuccessMessage](#método-setdefaultsuccessmessage) o
-[setLocalizedSuccessMessage](#método-setlocalizedsuccessmessage) de la
+[setDefaultSuccessMessage](meta-programacion-operaciones#método-setdefaultsuccessmessage) o
+[setLocalizedSuccessMessage](meta-programacion-operaciones#método-setlocalizedsuccessmessage) de la
 meta-operación. Si se desea un dar mensaje diferente, la función debe
 actualizar la columna `descripcion_error` de la tabla
 `rastro_proceso_temporal`; por ejemplo, en la función `rol$copiar$biz`
@@ -1517,7 +1510,7 @@ regenerar la aplicación y actualizar la base de datos de la aplicación.
 
 A partir de la versión 4.8, las funciones que construyen una nueva
 instancia (procesos de negocio decorados con la anotación
-[ConstructionOperationClass](#anotación-constructionoperationclass)),
+[ConstructionOperationClass](meta-programacion-operaciones#anotación-constructionoperationclass)),
 también deben actualizar la columna `id_recurso_obtenido` de la tabla
 `rastro_proceso_temporal`, para mostrar la instancia construida abriendo
 la página de consulta o registro de esa clase de entidad (vea el
@@ -1587,8 +1580,8 @@ producir una excepción mediante el procedimiento
 
 Si no se produce una excepción, el usuario recibirá el mensaje
 informativo de operación exitosa establecido mediante los métodos
-[setDefaultSuccessMessage](#método-setdefaultsuccessmessage) o
-[setLocalizedSuccessMessage](#método-setlocalizedsuccessmessage) de la
+[setDefaultSuccessMessage](meta-programacion-operaciones#método-setdefaultsuccessmessage) o
+[setLocalizedSuccessMessage](meta-programacion-operaciones#método-setlocalizedsuccessmessage) de la
 meta-operación. Si se desea un dar mensaje diferente, la función debe
 ejecutar la función `rastro_proceso_temporal$modify`; por ejemplo, en la
 función `rol$copiar$biz` se ejecuta:
@@ -1622,7 +1615,7 @@ regenerar la aplicación y actualizar la base de datos de la aplicación.
 
 A partir de la versión 4.8, las funciones que construyen una nueva
 instancia (procesos de negocio decorados con la anotación
-[ConstructionOperationClass](#anotación-constructionoperationclass)),
+[ConstructionOperationClass](meta-programacion-operaciones#anotación-constructionoperationclass)),
 también deben actualizar la columna `id_recurso_obtenido` de la tabla
 `rastro_proceso_temporal`, para mostrar la instancia construida abriendo
 la página de consulta o registro de esa clase de entidad (vea el
@@ -1698,9 +1691,9 @@ siguientes pasos:
   ***Entidad*BusinessProcessLogicImpl** generada es una plantilla de
   implementación de componentes de lógica de procesos de negocio; su
   generación se puede controlar utilizando el elemento **bpi** de la
-  anotación [EntityCodeGen](#anotación-entitycodegen) de la meta-entidad
+  anotación [EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) de la meta-entidad
   y el [atributo
-  extraordinario](#atributos-extraordinarios-predefinidos-para-los-proyectos-maestros)
+  extraordinario](meta-programacion-proyectos#atributos-extraordinarios-predefinidos-para-los-proyectos-maestros)
   DISABLE_BPL_IMPL_GENERATION al proyecto maestro. **Las plantillas que
   ya existen no son regeneradas**.
 
@@ -1717,8 +1710,8 @@ excepción.
 
 Si no se produce una excepción, el usuario recibirá el mensaje
 informativo de operación exitosa establecido mediante los métodos
-[setDefaultSuccessMessage](#método-setdefaultsuccessmessage) o
-[setLocalizedSuccessMessage](#método-setlocalizedsuccessmessage) de la
+[setDefaultSuccessMessage](meta-programacion-operaciones#método-setdefaultsuccessmessage) o
+[setLocalizedSuccessMessage](meta-programacion-operaciones#método-setlocalizedsuccessmessage) de la
 meta-operación. Si se desea dar un mensaje diferente, el método debe
 ejecutar el método `setMensaje` del objeto `message` que recibe como
 primer parámetro; por ejemplo, en el método `eliminarArchivoServidorWeb`
@@ -1752,7 +1745,7 @@ de la clase `AbstractBusinessProcessBean`.
 
 A partir de la versión 4.8, los métodos que construyen una nueva
 instancia (procesos de negocio decorados con la anotación
-[ConstructionOperationClass](#anotación-constructionoperationclass)),
+[ConstructionOperationClass](meta-programacion-operaciones#anotación-constructionoperationclass)),
 también deben ejecutar el método `setIdRecursoObtenido` del objeto
 `message` que reciben como primer parámetro, para mostrar la instancia
 construida abriendo la página de consulta o registro de esa clase de
@@ -1770,7 +1763,7 @@ los siguientes pasos:
 #### *En el meta-proyecto*
 
 Agregar los elementos `importer` y `csv` a la anotación
-[@EntityCodeGen](#anotación-entitycodegen) de la entidad; por ejemplo:
+[@EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) de la entidad; por ejemplo:
 
 ``` java
 @EntityCodeGen(csv = Kleenean.TRUE, importer = "importar")
@@ -2281,7 +2274,7 @@ todos los archivos con extensión **sql** que se encuentran en el
 subdirectorio **source\management\resources\database\postgresql\views**.
 
 Si la consulta de la operación es dinámica (vea [Anotación
-ReportOperationClass](#anotación-reportoperationclass)) los nombres de
+ReportOperationClass](meta-programacion-operaciones#anotación-reportoperationclass)) los nombres de
 los parámetros de la operación deben ser nombres de columnas de la vista
 que utiliza el informe. Si la consulta de la operación es estática, los
 nombres de los parámetros de la operación deben ser nombres de
@@ -2473,7 +2466,7 @@ entidad, se deben seguir los siguientes pasos:
 
 - Habilitar la ejecución de las funciones complementarias, decorando la
   meta‑entidad con la anotación
-  [EntityTriggers](#anotación-entitytriggers). El valor predeterminado
+  [EntityTriggers](meta-programacion-entidades-parte-1#anotación-entitytriggers). El valor predeterminado
   de los atributos de esa anotación es FALSE, lo que significa que no se
   debe ejecutar ninguna de las funciones complementarias. En el ejemplo
   anterior se puede ver que las líneas que ejecutan las funciones
@@ -2879,7 +2872,7 @@ seguir los siguientes pasos:
 - Habilitar la ejecución de las funciones complementarias codificadas.
   La ejecución de las funciones con sufijo **bv1**, **av1**, **bv2**,
   **av2**, **bc1** y **ac1**, se habilita decorando la meta‑entidad con
-  la anotación [EntityTriggers](#anotación-entitytriggers): el elemento
+  la anotación [EntityTriggers](meta-programacion-entidades-parte-1#anotación-entitytriggers): el elemento
   **beforeValue** habilita las funciones **bv1** y **bv2**; el elemento
   **afterValue** habilita las funciones **av1** y **av2**; el elemento
   **beforeCheck** habilita las funciones **bc1**; y el elemento
@@ -3307,7 +3300,7 @@ impedir la ejecución del proceso.
 
 Por otra parte, se puede especificar el plazo para enviar cada tipo de
 mensaje mediante elementos de la [Anotación
-ProcessOperationClass](#anotación-processoperationclass).
+ProcessOperationClass](meta-programacion-operaciones#anotación-processoperationclass).
 Alternativamente, se puede agregar al proyecto generado una clase que
 determine la fecha y hora para enviar los mensajes; para esto se deben
 seguir los siguientes pasos:
@@ -3608,7 +3601,7 @@ proveedor del servicio. El documento **Uso de Telemo SMS** del documento
 necesaria para generar y configurar sus aplicaciones de forma que puedan
 utilizar el servicio de mensajería de Telemo Group.
 
-El método [setDefaultSMSProvider](#método-setdefaultsmsprovider) permite
+El método [setDefaultSMSProvider](meta-programacion-proyectos#método-setdefaultsmsprovider) permite
 especificar cual será el proveedor de mensajería de texto
 predeterminado.
 
@@ -3953,9 +3946,9 @@ en la clase de la página.
 La forma más rápida y sencilla de comenzar la programación de una clase
 asistente es utilizar una de las plantillas de asistentes de página
 generadas; su generación se puede controlar utilizando el elemento
-**assistants** de la anotación [EntityCodeGen](#anotación-entitycodegen)
+**assistants** de la anotación [EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen)
 de la meta-entidad y el [atributo
-extraordinario](#atributos-extraordinarios-predefinidos-para-los-proyectos-maestros)
+extraordinario](meta-programacion-proyectos#atributos-extraordinarios-predefinidos-para-los-proyectos-maestros)
 DISABLE_PAGE_ASSISTANT_GENERATION al proyecto maestro. **Las plantillas
 que ya existen no son regeneradas**.
 
@@ -4189,10 +4182,10 @@ acción, antes y después del componente principal, y antes, después y
 adentro del encabezado del maestro (en las páginas Maestro/Detalle). Se
 pueden agregar snippets a las diferentes vistas (páginas) de las
 entidades, mediante los elementos de las anotaciones
-[EntityTableView](#anotación-entitytableview),
-[EntityDetailView](#anotación-entitydetailview),
-[EntityTreeView](#anotación-entitytreeview) y
-[EntityConsoleView](#anotación-entityconsoleview).
+[EntityTableView](meta-programacion-entidades-parte-1#anotación-entitytableview),
+[EntityDetailView](meta-programacion-entidades-parte-1#anotación-entitydetailview),
+[EntityTreeView](meta-programacion-entidades-parte-1#anotación-entitytreeview) y
+[EntityConsoleView](meta-programacion-entidades-parte-1#anotación-entityconsoleview).
 
 Si fuese necesario, los beans JSF de las páginas se pueden extender como
 se explica en la sección [Extensión de páginas Web
@@ -4417,8 +4410,8 @@ casos, ***Clase*** corresponde a la clase de la colección.
 
 Adicionalmente, también se pueden agregar snippets para cada parámetro
 de cada operación y cada propiedad de cada entidad, mediante elementos
-de las anotaciones [ParameterField](#anotación-parameterfield) y
-[PropertyField](#anotación-propertyfield).
+de las anotaciones [ParameterField](meta-programacion-operaciones#anotación-parameterfield) y
+[PropertyField](meta-programacion-entidades-parte-2#anotación-propertyfield).
 
 Si fuese necesario, los beans JSF de las páginas de ejecución de
 operaciones de negocio se pueden extender como se explica en la sección
@@ -4478,7 +4471,7 @@ personalizado. El nombre del archivo de layout personalizado debe ser
 src\main\webapp\templates\custom-made; adicionalmente, especifique true
 en el atributo CUSTOM_LAYOUT descrito en la sección [Atributos
 extraordinarios predefinidos para los proyectos
-maestros](#atributos-extraordinarios-predefinidos-para-los-proyectos-maestros).
+maestros](meta-programacion-proyectos#atributos-extraordinarios-predefinidos-para-los-proyectos-maestros).
 
 #### Agregar archivos de imágenes para sustituir los generados.
 
@@ -4499,13 +4492,13 @@ el método **configureGenerator** del proyecto maestro. Los objetos
 
 - **headerLeftBanner**: imagen que se muestra en el bloque izquierdo del
   encabezado de página, dependiendo del valor del [atributo
-  extraordinario](#atributos-extraordinarios-predefinidos-para-los-proyectos-maestros)
+  extraordinario](meta-programacion-proyectos#atributos-extraordinarios-predefinidos-para-los-proyectos-maestros)
   HLB_RENDERING. El archivo de imagen generado y predeterminado para
   este bloque es index_hlb.png.
 
 - **headerRightBanner**: imagen que se muestra en el bloque derecho del
   encabezado de página, dependiendo del valor del [atributo
-  extraordinario](#atributos-extraordinarios-predefinidos-para-los-proyectos-maestros)
+  extraordinario](meta-programacion-proyectos#atributos-extraordinarios-predefinidos-para-los-proyectos-maestros)
   HRB_RENDERING. El archivo de imagen generado y predeterminado para
   este bloque es index_hrb.png.
 
@@ -4590,7 +4583,7 @@ más rápida y sencilla de hacerlo es extendiendo
 `PaginaBaseAbstracta<Recurso>`.
 
 Adicionalmente, se debe utilizar el método
-[addSpecialPage](#método-addspecialpage) del proyecto maestro para
+[addSpecialPage](meta-programacion-proyectos#método-addspecialpage) del proyecto maestro para
 incluir las páginas agregadas en la lista de páginas especiales del
 módulo Web del proyecto.
 
@@ -4671,7 +4664,7 @@ departamento, una campaña o un proceso específico. Para agregar un
 dashboard como página de inicio se deben seguir los siguientes pasos:
 
 - Agregar la página especial del dashboard utilizando los métodos
-  [addSpecialPage](#método-addspecialpage) y
+  [addSpecialPage](meta-programacion-proyectos#método-addspecialpage) y
   [SpecialPage.of](#método-specialpage.of) del proyecto maestro. Por
   ejemplo:
 
@@ -4683,9 +4676,9 @@ addSpecialPage(SpecialPage.of("Dashboard",
 ```
 
 - Agregar los [atributos
-  extraordinarios](#atributos-extraordinarios-predefinidos-para-los-proyectos-maestros)
+  extraordinarios](meta-programacion-proyectos#atributos-extraordinarios-predefinidos-para-los-proyectos-maestros)
   para definir la página de inicio utilizando el método
-  [addAttribute](#método-addattribute) del proyecto maestro. Por
+  [addAttribute](meta-programacion-proyectos#método-addattribute) del proyecto maestro. Por
   ejemplo:
 
 ``` java
@@ -4751,9 +4744,9 @@ Inicio**. Para utilizar otra página de la aplicación en lugar de **Menú
 de Inicio**, se deben seguir los siguientes pasos:
 
 - Agregar los [atributos
-  extraordinarios](#atributos-extraordinarios-predefinidos-para-los-proyectos-maestros)
+  extraordinarios](meta-programacion-proyectos#atributos-extraordinarios-predefinidos-para-los-proyectos-maestros)
   para definir la página de inicio utilizando el método
-  [addAttribute](#método-addattribute) del proyecto maestro. Por
+  [addAttribute](meta-programacion-proyectos#método-addattribute) del proyecto maestro. Por
   ejemplo, para utilizar la página **Favoritos**:
 
 ``` java
@@ -5079,7 +5072,7 @@ propiedades del nodo que se está evaluando.
 #### Lista de temas de interfaz gráfica
 
 Si el proyecto generado permite cambiar el tema de interfaz gráfica (vea
-el método [setThemeSwitchingEnabled](#método-setthemeswitchingenabled)),
+el método [setThemeSwitchingEnabled](meta-programacion-proyectos#método-setthemeswitchingenabled)),
 se debe especificar la lista de temas disponibles. Por omisión la lista
 solo contiene los temas de libre distribución que se encuentran en el
 jar de PrimeFaces. Para utilizar otros temas, por ejemplo, alguno de los
@@ -5089,11 +5082,11 @@ deben seguir los siguientes pasos:
 - Agregar las dependencias necesarias al archivo `pom.xml` del módulo
   Web. Si todos los temas se encuentran en un mismo jar, se puede
   agregar la dependencia mediante los métodos
-  [setThemeArtifactId](#método-setthemeartifactid),
-  [setThemeGroupId](#método-setthemegroupid) y
-  [setThemeVersion](#método-setthemeversion). De lo contrario, se pueden
+  [setThemeArtifactId](meta-programacion-proyectos#método-setthemeartifactid),
+  [setThemeGroupId](meta-programacion-proyectos#método-setthemegroupid) y
+  [setThemeVersion](meta-programacion-proyectos#método-setthemeversion). De lo contrario, se pueden
   agregar las dependencias adicionales mediante el método
-  [addProjectDependency](#método-addprojectdependency). Por ejemplo,
+  [addProjectDependency](meta-programacion-proyectos#método-addprojectdependency). Por ejemplo,
   para utilizar los temas Omega, Serenity y Ultima, habría que agregar:
 
 ``` java
@@ -5146,7 +5139,7 @@ addProjectDependency(pd, ProjectModuleType.WEB);
   dependencias manualmente, también se deberá agregar una directriz de
   preservación de archivos a la lista de directrices del proyecto, para
   preservar el archivo `pom.xml` (vea el método
-  [addFilePreservationPattern](#método-addfilepreservationpattern)). La
+  [addFilePreservationPattern](meta-programacion-proyectos#método-addfilepreservationpattern)). La
   expresión regular utilizada para definir la directriz sería
   `^.*/alias‑web/pom\\.xml$`. Por ejemplo:
 
@@ -5265,7 +5258,7 @@ una plantilla de diseño.
 Si existen propiedades de tipo **DateProperty** o **TimestampProperty**,
 o parámetros de tipo **DateParameter** o **TimestampParameter**, cuyo
 valor no deba ser un día feriado (vea el elemento **disabledHolidays**
-de la anotación [DateField](#anotación-datefield)), se debe especificar
+de la anotación [DateField](meta-programacion-operaciones#anotación-datefield)), se debe especificar
 la lista de días feriados. Para esto, se debe agregar una clase que
 implemente la interfaz `HolidaysBean`. La clase agregada debe estar
 decorada con las anotaciones `@Named` y `@ApplicationScoped`. La
@@ -5339,10 +5332,10 @@ aplicación.
 #### Lista de sitios Web permitidos o no permitidos
 
 Si existen propiedades o parámetros cuyo valor sea una URL (vea las
-anotaciones [UrlProperty](#anotación-urlproperty) y
-[UniformResourceLocator](#anotación-uniformresourcelocator)), o
+anotaciones [UrlProperty](meta-programacion-entidades-parte-2#anotación-urlproperty) y
+[UniformResourceLocator](meta-programacion-operaciones#anotación-uniformresourcelocator)), o
 propiedades cuyo valor sea la definición de un documento incrustado (vea
-la anotación [EmbeddedDocument](#anotación-embeddeddocument)), se puede
+la anotación [EmbeddedDocument](meta-programacion-operaciones#anotación-embeddeddocument)), se puede
 especificar una lista de sitios Web permitidos, específica para la
 propiedad o parámetro, en el elemento **sourceURLs** de la anotación.
 Esa lista será utilizada para validar al momento de dar valor a la
@@ -5999,11 +5992,11 @@ Guía de Instalación y Configuración (en ambientes
 valor de estas (y otras) variables de ambiente se puede establecer en el
 proyecto Maestro:
 
-- El método [putEnvironmentVariable](#método-putenvironmentvariable) con
+- El método [putEnvironmentVariable](meta-programacion-proyectos#método-putenvironmentvariable) con
   los campos CONTENT_ROOT_DIR_LINUX y/o CONTENT_ROOT_DIR_WINDOWS,
   permite definir la ruta del directorio.
 
-- El método [addAttribute](#método-addattribute) con los campos
+- El método [addAttribute](meta-programacion-proyectos#método-addattribute) con los campos
   ALTERNATE_DOCUMENT_ROOT_SECURED y MEDIA_FILE_EXPOSURE_RISK_ACCEPTABLE,
   permite definir el valor de las otras dos variables.
 
@@ -6407,9 +6400,9 @@ utilizando un conjunto de operaciones simples y bien definidas.
 Dependiendo de las opciones seleccionadas, el proyecto generado puede
 incluir servicios para ejecutar operaciones de negocio y para
 operaciones de consulta y registro (vea el método
-[setWebServicesEnabled](#método-setwebservicesenabled) y las anotaciones
-[EntityCodeGen](#anotación-entitycodegen) y
-[ProcessOperationClass](#anotación-processoperationclass)).
+[setWebServicesEnabled](meta-programacion-proyectos#método-setwebservicesenabled) y las anotaciones
+[EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) y
+[ProcessOperationClass](meta-programacion-operaciones#anotación-processoperationclass)).
 
 Para construir clientes de servicios Web RESTful con Java, se utiliza el
 API de Cliente JAX-RS. Para obtener información al respecto, consulte la
@@ -6880,8 +6873,8 @@ obtener un token JWT que les permita ejecutar los demás servicios.
 Los servicios de autenticación disponibles dependen del mecanismo de
 autenticación del módulo Web API del proyecto y del mecanismo que ese
 módulo utiliza para generar tokens JWT. Esos mecanismos se definen con
-los métodos [setWebApiAuthMethod](#método-setwebapiauthmethod) y
-[setWebApiTokenAuthMethod](#método-getwebapitokenauthmethod),
+los métodos [setWebApiAuthMethod](meta-programacion-proyectos#método-setwebapiauthmethod) y
+[setWebApiTokenAuthMethod](meta-programacion-proyectos#método-getwebapitokenauthmethod),
 respectivamente. El servicio de Autenticación Básica está disponible
 cuando ambos mecanismos son BASIC. El servicio de Autenticación con
 Google está disponible cuando el mecanismo de autenticación es BASIC o
@@ -7079,7 +7072,7 @@ Si utiliza GlassFish 5.x y desea que los servicios Web utilicen Jackson
 
 - Agregar el módulo `jersey-media-json-jackson` al archivo pom.xml del
   módulo web‑api de la aplicación generada, ejecutando el método
-  [addProjectDependency](#método-addprojectdependency) del proyecto
+  [addProjectDependency](meta-programacion-proyectos#método-addprojectdependency) del proyecto
   Maestro:
 
 ``` java
@@ -7356,7 +7349,7 @@ generado en minúsculas, devuelve el valor lógico (boolean)
 correspondiente al valor de esa propiedad; si ni la variable de entorno
 ni la propiedad de sistema están definidas, devuelve el valor
 establecido con el método
-[setRequestClientCertificateEnabled](#método-setrequestclientcertificateenabled),
+[setRequestClientCertificateEnabled](meta-programacion-proyectos#método-setrequestclientcertificateenabled),
 cuyo valor predeterminado es `false`.
 
 boolean isCertificateRequired()
@@ -7379,7 +7372,7 @@ generado en minúsculas, devuelve el valor lógico (boolean)
 correspondiente al valor de esa propiedad; si ni la variable de entorno
 ni la propiedad de sistema están definidas, devuelve el valor
 establecido con el método
-[setRequireClientCertificateEnabled](#método-setrequireclientcertificateenabled),
+[setRequireClientCertificateEnabled](meta-programacion-proyectos#método-setrequireclientcertificateenabled),
 cuyo valor predeterminado es `false`.
 
 boolean isCertificateRequestedOrRequired()
@@ -7406,7 +7399,7 @@ del proyecto generado en minúsculas, devuelve el valor lógico (boolean)
 correspondiente al valor de esa propiedad; si ni la variable de entorno
 ni la propiedad de sistema están definidas, la implementación por
 omisión devuelve el valor establecido con el método
-[setValidClientCertificateSubFor2FAEnabled](#método-setvalidclientcertificatesubfor2faenabled),
+[setValidClientCertificateSubFor2FAEnabled](meta-programacion-proyectos#método-setvalidclientcertificatesubfor2faenabled),
 cuyo valor predeterminado es `false`.
 
 boolean isCertificateValid()
@@ -7974,12 +7967,12 @@ destacan:
 - Nuevas clases de artefactos, Step y **StepField**, para definir grupos
   de propiedades de escritura y generar formularios de entrada de datos
   *paso‑a‑paso*, como se describe en la sección [Definición de grupos de
-  propiedades](#definición-de-grupos-de-propiedades).
+  propiedades](meta-programacion-entidades-parte-3#definición-de-grupos-de-propiedades).
 
 - Nuevas clases de artefactos, **EntityCollection** y
   **EntityCollectionAggregate**, para definir colecciones de entidad,
   como se describe en la sección [Definición de
-  colecciones](#definición-de-colecciones).
+  colecciones](meta-programacion-entidades-parte-3#definición-de-colecciones).
 
 - Nuevos operadores (con sus respectivos métodos) para construir
   expresiones alfanuméricas (String):
@@ -8043,7 +8036,7 @@ archivo **bootstrapping.properties**.
 Las mejoras aplican a los métodos para la generación de:
 
 - Claves primarias de tablas del catálogo de **jee2** (método
-  [enableDictionary](#generación-de-datos)).
+  [enableDictionary](meta-programacion-datos#generación-de-datos)).
 
 - Identificadores de triggers y funciones de triggers en PostgreSQL.
 
@@ -8064,7 +8057,7 @@ contraposición, una *entidad profunda* es una entidad que si hace
 referencia a otras entidades. El uso de entidades superficiales permite
 reducir la memoria necesaria para generar la aplicación. Vea la sección
 **Uso de Entidades Superficiales** de las anotaciones Allocation de
-[propiedades](#uso-de-entidades-superficiales) y
+[propiedades](meta-programacion-operaciones#uso-de-entidades-superficiales) y
 [parámetros](#uso-de-entidades-superficiales-1).
 
 Las *cadenas de asignación* (allocation strings) ofrecen control total
@@ -8072,7 +8065,7 @@ para especificar las entidades que son referenciadas por otra entidad u
 operación, y, por lo tanto, deben ser construidas al generar la
 aplicación. Mediante su uso se pueden complementar, o sustituir
 totalmente, las anotaciones Allocation. Vea la descripción del método
-**addAllocationStrings** de [entidades](#método-addallocationstrings) y
+**addAllocationStrings** de [entidades](meta-programacion-operaciones#método-addallocationstrings) y
 [operaciones](#método-addallocationstrings-1).
 
 ### Versión 4.1

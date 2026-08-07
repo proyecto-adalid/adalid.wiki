@@ -1,4 +1,4 @@
-# Meta‑programación de operaciones de negocio
+﻿# Meta‑programación de operaciones de negocio
 
 Cada operación de negocio de cada entidad de su aplicación se debe
 definir mediante una clase Java que extienda, directa o indirectamente,
@@ -141,16 +141,16 @@ negocio. Los elementos de la anotación son**:**
   debe ejecutar utilizando un proceso nativo del sistema operativo,
   cuando el uso de procesos nativos esté permitido para la clase de
   operación (vea
-  [setExporterShellEnabled](#método-setexportershellenabled),
-  [setReporterShellEnabled](#método-setreportershellenabled) y
-  [setSqlAgentShellEnabled](#método-setsqlagentshellenabled)). Solo
+  [setExporterShellEnabled](meta-programacion-proyectos#método-setexportershellenabled),
+  [setReporterShellEnabled](meta-programacion-proyectos#método-setreportershellenabled) y
+  [setSqlAgentShellEnabled](meta-programacion-proyectos#método-setsqlagentshellenabled)). Solo
   aplica si la operación es un proceso de exportación (extensión de
   `ExportOperation`), un informe (extensión de `ReportOperation`), u
   otra clase de operación de negocio (extensión de `ProcessOperation` o
   `ProcedureOperation`) que se ejecute asincrónicamente y que esté
   [implementada mediante una función o procedimiento almacenado en la
   base de
-  datos](#implementación-de-operaciones-de-negocio-mediante-funciones-de-base-de-datos).
+  datos](meta-programacion-apendices#implementación-de-operaciones-de-negocio-mediante-funciones-de-base-de-datos).
   Su valor es uno de los elementos de la enumeración **Kleenean**.
   Seleccione TRUE para utilizar un proceso nativo; seleccione FALSE para
   utilizar un subproceso del servidor de aplicaciones. Alternativamente,
@@ -189,7 +189,7 @@ negocio. Los elementos de la anotación son**:**
   elemento o seleccione UNSPECIFIED para utilizar el valor
   predeterminado del atributo. El valor predeterminado del atributo es
   el establecido con el método
-  [setBusinessOperationConfirmationRequired](#método-setbusinessoperationconfirmationrequired)
+  [setBusinessOperationConfirmationRequired](meta-programacion-proyectos#método-setbusinessoperationconfirmationrequired)
   del proyecto maestro.
 
 - **dialogSize** \[0:100\]: especifica el porcentaje del espacio
@@ -236,7 +236,7 @@ negocio. Los elementos de la anotación son**:**
   que, para esas aplicaciones, este elemento solo se utiliza en la etapa
   de Producción. La etapa en la que se encuentra el proyecto se
   establece mediante el método
-  [setProjectStage](#método-setprojectstage) del proyecto Maestro.
+  [setProjectStage](meta-programacion-proyectos#método-setprojectstage) del proyecto Maestro.
 
 #### Anotación ConstructionOperationClass
 
@@ -249,7 +249,7 @@ operación construye. Los elementos de la anotación son:
 
 - **type**: especifica la clase de entidad que la operación construye.
   No puede ser una clase de entidad abstracta (decorada con la anotación
-  [AbstractClass](#anotación-abstractclass)).
+  [AbstractClass](meta-programacion-entidades-parte-1#anotación-abstractclass)).
 
 - **onsuccess**: especifica la acción que se debe llevar a cabo al
   finalizar la operación, cuando ésta se ejecuta con éxito. Su valor es
@@ -265,13 +265,13 @@ necesario que la función de base de datos o el método de la clase EJB
 que implementan el proceso de negocio proporcionen el ID de la nueva
 instancia al establecer su respuesta. Vea las secciones [Establecer la
 respuesta de operaciones de negocio implementadas con
-PL/pgSQL](#establecer-la-respuesta-de-operaciones-de-negocio-implementadas-con-plpgsql),
+PL/pgSQL](meta-programacion-apendices#establecer-la-respuesta-de-operaciones-de-negocio-implementadas-con-plpgsql),
 [Establecer la respuesta de operaciones de negocio implementadas con
-PL/SQL](#establecer-la-respuesta-de-operaciones-de-negocio-implementadas-con-plsql)
+PL/SQL](meta-programacion-apendices#establecer-la-respuesta-de-operaciones-de-negocio-implementadas-con-plsql)
 y [Establecer la respuesta de operaciones de negocio implementadas con
 métodos de clases
-EJB](#establecer-la-respuesta-de-operaciones-de-negocio-implementadas-con-métodos-de-clases-ejb)
-del [apéndice 5](#apéndice-5-refinación-de-aplicaciones-jee2).
+EJB](meta-programacion-apendices#establecer-la-respuesta-de-operaciones-de-negocio-implementadas-con-métodos-de-clases-ejb)
+del [apéndice 5](meta-programacion-apendices#apéndice-5-refinación-de-aplicaciones-jee2).
 
 #### Anotación ExportOperationClass
 
@@ -625,8 +625,8 @@ atributos de meta‑operaciones que extienden la clase
   corresponde a la tarea; además, si la tarea se dispara por ejecutar la
   función insert, la asunción se produce solo si la entidad tiene
   propiedad usuario (vea [Anotación
-  UserProperty](#anotación-userproperty)) o propiedad propietario (vea
-  [Anotación OwnerProperty](#anotación-ownerproperty)). Si tiene ambas,
+  UserProperty](meta-programacion-entidades-parte-2#anotación-userproperty)) o propiedad propietario (vea
+  [Anotación OwnerProperty](meta-programacion-entidades-parte-2#anotación-ownerproperty)). Si tiene ambas,
   se utiliza la propiedad usuario. El valor predeterminado de este
   atributo es false.
 
@@ -640,7 +640,7 @@ atributos de meta‑operaciones que extienden la clase
   si la entidad es jerárquica, es decir, tiene una relación de
   varios-a-uno con ella misma y la propiedad que establece tal relación
   ha sido designada como propiedad padre (vea [Anotación
-  ParentProperty](#anotación-parentproperty)). El valor predeterminado
+  ParentProperty](meta-programacion-entidades-parte-2#anotación-parentproperty)). El valor predeterminado
   de este atributo es false.
 
 - **deadline**: especifica el máximo periodo de tiempo en el que se
@@ -670,10 +670,10 @@ atributos de meta‑operaciones que extienden la clase
   FALSE. Alternativamente, omita el elemento o seleccione UNSPECIFIED
   para utilizar el valor predeterminado del atributo. El valor
   predeterminado del atributo es el valor del elemento **bpl** de la
-  anotación [EntityCodeGen](#anotación-entitycodegen) de la entidad a la
+  anotación [EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) de la entidad a la
   que pertenece la operación; por lo tanto, el valor predeterminado
   también depende del valor especificado mediante el método
-  [setDefaultEntityCodeGenBPL](#método-setdefaultentitycodegenbpl) del
+  [setDefaultEntityCodeGenBPL](meta-programacion-proyectos#método-setdefaultentitycodegenbpl) del
   proyecto maestro. El valor de este elemento también se puede
   especificar mediante el método **setBplCodeGenEnabled** de la
   meta‑operación.
@@ -685,10 +685,10 @@ atributos de meta‑operaciones que extienden la clase
   elemento o seleccione UNSPECIFIED para utilizar el valor
   predeterminado del atributo. El valor predeterminado del atributo es
   el valor del elemento **sql** de la anotación
-  [EntityCodeGen](#anotación-entitycodegen) de la entidad a la que
+  [EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) de la entidad a la que
   pertenece la operación; por lo tanto, el valor predeterminado también
   depende del valor especificado mediante el método
-  [setDefaultEntityCodeGenSQL](#método-setdefaultentitycodegensql) del
+  [setDefaultEntityCodeGenSQL](meta-programacion-proyectos#método-setdefaultentitycodegensql) del
   proyecto maestro. El valor de este elemento también se puede
   especificar mediante el método **setSqlCodeGenEnabled** de la
   meta‑operación.
@@ -702,9 +702,9 @@ atributos de meta‑operaciones que extienden la clase
   este elemento también se puede especificar mediante el método
   **setServiceable** de la meta‑operación. La generación del código BWS
   también depende del valor especificado mediante el método
-  [setInternetAccessAllowed](#método-setwebservicesenabled) del proyecto
+  [setInternetAccessAllowed](meta-programacion-proyectos#método-setwebservicesenabled) del proyecto
   maestro, del elemento **bpl** de esta anotación y del elemento **bws**
-  de la anotación [EntityCodeGen](#anotación-entitycodegen) de la
+  de la anotación [EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) de la
   entidad a la que pertenece la operación. Las aplicaciones generadas
   con **jee2** implementan los Business Web Services mediante servicios
   web RESTful.
@@ -1406,13 +1406,13 @@ en los siguientes grupos:
 
 - Anotaciones básicas:
 
-  - 
+  - [ParameterField](#anotación-parameterfield)
 
-  - [ParameterField](#anotación-parameterfield)[PasswordField](#anotación-passwordfield-1)
+  - [PasswordField](#anotación-passwordfield-1)
 
-  - 
+  - [BigDecimalField](#anotación-bigdecimalfield-1)
 
-  - [BigDecimalField](#anotación-bigdecimalfield-1)[BigIntegerField](#anotación-bigintegerfield-1)
+  - [BigIntegerField](#anotación-bigintegerfield-1)
 
   - [BooleanField](#anotación-booleanfield-1)
 
@@ -1422,11 +1422,9 @@ en los siguientes grupos:
 
   - [DateField](#anotación-datefield-1)
 
-  - 
-
   - [TimeField](#anotación-timefield-1)
 
-[TimestampField](#anotación-timestampfield-1)
+  - [TimestampField](#anotación-timestampfield-1)
 
 - Anotaciones para establecer el rol del parámetro en la operación:
 
@@ -1434,17 +1432,15 @@ en los siguientes grupos:
 
 - Anotaciones para meta‑parámetros referenciales:
 
-  - 
+  - [Allocation](#_Anotación_Allocation_2)
 
-  - [Allocation](#_Anotación_Allocation_2)[EntityReferenceConversionValidation](#anotación-entityreferenceconversionvalidation-2)
+  - [EntityReferenceConversionValidation](#anotación-entityreferenceconversionvalidation-2)
 
   - [EntityReferenceDisplay](#anotación-entityreferencedisplay-2)
 
   - [EntityReferenceSearch](#anotación-entityreferencesearch-2)
 
-  - 
-
-[Filter](#anotación-filter-1)
+  - [Filter](#anotación-filter-1)
 
 - Otras anotaciones:
 
@@ -1524,7 +1520,7 @@ sea extendida por una meta‑entidad profunda, `meta.entidad.profunda.E2`.
 Además, si ninguna referencia a `E2` se define utilizando
 `meta.entidad.profunda.E2`, para que la aplicación generada la incluya
 se debe hacer referencia a ella en la [definición de alguno de los
-módulos del proyecto](#definición-de-módulos).
+módulos del proyecto](meta-programacion-proyectos#definición-de-módulos).
 
 #### Anotación BigDecimalField
 
@@ -1832,7 +1828,7 @@ documento incrustado. Los elementos de la anotación son:
   [ruta](https://es.wikipedia.org/wiki/Ruta_(inform%C3%A1tica)). Si este
   elemento no se especifica, entonces el parámetro podrá contener una
   definición de documentos incrustados de cualquiera de los sitios en la
-  [lista general](#lista-de-sitios-web-permitidos-o-no-permitidos)
+  [lista general](meta-programacion-apendices#lista-de-sitios-web-permitidos-o-no-permitidos)
   definida para la aplicación. El valor de este elemento también se
   puede especificar mediante el método **setEmbeddedDocumentURLs** del
   meta-parámetro.
@@ -2374,7 +2370,7 @@ son**:**~~
 - ~~**owner** {<u>UNSPECIFIED</u>, TRUE, FALSE}: indica si se deben
   filtrar (ignorar), o no, las instancias de la entidad referenciada que
   son propiedad de un usuario diferente al que realiza la búsqueda (vea
-  [Anotación OwnerProperty](#anotación-ownerproperty)). Su valor es uno
+  [Anotación OwnerProperty](meta-programacion-entidades-parte-2#anotación-ownerproperty)). Su valor es uno
   de los elementos de la enumeración **Kleenean**. Seleccione TRUE para
   filtrar; en caso contrario, seleccione FALSE. Alternativamente, omita
   el elemento o seleccione UNSPECIFIED para utilizar el valor
@@ -2385,7 +2381,7 @@ son**:**~~
   filtrar (ignorar), o no, las instancias de la entidad referenciada que
   no pertenecen a uno de los segmentos autorizados al usuario que
   realiza la búsqueda (vea [Anotación
-  SegmentProperty](#anotación-segmentproperty)). Su valor es uno de los
+  SegmentProperty](meta-programacion-entidades-parte-2#anotación-segmentproperty)). Su valor es uno de los
   elementos de la enumeración **Kleenean**. Seleccione TRUE para
   filtrar; en caso contrario, seleccione FALSE. Alternativamente, omita
   el elemento o seleccione UNSPECIFIED para utilizar el valor
@@ -2588,7 +2584,7 @@ básicos del parámetro. Los elementos de la anotación son**:**
   IS_NULL_OR_GTEQ, IS_NULL_OR_LT, IS_NULL_OR_LTEQ, IS_NULL_OR_LIKE,
   IS_NULL_OR_NOT_LIKE}: especifica el operador escalar de comparación a
   utilizar. Su valor es uno de los elementos de la enumeración
-  **StandardRelationalOp**. El [apéndice 2](#otras-entidades-opcionales)
+  **StandardRelationalOp**. El [apéndice 2](meta-programacion-apendices#otras-entidades-opcionales)
   muestra la comparación correspondiente a cada elemento de la
   enumeración. Este elemento solo se utiliza para parámetros de
   operaciones para generar archivos e informes con consulta dinámica
@@ -2751,24 +2747,24 @@ parámetros **StringParameter**. Los elementos de la anotación son**:**
   - Referencias a archivos (@FileReference)
 
     - Método valor predeterminado:
-      [setDefaultFileReferenceMaxLength](#método-setdefaultfilereferencemaxlength)
+      [setDefaultFileReferenceMaxLength](meta-programacion-proyectos#método-setdefaultfilereferencemaxlength)
 
       - Valor preestablecido: 2.000
 
     - Método valor máximo:
-      [setMaximumStringFieldMaxLength](#método-setmaximumstringfieldmaxlength)
+      [setMaximumStringFieldMaxLength](meta-programacion-proyectos#método-setmaximumstringfieldmaxlength)
 
       - Valor preestablecido: 32.767
 
   - Los demás parámetros
 
     - Método valor predeterminado:
-      [setDefaultStringFieldMaxLength](#método-setdefaultstringfieldmaxlength)
+      [setDefaultStringFieldMaxLength](meta-programacion-proyectos#método-setdefaultstringfieldmaxlength)
 
       - Valor preestablecido: 2.000
 
     - Método valor máximo:
-      [setMaximumStringFieldMaxLength](#método-setmaximumstringfieldmaxlength)
+      [setMaximumStringFieldMaxLength](meta-programacion-proyectos#método-setmaximumstringfieldmaxlength)
 
       - Valor preestablecido: 32.767
 
@@ -3123,7 +3119,7 @@ elementos de la anotación son:
   [ruta](https://es.wikipedia.org/wiki/Ruta_(inform%C3%A1tica)). Si este
   elemento no se especifica, entonces el parámetro podrá contener una
   URL de cualquiera de los sitios en la [lista
-  general](#lista-de-sitios-web-permitidos-o-no-permitidos) definida
+  general](meta-programacion-apendices#lista-de-sitios-web-permitidos-o-no-permitidos) definida
   para la aplicación. El valor de este elemento también se puede
   especificar mediante el método **setSourceURLs** del meta‑parámetro.
 
@@ -3156,9 +3152,9 @@ los siguientes grupos:
 
 - Métodos relacionados con la interfaz de la aplicación:
 
-  - 
+  - [setDefaultAnchorLabel](#método-setdefaultanchorlabel-1)
 
-  - [setDefaultAnchorLabel](#método-setdefaultanchorlabel-1)[setDefaultAnchoredLabel](#método-setdefaultanchoredlabel-1)
+  - [setDefaultAnchoredLabel](#método-setdefaultanchoredlabel-1)
 
   - [setDefaultLabel](#método-setdefaultlabel-7)
 
@@ -3198,9 +3194,9 @@ los siguientes grupos:
 
   - [setLocalizedAnchorLabel](#método-setlocalizedanchorlabel-1)
 
-  - 
+  - [setLocalizedAnchoredLabel](#método-setlocalizedanchoredlabel-1)
 
-  - [setLocalizedAnchoredLabel](#método-setlocalizedanchoredlabel-1)[setLocalizedLabel](#método-setlocalizedlabel-7)
+  - [setLocalizedLabel](#método-setlocalizedlabel-7)
 
   - [setLocalizedShortLabel](#método-setlocalizedshortlabel-7)
 
@@ -3262,21 +3258,21 @@ los siguientes grupos:
 
   - [setCurrentValue](#método-setcurrentvalue)
 
-  - 
+  - [setDefaultValue](#método-setdefaultvalue-1)
 
-  - [setDefaultValue](#método-setdefaultvalue-1)[setInitialValue](#método-setinitialvalue-1)
+  - [setInitialValue](#método-setinitialvalue-1)
 
-  - 
+  - [setMaxValue](#método-setmaxvalue-1)
 
-  - [setMaxValue](#método-setmaxvalue-1)[setMinValue](#método-setminvalue-1)
+  - [setMinValue](#método-setminvalue-1)
 
-  - 
+  - [setPrimalDefaultValue](#método-setprimaldefaultvalue-1)
 
-  - [setPrimalDefaultValue](#método-setprimaldefaultvalue-1)[setPrimalInitialValue](#método-setprimalinitialvalue-1)
+  - [setPrimalInitialValue](#método-setprimalinitialvalue-1)
 
-  - 
+  - [setPrimalMaxValue](#método-setprimalmaxvalue-1)
 
-  - [setPrimalMaxValue](#método-setprimalmaxvalue-1)[setPrimalMinValue](#método-setprimalminvalue-1)
+  - [setPrimalMinValue](#método-setprimalminvalue-1)
 
 - Métodos para establecer el rol de los parámetros:
 
@@ -5158,11 +5154,11 @@ JasperReports recibe el parámetro REPORT_OPEN_URL si, solo si:
   actual.
 
 - Se habilita la firma HMAC utilizando el método
-  [setUrlHmacSignatureEnabled](#método-seturlhmacsignatureenabled).
+  [setUrlHmacSignatureEnabled](meta-programacion-proyectos#método-seturlhmacsignatureenabled).
 
 - Se configura el servidor de aplicaciones como se explica en la sección
   [Firma HMAC de las URL para compartir
-  informes](#firma-hmac-de-las-url-para-compartir-informes).
+  informes](meta-programacion-apendices#firma-hmac-de-las-url-para-compartir-informes).
 
 Por ejemplo:
 
@@ -5275,9 +5271,9 @@ el modificador protected.
 
 - Métodos para definir valores de parámetros:
 
-  - 
+  - [setDefaultValue](#método-setdefaultvalue-1)
 
-  - [setDefaultValue](#método-setdefaultvalue-1)[setInitialValue](#método-setinitialvalue-1)
+  - [setInitialValue](#método-setinitialvalue-1)
 
 - Métodos para definir filtros de parámetros:
 

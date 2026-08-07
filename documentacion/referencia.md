@@ -1275,6 +1275,6 @@ El carácter separador de ruta (*path separator*) que se utiliza en los
 valores de las propiedades es la barra oblicua (*slash*), aun en
 ambiente Windows.
 
-[^1]:  Los meta‑proyectos sirven para modelar aplicaciones y la
-    ejecución de los meta‑proyectos genera proyectos que implementan las
+[^1]: Los meta‑proyectos sirven para modelar aplicaciones y la ejecución
+    de los meta‑proyectos genera proyectos que implementan las
     aplicaciones modeladas.

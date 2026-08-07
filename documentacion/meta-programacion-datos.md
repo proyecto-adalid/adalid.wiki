@@ -1,4 +1,4 @@
-# Generación de datos
+﻿# Generación de datos
 
 Como parte de la meta‑programación, se pueden especificar diferentes
 opciones para generar datos que le ayudarán a probar y demostrar su
@@ -40,7 +40,7 @@ son:
   elementos de la enumeración **DataGenType**. Seleccione DEFAULT para
   generar el valor por omisión de la propiedad (para dar un valor por
   omisión a una propiedad se utiliza el método
-  [setDefaultValue](#método-setdefaultvalue)). Seleccione SERIES para
+  [setDefaultValue](meta-programacion-operaciones#método-setdefaultvalue)). Seleccione SERIES para
   generar un valor en serie. Seleccione RANDOM para generar un valor
   aleatorio.
 
@@ -73,7 +73,7 @@ Decore las propiedades de tipo **BooleanProperty** con la anotación
   elementos de la enumeración **DataGenType**. Seleccione DEFAULT para
   generar el valor por omisión de la propiedad (para dar un valor por
   omisión a una propiedad se utiliza el método
-  [setDefaultValue](#método-setdefaultvalue)). Seleccione SERIES para
+  [setDefaultValue](meta-programacion-operaciones#método-setdefaultvalue)). Seleccione SERIES para
   generar un valor en serie. Seleccione RANDOM para generar un valor
   aleatorio. Alternativamente, omita el elemento o seleccione
   UNSPECIFIED para utilizar el valor predeterminado del atributo. El
@@ -130,7 +130,7 @@ Decore las propiedades de tipo **StringProperty** con la anotación
   elementos de la enumeración **DataGenType**. Seleccione DEFAULT para
   generar el valor por omisión de la propiedad (para dar un valor por
   omisión a una propiedad se utiliza el método
-  [setDefaultValue](#método-setdefaultvalue)). Seleccione SERIES para
+  [setDefaultValue](meta-programacion-operaciones#método-setdefaultvalue)). Seleccione SERIES para
   generar un valor en serie, concatenando **prefix**, **secuencia** y
   **suffix**, donde el valor de **prefix** y **suffix** viene dado por
   sus correspondientes elementos, descritos más adelante; y el valor de
@@ -346,7 +346,7 @@ LongProperty** y **ShortProperty**, con la anotación
   elementos de la enumeración **DataGenType**. Seleccione DEFAULT para
   generar el valor por omisión de la propiedad (para dar un valor por
   omisión a una propiedad se utiliza el método
-  [setDefaultValue](#método-setdefaultvalue)). Seleccione SERIES para
+  [setDefaultValue](meta-programacion-operaciones#método-setdefaultvalue)). Seleccione SERIES para
   generar un valor en serie, mediante la fórmula
   **min + factor × secuencia**, donde el valor de **min** y **factor**
   viene dado por sus correspondientes elementos, descritos más adelante;
@@ -391,7 +391,7 @@ LongProperty** y **ShortProperty**, con la anotación
   el elemento **type** es RANDOM o SERIES. Debe ser un número entero del
   ‑2147483648 al 2147483647. El valor predeterminado es el valor mínimo
   de la propiedad (para dar un valor mínimo a una propiedad se utiliza
-  el método [setMinValue](#método-setminvalue)). El número **random**
+  el método [setMinValue](meta-programacion-operaciones#método-setminvalue)). El número **random**
   generado es un resultado intermedio que puede ser redondeado o
   truncado, multiplicado por **factor** y comparado contra el valor
   mínimo y máximo de la propiedad para obtener el resultado final. En
@@ -403,7 +403,7 @@ LongProperty** y **ShortProperty**, con la anotación
   el elemento **type** es RANDOM o SERIES. Debe ser un número entero del
   ‑2147483648 al 2147483647. El valor predeterminado es el valor máximo
   de la propiedad (para dar un valor máximo a una propiedad se utiliza
-  el método [setMaxValue](#método-setmaxvalue)). El número **random**
+  el método [setMaxValue](meta-programacion-operaciones#método-setmaxvalue)). El número **random**
   generado es un resultado intermedio que puede ser redondeado o
   truncado, multiplicado por **factor** y comparado contra el valor
   mínimo y máximo de la propiedad para obtener el resultado final. En
@@ -458,7 +458,7 @@ elementos de **@TemporalDataGen** son:
   elementos de la enumeración **DataGenType**. Seleccione DEFAULT para
   generar el valor por omisión de la propiedad (para dar un valor por
   omisión a una propiedad se utiliza el método
-  [setDefaultValue](#método-setdefaultvalue)). Seleccione SERIES para
+  [setDefaultValue](meta-programacion-operaciones#método-setdefaultvalue)). Seleccione SERIES para
   generar un valor en serie, mediante la fórmula **min + secuencia**,
   donde el valor de **min** viene dado por su correspondiente elemento,
   descrito más adelante; el valor de **secuencia** se obtiene de una

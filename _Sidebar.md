@@ -8,7 +8,9 @@
 
 ### 📠 Meta-programación
 + [Especificación Básica](especificacion-basica)
-+ [Meta-programación de Entidades](meta-programacion-entidades)
++ [Meta-programación de Entidades, parte 1](meta-programacion-entidades-parte-1)
++ [Meta-programación de Entidades, parte 2](meta-programacion-entidades-parte-2)
++ [Meta-programación de Entidades, parte 3](meta-programacion-entidades-parte-3)
 + [Meta-programación de Operaciones](meta-programacion-operaciones)
 + [Meta-programación de Proyectos](meta-programacion-proyectos)
 + [Generación de Datos](meta-programacion-datos)

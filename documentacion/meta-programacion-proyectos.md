@@ -1,4 +1,4 @@
-# Meta‑programación de proyectos
+﻿# Meta‑programación de proyectos
 
 Cada proyecto de su aplicación se debe definir mediante una clase Java
 que extienda, directa o indirectamente, la clase **Project**. A las
@@ -323,13 +323,13 @@ proyecto maestro. Los elementos de la anotación son**:**
   entidad del proyecto podrían tener su propio documento incrustado de
   ayuda, según lo establecido mediante los elementos de sus anotaciones
   [ProjectModule](#anotación-projectmodule) y
-  [EntityClass](#anotación-entityclass). También se puede especificar un
+  [EntityClass](meta-programacion-entidades-parte-1#anotación-entityclass). También se puede especificar un
   documento incrustado diferente para cada formato de vista de cada
   entidad, mediante las anotaciones
-  [EntityTableView](#anotación-entitytableview),
-  [EntityDetailView](#anotación-entitydetailview),
-  [EntityTreeView](#anotación-entitytreeview) y
-  [EntityConsoleView](#anotación-entityconsoleview). Las vistas
+  [EntityTableView](meta-programacion-entidades-parte-1#anotación-entitytableview),
+  [EntityDetailView](meta-programacion-entidades-parte-1#anotación-entitydetailview),
+  [EntityTreeView](meta-programacion-entidades-parte-1#anotación-entitytreeview) y
+  [EntityConsoleView](meta-programacion-entidades-parte-1#anotación-entityconsoleview). Las vistas
   utilizarán el documento incrustado definido para el correspondiente
   formato de vista de la entidad, la entidad de la vista, el módulo al
   que pertenece la entidad de la vista o el proyecto maestro, buscando
@@ -349,13 +349,13 @@ proyecto maestro. Los elementos de la anotación son**:**
   cada vista (página) de cada entidad del proyecto podrían tener su
   propio archivo de ayuda, según lo establecido mediante los elementos
   de las anotaciones [ProjectModule](#anotación-projectmodule) y
-  [EntityClass](#anotación-entityclass) de cada módulo y cada entidad.
+  [EntityClass](meta-programacion-entidades-parte-1#anotación-entityclass) de cada módulo y cada entidad.
   También se puede especificar un archivo diferente para cada formato de
   vista de cada entidad, mediante las anotaciones
-  [EntityTableView](#anotación-entitytableview),
-  [EntityDetailView](#anotación-entitydetailview),
-  [EntityTreeView](#anotación-entitytreeview) y
-  [EntityConsoleView](#anotación-entityconsoleview). La vista que no
+  [EntityTableView](meta-programacion-entidades-parte-1#anotación-entitytableview),
+  [EntityDetailView](meta-programacion-entidades-parte-1#anotación-entitydetailview),
+  [EntityTreeView](meta-programacion-entidades-parte-1#anotación-entitytreeview) y
+  [EntityConsoleView](meta-programacion-entidades-parte-1#anotación-entityconsoleview). La vista que no
   tenga su propio archivo de ayuda utilizará el definido para el
   correspondiente formato de vista de la entidad, la entidad de la
   vista, el módulo al que pertenece la entidad de la vista o el proyecto
@@ -462,13 +462,13 @@ módulos en un proyecto maestro. Los elementos de la anotación son**:**
   **iframe** que incluya la URL del documento. Cada entidad del módulo
   podría tener su propio documento incrustado de ayuda, según lo
   establecido mediante los elementos de su anotación
-  [EntityClass](#anotación-entityclass). También se puede especificar un
+  [EntityClass](meta-programacion-entidades-parte-1#anotación-entityclass). También se puede especificar un
   documento incrustado diferente para cada formato de vista de cada
   entidad, mediante las anotaciones
-  [EntityTableView](#anotación-entitytableview),
-  [EntityDetailView](#anotación-entitydetailview),
-  [EntityTreeView](#anotación-entitytreeview) y
-  [EntityConsoleView](#anotación-entityconsoleview). Las vistas
+  [EntityTableView](meta-programacion-entidades-parte-1#anotación-entitytableview),
+  [EntityDetailView](meta-programacion-entidades-parte-1#anotación-entitydetailview),
+  [EntityTreeView](meta-programacion-entidades-parte-1#anotación-entitytreeview) y
+  [EntityConsoleView](meta-programacion-entidades-parte-1#anotación-entityconsoleview). Las vistas
   utilizarán el documento incrustado definido para el correspondiente
   formato de vista de la entidad, la entidad de la vista, el módulo al
   que pertenece la entidad de la vista o el proyecto maestro, buscando
@@ -486,13 +486,13 @@ módulos en un proyecto maestro. Los elementos de la anotación son**:**
   [addAttribute](#método-addattribute)). Cada entidad y cada vista
   (página) de cada entidad del módulo podrían tener su propio archivo de
   ayuda, según lo establecido mediante los elementos de la anotación
-  [EntityClass](#anotación-entityclass) de cada entidad. También se
+  [EntityClass](meta-programacion-entidades-parte-1#anotación-entityclass) de cada entidad. También se
   puede especificar un archivo diferente para cada formato de vista de
   cada entidad, mediante las anotaciones
-  [EntityTableView](#anotación-entitytableview),
-  [EntityDetailView](#anotación-entitydetailview),
-  [EntityTreeView](#anotación-entitytreeview) y
-  [EntityConsoleView](#anotación-entityconsoleview). La vista que no
+  [EntityTableView](meta-programacion-entidades-parte-1#anotación-entitytableview),
+  [EntityDetailView](meta-programacion-entidades-parte-1#anotación-entitydetailview),
+  [EntityTreeView](meta-programacion-entidades-parte-1#anotación-entitytreeview) y
+  [EntityConsoleView](meta-programacion-entidades-parte-1#anotación-entityconsoleview). La vista que no
   tenga su propio archivo de ayuda utilizará el definido para el
   correspondiente formato de vista de la entidad, la entidad de la
   vista, el módulo al que pertenece la entidad de la vista o el proyecto
@@ -539,9 +539,9 @@ documento. Otra parte de los atributos se establece incluyendo el
 como se describe a continuación. Los métodos para establecer atributos
 de meta‑proyectos son:
 
-- 
+- [addAttribute](#método-addattribute)
 
-- [addAttribute](#método-addattribute)[addFileExclusionPattern](#método-addfileexclusionpattern)
+- [addFileExclusionPattern](#método-addfileexclusionpattern)
 
 - [addFilePreservationPattern](#método-addfilepreservationpattern)
 
@@ -757,9 +757,9 @@ de meta‑proyectos son:
 
 - [setProjectChangeOwnPhoneEnabled](#método-setprojectchangeownphoneenabled)
 
-- 
+- [setProjectChangeOwnCalendarEnabled](#método-setprojectchangeowncalendarenabled)
 
-- [setProjectChangeOwnCalendarEnabled](#método-setprojectchangeowncalendarenabled)[setProjectChangeOwnPasskeyEnabled](#método-setprojectchangeownpasskeyenabled)
+- [setProjectChangeOwnPasskeyEnabled](#método-setprojectchangeownpasskeyenabled)
 
 - [setProjectPasskeyLoginEnabled](#método-setprojectpasskeyloginenabled)
 
@@ -1474,7 +1474,7 @@ El método **addPageAbstractAttribute** del meta‑proyecto se utiliza para
 agregar el atributo extraordinario ABSTRACT a una página, de modo que la
 clase generada para esa página sea abstracta y pueda ser extendida, como
 se describe en la sección [Extensión de páginas Web
-generadas](#extensión-de-páginas-web-generadas).
+generadas](meta-programacion-apendices#extensión-de-páginas-web-generadas).
 
 El método **addPageAbstractAttribute** debe ejecutarse en el método
 **addAttributes** del proyecto maestro y tiene una sola firma, la cual
@@ -1494,7 +1494,7 @@ utiliza para agregar el atributo extraordinario HELP_EMBEDDED_DOCUMENT a
 una página, el cual define el documento incrustado de ayuda de esa
 página, como se describe en la sección [Especificar el archivo y el
 documento incrustado de ayuda de páginas
-Web](#especificar-el-archivo-y-el-documento-incrustado-de-ayuda-de-páginas-web).
+Web](meta-programacion-apendices#especificar-el-archivo-y-el-documento-incrustado-de-ayuda-de-páginas-web).
 
 El método **addPageHelpEmbeddedDocumentAttribute** debe ejecutarse en el
 método **addAttributes** del proyecto maestro y tiene una sola firma, la
@@ -1516,7 +1516,7 @@ para agregar el atributo extraordinario HELP_FILE_NAME a una página, el
 cual define el archivo de ayuda de esa página, como se describe en la
 sección [Especificar el archivo y el documento incrustado de ayuda de
 páginas
-Web](#especificar-el-archivo-y-el-documento-incrustado-de-ayuda-de-páginas-web).
+Web](meta-programacion-apendices#especificar-el-archivo-y-el-documento-incrustado-de-ayuda-de-páginas-web).
 
 El método **addPageHelpEmbeddedDocumentAttribute** debe ejecutarse en el
 método **addAttributes** del proyecto maestro y tiene una sola firma, la
@@ -3713,7 +3713,7 @@ son:
 El método **setDefaultEntityTableViewResponsiveMode** del meta‑proyecto
 se utiliza para establecer el valor predeterminado del elemento
 **responsiveMode** de la anotación
-[EntityTableView](#anotación-entitytableview) de las meta‑entidades. A
+[EntityTableView](meta-programacion-entidades-parte-1#anotación-entitytableview) de las meta‑entidades. A
 partir de la versión 6.3 su valor inicial es AUTO.
 
 El método **setDefaultEntityTableViewResponsiveMode** es un método
@@ -3766,7 +3766,7 @@ parámetros son:
 
 El método **setDefaultEntityCodeGenBPL** del meta‑proyecto se utiliza
 para establecer el valor predeterminado del del elemento **bpl** de la
-anotación [EntityCodeGen](#anotación-entitycodegen) de las
+anotación [EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) de las
 meta‑entidades. El atributo indica si se debe, o no, generar código BPL
 (Business Process Logic) para la entidad.
 
@@ -3785,7 +3785,7 @@ meta‑entidades. Su único parámetro es:
 
 El método **setDefaultEntityCodeGenBWS** del meta‑proyecto se utiliza
 para establecer el valor predeterminado del elemento **bws** de la
-anotación [EntityCodeGen](#anotación-entitycodegen) de las
+anotación [EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) de las
 meta‑entidades. El atributo indica si se debe, o no, generar código BWS
 (Business Web Service) para la entidad.
 
@@ -3804,7 +3804,7 @@ meta‑entidades. Su único parámetro es:
 
 El método **setDefaultEntityCodeGenDAF** del meta‑proyecto se utiliza
 para establecer el valor predeterminado del del elemento **daf** de la
-anotación [EntityCodeGen](#anotación-entitycodegen) de las
+anotación [EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) de las
 meta‑entidades. El atributo indica si se debe, o no, generar una fachada
 de acceso a datos (código DAF, por las siglas en inglés de Data Access
 Façade) para la entidad.
@@ -3824,7 +3824,7 @@ meta‑entidades. Su único parámetro es:
 
 El método **setDefaultEntityCodeGenFWS** del meta‑proyecto se utiliza
 para establecer el valor predeterminado del del elemento **fws** de la
-anotación [EntityCodeGen](#anotación-entitycodegen) de las
+anotación [EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) de las
 meta‑entidades. El atributo indica si se debe, o no, generar código FWS
 (Façade Web Service) para la entidad.
 
@@ -3843,7 +3843,7 @@ meta‑entidades. Su único parámetro es:
 
 El método **setDefaultEntityCodeGenGUI** del meta‑proyecto se utiliza
 para establecer el valor predeterminado del del elemento **gui** de la
-anotación [EntityCodeGen](#anotación-entitycodegen) de las
+anotación [EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) de las
 meta‑entidades. El atributo indica si se debe, o no, generar código GUI
 (Graphical User Interface) para la entidad.
 
@@ -3862,7 +3862,7 @@ meta‑entidades. Su único parámetro es:
 
 El método **setDefaultEntityCodeGenSMC** del meta‑proyecto se utiliza
 para establecer el valor predeterminado del del elemento **state** de la
-anotación [EntityCodeGen](#anotación-entitycodegen) de las
+anotación [EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) de las
 meta‑entidades. El atributo indica si se debe, o no, generar código SMC
 (State Machine Code) para la entidad.
 
@@ -3881,7 +3881,7 @@ meta‑entidades. Su único parámetro es:
 
 El método **setDefaultEntityCodeGenSQL** del meta‑proyecto se utiliza
 para establecer el valor predeterminado del del elemento **sql** de la
-anotación [EntityCodeGen](#anotación-entitycodegen) de las
+anotación [EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) de las
 meta‑entidades. El atributo indica si se debe, o no, generar código SQL
 (Structured Query Language) para la entidad.
 
@@ -4004,7 +4004,7 @@ es:
 El método **setDefaultPropertyFieldSerializable** del meta‑proyecto se
 utiliza para establecer el valor predeterminado del elemento
 **serializable** de la anotación
-[PropertyField](#anotación-propertyfield) de las meta‑propiedades. El
+[PropertyField](meta-programacion-entidades-parte-2#anotación-propertyfield) de las meta‑propiedades. El
 atributo indica si la propiedad se debe serializar, o no.
 
 El método **setDefaultPropertyFieldSerializable** es un método estático
@@ -4023,7 +4023,7 @@ meta‑propiedades. Su único parámetro es:
 El método **setDefaultPropertyFieldSerializableIUID** del meta‑proyecto
 se utiliza para establecer el valor predeterminado del elemento
 **serializableIUID** de la anotación
-[PropertyField](#anotación-propertyfield) de las meta‑propiedades. El
+[PropertyField](meta-programacion-entidades-parte-2#anotación-propertyfield) de las meta‑propiedades. El
 atributo indica si la propiedad se debe serializar, o no, como un IUID
 (Item Unique Identification).
 
@@ -4682,13 +4682,13 @@ establecer el documento incrustado de ayuda del proyecto. Cada módulo y
 cada entidad del proyecto podrían tener su propio documento incrustado
 de ayuda, según lo establecido mediante los elementos de sus anotaciones
 [ProjectModule](#anotación-projectmodule) y
-[EntityClass](#anotación-entityclass). También se puede especificar un
+[EntityClass](meta-programacion-entidades-parte-1#anotación-entityclass). También se puede especificar un
 documento incrustado diferente para cada formato de vista de cada
 entidad, mediante las anotaciones
-[EntityTableView](#anotación-entitytableview),
-[EntityDetailView](#anotación-entitydetailview),
-[EntityTreeView](#anotación-entitytreeview) y
-[EntityConsoleView](#anotación-entityconsoleview). Las vistas utilizarán
+[EntityTableView](meta-programacion-entidades-parte-1#anotación-entitytableview),
+[EntityDetailView](meta-programacion-entidades-parte-1#anotación-entitydetailview),
+[EntityTreeView](meta-programacion-entidades-parte-1#anotación-entitytreeview) y
+[EntityConsoleView](meta-programacion-entidades-parte-1#anotación-entityconsoleview). Las vistas utilizarán
 el documento incrustado definido para el correspondiente formato de
 vista de la entidad, la entidad de la vista, el módulo al que pertenece
 la entidad de la vista o el proyecto maestro, buscando en ese orden; si
@@ -4723,7 +4723,7 @@ archivo de ayuda del proyecto. Cada módulo, cada entidad y cada vista
 ayuda, según lo establecido utilizando este método o los elementos de
 las anotaciones [MasterProject](#anotación-masterproject) del proyecto
 maestro, o [ProjectModule](#anotación-projectmodule) y
-[EntityClass](#anotación-entityclass) de cada módulo y cada entidad,
+[EntityClass](meta-programacion-entidades-parte-1#anotación-entityclass) de cada módulo y cada entidad,
 respectivamente.
 
 El método **setHelpFileAutoName** debe ejecutarse en el método
@@ -4754,7 +4754,7 @@ cada entidad del proyecto podrían tener su propio tipo de archivo de
 ayuda, según lo establecido utilizando este método o los elementos de
 las anotaciones [MasterProject](#anotación-masterproject) del proyecto
 maestro, o [ProjectModule](#anotación-projectmodule) y
-[EntityClass](#anotación-entityclass) de cada módulo y cada entidad.
+[EntityClass](meta-programacion-entidades-parte-1#anotación-entityclass) de cada módulo y cada entidad.
 Este atributo solo se utiliza si el valor especificado, o determinado,
 para el atributo **helpFileAutoName** es DISPLAY o ENTITY.
 
@@ -4780,13 +4780,13 @@ establecer el nombre del archivo de ayuda del proyecto. Cada módulo,
 cada entidad y cada vista (página) de cada entidad del proyecto podrían
 tener su propio archivo de ayuda, según lo establecido mediante los
 elementos de las anotaciones [ProjectModule](#anotación-projectmodule) y
-[EntityClass](#anotación-entityclass) de cada módulo y cada entidad.
+[EntityClass](meta-programacion-entidades-parte-1#anotación-entityclass) de cada módulo y cada entidad.
 También se puede especificar un archivo diferente para cada formato de
 vista de cada entidad, mediante las anotaciones
-[EntityTableView](#anotación-entitytableview),
-[EntityDetailView](#anotación-entitydetailview),
-[EntityTreeView](#anotación-entitytreeview) y
-[EntityConsoleView](#anotación-entityconsoleview). La vista que no tenga
+[EntityTableView](meta-programacion-entidades-parte-1#anotación-entitytableview),
+[EntityDetailView](meta-programacion-entidades-parte-1#anotación-entitydetailview),
+[EntityTreeView](meta-programacion-entidades-parte-1#anotación-entitytreeview) y
+[EntityConsoleView](meta-programacion-entidades-parte-1#anotación-entityconsoleview). La vista que no tenga
 su propio archivo de ayuda utilizará el definido para el correspondiente
 formato de vista de la entidad, la entidad de la vista, el módulo al que
 pertenece la entidad de la vista o el proyecto maestro, buscando en ese
@@ -5054,7 +5054,7 @@ innecesario (no aplicable) asociada a todas las propiedades de todas las
 entidades del proyecto. La imagen de la propiedad se utiliza para
 resaltar su valor en las vistas (páginas) de consulta y/o tabular. Solo
 aplica a propiedades que tengan un filtro de presentación (vea el método
-[setRenderingFilter](#método-setrenderingfilter)).
+[setRenderingFilter](meta-programacion-operaciones#método-setrenderingfilter)).
 
 El método **setUnnecessaryValueGraphicImageName** debe ejecutarse en el
 método **configureBuilder** del proyecto maestro y tiene una sola firma,
@@ -5106,7 +5106,7 @@ informes; Para que la aplicación generada pueda firmar electrónicamente
 los archivos PDF que produce es necesario configurar el servidor de
 aplicaciones en el que se ejecuta, como se explica en la sección [Firma
 electrónica de los archivos PDF
-generados](#firma-electrónica-de-los-archivos-pdf-generados).
+generados](meta-programacion-apendices#firma-electrónica-de-los-archivos-pdf-generados).
 
 El método **setPdfElectronicSignatureEnabledEnabled** debe ejecutarse en
 el método **configureGenerator** del proyecto maestro y tiene una sola
@@ -5351,7 +5351,7 @@ El método **setProjectFilterSnippetPath** del meta‑proyecto se utiliza
 para especificar la ruta del snippet predeterminado en las vistas de las
 entidades que incluyen un snippet para suministrar criterios de búsqueda
 (vea el elemento **quickFilter** de la anotación
-[EntityTableView](#anotación-entitytableview)).
+[EntityTableView](meta-programacion-entidades-parte-1#anotación-entitytableview)).
 
 El método **setProjectFilterSnippetPath** debe ejecutarse en el método
 **configureGenerator** del proyecto maestro y tiene una sola firma, la
@@ -5571,7 +5571,7 @@ El método **setRequestClientCertificateEnabled** del meta‑proyecto se
 utiliza para especificar si el servidor solicita (pero no exige) un
 certificado digital en el protocolo SSL/TLS y, en consecuencia,
 habilitar el [Gestor Contextual de Certificados de
-Cliente](#apéndice-7-gestor-contextual-de-certificados-de-cliente); La
+Cliente](meta-programacion-apendices#apéndice-7-gestor-contextual-de-certificados-de-cliente); La
 respuesta del método debe reflejar la configuración del servidor de
 aplicaciones, de modo que la aplicación se comporte de manera coherente
 con la política de autenticación del servidor.
@@ -5594,7 +5594,7 @@ El método **setRequireClientCertificateEnabled** del meta‑proyecto se
 utiliza para especificar si el servidor exige un certificado digital en
 el protocolo SSL/TLS y, en consecuencia, habilitar el [Gestor Contextual
 de Certificados de
-Cliente](#apéndice-7-gestor-contextual-de-certificados-de-cliente); La
+Cliente](meta-programacion-apendices#apéndice-7-gestor-contextual-de-certificados-de-cliente); La
 respuesta del método debe reflejar la configuración del servidor de
 aplicaciones, de modo que la aplicación se comporte de manera coherente
 con la política de autenticación del servidor.
@@ -6348,7 +6348,7 @@ compartir los informes que producen las operaciones de negocio; Para que
 la aplicación generada pueda firmar con HMAC las URL es necesario
 configurar el servidor de aplicaciones en el que se ejecuta, como se
 explica en la sección [Firma HMAC de las URL para compartir
-informes](#firma-hmac-de-las-url-para-compartir-informes).
+informes](meta-programacion-apendices#firma-hmac-de-las-url-para-compartir-informes).
 
 El método **setUrlHmacSignatureEnabled** debe ejecutarse en el método
 **configureGenerator** del proyecto maestro y tiene una sola firma, la
@@ -6433,7 +6433,7 @@ Especifica la versión del artefacto Maven del proyecto generado. Su
 #### Método setWarnose
 
 El método **setWarnose** del meta‑proyecto se utiliza para habilitar o
-inhabilitar las anotaciones [EntityWarnings](#anotación-entitywarnings),
+inhabilitar las anotaciones [EntityWarnings](meta-programacion-entidades-parte-1#anotación-entitywarnings),
 de manera que al generar la aplicación se muestren, o no, todas las
 advertencias de todas las entidades. El método **setWarnose** es un
 método estático que debe ejecutarse en el método **setStaticAttributes**
@@ -6567,12 +6567,12 @@ Especifica si el proyecto generado incluye, o no, servicios web. Su
 - **enabled**: `true`, si el proyecto generado incluye servicios web; de
   lo contrario `false`. La generación de los servicios para ejecutar
   operaciones de negocio también depende del elemento **bws** de la
-  anotación [EntityCodeGen](#anotación-entitycodegen) de cada entidad, y
+  anotación [EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) de cada entidad, y
   del elemento serviceable de la anotación
-  [ProcessOperationClass](#anotación-processoperationclass) de cada
+  [ProcessOperationClass](meta-programacion-operaciones#anotación-processoperationclass) de cada
   operación. La generación de los servicios para ejecutar operaciones de
   consulta y registro (CRUD) también depende del elemento **fws** de la
-  anotación [EntityCodeGen](#anotación-entitycodegen) de cada entidad.
+  anotación [EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) de cada entidad.
   Las aplicaciones generadas con **jee2** implementan los Business Web
   Services y los Façade Web Services mediante servicios web RESTful.
 
