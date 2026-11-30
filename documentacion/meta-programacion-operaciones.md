@@ -192,6 +192,35 @@ negocio. Los elementos de la anotación son**:**
   [setBusinessOperationConfirmationRequired](meta-programacion-proyectos#método-setbusinessoperationconfirmationrequired)
   del proyecto maestro.
 
+- **proofOfPresence** {<u>UNSPECIFIED</u>, TRUE, FALSE}: indica si la
+  operación requiere una prueba de presencia (verificación de usuario)
+  usando una passkey para poder ejecutarla. Su valor es uno de los
+  elementos de la enumeración **Kleenean**. Seleccione TRUE para
+  solicitar el passkey; en caso contrario, seleccione FALSE.
+  Alternativamente, omita el elemento o seleccione UNSPECIFIED para
+  utilizar el valor predeterminado del atributo. El valor predeterminado
+  del atributo es FALSE. Opcionalmente, para definir el periodo de
+  validez de las pruebas de presencia, se pueden agregar al archivo de
+  configuración del servidor de aplicaciones las propiedades del sistema
+  ***alias*.project.pop.absolute.timeout** y
+  ***alias*.project.pop.idle.timeout**, donde ***alias*** corresponde al
+  alias del proyecto. También se pueden agregar omitiendo el prefijo
+  ***alias.*** para que sean comunes a todos los proyectos. Estas
+  propiedades determinan conjuntamente por cuánto tiempo sigue siendo
+  válida una prueba de presencia. La propiedad
+  **project.pop.absolute.timeout** establece el límite de validez
+  absoluto: una vez transcurrido este tiempo, la prueba caduca
+  indefectiblemente. Por su parte, la propiedad
+  **project.pop.idle.timeout** actúa como un límite por inactividad:
+  determina el tiempo máximo entre ejecuciones de operaciones que
+  requieren prueba de presencia antes de que la prueba caduque
+  prematuramente. El valor de ambas propiedades se expresa en minutos.
+  El rango válido de **project.pop.idle.timeout** es de 0 a 15, y su
+  valor por omisión es 5. El rango válido de
+  **project.pop.absolute.timeout** es de **project.pop.idle.timeout** a
+  60, y su valor por omisión es 4 veces el valor de
+  **project.pop.idle.timeout**.
+
 - **dialogSize** \[0:100\]: especifica el porcentaje del espacio
   disponible en la ventana actual que ocupa la ventana emergente para
   ejecutar la operación, cuando se abre la consola de procesamiento como
@@ -308,13 +337,14 @@ anotación son**:**
   prestablecida) que utilizan todos los parámetros (aún los nulos) de la
   operación.
 
-- **fileTypes**<!-- -->`[]` {CSV, TSV}: especifica uno o más tipos de
-  archivo que puede generar la operación. Su valor es una lista de
+- **fileTypes**<!-- -->`[]` {CSV, TSV, JSON}: especifica uno o más tipos
+  de archivo que puede generar la operación. Su valor es una lista de
   elementos de la enumeración **ExportFileType**. Incluya CSV para
   generar archivos de valores separados por coma o punto y coma,
   dependiendo de la configuración regional. Incluya TSV para generar
-  archivos de valores separados por tabulaciones. El valor
-  predeterminado del atributo es solamente CSV.
+  archivos de valores separados por tabulaciones. Incluya JSON para
+  generar archivos de valores en notación de objetos JavaScript. El
+  valor predeterminado del atributo es solamente CSV.
 
 - **rowsLimit** \[0:1.000.000\]: específica el número de máximo de filas
   que se deben exportar. Su valor debe ser un número entero entre 0 y
@@ -701,8 +731,9 @@ atributos de meta‑operaciones que extienden la clase
   atributo. El valor predeterminado del atributo es FALSE. El valor de
   este elemento también se puede especificar mediante el método
   **setServiceable** de la meta‑operación. La generación del código BWS
-  también depende del valor especificado mediante el método
-  [setInternetAccessAllowed](meta-programacion-proyectos#método-setwebservicesenabled) del proyecto
+  también depende del valor especificado mediante los métodos
+  [setInternetAccessAllowed](meta-programacion-proyectos#método-setwebservicesenabled) y
+  [setWebServicesEnabled](meta-programacion-proyectos#método-setwebservicesenabled) del proyecto
   maestro, del elemento **bpl** de esta anotación y del elemento **bws**
   de la anotación [EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) de la
   entidad a la que pertenece la operación. Las aplicaciones generadas
@@ -757,6 +788,8 @@ Los métodos para establecer atributos de meta‑operaciones son:
 
 - [setConfirmationIconClass](#método-setconfirmationiconclass)
 
+- [setDefaultActionLabel](#método-setdefaultactionlabel)
+
 - [setDefaultCollectionLabel](#método-setdefaultcollectionlabel-1)
 
 - [setDefaultCollectionShortLabel](#método-setdefaultcollectionshortlabel-1)
@@ -772,6 +805,8 @@ Los métodos para establecer atributos de meta‑operaciones son:
 - [setDefaultConfirmationMessage](#método-setdefaultconfirmationmessage)
 
 - [setDefaultSuccessMessage](#método-setdefaultsuccessmessage)
+
+- [setLocalizedActionLabel](#método-setlocalizedactionlabel)
 
 - setLocalizedCollectionLabel
 
@@ -891,6 +926,26 @@ Establece si se debe, o no, generar código SQL para la operación. Su
 
 **enabled**: `true` o `false` para generar, o no, código SQL para la
 operación.
+
+#### Método setDefaultActionLabel
+
+El método **setDefaultActionLabel** de la meta‑operación se utiliza para
+establecer la etiqueta de acción de la operación que se utiliza en el
+Menú de Acciones y se almacena en el archivo de recursos por defecto. En
+caso de que el archivo de recursos para el idioma seleccionado por el
+usuario no esté disponible, la interfaz de la aplicación utiliza el
+archivo de recursos por defecto para obtener la etiqueta.
+
+El método **setDefaultActionLabel** debe ejecutarse en el método
+**settleAttributes** de la meta‑operación y tiene una sola firma, la
+cual se describe a continuación.
+
+setDefaultCollectionLabel(String actionLabel)
+
+Establece la etiqueta de acción de la operación. Su único parámetro es:
+
+- **actionLabel**: frase que se usa como etiqueta de acción de la
+  operación.
 
 #### Método setDefaultCollectionLabel
 
@@ -1054,6 +1109,28 @@ Establece el mensaje de éxito de la operación. Su único parámetro es:
 
 - **defaultMessage**: mensaje que se muestra si la operación se ejecuta
   exitosamente.
+
+#### Método setLocalizedActionLabel
+
+El método **setLocalizedActionLabel** de la meta‑operación se utiliza
+para establecer la etiqueta de acción de la operación que se utiliza en
+el Menú de Acciones y se almacena en el archivo de recursos por defecto.
+En caso de que el archivo de recursos para el idioma seleccionado por el
+usuario no esté disponible, la interfaz de la aplicación utiliza el
+archivo de recursos por defecto para obtener la etiqueta.
+
+El método **setLocalizedActionLabel** debe ejecutarse en el método
+**settleAttributes** de la meta‑operación y tiene una sola firma, la
+cual se describe a continuación.
+
+setLocalizedActionLabel(Locale locale, String actionLabel)
+
+Establece la etiqueta de acción de la operación. Sus parámetros son:
+
+- **locale**: configuración regional.
+
+- **actionLabel:** frase que se usa como etiqueta de acción de la
+  operación.
 
 #### Método setLocalizedCollectionLabel
 
@@ -2584,17 +2661,18 @@ básicos del parámetro. Los elementos de la anotación son**:**
   IS_NULL_OR_GTEQ, IS_NULL_OR_LT, IS_NULL_OR_LTEQ, IS_NULL_OR_LIKE,
   IS_NULL_OR_NOT_LIKE}: especifica el operador escalar de comparación a
   utilizar. Su valor es uno de los elementos de la enumeración
-  **StandardRelationalOp**. El [apéndice 2](meta-programacion-apendices#otras-entidades-opcionales)
-  muestra la comparación correspondiente a cada elemento de la
-  enumeración. Este elemento solo se utiliza para parámetros de
-  operaciones para generar archivos e informes con consulta dinámica
-  (vea [Anotación ExportOperationClass](#anotación-exportoperationclass)
-  y [Anotación ReportOperationClass](#anotación-reportoperationclass)).
-  Especifique NONE para no agregar una comparación del parámetro a la
-  cláusula WHERE de la operación. Especifique UNSPECIFIED para utilizar
-  el valor predeterminado. El valor predeterminado es NONE para el
-  parámetro correspondiente a la fecha de expiración de la URL; y EQ
-  para los demás parámetros.
+  **StandardRelationalOp**. El
+  [apéndice 2](meta-programacion-apendices#módulo-de-rutinas-de-usuario) muestra la comparación
+  correspondiente a cada elemento de la enumeración. Este elemento solo
+  se utiliza para parámetros de operaciones para generar archivos e
+  informes con consulta dinámica (vea [Anotación
+  ExportOperationClass](#anotación-exportoperationclass) y [Anotación
+  ReportOperationClass](#anotación-reportoperationclass)). Especifique
+  NONE para no agregar una comparación del parámetro a la cláusula WHERE
+  de la operación. Especifique UNSPECIFIED para utilizar el valor
+  predeterminado. El valor predeterminado es NONE para el parámetro
+  correspondiente a la fecha de expiración de la URL; y EQ para los
+  demás parámetros.
 
 - **snippet**: especifica la ruta y el nombre del snippet del parámetro
   en las vistas (páginas) de ejecución de operaciones de negocio. Los
@@ -2660,22 +2738,21 @@ La anotación **PasswordField** se utiliza para especificar atributos de
 un parámetro **StringParameter** que captura una contraseña. Los
 elementos de la anotación son**:**
 
-- **autoComplete** {<u>UNSPECIFIED</u>, OFF, ON, NEW_PASSWORD}:
-  especifica si los campos de entrada del parámetro deben tener
-  habilitado, o no, el autocompletado. Cuando el usuario comienza a
-  escribir en un campo que tiene habilitado el autocompletado, el
-  navegador debe mostrar y permitir seleccionar alguna de las
-  contraseñas escritas anteriormente. El valor de **autoComplete** es
-  uno de los elementos de la enumeración **AutoComplete**. Seleccione ON
-  u OFF para habilitar o inhabilitar el autocompletado, respectivamente.
-  Seleccione NEW_PASSWORD en lugar de ON para que, además de contraseñas
-  escritas anteriormente, el navegador ofrezca a los usuarios
-  contraseñas generadas automáticamente. Alternativamente, omita el
-  atributo o seleccione UNSPECIFIED para utilizar el valor
-  predeterminado. El valor predeterminado es OFF. El valor de este
-  atributo también se puede especificar mediante el método
-  **setAutoComplete** del parámetro. **ADVERTENCIA**: el navegador
-  podría ignorar la opción de autocompletado dada por la aplicación.
+- **autoComplete** {<u>UNSPECIFIED</u>, OFF, ON, CURRENT_PASSWORD,
+  NEW_PASSWORD, ONE_TIME_CODE}: especifica si los campos de entrada del
+  parámetro deben tener habilitado, o no, el autocompletado. Cuando el
+  usuario comienza a escribir en un campo que tiene habilitado el
+  autocompletado, el navegador puede mostrar y/o permitir seleccionar
+  alguna de las contraseñas escritas anteriormente. El valor de
+  **autoComplete** es uno de los elementos de la enumeración
+  **AutoComplete**. Seleccione ON u OFF para habilitar o inhabilitar el
+  autocompletado, respectivamente. También puede seleccionar:
+  CURRENT_PASSWORD, NEW_PASSWORD o ONE_TIME_CODE. Alternativamente,
+  omita el atributo o seleccione UNSPECIFIED para utilizar el valor
+  predeterminado del navegador. El valor de este atributo también se
+  puede especificar mediante el método **setAutoComplete** del
+  parámetro. **ADVERTENCIA**: el navegador podría ignorar la opción de
+  autocompletado dada por la aplicación.
 
 - **feedback** {<u>UNSPECIFIED</u>, TRUE, FALSE}: especifica si los
   campos de entrada del parámetro deben mostrar, o no, el grado de
@@ -2809,32 +2886,37 @@ parámetros **StringParameter**. Los elementos de la anotación son**:**
   puede especificar mediante el método **setPattern** del
   meta‑parámetro.
 
-- **autoComplete** {<u>UNSPECIFIED</u>, OFF, ON, NEW_PASSWORD}:
-  especifica si los campos de entrada del parámetro deben tener
-  habilitado, o no, el autocompletado. Cuando el usuario comienza a
-  escribir en un campo que tiene habilitado el autocompletado, el
-  navegador debe mostrar y permitir seleccionar alguno de los valores
-  escritos anteriormente. El valor de **autoComplete** es uno de los
-  elementos de la enumeración **AutoComplete**. Seleccione ON u OFF para
-  habilitar o inhabilitar el autocompletado, respectivamente. Si el
-  parámetro es un password, puede utilizar NEW_PASSWORD en lugar de ON
-  para que, además de valores escritos anteriormente, el navegador
-  ofrezca a los usuarios contraseñas generadas automáticamente.
-  Alternativamente, omita el elemento o seleccione UNSPECIFIED para
-  utilizar el valor predeterminado del navegador. El valor de este
-  elemento también se puede especificar mediante el método
-  **setAutoComplete** del meta‑parámetro.
+- **autoComplete** {<u>UNSPECIFIED</u>, OFF, ON, NAME, GIVEN_NAME,
+  FAMILY_NAME, USERNAME, EMAIL, TEL, ORGANIZATION, STREET_ADDRESS,
+  POSTAL_CODE o COUNTRY}: especifica si los campos de entrada del
+  parámetro deben tener habilitado, o no, el autocompletado. Cuando el
+  usuario comienza a escribir en un campo que tiene habilitado el
+  autocompletado, el navegador puede mostrar y/o permitir seleccionar
+  alguno de los valores escritos anteriormente. El valor de
+  **autoComplete** es uno de los elementos de la enumeración
+  **AutoComplete**. Seleccione ON u OFF para habilitar o inhabilitar el
+  autocompletado, respectivamente. También puede seleccionar: NAME,
+  GIVEN_NAME, FAMILY_NAME, USERNAME, EMAIL, TEL, ORGANIZATION,
+  STREET_ADDRESS, POSTAL_CODE o COUNTRY. Alternativamente, omita el
+  elemento o seleccione UNSPECIFIED para utilizar el valor
+  predeterminado del navegador. El valor de este elemento también se
+  puede especificar mediante el método **setAutoComplete** del
+  parámetro. **ADVERTENCIA**: el navegador podría ignorar la opción de
+  autocompletado dada por la aplicación.
 
-- **letterCase** {<u>UNSPECIFIED</u>, LOWER, UPPER, CAPITALIZED}:
-  especifica la conversión que se debe realizar al almacenar valores del
-  parámetro en la base de datos. Su valor es uno de los elementos de la
-  enumeración **LetterCase**. Seleccione LOWER, UPPER o CAPITALIZED para
-  convertir todos los caracteres a minúsculas, todos a mayúsculas, o
-  para capitalizar (convertir el primer carácter de cada palabra a
-  mayúscula y el resto a minúsculas), respectivamente. Alternativamente,
-  omita el elemento o seleccione UNSPECIFIED para no ejecutar conversión
-  alguna. El valor de este elemento también se puede especificar
-  mediante el método **setLetterCase** del meta‑parámetro.
+- **letterCase** {<u>UNSPECIFIED</u>, LOWER, UPPER, CAPITALIZED,
+  CAPITALIZED_NAME}: especifica la conversión que se debe realizar al
+  almacenar valores del parámetro en la base de datos. Su valor es uno
+  de los elementos de la enumeración **LetterCase**. Seleccione LOWER,
+  UPPER, CAPITALIZED o CAPITALIZED_NAME para convertir todos los
+  caracteres a minúsculas, todos a mayúsculas, el primer carácter de
+  cada palabra a mayúscula y el resto a minúsculas, o el primer carácter
+  de cada palabra a mayúscula, exceptuando las partículas
+  preposicionales o nobiliarias (de, del, de la, d’, l’, o’, etc.),
+  respectivamente. Alternativamente, omita el elemento o seleccione
+  UNSPECIFIED para no ejecutar conversión alguna. El valor de este
+  elemento también se puede especificar mediante el método
+  **setLetterCase** del meta‑parámetro.
 
 - **allowDiacritics** {<u>UNSPECIFIED</u>, TRUE, FALSE}: indica si se
   permiten, o no, signos diacríticos al almacenar valores del parámetro

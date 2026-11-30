@@ -1,4 +1,4 @@
-Proyecto Adalid, Plataforma jee2, versión 6.4\
+Proyecto Adalid, Plataforma jee2, versión 7.0\
 Guía de Operación
 ==============================================
 
@@ -23,6 +23,12 @@ jee2](#servicios-básicos-de-la-plataforma-jee2)
 
 [Favoritos](#favoritos)
 
+[Menú de Acciones](#menú-de-acciones)
+
+[Historial de Registros Recientes](#historial-de-registros-recientes)
+
+[Ejecuciones de Rutinas](#ejecuciones-de-rutinas)
+
 [Gestión de Tareas](#gestión-de-tareas)
 
 [Personalización](#personalización)
@@ -42,6 +48,13 @@ jee2](#módulos-genéricos-de-la-plataforma-jee2)
 [Control de Acceso](#control-de-acceso)
 
 [Auditoría](#auditoría)
+
+[Módulos opcionales de la plataforma
+jee2](#módulos-opcionales-de-la-plataforma-jee2)
+
+[Importación de Archivos](#importación-de-archivos)
+
+[Configuración Avanzada](#configuración-avanzada)
 
 # Interfaz de Usuario
 
@@ -209,12 +222,10 @@ previamente abierta. El primero de los hipervínculos abre la página de
 inicio de la aplicación, que por lo general es el [Menú de
 Inicio](#menú-de-inicio). El último hipervínculo corresponde a la página
 actual (<u>Renglones</u> en el ejemplo anterior) y, por lo tanto,
-siempre estará inhabilitado.
-
-Si la interfaz es *responsiva*, cuando desaparecen las **Migas de Pan**,
-en su lugar aparece el botón **Migas** de la [Barra de Botones de
-Acción](#barra-de-botones-de-acción). De esta manera, siempre hay una
-manera de regresar a las páginas abiertas.
+siempre estará inhabilitado. Si la interfaz es *responsiva*, cuando
+desaparecen las **Migas de Pan**, en su lugar aparece el botón **Migas**
+de la [Barra de Botones de Acción](#barra-de-botones-de-acción). De esta
+manera, siempre hay una manera de regresar a las páginas abiertas.
 
 ### Barra de Botones de Acción
 
@@ -230,43 +241,47 @@ en la barra.
 
 | **Botón** | **Nombre** | **Función** |
 |:--:|:---|----|
-| ![](./operacion/media/image3.png) | **Migas** | Mostrar la lista de páginas abiertas anteriormente. Si la interfaz es *responsiva*, las [Migas de Pan](#migas-de-pan) aparecen y desaparecen automáticamente según las dimensiones de la ventana del navegador. Cuando las migas desaparecen, en su lugar aparece este botón. De esta manera, siempre hay una manera de regresar a las páginas abiertas. |
-| ![](./operacion/media/image4.png) | **Inicio** | Abrir la página de inicio la aplicación. Cada usuario puede elegir su página de inicio, como se explica en la sección [Cambiar configuración](#cambiar-configuración). Por lo general, si el usuario tiene notificaciones de tareas pendientes, la página de inicio predeterminada sería la página [Consulta de Tareas](#consulta-de-tareas); de lo contrario, la página [Menú de Inicio](#menú-de-inicio). |
+| ![](./operacion/media/image3.png) | **Migas** | Mostrar la lista de páginas abiertas anteriormente. Dado que la interfaz es *responsiva*, las [Migas de Pan](#migas-de-pan) aparecen y desaparecen automáticamente según las dimensiones de la ventana del navegador. Cuando las migas desaparecen, en su lugar aparece este botón. De esta manera, siempre hay una manera de regresar a las páginas abiertas. |
+| ![](./operacion/media/image4.png) | **Inicio** | Abrir el menú escalonado de la aplicación. Al igual que el [Menú de Inicio](#menú-de-inicio), el menú escalonado contiene un nodo para cada módulo, paquete y página autorizada al usuario. |
 | ![](./operacion/media/image5.png) | **Favoritos** | Abrir la página [Favoritos](#favoritos). En esa página se despliega la lista de hipervínculos de *lugares favoritos* del usuario; esto es, las páginas de la aplicación que el usuario ha agregado a su lista de páginas favoritas. |
 | ![](./operacion/media/image6.png) | **Agregar Favorito** | Agregar la página actual a la lista de páginas favoritas. |
-| ![](./operacion/media/image7.png) | **Tareas** | Abrir la página [Consulta de Tareas](#consulta-de-tareas), para consultar y ejecutar operaciones sobre las notificaciones de tareas. |
-| ![](./operacion/media/image8.png) | **Funciones** | Abrir la página [Bitácora de Funciones](#bitácora-de-funciones), para consultar los rastros de auditoría de la ejecución de operaciones de registro y procesos de negocio. |
-| ![](./operacion/media/image9.png) | **Informes** | Abrir la página [Bitácora de Informes](#bitácora-de-informes), para consultar los rastros de auditoría de la generación de informes y archivos. |
-| ![](./operacion/media/image10.png) | **Procesos** | Abrir la página [Bitácora de Procesos](#bitácora-de-procesos), para consultar los rastros de auditoría de los procesos de negocio. |
-| ![](./operacion/media/image11.png) | **Abrir** | Mostrar la lista de páginas relacionadas. En la lista se puede seleccionar una página para abrirla. Solo aparece en [páginas de Consulta y Registro](#páginas-de-consulta-y-registro). |
-| ![](./operacion/media/image12.png) | **Ejecutar** | Mostrar la lista de funciones de negocio de la página. En la lista se puede seleccionar una función para ejecutarla sobre el(los) registro(s) seleccionado(s). Solo aparece en [páginas de Consulta y Registro](#páginas-de-consulta-y-registro). La lista incluye solo funciones de instancia de la entidad. Las funciones de instancia son aquellas que operan sobre un solo registro y, por lo general, tienen como primer parámetro obligatorio la referencia al registro con el que operan. El contenido de la lista depende de la presentación de la página. En [páginas de presentación Tabular](#páginas-de-presentación-tabular) incluye solo funciones cuyo único parámetro obligatorio y sin valor predeterminado sea la referencia al registro, de manera que pueda ser ejecutada con cada una de los registros (filas de la tabla) seleccionados, utilizando valores predeterminados para los demás parámetros de la función (si los tiene). En [páginas de presentación Forma](#páginas-de-presentación-forma), la lista incluye todas las funciones de instancia de la entidad; aquellas cuyo único parámetro obligatorio y sin valor predeterminado sea la referencia al registro, se ejecutan utilizando valores predeterminados para los demás parámetros de la función (si los tiene); para ejecutar las demás funciones se abre la [Consola de Procesamiento](#consolas-de-procesamiento). Note que, en la lista, la etiqueta de esas funciones termina con puntos suspensivos; además, su texto de ayuda (que aparece al apuntar con el ratón), indica que se abrirá la Consola para ejecutar la función. |
-| ![](./operacion/media/image13.png) | **Procesar** | Ejecutar el proceso seleccionado. Solo aparece en [Consolas de Procesamiento](#consolas-de-procesamiento). |
-| ![](./operacion/media/image14.png) | **Filtrar** | Mostrar el diálogo para especificar los [criterios de búsqueda](#diálogo-de-criterios-de-búsqueda) de la consulta. Solo aparece en [páginas de presentación Tabular](#páginas-de-presentación-tabular). |
-| ![](./operacion/media/image15.png) | **Guardar** | Mostrar el diálogo para [guardar el resultado de la consulta](#diálogo-para-guardar-el-resultado-de-la-consulta). Solo aparece en [páginas de presentación Tabular](#páginas-de-presentación-tabular). |
-| ![](./operacion/media/image16.png) | **Refrescar** | Volver a consultar, utilizando los criterios de búsqueda de la última consulta. Solo aparece en [páginas de Consulta y Registro](#páginas-de-consulta-y-registro). |
-| ![](./operacion/media/image17.png) | **Primera** | Mostrar el primer registro del resultado de la consulta. Solo aparece en [páginas de presentación Forma](#páginas-de-presentación-forma). |
-| ![](./operacion/media/image18.png) | **Anterior** | Mostrar el registro anterior. Solo aparece en [páginas de presentación Forma](#páginas-de-presentación-forma). |
-| ![](./operacion/media/image19.png) | **Siguiente** | Mostrar el registro siguiente. Solo aparece en [páginas de presentación Forma](#páginas-de-presentación-forma). |
-| ![](./operacion/media/image20.png) | **Última** | Mostrar el último registro del resultado de la consulta. Solo aparece en [páginas de presentación Forma](#páginas-de-presentación-forma). |
-| ![](./operacion/media/image21.png) | **Agregar** | Agregar un nuevo registro. Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro). |
-| ![](./operacion/media/image22.png) | **Agregar extensión** | Agregar un nuevo registro. Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro) de entidades que son extendidas al menos por otra entidad. |
-| ![](./operacion/media/image23.png) | **Agregar selección** | Abrir la página que permite seleccionar uno o más registros para agregar. Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro) que tengan habilitada la función de *Adición Rápida*. |
-| ![](./operacion/media/image24.png) | **Agregar con operación** | Abrir la página que permite agregar un nuevo registro utilizando una operación de negocio. Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro) de entidades que tengan al menos una operación de negocio para agregar registros. |
-| ![](./operacion/media/image25.png) | **Editar** | Editar el(los) registro(s) seleccionado(s). Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro). |
-| ![](./operacion/media/image26.png) | **Eliminar** | Eliminar el(los) registro(s) seleccionado(s). Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro). |
-| ![](./operacion/media/image27.png) | **Descartar** | Descartar los cambios realizados a los registros agregados o editados. Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro). |
-| ![](./operacion/media/image28.png) | **Aplicar** | Validar los cambios realizados a los campos de la página. |
-| ![](./operacion/media/image29.png) | **Aplicar y Retornar** | Validar los cambios realizados a los campos de la página y retornar a la página que contiene la colección. Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro) de colecciones. |
-| ![](./operacion/media/image30.png) | **Confirmar** | Confirmar (guardar en la base de datos) los cambios realizados a los registros agregados o editados. Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro). |
-| ![](./operacion/media/image31.png) | **Principio** | Ir al principio de la página. |
-| ![](./operacion/media/image32.png) | **Final** | Ir al final de la página. |
-| ![](./operacion/media/image33.png) | **Retornar** | Retornar el(los) registro(s) seleccionado(s). Solo aparece en diálogos de búsqueda. |
-| ![](./operacion/media/image34.png) | **Cerrar** | Cerrar el diálogo sin retornar ningún registro. Solo aparece en diálogos. |
-| ![](./operacion/media/image35.png) | **Ayuda** | Mostrar la ayuda para la página actual. |
-| ![](./operacion/media/image36.png) | **Tutorial** | Mostrar el tutorial para la página actual. |
-| ![](./operacion/media/image37.png) | **Documentación** | Abrir la página de documentación de la aplicación. |
-| ![](./operacion/media/image38.png) | **Ayuda de la Barra** | Mostrar la ayuda para la barra de botones de acción. |
-| ![](./operacion/media/image39.png) | **Finalizar** | Finalizar la sesión de trabajo. |
+| ![](./operacion/media/image7.png) | **Acciones** | Abrir el diálogo [Menú de Acciones](#favoritos). Ese diálogo permite abrir una página de la aplicación especificando la acción que se desea ejecutar. |
+| ![](./operacion/media/image8.png) | **Historial** | Abrir el diálogo [Historial de Registros Recientes](#favoritos). Ese diálogo permite abrir una página de la aplicación para ver el detalle de un registro recientemente consultado, agregado o editado. |
+| ![](./operacion/media/image9.png) | **Rutinas** | Abrir la página [Consulta de Ejecuciones de Rutinas](#consulta-de-tareas), para consultar y ejecutar rutinas de usuario autorizadas. |
+| ![](./operacion/media/image10.png) | **Tareas** | Abrir la página [Consulta de Tareas](#consulta-de-tareas), para consultar y ejecutar operaciones sobre las notificaciones de tareas. |
+| ![](./operacion/media/image11.png) | **Funciones** | Abrir la página [Bitácora de Funciones](#bitácora-de-funciones), para consultar los rastros de auditoría de la ejecución de operaciones de registro y procesos de negocio. |
+| ![](./operacion/media/image12.png) | **Informes** | Abrir la página [Bitácora de Informes](#bitácora-de-informes), para consultar los rastros de auditoría de la generación de informes y archivos. |
+| ![](./operacion/media/image13.png) | **Procesos** | Abrir la página [Bitácora de Procesos](#bitácora-de-procesos), para consultar los rastros de auditoría de los procesos de negocio. |
+| ![](./operacion/media/image14.png) | **Abrir** | Mostrar la lista de páginas relacionadas. En la lista se puede seleccionar una página para abrirla. Solo aparece en [páginas de Consulta y Registro](#páginas-de-consulta-y-registro). |
+| ![](./operacion/media/image15.png) | **Ejecutar** | Mostrar la lista de funciones de negocio de la página. En la lista se puede seleccionar una función para ejecutarla sobre el(los) registro(s) seleccionado(s). Solo aparece en [páginas de Consulta y Registro](#páginas-de-consulta-y-registro). La lista incluye solo funciones de instancia de la entidad. Las funciones de instancia son aquellas que operan sobre un solo registro y, por lo general, tienen como primer parámetro obligatorio la referencia al registro con el que operan. El contenido de la lista depende de la presentación de la página. En [páginas de presentación Tabular](#páginas-de-presentación-tabular) incluye solo funciones cuyo único parámetro obligatorio y sin valor predeterminado sea la referencia al registro, de manera que pueda ser ejecutada con cada una de los registros (filas de la tabla) seleccionados, utilizando valores predeterminados para los demás parámetros de la función (si los tiene). En [páginas de presentación Forma](#páginas-de-presentación-forma), la lista incluye todas las funciones de instancia de la entidad; aquellas cuyo único parámetro obligatorio y sin valor predeterminado sea la referencia al registro, se ejecutan utilizando valores predeterminados para los demás parámetros de la función (si los tiene); para ejecutar las demás funciones se abre la [Consola de Procesamiento](#consolas-de-procesamiento). Note que, en la lista, la etiqueta de esas funciones termina con puntos suspensivos; además, su texto de ayuda (que aparece al apuntar con el ratón), indica que se abrirá la Consola para ejecutar la función. |
+| ![](./operacion/media/image16.png) | **Procesar** | Ejecutar el proceso seleccionado. Solo aparece en [Consolas de Procesamiento](#consolas-de-procesamiento). |
+| ![](./operacion/media/image17.png) | **Filtrar** | Mostrar el diálogo para especificar los [criterios de búsqueda](#diálogo-de-criterios-de-búsqueda) de la consulta. Solo aparece en [páginas de presentación Tabular](#páginas-de-presentación-tabular). |
+| ![](./operacion/media/image18.png) | **Guardar** | Mostrar el diálogo para [guardar el resultado de la consulta](#diálogo-para-guardar-el-resultado-de-la-consulta). Solo aparece en [páginas de presentación Tabular](#páginas-de-presentación-tabular). |
+| ![](./operacion/media/image19.png) | **Refrescar** | Volver a consultar, utilizando los criterios de búsqueda de la última consulta. Solo aparece en [páginas de Consulta y Registro](#páginas-de-consulta-y-registro). |
+| ![](./operacion/media/image20.png) | **Primera** | Mostrar el primer registro del resultado de la consulta. Solo aparece en [páginas de presentación Forma](#páginas-de-presentación-forma). |
+| ![](./operacion/media/image21.png) | **Anterior** | Mostrar el registro anterior. Solo aparece en [páginas de presentación Forma](#páginas-de-presentación-forma). |
+| ![](./operacion/media/image22.png) | **Siguiente** | Mostrar el registro siguiente. Solo aparece en [páginas de presentación Forma](#páginas-de-presentación-forma). |
+| ![](./operacion/media/image23.png) | **Última** | Mostrar el último registro del resultado de la consulta. Solo aparece en [páginas de presentación Forma](#páginas-de-presentación-forma). |
+| ![](./operacion/media/image24.png) | **Agregar** | Agregar un nuevo registro. Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro). |
+| ![](./operacion/media/image25.png) | **Agregar extensión** | Agregar un nuevo registro. Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro) de entidades que son extendidas al menos por otra entidad. |
+| ![](./operacion/media/image26.png) | **Agregar selección** | Abrir la página que permite seleccionar uno o más registros para agregar. Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro) que tengan habilitada la función de *Adición Rápida*. |
+| ![](./operacion/media/image27.png) | **Agregar con operación** | Abrir la página que permite agregar un nuevo registro utilizando una operación de negocio. Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro) de entidades que tengan al menos una operación de negocio para agregar registros. |
+| ![](./operacion/media/image28.png) | **Editar** | Editar el(los) registro(s) seleccionado(s). Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro). |
+| ![](./operacion/media/image29.png) | **Eliminar** | Eliminar el(los) registro(s) seleccionado(s). Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro). |
+| ![](./operacion/media/image30.png) | **Descartar** | Descartar los cambios realizados a los registros agregados o editados. Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro). |
+| ![](./operacion/media/image31.png) | **Aplicar** | Validar los cambios realizados a los campos de la página. |
+| ![](./operacion/media/image32.png) | **Aplicar y Retornar** | Validar los cambios realizados a los campos de la página y retornar a la página que contiene la colección. Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro) de colecciones. |
+| ![](./operacion/media/image33.png) | **Confirmar** | Confirmar (guardar en la base de datos) los cambios realizados a los registros agregados o editados. Solo aparece en [páginas de Registro](#páginas-de-consulta-y-registro). |
+| ![](./operacion/media/image34.png) | **Principio** | Ir al principio de la página. |
+| ![](./operacion/media/image35.png) | **Final** | Ir al final de la página. |
+| ![](./operacion/media/image36.png) | **Retornar** | Retornar el(los) registro(s) seleccionado(s). Solo aparece en diálogos de búsqueda. |
+| ![](./operacion/media/image37.png) | **Cerrar** | Cerrar el diálogo sin retornar ningún registro. Solo aparece en diálogos. |
+| ![](./operacion/media/image38.png) | **Ayuda** | Mostrar la ayuda para la página actual. |
+| ![](./operacion/media/image39.png) | **Tutorial** | Mostrar el tutorial para la página actual. |
+| ![](./operacion/media/image40.png) | **Documentación** | Abrir la página de documentación de la aplicación. |
+| ![](./operacion/media/image41.png) | **Ayuda de la Barra** | Mostrar la ayuda para la barra de botones de acción. |
+| ![](./operacion/media/image42.png) | **Finalizar** | Finalizar la sesión de trabajo. |
+| ![](./operacion/media/image43.png) | **Ver más botones** | Mostrar el menú de botones ocultos. Dado que la interfaz es *responsiva*, los botones **Favoritos**, **Agregar Favorito**, **Acciones**, **Historial**, **Rutinas**, **Tareas**, **Funciones**, **Informes**, **Procesos**, **Ayuda** y **Finalizar** aparecen y desaparecen automáticamente según las dimensiones de la ventana del navegador. Este botón permite ejecutar esas acciones. |
 
 El botón **Tareas** puede aparecer decorado con el número de tareas
 actualmente asignadas al usuario; y los botones **Informes** y
@@ -277,7 +292,7 @@ La siguiente imagen muestra los botones decorados, indicando que el
 usuario tiene tres tareas asignadas y dos informes no leídos ni
 descargados.
 
-![](./operacion/media/image40.png)
+![](./operacion/media/image44.png)
 
 ### Mensaje Principal
 
@@ -297,16 +312,16 @@ visible.
 La siguiente imagen muestra un ejemplo del componente **Mensaje
 Principal**.
 
-![](./operacion/media/image41.png)
+![](./operacion/media/image45.png)
 
 La siguiente tabla muestra la imagen del icono del Mensaje Principal.
 
 |             **Imagen**             | **Descripción**     |
 |:----------------------------------:|:--------------------|
-| ![](./operacion/media/image42.png) | Mensaje informativo |
-| ![](./operacion/media/image43.png) | Advertencia         |
-| ![](./operacion/media/image44.png) | Error               |
-| ![](./operacion/media/image45.png) | Error severo        |
+| ![](./operacion/media/image46.png) | Mensaje informativo |
+| ![](./operacion/media/image47.png) | Advertencia         |
+| ![](./operacion/media/image48.png) | Error               |
+| ![](./operacion/media/image49.png) | Error severo        |
 
 En algunos casos, cuando todos los mensajes emitidos por la aplicación
 sean informativos, el **Mensaje Principal** podría mostrar uno o varios
@@ -319,7 +334,7 @@ abre el visor de archivos o informes, según corresponda.
 La siguiente imagen muestra un ejemplo del componente **Mensaje
 Principal** después de generar un informe.
 
-![](./operacion/media/image46.png)
+![](./operacion/media/image50.png)
 
 ### Cuadro de Mensajes
 
@@ -329,7 +344,7 @@ página, por debajo del componente de datos.
 La siguiente imagen muestra un ejemplo del componente **Cuadro de
 Mensajes**.
 
-![](./operacion/media/image47.png)
+![](./operacion/media/image51.png)
 
 El **Cuadro de Mensajes** muestra todos los mensajes emitidos por la
 aplicación en un momento dado. Al tocar o clicar el **Cuadro de
@@ -346,7 +361,7 @@ automáticamente, según las dimensiones de la ventana del navegador.
 
 La siguiente imagen muestra un ejemplo del componente **Pie de Página**.
 
-![](./operacion/media/image48.png)
+![](./operacion/media/image52.png)
 
 El **Pie de Página** muestra la fecha y hora de la última petición
 enviada al sistema, el ambiente (Desarrollo, Pruebas, Aceptación o
@@ -377,9 +392,9 @@ La siguiente tabla muestra la imagen de los botones de referencias.
 <tbody>
 <tr>
 <td style="text-align: center;"><img
-src="./operacion/media/image49.png" /><br />
+src="./operacion/media/image53.png" /><br />
 <br />
-<img src="./operacion/media/image50.png" /></td>
+<img src="./operacion/media/image54.png" /></td>
 <td style="text-align: left;"><strong>Agregar</strong></td>
 <td>Comenzar un diálogo de inserción, abriendo la página de registro
 detallado de la entidad referenciada. Puede devolver el código de la
@@ -391,7 +406,7 @@ editar.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><img
-src="./operacion/media/image51.png" /></td>
+src="./operacion/media/image55.png" /></td>
 <td style="text-align: left;"><strong>Buscar</strong></td>
 <td>Comenzar un diálogo de búsqueda, abriendo la página de consulta o
 registro de la entidad referenciada. Puede devolver el código de la
@@ -408,14 +423,14 @@ editar.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><img
-src="./operacion/media/image52.png" /></td>
+src="./operacion/media/image56.png" /></td>
 <td style="text-align: left;"><strong>Ver detalle</strong></td>
 <td>Abrir la página de consulta detallada de la entidad
 referenciada.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><img
-src="./operacion/media/image53.png" /></td>
+src="./operacion/media/image57.png" /></td>
 <td style="text-align: left;"><strong>Dar un vistazo</strong></td>
 <td>Mostrar el cuadro de consulta rápida de la entidad
 referenciada.</td>
@@ -507,7 +522,7 @@ aplicación showcase102. Es una página de formato Independiente y
 presentación **Tabular** que trabaja con registros de la entidad
 **Cliente**.
 
-![](./operacion/media/image54.png)
+![](./operacion/media/image58.png)
 
 Normalmente el diseñador de la aplicación define como visibles en las
 Tablas de Consulta y/o Registro aquellas propiedades que cumplen alguno
@@ -540,7 +555,7 @@ a los que utiliza para determinar las propiedades visibles.
 La siguiente imagen muestra el diálogo de **Criterios de búsqueda** de
 la página de <u>Consulta de Clientes</u> de la aplicación showcase102.
 
-![](./operacion/media/image55.png)
+![](./operacion/media/image59.png)
 
 El primer elemento del diálogo es siempre <u>filtro</u>, una lista
 desplegable que permite seleccionar un filtro de búsqueda previamente
@@ -548,13 +563,13 @@ definido por el usuario final (vea la sección [Gestión de Filtros de
 Búsqueda](#gestión-de-filtros-de-búsqueda) de este mismo documento).
 
 Para definir un nuevo filtro, toque o clique el botón
-![](./operacion/media/image56.png) que se encuentra inmediatamente a la
+![](./operacion/media/image60.png) que se encuentra inmediatamente a la
 derecha de la lista. Para duplicar el filtro, toque o clique el botón
-![](./operacion/media/image57.png). Para abrir la página de [Registro de
+![](./operacion/media/image61.png). Para abrir la página de [Registro de
 Filtros de Búsqueda](#registro-de-filtros-de-búsqueda), toque o clique
-el botón ![](./operacion/media/image58.png). Para ver y editar los
+el botón ![](./operacion/media/image62.png). Para ver y editar los
 criterios del filtro seleccionado, toque o clique el botón
-![](./operacion/media/image59.png).
+![](./operacion/media/image63.png).
 
 En las páginas de algunas entidades, el diálogo incluye la lista
 desplegable <u>segmento</u> después de <u>filtro</u>. Los segmentos son
@@ -571,7 +586,7 @@ de comparación; ese componente puede ser otra lista desplegable (en el
 ejemplo: <u>tipo de cliente</u> y <u>país</u>), o un cuadro de texto. En
 el caso de cuadros de texto para referencias a entidades, el valor debe
 ser el código de la entidad; puede escribirlo o buscarlo, tocando o
-clicando el botón ![](./operacion/media/image51.png) que se encuentra
+clicando el botón ![](./operacion/media/image55.png) que se encuentra
 inmediatamente a la derecha del cuadro de texto (en el ejemplo:
 <u>actividad económica</u>, <u>ejecutivo</u> y <u>jurisdicción</u>). En
 el caso de campos de tipo temporal, es decir, fechas, horas y
@@ -604,7 +619,7 @@ acciones son:
   especificados.
 
 - **Borrar**: descartar todos los criterios de búsqueda especificados.
-  El botón ![](./operacion/media/image60.png) de cada criterio permite
+  El botón ![](./operacion/media/image64.png) de cada criterio permite
   descartar solo ese criterio.
 
 - **Guardar**: guardar un nuevo filtro con los criterios especificados
@@ -621,7 +636,7 @@ registros que cumplan con los criterios de búsqueda especificados,
 aparecen automáticamente uno o más botones **Agregar**, justo debajo de
 los demás botones de acción. Por ejemplo:
 
-![](./operacion/media/image61.png)
+![](./operacion/media/image65.png)
 
 El resultado de la consulta se almacena temporalmente en un caché de
 memoria; así se reduce la transferencia de datos entre el servidor de
@@ -638,7 +653,7 @@ una aplicación instalada en su computador. El botón **Guardar** de la
 menú de opciones para guardar el resultado de la consulta. La siguiente
 imagen muestra las opciones del menú.
 
-![](./operacion/media/image62.png)
+![](./operacion/media/image66.png)
 
 Las opciones **Formato CSV predeterminado** y **Formato PDF
 predeterminado** permiten guardar el resultado de la consulta como un
@@ -667,7 +682,7 @@ La siguiente imagen muestra el diálogo para **Guardar el resultado de la
 consulta** de la página de <u>Registro de Clientes</u> de la aplicación
 showcase102.
 
-![](./operacion/media/image63.png)
+![](./operacion/media/image67.png)
 
 A continuación, se describe cada uno de los elementos del diálogo.
 
@@ -675,13 +690,13 @@ A continuación, se describe cada uno de los elementos del diálogo.
   previamente definida por el usuario final (vea la sección [Gestión de
   Vistas](#servicios-complementarios-de-la-plataforma-jee2) de este
   mismo documento). Para definir una nueva vista, toque o clique el
-  botón ![](./operacion/media/image56.png) que se encuentra
+  botón ![](./operacion/media/image60.png) que se encuentra
   inmediatamente a la derecha de la lista. Para duplicar la vista, toque
-  o clique el botón ![](./operacion/media/image57.png). Para abrir la
+  o clique el botón ![](./operacion/media/image61.png). Para abrir la
   página de [Registro de Vistas](#registro-de-vistas), toque o clique el
-  botón ![](./operacion/media/image58.png). Para ver y editar las
+  botón ![](./operacion/media/image62.png). Para ver y editar las
   columnas de la vista seleccionada, toque o clique el botón
-  ![](./operacion/media/image59.png).
+  ![](./operacion/media/image63.png).
 
 - **guardar como**: lista desplegable que permite seleccionar la forma
   en la que desea guardar el resultado de la consulta. Seleccione
@@ -707,10 +722,11 @@ A continuación, se describe cada uno de los elementos del diálogo.
   abiertos con Microsoft PowerPoint u otro programa similar; seleccione
   XLSX para generar archivos que puedan ser abiertos con Microsoft Excel
   u otro programa similar. <u>Los archivos se pueden guardar en los
-  siguientes formatos</u>: CSV y TSV; seleccione CSV para generar
+  siguientes formatos</u>: CSV, TSV y JSON; seleccione CSV para generar
   archivos de valores separados por coma o punto y coma, dependiendo de
   la configuración regional; seleccione TSV para generar archivos de
-  valores separados por tabulaciones.
+  valores separados por tabulaciones. Seleccione JSON para generar
+  archivos de valores en notación de objetos JavaScript.
 
 - **tipo**: lista desplegable que permite seleccionar el tipo de informe
   o archivo en el que desea guardar el resultado de la consulta.
@@ -761,7 +777,7 @@ disponibles. Estas acciones son:
 
 - **Ver el archivo**: abrir la página para visualizar el informe o
   archivo generado al guardar el resultado de la consulta. Este botón
-  solo está habilitado para formatos PDF, HTML, CSV y TSV.
+  solo está habilitado para formatos PDF, HTML, CSV, TSV y JSON.
 
 - **Bitácora de Informes**: abrir la página [Bitácora de
   Informes](#bitácora-de-informes).
@@ -783,7 +799,7 @@ automáticamente, según las dimensiones de la ventana del navegador.
 La siguiente imagen muestra el panel de criterios de búsqueda rápida de
 la página <u>Consulta de Usuarios</u>.
 
-![](./operacion/media/image64.png)
+![](./operacion/media/image68.png)
 
 En la parte inferior del panel se muestran los botones que corresponden
 a las acciones disponibles. Estas acciones son:
@@ -792,7 +808,7 @@ a las acciones disponibles. Estas acciones son:
   especificados.
 
 - **Borrar**: descartar los criterios de búsqueda especificados. El
-  botón ![](./operacion/media/image60.png) de cada criterio permite
+  botón ![](./operacion/media/image64.png) de cada criterio permite
   descartar solo ese criterio.
 
 - **Mas criterios…**: mostrar el [diálogo de criterios de
@@ -805,18 +821,18 @@ por debajo de las filas.
 
 La siguiente imagen ilustra la barra de botones de acción de la tabla.
 
-![](./operacion/media/image65.png)
+![](./operacion/media/image69.png)
 
 La siguiente tabla muestra cada uno de los elementos de la barra.
 
 | **Imagen** | **Función** |
 |:--:|:---|
-| ![](./operacion/media/image66.png) | Ir a la primera página. |
-| ![](./operacion/media/image67.png) | Ir a la página anterior. |
-| ![](./operacion/media/image68.png) | Estos nueve botones permiten ir rápidamente de la página actual a una cualquiera de las ***m*** páginas anteriores o ***n*** páginas siguientes, donde ***m*** y ***n*** varían en función de la página actual. |
-| ![](./operacion/media/image69.png) | Ir a la siguiente página. |
-| ![](./operacion/media/image70.png) | Ir a la última página. |
-| ![](./operacion/media/image71.png) | Seleccionar el número de filas por cada página de la tabla. Salvo casos especiales, la aplicación conserva la selección realizada por cada usuario en cada página. |
+| ![](./operacion/media/image70.png) | Ir a la primera página. |
+| ![](./operacion/media/image71.png) | Ir a la página anterior. |
+| ![](./operacion/media/image72.png) | Estos nueve botones permiten ir rápidamente de la página actual a una cualquiera de las ***m*** páginas anteriores o ***n*** páginas siguientes, donde ***m*** y ***n*** varían en función de la página actual. |
+| ![](./operacion/media/image73.png) | Ir a la siguiente página. |
+| ![](./operacion/media/image74.png) | Ir a la última página. |
+| ![](./operacion/media/image75.png) | Seleccionar el número de filas por cada página de la tabla. Salvo casos especiales, la aplicación conserva la selección realizada por cada usuario en cada página. |
 
 ##### BOTÓN DE SELECCIÓN DE COLUMNAS DE LA TABLA
 
@@ -830,7 +846,7 @@ automáticamente, según las dimensiones de la ventana del navegador.
 La siguiente imagen ilustra el botón de selección de columnas de la
 tabla.
 
-![](./operacion/media/image72.png)
+![](./operacion/media/image76.png)
 
 ##### BARRA DE TÍTULOS DE LA TABLA
 
@@ -839,9 +855,9 @@ y filtrar las filas visibles.
 
 La siguiente imagen ilustra la barra de títulos de la tabla.
 
-![](./operacion/media/image73.png)
+![](./operacion/media/image77.png)
 
-El icono ![](./operacion/media/image74.png) que se encuentra a la
+El icono ![](./operacion/media/image78.png) que se encuentra a la
 derecha del nombre de cada columna permite ordenar las filas visibles.
 Al tocar o clicar sobre el icono de una columna las filas se ordenan
 ascendentemente por el valor de esa columna. Al tocar o clicar
@@ -1055,7 +1071,7 @@ según las dimensiones de la ventana del navegador.
 La siguiente imagen ilustra las primeras columnas de la página
 <u>Consulta de Usuarios</u> de la aplicación showcase102.
 
-![](./operacion/media/image75.png)
+![](./operacion/media/image79.png)
 
 La primera columna de la tabla corresponde a la casilla de selección. La
 casilla permite seleccionar filas para luego ejecutar una acción sobre
@@ -1087,20 +1103,20 @@ Las siguientes imágenes ilustran las primeras columnas de la página
 <u>Registro de Usuarios</u> de la aplicación showcase102, antes y
 después de editar la primera fila.
 
-![](./operacion/media/image76.png)
+![](./operacion/media/image80.png)
 
-![](./operacion/media/image77.png)
+![](./operacion/media/image81.png)
 
 La siguiente tabla muestra cada uno de los botones de la barra de
 botones de acción de la fila.
 
 | **Botón** | **Nombre** | **Función** |
 |:--:|----|:---|
-| ![](./operacion/media/image78.png) | **Menú** | Abrir el menú de contexto. Este menú incluye una lista de páginas relacionadas y una lista de funciones de negocio de la entidad. En la lista de páginas se puede seleccionar una página para abrirla y en la lista de funciones se puede seleccionar una función para ejecutarla. |
-| ![](./operacion/media/image79.png) | **Editar** | Editar la fila. Este botón solo se muestra en páginas de registro. |
-| ![](./operacion/media/image80.png) | **Eliminar** | Eliminar la fila. Este botón solo se muestra en páginas de registro. |
-| ![](./operacion/media/image81.png) | **Descartar** | Descartar los cambios realizados a la fila al agregar o editar. Este botón solo se muestra en páginas de registro. |
-| ![](./operacion/media/image82.png) | **Retornar** | Retornar la fila. Este botón solo se muestra en diálogos de búsqueda, los cuales comienzan al tocar o clicar un [Botón Buscar](#botones-agregar-buscar-ver-detalle-y-dar-un-vistazo). |
+| ![](./operacion/media/image82.png) | **Menú** | Abrir el menú de contexto. Este menú incluye una lista de páginas relacionadas y una lista de funciones de negocio de la entidad. En la lista de páginas se puede seleccionar una página para abrirla y en la lista de funciones se puede seleccionar una función para ejecutarla. |
+| ![](./operacion/media/image83.png) | **Editar** | Editar la fila. Este botón solo se muestra en páginas de registro. |
+| ![](./operacion/media/image84.png) | **Eliminar** | Eliminar la fila. Este botón solo se muestra en páginas de registro. |
+| ![](./operacion/media/image85.png) | **Descartar** | Descartar los cambios realizados a la fila al agregar o editar. Este botón solo se muestra en páginas de registro. |
+| ![](./operacion/media/image86.png) | **Retornar** | Retornar la fila. Este botón solo se muestra en diálogos de búsqueda, los cuales comienzan al tocar o clicar un [Botón Buscar](#botones-agregar-buscar-ver-detalle-y-dar-un-vistazo). |
 
 #### Páginas de presentación Árbol
 
@@ -1110,16 +1126,16 @@ respectivamente, permiten visualizar los registros presentados de manera
 jerárquica. Son páginas de formato Independiente.
 
 La siguiente imagen muestra la página <u>Registro jerárquico de
-Jurisdicciones</u> de la aplicación showcase102. Es una página de
-registro de presentación **Árbol**, que trabaja con registros de la
-entidad **Jurisdiccion**.
+Usuarios</u> de la aplicación showcase102. Es una página de registro de
+presentación **Árbol**, que trabaja con registros de la entidad
+**Usuario**.
 
-![](./operacion/media/image83.png)
+![](./operacion/media/image87.png)
 
 Los Árboles de Consulta y/o Registro, muestran solo propiedades que
 permiten identificar el registro (en el ejemplo, el código y el nombre,
 este último entre comillas dobles). Opcionalmente, los registros pueden
-tener el botón ![](./operacion/media/image53.png) para mostrar su cuadro
+tener el botón ![](./operacion/media/image57.png) para mostrar su cuadro
 de consulta rápida. El resto de las propiedades son visibles en las
 páginas de consulta y/o registro detallado (vea la sección [Páginas de
 presentación Forma](#páginas-de-presentación-forma) de este mismo
@@ -1151,20 +1167,20 @@ tabla muestra tales botones.
 <tbody>
 <tr>
 <td style="text-align: center;"><img
-src="./operacion/media/image84.png" /></td>
+src="./operacion/media/image88.png" /></td>
 <td><strong>Contraer</strong></td>
 <td><p>Contraer el registro para ocultar sus registros subordinados.
 Solo aplica a registros expandidos con registros subordinados.</p>
 <p>El icono de registros no expandidos es <img
-src="./operacion/media/image85.png" /></p>
+src="./operacion/media/image89.png" /></p>
 <p>El icono de registros expandidos con registros subordinados es <img
-src="./operacion/media/image86.png" /><br />
+src="./operacion/media/image90.png" /><br />
 El icono de registros expandidos sin registros subordinados es <img
-src="./operacion/media/image87.png" /></p></td>
+src="./operacion/media/image91.png" /></p></td>
 </tr>
 <tr>
 <td style="text-align: center;"><img
-src="./operacion/media/image88.png" /></td>
+src="./operacion/media/image92.png" /></td>
 <td><strong>Expandir</strong></td>
 <td>Expandir el registro para mostrar sus registros subordinados, si
 existen. Solo aplica a registros no expandidos. Al expandir un registro,
@@ -1172,7 +1188,7 @@ su icono cambia. Al contraer un registro, su icono no cambia.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><img
-src="./operacion/media/image89.png" /></td>
+src="./operacion/media/image93.png" /></td>
 <td><strong>Ocultar</strong></td>
 <td>Ocultar el registro (sin eliminarlo). Para mostrar nuevamente un
 registro oculto, expanda nuevamente su registro superior con el botón
@@ -1180,7 +1196,7 @@ registro oculto, expanda nuevamente su registro superior con el botón
 </tr>
 <tr>
 <td style="text-align: center;"><img
-src="./operacion/media/image82.png" /></td>
+src="./operacion/media/image86.png" /></td>
 <td><strong>Retornar</strong></td>
 <td>Retornar el registro. Este botón solo se muestra en diálogos de
 búsqueda, los cuales comienzan al tocar o clicar un <a
@@ -1208,7 +1224,7 @@ Clientes</u> de la aplicación showcase102. Es una página de consulta de
 formato Independiente y presentación **Forma**, que trabaja con
 registros de la entidad **Cliente**.
 
-![](./operacion/media/image90.png)
+![](./operacion/media/image94.png)
 
 Adicionalmente, las páginas de registro detallado pueden agregar y/o
 editar mediante un **Asistente**. El Asistente implementa un flujo de
@@ -1224,7 +1240,7 @@ ser automáticamente omitidos.
 La siguiente imagen muestra el Asistente de la página <u>Registro
 detallado de Clientes</u>.
 
-![](./operacion/media/image91.png)
+![](./operacion/media/image95.png)
 
 ### Consolas de Procesamiento
 
@@ -1237,7 +1253,7 @@ La siguiente imagen muestra la página <u>Procesamiento de Clientes</u>
 de la aplicación showcase102. Es una consola que permite ejecutar
 procesos de negocios de la entidad **Cliente**.
 
-![](./operacion/media/image92.png)
+![](./operacion/media/image96.png)
 
 El proceso de negocio que se desea ejecutar se selecciona en la lista
 desplegable **acción**. La lista incluye todos Los procesos de negocio
@@ -1279,13 +1295,13 @@ autenticación por contraseña.
 La siguiente imagen muestra la presentación inicial de la página
 **Inicio de Sesión** de la aplicación showcase102.
 
-![](./operacion/media/image93.png)
+![](./operacion/media/image97.png)
 
 Al escribir el código de usuario y tocar o clicar el botón del campo
 **Usuario**, la página muestra las opciones de autenticación disponibles
 para el usuario.
 
-![](./operacion/media/image94.png)
+![](./operacion/media/image98.png)
 
 Al tocar o clicar el botón **Iniciar con passkey**, el navegador abre un
 cuadro de diálogo nativo del sistema operativo donde se puede iniciar la
@@ -1296,7 +1312,7 @@ tocar o clicar el vínculo **O con contraseña…**, la página muestra el
 campo **Contraseña** y el botón para iniciar la sesión con la
 contraseña.
 
-![](./operacion/media/image95.png)
+![](./operacion/media/image99.png)
 
 Solo los usuarios debidamente registrados (vea la sección [Control de
 Acceso](#control-de-acceso) de este mismo documento) disponen de un
@@ -1318,7 +1334,7 @@ solicitada, se abre la página **Error de autenticación**.
 La siguiente imagen muestra la página **Error de autenticación** de la
 aplicación showcase102.
 
-![](./operacion/media/image96.png)
+![](./operacion/media/image100.png)
 
 Si la aplicación tiene habilitada la función de cambio de contraseñas
 olvidadas, entonces la página **Error de autenticación** tiene un
@@ -1327,13 +1343,13 @@ contiene los componentes y las instrucciones para obtener una nueva
 contraseña. La siguiente imagen muestra la página **¿Olvidó su
 contraseña?** de la aplicación showcase102.
 
-![](./operacion/media/image97.png)
+![](./operacion/media/image101.png)
 
 La siguiente imagen muestra la página **¿Olvidó su contraseña?** de la
 aplicación showcase102 cuando es abierta con el hipervínculo incluido en
 el mensaje enviado por correo electrónico.
 
-![](./operacion/media/image98.png)
+![](./operacion/media/image102.png)
 
 ### Autenticación de dos fases
 
@@ -1345,31 +1361,31 @@ seleccionado. En esa página, el usuario debe suministrar el código para
 iniciar la sesión. La siguiente imagen muestra la página para verificar
 códigos enviados por correo electrónico de la aplicación showcase102.
 
-![](./operacion/media/image99.png)
+![](./operacion/media/image103.png)
 
 ### Autenticación de dos fases con el método Autenticador de Google
 
 Para realizar la autenticación de dos fases con el método Autenticador
-de Google, el usuario debe tener instalado [Google
-Authenticator](https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&hl=es)
-en su teléfono. La primera vez que el usuario inicie sesión después de
-habilitada la autenticación con el método Autenticador de Google, la
-aplicación mostrará un código QR en la pantalla. El usuario debe
-escanear ese código con Google Authenticator en su teléfono, lo que
-vincula su cuenta con el autenticador mediante una clave secreta. Luego,
-debe ingresar el código de 6 dígitos que aparece en Google Authenticator
-para confirmar que la vinculación fue exitosa. La siguiente imagen
-muestra la página de la aplicación showcase102 para realizar la
-autenticación por primera vez.
+de Google, el usuario debe tener un dispositivo en el cual tenga
+instalada la aplicación [Google
+Authenticator](https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&hl=es).
+Una vez habilitada la autenticación con este método, si la cuenta del
+usuario aún no está inscrita en el Autenticador de Google, la aplicación
+mostrará un código QR en la pantalla. El usuario debe escanear ese
+código con Google Authenticator en su dispositivo, lo que inscribe su
+cuenta mediante una clave secreta. Luego, debe ingresar el código de 6
+dígitos que aparece en Google Authenticator para confirmar que la
+inscripción fue exitosa. La siguiente imagen muestra la página de la
+aplicación showcase102 para realizar la autenticación por primera vez.
 
-![](./operacion/media/image100.png)
+![](./operacion/media/image104.png)
 
 Posteriormente, el usuario solo deberá ingresar los códigos generados
 por Google Authenticator cada vez que inicie sesión. La siguiente imagen
 muestra la página de la aplicación showcase102 para verificar códigos
 provistos por Google Authenticator.
 
-![](./operacion/media/image101.png)
+![](./operacion/media/image105.png)
 
 ## Menú de Inicio
 
@@ -1396,7 +1412,7 @@ páginas autorizadas al usuario.
 La siguiente imagen muestra la página **Menú de Inicio** de la
 aplicación showcase102.
 
-![](./operacion/media/image102.png)
+![](./operacion/media/image106.png)
 
 ## Mapa del Sitio
 
@@ -1412,7 +1428,7 @@ páginas autorizadas al usuario.
 La siguiente imagen muestra la página **Mapa del Sitio** de la
 aplicación showcase102.
 
-![](./operacion/media/image103.png)
+![](./operacion/media/image107.png)
 
 ## Favoritos
 
@@ -1438,7 +1454,171 @@ que desea agregar.
 La siguiente imagen muestra la página **Favoritos** de la aplicación
 showcase102.
 
-![](./operacion/media/image104.png)
+![](./operacion/media/image108.png)
+
+## Menú de Acciones
+
+El diálogo **Menú de Acciones** permite abrir una página de la
+aplicación especificando una acción. Escriba la acción que desea
+ejecutar en el campo **acción**, opcionalmente seguida de dos puntos (:)
+y el código del registro sobre el que desea ejecutarla; por ejemplo,
+"ver cliente" abriría la página que permite filtrar y ver un conjunto de
+clientes; en cambio, "ver cliente:1235813" abriría la página que muestra
+la información del cliente con el código 1235813. No es estrictamente
+necesario escribir palabras completas. Podría escribir solo el comienzo
+de cada palabra. Escribir las palabras completas reduce la lista de
+acciones elegibles y aumenta la posibilidad de que la acción que desea
+ejecutar quede de primera en la lista y sea seleccionada
+automáticamente. También puede tocar o clicar el botón del micrófono
+para dictar la acción; por ejemplo, diciendo "ver cliente" o "ver
+cliente con código 1235813" (o "con el código 1235813").
+Alternativamente, puede seleccionar una acción de la lista **acciones
+autorizadas**; si la acción seleccionada puede o debe ser ejecutada
+sobre un registro específico, aparecerá un campo que podrá utilizar para
+buscar el código del registro. Finalmente, presione la tecla Entrar, o
+toque o clique el botón **➜** o el botón **Abrir**, para abrir la página
+correspondiente.
+
+Se puede acceder al diálogo clicando el botón **Acciones** de la [Barra
+de Botones de Acción](#barra-de-botones-de-acción) y también mediante
+los atajos de teclado Ctrl+K y Ctrl+M; este último además activa el
+micrófono al abrirlo.
+
+La siguiente imagen muestra el diálogo **Menú de Acciones** de la
+aplicación showcase102.
+
+![](./operacion/media/image109.png)
+
+**ADVERTENCIA**: actualmente Firefox no admite la Web Speech API de
+forma nativa, a diferencia de Chrome, Edge, Safari y los navegadores
+basados en Chromium, que si incluyen motores de conversión de voz a
+texto.
+
+## Historial de Registros Recientes
+
+El diálogo **Historial de Registros Recientes** permite acceder de forma
+rápida a los registros que ha consultado, agregado o modificado
+recientemente. El diálogo presenta cada registro con su denominación y
+una indicación temporal descriptiva; por ejemplo, "Visto hoy", "Editado
+ayer" o "Agregado hace 5 días". Los registros no anclados se mantienen
+en un historial limitado a las diez entradas más recientes. Si desea
+conservar un registro de forma permanente para que no sea desplazado por
+otros nuevos, toque o clique el botón de la tachuela para anclarlo; los
+registros anclados se destacan en negrita y se ubican al principio de la
+lista. Para reanudar su trabajo en cualquiera de los registros del
+historial, simplemente toque o clique sobre su enlace; el diálogo se
+cerrará automáticamente y abrirá la página con la información detallada
+del registro seleccionado.
+
+Se puede acceder al diálogo clicando el botón **Historial** de la [Barra
+de Botones de Acción](#barra-de-botones-de-acción) y también mediante el
+atajo de teclado Ctrl+H.
+
+La siguiente imagen muestra el diálogo **Historial de Registros
+Recientes** de la aplicación showcase102.
+
+![](./operacion/media/image110.png)
+
+## Ejecuciones de Rutinas
+
+Las ejecuciones de rutinas representan las instancias de procedimientos
+guiados que los usuarios llevan a cabo a través de la aplicación. Una
+rutina guía al usuario paso a paso a través de una secuencia ordenada de
+operaciones (consultas, registros, actualizaciones o procesos de
+negocio), asegurando que los procedimientos operativos estandarizados se
+completen de manera consistente y verificable. A medida que el usuario
+avanza en la rutina, el sistema registra la condición de cada paso y
+transfiere los datos e instancias resultantes entre los distintos pasos
+mediante variables de rutina.
+
+### Consulta de Ejecuciones de Rutinas
+
+La página **Consulta de Ejecuciones de Rutinas** es una [Tabla de
+Consulta](#páginas-de-presentación-tabular) que trabaja con registros de
+la entidad **EjecucionRutinaUsuario**, alias <u>Ejecuciones de
+Rutinas</u>.
+
+La siguiente imagen muestra la página **Consulta de Ejecuciones de
+Rutinas** de la aplicación showcase102.
+
+![](./operacion/media/image111.png)
+
+Esta página permite a cada usuario consultar el historial de sus
+ejecuciones de rutinas, verificar la condición actual de cada una
+(Iniciada, Finalizada o Cancelada), la fecha y hora de inicio y
+finalización, y acceder a las opciones para continuar o retomar la
+ejecución de una rutina que haya quedado pendiente.
+
+### Consulta detallada de Ejecuciones de Rutinas
+
+La página **Consulta detallada de Ejecuciones de Rutinas** es un
+[Detalle de Consulta](#páginas-de-presentación-forma) que trabaja con
+registros de la entidad **EjecucionRutinaUsuario**, alias <u>Ejecuciones
+de Rutinas</u>.
+
+La siguiente imagen muestra la página **Consulta detallada de
+Ejecuciones de Rutinas** de la aplicación showcase102.
+
+![](./operacion/media/image112.png)
+
+### Consulta de Ejecuciones de Pasos
+
+La página **Consulta de Ejecuciones de Pasos** es una [Tabla de
+Consulta](#páginas-de-presentación-tabular) que trabaja con registros de
+la entidad **EjecucionPasoRutina**, alias <u>Ejecuciones de Pasos</u>.
+
+La siguiente imagen muestra la página **Consulta de Ejecuciones de
+Pasos** de la aplicación showcase102.
+
+![](./operacion/media/image113.png)
+
+### Consulta detallada de Ejecuciones de Pasos
+
+La página **Consulta detallada de Ejecuciones de Pasos** es un [Detalle
+de Consulta](#páginas-de-presentación-forma) que trabaja con registros
+de la entidad **EjecucionPasoRutina**, alias <u>Ejecuciones de
+Pasos</u>.
+
+La siguiente imagen muestra la página **Consulta detallada de
+Ejecuciones de Pasos** de la aplicación showcase102.
+
+![](./operacion/media/image114.png)
+
+### Comenzar Rutina
+
+El diálogo **Comenzar Rutina** es el punto de inicio para la ejecución
+de procedimientos interactivos. Puede abrirse clicando el botón
+**Comenzar** de la barra de botones de acción. Este diálogo presenta el
+catálogo de todas las rutinas activas autorizadas para el usuario
+actual. Permite buscar rutinas interactivamente ingresando texto o
+mediante reconocimiento de voz. Al seleccionar una rutina, el sistema
+crea de forma atómica una nueva ejecución en condición Iniciada,
+inicializa sus pasos y variables correspondientes, y abre de inmediato
+la página de **Ejecución de Rutina**.
+
+La siguiente imagen muestra el diálogo **Comenzar Rutina** de la
+aplicación showcase102.
+
+![](./operacion/media/image115.png)
+
+### Ejecución de Rutina
+
+La página **Ejecución de Rutina** sirve como panel de control
+interactivo durante todo el ciclo de vida del procedimiento. En esta
+página, el usuario visualiza la lista ordenada de pasos que componen la
+rutina, junto con su condición actual (Pendiente, Ejecutado u Omitido).
+Al presionar el botón de ejecución sobre un paso, el sistema abre el
+diálogo correspondiente, inicializando automáticamente las variables de
+entrada. Una vez confirmada la operación en dicho diálogo, el control
+retorna a la página **Ejecución de Rutina**, actualizando la condición
+del paso a Ejecutado y capturando los datos resultantes en las variables
+de salida. El usuario también puede omitir pasos opcionales, y hasta
+cancelar la rutina en cualquier momento si así lo requiere.
+
+La siguiente imagen muestra la página **Ejecución de Rutina** de la
+aplicación showcase102.
+
+![](./operacion/media/image116.png)
 
 ## Gestión de Tareas
 
@@ -1636,12 +1816,12 @@ la entidad **TareaUsuario**, alias <u>Notificaciones de Tareas</u>.
 La siguiente imagen muestra la página **Consulta de Tareas** de la
 aplicación showcase102.
 
-![](./operacion/media/image105.png)
+![](./operacion/media/image117.png)
 
-El botón de acción ![](./operacion/media/image106.png) que se encuentra
+El botón de acción ![](./operacion/media/image118.png) que se encuentra
 después de la **función** abre la correspondiente [Consola de
 Procesamiento](#consolas-de-procesamiento). El botón de acción
-![](./operacion/media/image106.png) que se encuentra después del
+![](./operacion/media/image118.png) que se encuentra después del
 **nombre del recurso** abre el correspondiente [Detalle de
 Registro](#páginas-de-presentación-forma); o, si éste no existe, el
 correspondiente [Detalle de Consulta](#páginas-de-presentación-forma).
@@ -1655,12 +1835,12 @@ la entidad **TareaUsuario**, alias <u>Notificaciones de Tareas</u>.
 La siguiente imagen muestra la página **Consulta detallada de Tareas**
 de la aplicación showcase102.
 
-![](./operacion/media/image107.png)
+![](./operacion/media/image119.png)
 
-El botón de acción ![](./operacion/media/image106.png) con la etiqueta
+El botón de acción ![](./operacion/media/image118.png) con la etiqueta
 **página función**, abre la correspondiente [Consola de
 Procesamiento](#consolas-de-procesamiento). El botón de acción
-![](./operacion/media/image106.png) con la etiqueta **página recurso**,
+![](./operacion/media/image118.png) con la etiqueta **página recurso**,
 abre el correspondiente [Detalle de
 Registro](#páginas-de-presentación-forma); o, si éste no existe, el
 correspondiente [Detalle de Consulta](#páginas-de-presentación-forma).
@@ -1683,7 +1863,7 @@ especial **Ejecución de procesos calendarizados**, o tiene el rol
 La siguiente imagen muestra la página **Tablero de Gestión de Tareas**
 de la aplicación showcase102.
 
-![](./operacion/media/image108.png)
+![](./operacion/media/image120.png)
 
 ## Personalización
 
@@ -1701,8 +1881,15 @@ usuario ejecutar las siguientes funciones:
 - [Cambiar/Agregar passkey](#cambiaragregar-passkey): cambiar o agregar
   passkeys que permitan la autenticación sin contraseña.
 
+- [Cambiar 2FA](#cambiar-2fa): cambiar el método de autenticación de dos
+  factores (2FA).
+
 - [Cambiar correo](#cambiar-correo): cambiar la cuenta de correo
   electrónico que tiene registrada en la aplicación.
+
+- [Cambiar correo cuenta Google](#cambiar-correo-cuenta-google): cambiar
+  la cuenta de correo electrónico de la cuenta Google que tiene
+  registrada en la aplicación.
 
 - [Cambiar teléfonos](#cambiar-teléfonos): cambiar los números
   telefónicos que tiene registrados en la aplicación.
@@ -1786,11 +1973,17 @@ Los parámetros de esta función son:
   botón **Cerrar Sesión** de la [Barra de Botones de
   Acción](#barra-de-botones-de-acción).
 
+- **mostrar inspector**: especifica si se debe mostrar, o no, el diálogo
+  Inspector al abrir la página.
+
+- **mostrar navegador**: especifica si se debe mostrar, o no, el diálogo
+  Navegador al abrir la página.
+
 La siguiente imagen muestra la página **Personalización** de la
 aplicación showcase102 al seleccionar la función **Cambiar
 configuración**.
 
-![](./operacion/media/image109.png)
+![](./operacion/media/image121.png)
 
 ### Cambiar contraseña
 
@@ -1812,7 +2005,7 @@ Acción](#barra-de-botones-de-acción).
 La siguiente imagen muestra la página **Personalización** de la
 aplicación showcase102 al seleccionar la función **Cambiar contraseña**.
 
-![](./operacion/media/image110.png)
+![](./operacion/media/image122.png)
 
 ### Cambiar/Agregar passkey
 
@@ -1843,38 +2036,98 @@ La siguiente imagen muestra la página **Personalización** de la
 aplicación showcase102 al seleccionar la función **Cambiar/Agregar
 passkey**.
 
-![](./operacion/media/image111.png)
+![](./operacion/media/image123.png)
+
+### Cambiar 2FA
+
+Mediante la función **Cambiar 2FA** el usuario puede cambiar el método
+de autenticación de dos factores (2FA) que tiene registrado en la
+aplicación.
+
+Seleccione una opción en el campo **método 2FA**. Las opciones posibles
+son: **Ninguno**, **Correo Electrónico**, **Mensaje de Texto** y
+**Autenticador de Google**. Dependiendo de la configuración de la
+aplicación, solo algunas de las opciones estarán disponibles. Además,
+para seleccionar **Correo Electrónico**, el usuario debe tener una
+cuenta de correo electrónico registrada en la aplicación; para **Mensaje
+de Texto**, un número de teléfono móvil. capaz de recibir mensajes SMS.
+registrado en la aplicación; y para **Autenticador de Google**, un
+dispositivo en el cual tenga instalada la aplicación [Google
+Authenticator](https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&hl=es).
+Después de seleccionar el método, toque o clique el botón **Procesar**
+de la [Barra de Botones de Acción](#barra-de-botones-de-acción).
+<u>Ocasionalmente se exigirá una prueba de presencia (verificación de
+usuario) usando una passkey; en esas ocasiones, si no dispone de una
+passkey no podrá ejecutar la operación</u>.
+
+Al seleccionar **Autenticador de Google**, si la cuenta del usuario aún
+no está inscrita en el Autenticador de Google, la aplicación mostrará un
+código QR en la pantalla. Debe escanear ese código con Google
+Authenticator en su dispositivo, lo que inscribe su cuenta mediante una
+clave secreta. Luego, debe ingresar el código de 6 dígitos que aparece
+en Google Authenticator para confirmar que la inscripción fue exitosa.
+En caso de que sea necesario anular una inscripción previa, por ejemplo,
+por pérdida de un dispositivo que no tenía la sincronización con su
+Cuenta de Google activada, debe cambiar el método de autenticación a
+**Ninguno**. Solo después de anular la anterior podrá realizar una nueva
+inscripción.
+
+La siguiente imagen muestra la página **Personalización** de la
+aplicación showcase102 al seleccionar la función **Cambiar 2FA**.
+
+![](./operacion/media/image124.png)
 
 ### Cambiar correo
 
 Mediante la función **Cambiar correo** el usuario puede modificar la
 cuenta de correo electrónico que tiene registrada en la aplicación.
 
-Escriba su contraseña actual en el campo **contraseña**, y luego escriba
-su nuevo correo dos veces, en los campos **nuevo correo** y
+Escriba su nuevo correo dos veces, en los campos **nuevo correo** y
 **confirmación del correo**. Finalmente toque o clique el botón
 **Procesar** de la [Barra de Botones de
-Acción](#barra-de-botones-de-acción).
+Acción](#barra-de-botones-de-acción). <u>Ocasionalmente se exigirá una
+prueba de presencia (verificación de usuario) usando una passkey; en
+esas ocasiones, si no dispone de una passkey no podrá ejecutar la
+operación</u>.
 
 La siguiente imagen muestra la página **Personalización** de la
 aplicación showcase102 al seleccionar la función **Cambiar correo**.
 
-![](./operacion/media/image112.png)
+![](./operacion/media/image125.png)
+
+### Cambiar correo cuenta Google
+
+Mediante la función **Cambiar correo cuenta Google** el usuario puede
+modificar la cuenta de correo electrónico de la cuenta Google que tiene
+registrada en la aplicación. <u>Una vez registrada la cuenta, si la
+aplicación está configurada para utilizar Google Sign-In (Acceso con
+Google), el usuario podrá utilizar ese servicio para iniciar sesiones de
+trabajo con su cuenta Google</u>.
+
+Escriba su nuevo correo dos veces, en los campos **nuevo correo** y
+**confirmación del correo**. Finalmente toque o clique el botón
+**Procesar** de la [Barra de Botones de
+Acción](#barra-de-botones-de-acción). <u>Ocasionalmente se exigirá una
+prueba de presencia (verificación de usuario) usando una passkey; en
+esas ocasiones, si no dispone de una passkey no podrá ejecutar la
+operación</u>.
 
 ### Cambiar teléfonos
 
 Mediante la función **Cambiar teléfonos** el usuario puede modificar los
 números telefónicos que tiene registrados en la aplicación.
 
-Escriba su contraseña actual en el campo **contraseña**, y luego escriba
-sus números telefónicos, en los campos **número WhatsApp** y **número
-SMS**. Finalmente toque o clique el botón **Procesar** de la [Barra de
-Botones de Acción](#barra-de-botones-de-acción).
+Escriba sus números telefónicos, en los campos **número WhatsApp** y
+**número SMS**. Finalmente toque o clique el botón **Procesar** de la
+[Barra de Botones de Acción](#barra-de-botones-de-acción).
+<u>Ocasionalmente se exigirá una prueba de presencia (verificación de
+usuario) usando una passkey; en esas ocasiones, si no dispone de una
+passkey no podrá ejecutar la operación</u>.
 
 La siguiente imagen muestra la página **Personalización** de la
 aplicación showcase102 al seleccionar la función **Cambiar teléfonos**.
 
-![](./operacion/media/image113.png)
+![](./operacion/media/image126.png)
 
 ### Cambiar calendario
 
@@ -1897,7 +2150,7 @@ de Acción](#barra-de-botones-de-acción).
 La siguiente imagen muestra la página **Personalización** de la
 aplicación showcase102 al seleccionar la función **Cambiar calendario**.
 
-![](./operacion/media/image114.png)
+![](./operacion/media/image127.png)
 
 ### Cargar retrato
 
@@ -1912,7 +2165,7 @@ la [Barra de Botones de Acción](#barra-de-botones-de-acción).
 La siguiente imagen muestra la página **Personalización** de la
 aplicación showcase102 al seleccionar la función **Cargar retrato**.
 
-![](./operacion/media/image115.png)
+![](./operacion/media/image128.png)
 
 ### Recortar retrato
 
@@ -1927,7 +2180,7 @@ Acción](#barra-de-botones-de-acción).
 La siguiente imagen muestra la página **Personalización** de la
 aplicación showcase102 al seleccionar la función **Recortar retrato**.
 
-![](./operacion/media/image116.png)
+![](./operacion/media/image129.png)
 
 ### Tomar retrato
 
@@ -1942,7 +2195,7 @@ Acción](#barra-de-botones-de-acción).
 La siguiente imagen muestra la página **Personalización** de la
 aplicación showcase102 al seleccionar la función **Tomar retrato**.
 
-![](./operacion/media/image117.png)
+![](./operacion/media/image130.png)
 
 ## Final de Sesión
 
@@ -1963,7 +2216,7 @@ Cuando el usuario finaliza la sesión de trabajo, se abre la página
 La siguiente imagen muestra la página **Final de Sesión** de la
 aplicación showcase102.
 
-![](./operacion/media/image118.png)
+![](./operacion/media/image131.png)
 
 # Servicios complementarios de la plataforma jee2
 
@@ -2109,7 +2362,7 @@ la entidad **VistaFuncion**, alias <u>Vistas</u>.
 La siguiente imagen muestra la página **Registro de Vistas** de la
 aplicación showcase102.
 
-![](./operacion/media/image119.png)
+![](./operacion/media/image132.png)
 
 #### Registro detallado de Vistas
 
@@ -2120,7 +2373,7 @@ la entidad **VistaFuncion**, alias <u>Vistas</u>.
 La siguiente imagen muestra la página **Registro detallado de Vistas**
 de la aplicación showcase102.
 
-![](./operacion/media/image120.png)
+![](./operacion/media/image133.png)
 
 #### Procesamiento de Vistas
 
@@ -2131,7 +2384,7 @@ la entidad **VistaFuncion**, alias <u>Vistas</u>.
 La siguiente imagen muestra la página **Procesamiento de Vistas** de la
 aplicación showcase102.
 
-![](./operacion/media/image121.png)
+![](./operacion/media/image134.png)
 
 ### Columnas de Vistas
 
@@ -2187,7 +2440,7 @@ la entidad **VistaFuncionCol**, alias <u>Columnas de Vistas</u>.
 La siguiente imagen muestra la página **Registro de Columnas de Vistas**
 de la aplicación showcase102.
 
-![](./operacion/media/image122.png)
+![](./operacion/media/image135.png)
 
 #### Registro detallado de Columnas de Vistas
 
@@ -2198,7 +2451,7 @@ la entidad **VistaFuncionCol**, alias <u>Columnas de Vistas</u>.
 La siguiente imagen muestra la página **Registro detallado de Columnas
 de Vistas** de la aplicación showcase102.
 
-![](./operacion/media/image123.png)
+![](./operacion/media/image136.png)
 
 ## Gestión de Filtros de Búsqueda
 
@@ -2271,7 +2524,7 @@ la entidad **FiltroFuncion**, alias <u>Filtros de Búsqueda</u>.
 La siguiente imagen muestra la página **Registro de Filtros de
 Búsqueda** de la aplicación showcase102.
 
-![](./operacion/media/image124.png)
+![](./operacion/media/image137.png)
 
 #### Registro detallado de Filtros de Búsqueda
 
@@ -2282,7 +2535,7 @@ de la entidad **FiltroFuncion**, alias <u>Filtros de Búsqueda</u>.
 La siguiente imagen muestra la página **Registro detallado de Filtros de
 Búsqueda** de la aplicación showcase102.
 
-![](./operacion/media/image125.png)
+![](./operacion/media/image138.png)
 
 #### Procesamiento de Filtros de Búsqueda
 
@@ -2293,7 +2546,7 @@ la entidad **FiltroFuncion**, alias <u>Filtros de Búsqueda</u>.
 La siguiente imagen muestra la página **Procesamiento de Filtros de
 Búsqueda** de la aplicación showcase102.
 
-![](./operacion/media/image126.png)
+![](./operacion/media/image139.png)
 
 ### Criterios de Filtros de Búsqueda
 
@@ -2362,7 +2615,7 @@ Búsqueda</u>.
 La siguiente imagen muestra la página **Registro de Criterios de Filtro
 de Búsqueda** de la aplicación showcase102.
 
-![](./operacion/media/image127.png)
+![](./operacion/media/image140.png)
 
 #### Registro detallado de Criterios de Filtro de Búsqueda
 
@@ -2374,7 +2627,7 @@ Filtros de Búsqueda</u>.
 La siguiente imagen muestra la página **Registro detallado de Criterio
 de Filtros de Búsqueda** de la aplicación showcase102.
 
-![](./operacion/media/image128.png)
+![](./operacion/media/image141.png)
 
 # Módulos genéricos de la plataforma jee2
 
@@ -2520,7 +2773,7 @@ la entidad **GrupoUsuario**, alias <u>Grupos de Usuarios</u>.
 La siguiente imagen muestra la página **Registro de Grupos de Usuarios**
 de la aplicación showcase102.
 
-![](./operacion/media/image129.png)
+![](./operacion/media/image142.png)
 
 #### Registro detallado de Grupos de Usuarios
 
@@ -2531,7 +2784,7 @@ la entidad **GrupoUsuario**, alias <u>Grupos de Usuarios</u>.
 La siguiente imagen muestra la página **Registro detallado de Grupos de
 Usuarios** de la aplicación showcase102.
 
-![](./operacion/media/image130.png)
+![](./operacion/media/image143.png)
 
 #### Registro jerárquico de Grupos de Usuarios
 
@@ -2542,7 +2795,7 @@ la entidad **GrupoUsuario**, alias <u>Grupos de Usuarios</u>.
 La siguiente imagen muestra la página **Registro jerárquico de Grupos de
 Usuarios** de la aplicación showcase102.
 
-![](./operacion/media/image131.png)
+![](./operacion/media/image144.png)
 
 ### Conjuntos de Segmentos
 
@@ -2600,7 +2853,7 @@ la entidad **ConjuntoSegmento**, alias <u>Conjuntos de Segmentos</u>.
 La siguiente imagen muestra la página **Registro de Conjuntos de
 Segmentos** de la aplicación showcase102.
 
-![](./operacion/media/image132.png)
+![](./operacion/media/image145.png)
 
 #### Registro detallado de Conjuntos de Segmentos
 
@@ -2612,7 +2865,7 @@ Segmentos</u>.
 La siguiente imagen muestra la página **Registro detallado de Conjuntos
 de Segmentos** de la aplicación showcase102.
 
-![](./operacion/media/image133.png)
+![](./operacion/media/image146.png)
 
 #### Procesamiento de Conjuntos de Segmentos
 
@@ -2624,7 +2877,7 @@ Segmentos</u>.
 La siguiente imagen muestra la página **Procesamiento de Conjuntos de
 Segmentos** de la aplicación showcase102.
 
-![](./operacion/media/image134.png)
+![](./operacion/media/image147.png)
 
 ### Elementos de Conjuntos de Segmentos
 
@@ -2665,7 +2918,7 @@ Conjuntos de Segmentos</u>.
 La siguiente imagen muestra la página **Registro de Elementos del
 Conjunto de Segmentos** de la aplicación showcase102.
 
-![](./operacion/media/image135.png)
+![](./operacion/media/image148.png)
 
 ### Fabricadores de Conjuntos de Segmentos
 
@@ -2865,7 +3118,7 @@ la entidad **Rol**.
 La siguiente imagen muestra la página **Registro de Roles** de la
 aplicación showcase102.
 
-![](./operacion/media/image136.png)
+![](./operacion/media/image149.png)
 
 #### Registro detallado de Roles
 
@@ -2876,7 +3129,7 @@ la entidad **Rol**.
 La siguiente imagen muestra la página **Registro detallado de Roles** de
 la aplicación showcase102.
 
-![](./operacion/media/image137.png)
+![](./operacion/media/image150.png)
 
 #### Procesamiento de Roles
 
@@ -2887,7 +3140,7 @@ la entidad **Rol**.
 La siguiente imagen muestra la página **Procesamiento de Roles** de la
 aplicación showcase102.
 
-![](./operacion/media/image138.png)
+![](./operacion/media/image151.png)
 
 ### Filtros por Rol
 
@@ -2922,7 +3175,7 @@ la entidad **RolFiltroFuncion**, alias <u>Filtros por Rol</u>.
 La siguiente imagen muestra la página **Registro de Filtros por Rol** de
 la aplicación showcase102.
 
-![](./operacion/media/image139.png)
+![](./operacion/media/image152.png)
 
 ### Funciones por Rol
 
@@ -3192,7 +3445,7 @@ la entidad **RolFiltroFuncion**, alias <u>Funciones por Rol</u>.
 La siguiente imagen muestra la página **Registro de Funciones por Rol**
 de la aplicación showcase102.
 
-![](./operacion/media/image140.png)
+![](./operacion/media/image153.png)
 
 ### Parámetros de Funciones Por Rol
 
@@ -3237,7 +3490,7 @@ Rol</u>.
 La siguiente imagen muestra la página **Registro de Parámetros de
 Funciones por Rol** de la aplicación showcase102.
 
-![](./operacion/media/image141.png)
+![](./operacion/media/image154.png)
 
 ### Favoritos por Rol
 
@@ -3272,7 +3525,7 @@ la entidad **RolPagina**, alias <u>Favoritos por Rol</u>.
 La siguiente imagen muestra la página **Registro de Favoritos por Rol**
 de la aplicación showcase102.
 
-![](./operacion/media/image142.png)
+![](./operacion/media/image155.png)
 
 ### Páginas Especiales por Rol
 
@@ -3312,7 +3565,7 @@ Rol</u>.
 La siguiente imagen muestra la página **Registro de Páginas Especiales
 por Rol** de la aplicación showcase102.
 
-![](./operacion/media/image143.png)
+![](./operacion/media/image156.png)
 
 ### Usuarios por Rol
 
@@ -3347,7 +3600,7 @@ la entidad **RolUsuario**, alias <u>Usuarios por Rol</u>.
 La siguiente imagen muestra la página **Registro de Usuarios por Rol**
 de la aplicación showcase102.
 
-![](./operacion/media/image144.png)
+![](./operacion/media/image157.png)
 
 ### Vistas por Rol
 
@@ -3382,12 +3635,12 @@ la entidad **RolVistaFuncion**, alias <u>Vistas por Rol</u>.
 La siguiente imagen muestra la página **Registro de Vistas por Rol** de
 la aplicación showcase102.
 
-![](./operacion/media/image145.png)
+![](./operacion/media/image158.png)
 
 ### Disociaciones por Rol
 
-Si, y solo si, el módulo de Control de Acceso compartido por múltiples
-aplicaciones, éste incluye [páginas de consulta y
+Si, y solo si, el módulo de Control de Acceso es compartido por
+múltiples aplicaciones, éste incluye [páginas de consulta y
 registro](#páginas-de-consulta-y-registro) para la entidad
 **RolAplicacion**, alias <u>Disociaciones por Rol</u>, una página de
 cada modalidad. Dado que la única diferencia entre la página de consulta
@@ -3429,7 +3682,7 @@ agregando disociaciones en esta página.
 La siguiente imagen muestra la página **Registro de Disociaciones por
 Rol** de la aplicación showcase102.
 
-![](./operacion/media/image146.png)
+![](./operacion/media/image159.png)
 
 ### Usuarios
 
@@ -3589,8 +3842,8 @@ Las principales propiedades de la entidad **Usuario** son:
 
   - **Formatos restringidos**: acceso restringido para descargar
     archivos de formatos restringidos y/o para generar archivos e
-    informes en formatos editables, tales como CSV, TSV, RTF, ODT, ODS,
-    HTML, DOCX, PPTX y XLSX. Activando esta opción, el usuario solo
+    informes en formatos editables, tales como CSV, TSV, JSON, RTF, ODT,
+    ODS, HTML, DOCX, PPTX y XLSX. Activando esta opción, el usuario solo
     podrá descargar y/o generar archivos en formatos no-editables, como
     PDF.
 
@@ -3642,7 +3895,7 @@ la entidad **Usuario**.
 La siguiente imagen muestra la página **Registro de Usuarios** de la
 aplicación showcase102.
 
-![](./operacion/media/image147.png)
+![](./operacion/media/image160.png)
 
 #### Registro detallado de Usuarios
 
@@ -3653,7 +3906,7 @@ la entidad **Usuario**.
 La siguiente imagen muestra la página **Registro detallado de Usuarios**
 de la aplicación showcase102.
 
-![](./operacion/media/image148.png)
+![](./operacion/media/image161.png)
 
 #### Registro jerárquico de Usuarios
 
@@ -3664,7 +3917,7 @@ la entidad **Usuario**.
 La siguiente imagen muestra la página **Registro jerárquico de
 Usuarios** de la aplicación showcase102.
 
-![](./operacion/media/image149.png)
+![](./operacion/media/image162.png)
 
 #### Procesamiento de Usuarios
 
@@ -3675,7 +3928,7 @@ la entidad **Usuario**.
 La siguiente imagen muestra la página **Procesamiento de Usuarios** de
 la aplicación showcase102.
 
-![](./operacion/media/image150.png)
+![](./operacion/media/image163.png)
 
 ### Roles por Usuario
 
@@ -3711,7 +3964,7 @@ la entidad **RolUsuario**, alias <u>Roles por Usuario</u>.
 La siguiente imagen muestra la página **Registro de Roles por Usuario**
 de la aplicación showcase102.
 
-![](./operacion/media/image151.png)
+![](./operacion/media/image164.png)
 
 ### Módulos por Usuario
 
@@ -3743,7 +3996,7 @@ la entidad **UsuarioModulo**, alias <u>Módulos por Usuario</u>.
 La siguiente imagen muestra la página **Registro de Módulos por
 Usuario** de la aplicación showcase102.
 
-![](./operacion/media/image152.png)
+![](./operacion/media/image165.png)
 
 ### Passkeys
 
@@ -3786,7 +4039,7 @@ la entidad **UsuarioPasskey**, alias <u>Passkeys</u>.
 La siguiente imagen muestra la página **Registro de Passkeys** de la
 aplicación showcase102.
 
-![](./operacion/media/image153.png)
+![](./operacion/media/image166.png)
 
 ### Atributos Ajustables de la Aplicación
 
@@ -3822,7 +4075,7 @@ alias <u>Atributos Ajustables de la Aplicación</u>.
 La siguiente imagen muestra la página **Registro detallado de Atributos
 Ajustables de la Aplicación** de la aplicación showcase102.
 
-![](./operacion/media/image154.png)
+![](./operacion/media/image167.png)
 
 ### Tipos de Accesos Anómalos
 
@@ -3862,7 +4115,7 @@ Anómalos</u>.
 La siguiente imagen muestra la página **Registro de Tipos de Accesos
 Anómalos** de la aplicación showcase102.
 
-![](./operacion/media/image155.png)
+![](./operacion/media/image168.png)
 
 ### Asociaciones Usuario/Tipos de Accesos Anómalos
 
@@ -3898,7 +4151,7 @@ con registros de la entidad **UsuarioTipoAccesoAnomalo**, alias
 La siguiente imagen muestra la página **Registro de Asociaciones
 Usuario/Tipos de Accesos Anómalos** de la aplicación showcase102.
 
-![](./operacion/media/image156.png)
+![](./operacion/media/image169.png)
 
 ### Accesos Anómalos
 
@@ -3942,7 +4195,7 @@ la entidad **AccesoAnomalo**.
 La siguiente imagen muestra la página **Consulta de Accesos Anómalos**
 de la aplicación showcase102.
 
-![](./operacion/media/image157.png)
+![](./operacion/media/image170.png)
 
 ### Páginas Especiales
 
@@ -3977,7 +4230,7 @@ la entidad **PaginaEspecial**.
 La siguiente imagen muestra la página **Consulta de Páginas Especiales**
 de la aplicación showcase102.
 
-![](./operacion/media/image158.png)
+![](./operacion/media/image171.png)
 
 ## Auditoría
 
@@ -4060,7 +4313,7 @@ la entidad **ArchivoAdjunto**, alias <u>Archivos Adjuntos</u>.
 La siguiente imagen muestra la página **Consulta de Archivos Adjuntos**
 de la aplicación showcase102.
 
-![](./operacion/media/image159.png)
+![](./operacion/media/image172.png)
 
 #### Consulta detallada de Archivos Adjuntos
 
@@ -4071,7 +4324,7 @@ la entidad **ArchivoAdjunto**, alias <u>Archivos Adjuntos</u>.
 La siguiente imagen muestra la página **Consulta detallada de Archivos
 Adjuntos** de la aplicación showcase102.
 
-![](./operacion/media/image160.png)
+![](./operacion/media/image173.png)
 
 ### Bitácora de Funciones
 
@@ -4216,7 +4469,7 @@ Función</u>.
 La siguiente imagen muestra la página **Consulta de Rastros de Auditoría
 de Funciones** de la aplicación showcase102.
 
-![](./operacion/media/image161.png)
+![](./operacion/media/image174.png)
 
 #### Consulta detallada de Rastros de Auditoría de Funciones 
 
@@ -4228,7 +4481,7 @@ Función</u>.
 La siguiente imagen muestra la página **Consulta detallada de Rastros de
 Auditoría de Funciones** de la aplicación showcase102.
 
-![](./operacion/media/image162.png)
+![](./operacion/media/image175.png)
 
 #### Procesamiento de Rastros de Auditoría de Funciones
 
@@ -4240,7 +4493,7 @@ Función</u>.
 La siguiente imagen muestra la página **Procesamiento de Rastros de
 Auditoría de Funciones** de la aplicación showcase102.
 
-![](./operacion/media/image163.png)
+![](./operacion/media/image176.png)
 
 #### Consulta de Rastros de Auditoría de Parámetros
 
@@ -4252,7 +4505,7 @@ Rastro de Función</u>.
 La siguiente imagen muestra la página **Consulta de Rastros de Auditoría
 de Parámetros** de la aplicación showcase102.
 
-![](./operacion/media/image164.png)
+![](./operacion/media/image177.png)
 
 #### Consulta detallada de Rastros de Auditoría de Parámetros
 
@@ -4264,7 +4517,7 @@ Rastro de Función</u>.
 La siguiente imagen muestra la página **Consulta detallada de Rastros de
 Auditoría de Parámetros** de la aplicación showcase102.
 
-![](./operacion/media/image165.png)
+![](./operacion/media/image178.png)
 
 #### Procesamiento de Rastros de Auditoría de Parámetros
 
@@ -4276,7 +4529,7 @@ Rastro de Función</u>.
 La siguiente imagen muestra la página **Procesamiento de Rastros de
 Auditoría de Parámetros** de la aplicación showcase102.
 
-![](./operacion/media/image166.png)
+![](./operacion/media/image179.png)
 
 ### Bitácora de Informes
 
@@ -4401,7 +4654,7 @@ de la entidad **RastroInforme**, alias <u>Rastros de Informe</u>.
 La siguiente imagen muestra la página **Consulta de Rastros de Auditoría
 de Informes** de la aplicación showcase102.
 
-![](./operacion/media/image167.png)
+![](./operacion/media/image180.png)
 
 #### Consulta detallada de Rastros de Auditoría de Informes
 
@@ -4413,7 +4666,7 @@ Informe</u>.
 La siguiente imagen muestra la página **Consulta detallada de Rastros de
 Auditoría de Informes** de la aplicación showcase102.
 
-![](./operacion/media/image168.png)
+![](./operacion/media/image181.png)
 
 #### Procesamiento de Rastros de Auditoría de Informes
 
@@ -4425,7 +4678,7 @@ Informe</u>.
 La siguiente imagen muestra la página **Procesamiento de Rastros de
 Auditoría de Informes** de la aplicación showcase102.
 
-![](./operacion/media/image169.png)
+![](./operacion/media/image182.png)
 
 ### Bitácora de Procesos
 
@@ -4516,7 +4769,7 @@ de la entidad **RastroProceso**, alias <u>Rastros de Proceso</u>.
 La siguiente imagen muestra la página **Consulta de Rastros de Auditoría
 de Procesos** de la aplicación showcase102.
 
-![](./operacion/media/image170.png)
+![](./operacion/media/image183.png)
 
 #### Consulta detallada de Rastros de Auditoría de Procesos
 
@@ -4528,7 +4781,7 @@ Proceso</u>.
 La siguiente imagen muestra la página **Consulta detallada de Rastros de
 Auditoría de Procesos** de la aplicación showcase102.
 
-![](./operacion/media/image171.png)
+![](./operacion/media/image184.png)
 
 ### Bitácora de Procesos Nativos Activos
 
@@ -4573,7 +4826,7 @@ que trabaja con registros de la entidad **RastroProcesoNativo**, alias
 La siguiente imagen muestra la página **Consulta de Rastros de Auditoría
 de Procesos Nativos Activos** de la aplicación showcase102.
 
-![](./operacion/media/image172.png)
+![](./operacion/media/image185.png)
 
 #### Consulta detallada de Rastros de Auditoría de Procesos Nativos Activos
 
@@ -4586,7 +4839,701 @@ Nativo</u>.
 La siguiente imagen muestra la página **Consulta detallada de Rastros de
 Auditoría de Procesos Nativos Activos** de la aplicación showcase102.
 
-![](./operacion/media/image173.png)
+![](./operacion/media/image186.png)
+
+# Módulos opcionales de la plataforma jee2
+
+A partir de la versión 7.0, las aplicaciones generadas con la plataforma
+**jee2** pueden incluir dos nuevos módulos:
+
+- [Importación de Archivos](#importación-de-archivos)
+
+- [Configuración Avanzada](#configuración-avanzada)
+
+Por ser opcionales, no todas las aplicaciones generadas cuentan con
+estos módulos.
+
+## Importación de Archivos
+
+El módulo de Importación de Archivos mantiene un registro histórico y
+detallado de todas las operaciones de carga masiva de datos ejecutadas
+en la aplicación. Su propósito es brindar visibilidad, auditoría y
+trazabilidad centralizada sobre los archivos procesados por las
+diferentes operaciones de importación del sistema, soportando fuentes de
+datos en formatos **CSV**, **JSON**, **GeoJSON** y paquetes comprimidos
+**ZIP**.
+
+Mediante este módulo, los usuarios pueden consultar la condición final o
+en curso de cada importación (pendiente, en progreso, ejecutada con o
+sin errores, o cancelada), las marcas de tiempo de inicio y
+confirmación, el usuario responsable y los parámetros técnicos
+utilizados durante la lectura (tales como codificación de caracteres,
+separadores y patrones de fecha y hora). Asimismo, permite examinar las
+estadísticas globales del procesamiento, incluyendo los totales de
+registros leídos, válidos, confirmados, omitidos, descartados, agregados
+y actualizados.
+
+Para aquellos archivos que presentaron advertencias o rechazos durante
+su procesamiento, el módulo permite inspeccionar individualmente el
+detalle de cada línea o nodo con fallos. Los usuarios pueden consultar
+el contenido textual original del registro afectado, la descripción de
+la inconsistencia detectada y el nivel de severidad asociado, lo que
+facilita auditar los resultados de la carga y diagnosticar anomalías en
+los archivos de origen.
+
+El módulo de Importación de Archivos incluye [páginas de
+consulta](#páginas-de-consulta-y-registro) para las siguientes
+entidades:
+
+- [Archivos Importados](#archivos-importados)
+
+- [Líneas o Nodos de Archivos
+  Importados](#líneas-o-nodos-de-archivos-importados)
+
+Las páginas de **Archivos Importados** muestran la información general y
+el balance global de cada archivo procesado por una operación de
+importación de la aplicación. Permiten consultar el tipo y formato del
+archivo, las marcas de tiempo de inicio y última confirmación en la base
+de datos, el usuario ejecutante, los parámetros de análisis sintáctico
+aplicados y el resumen cuantitativo del lote: totales de líneas o nodos
+leídos, válidos, confirmados, omitidos, descartados, agregados y
+actualizados, junto con la condición final de la ejecución.
+
+Las páginas de **Líneas o Nodos de Archivos Importados** muestran el
+registro individualizado de cada fila, línea o nodo que no pudo ser
+procesado con éxito o que generó advertencias durante la importación.
+Permiten consultar la referencia al archivo de origen, el número
+secuencial de línea o nodo, el texto original exacto leído del archivo,
+las observaciones o motivo del rechazo y el nivel de gravedad o
+severidad de la incidencia. Esto permite a los usuarios auditar con
+precisión las causas de rechazo de registros específicos sin necesidad
+de inspeccionar los registros técnicos del servidor.
+
+### Archivos Importados
+
+Puede ver la información de los archivos importados por las operaciones
+de importación de la aplicación en las páginas [Consulta de Archivos
+Importados](#consulta-de-archivos-adjuntos) y [Consulta detallada de
+Archivos Importados](#consulta-detallada-de-archivos-adjuntos). Ambas
+páginas trabajan con instancias de la entidad **ArchivoImportado**,
+alias <u>Archivos Importados</u>.
+
+Las principales propiedades de la entidad **ArchivoImportado** son:
+
+- **Tipo:** clasificación que determina la naturaleza de los datos
+  contenidos en el archivo.
+
+- **Formato:** estructura y formato de codificación del archivo: CSV,
+  GeoJSON, JSON o Zip.
+
+- **Fecha y Hora Inicio:** marca de tiempo en la que se inició la
+  operación de importación.
+
+- **Fecha y Hora Última Confirmación:** marca de tiempo de la última vez
+  que se confirmaron datos procesados del archivo en la base de datos.
+
+- **Archivo Zip:** enlace al archivo zip importado de donde se obtuvo
+  este archivo.
+
+- **Adjunto:** rastro de auditoría de la ejecución de operaciones de
+  carga de archivos en el servidor.
+
+- **Patrón de Fecha:** patrón utilizado para analizar los valores de
+  fecha. No aplica a archivos zip.
+
+- **Patrón de Hora:** patrón utilizado para analizar los valores de
+  hora. No aplica a archivos zip.
+
+- **Patrón de Fecha y Hora:** patrón utilizado para analizar los valores
+  de fecha y hora. No aplica a archivos zip.
+
+- **Validación Flexible:** Determina si las fechas y horas fuera de
+  rango se ajustan automáticamente a valores válidos de calendario o son
+  rechazadas. No aplica a archivos zip.
+
+- **Idioma:** etiqueta de idioma que define los símbolos válidos en
+  formatos de fecha, hora y números. No aplica a archivos zip.
+
+- **Marcador AM:** Marcador de tiempo AM para formatos de 12 horas. No
+  aplica a archivos zip.
+
+- **Marcador PM:** Marcador de tiempo PM para formatos de 12 horas. No
+  aplica a archivos zip.
+
+- **Codificación:** conjunto de caracteres utilizado para codificar
+  archivos de texto. No aplica a archivos zip.
+
+- **Separador:** carácter utilizado para separar los campos en el
+  archivo. Solo aplica a archivos CSV.
+
+- **Comillas:** carácter utilizado para encerrar los valores de los
+  campos en el archivo. Solo aplica a archivos CSV.
+
+- **Omitir Primera Línea:** omitir la primera línea porque contiene los
+  nombres de los campos del resto de las líneas. Solo aplica a archivos
+  CSV.
+
+- **Actualizar Filas:** actualizar las filas que ya existen.
+
+- **Agregar Filas:** agregar las filas que no existen.
+
+- **Líneas o Nodos Esperados:** cantidad de líneas o nodos que debería
+  tener el archivo, sin contar la línea de encabezado con los nombres de
+  los campos en los archivos CSV; 0 para no validar la cantidad de
+  líneas o nodos en el archivo.
+
+- **Líneas o Nodos Leídos:** cantidad de líneas o nodos leídos.
+
+- **Líneas o Nodos Válidos:** cantidad de líneas o nodos sin errores.
+
+- **Líneas o Nodos Inválidos:** cantidad de líneas o nodos con errores.
+
+- **Líneas o Nodos Omitidos:** cantidad de líneas o nodos omitidos (no
+  procesados).
+
+- **Líneas o Nodos Confirmados:** cantidad de líneas o nodos
+  confirmados.
+
+- **Líneas o Nodos Descartados:** cantidad de líneas o nodos
+  descartados.
+
+- **Archivos Comprimidos:** cantidad de archivos comprimidos dentro del
+  archivo zip.
+
+- **Archivos Leídos:** cantidad de archivos leídos. Solo aplica a
+  archivos zip.
+
+- **Archivos Válidos:** cantidad de archivos sin errores. Solo aplica a
+  archivos zip.
+
+- **Archivos Inválidos:** cantidad de archivos con errores. Solo aplica
+  a archivos zip.
+
+- **Archivos Omitidos:** cantidad de archivos omitidos (no procesados).
+  Solo aplica a archivos zip.
+
+- **Archivos Confirmados:** cantidad de archivos confirmados. Solo
+  aplica a archivos zip.
+
+- **Archivos Descartados:** cantidad de archivos descartados. Solo
+  aplica a archivos zip.
+
+- **Filas Actualizadas:** cantidad de filas actualizadas.
+
+- **Filas Agregadas:** cantidad de filas agregadas.
+
+- **Condición:** estado actual de la ejecución de la función de
+  importación: Ejecución pendiente, Ejecución en progreso, Ejecutado sin
+  errores, Ejecutado con errores o Ejecución cancelada.
+
+- **Usuario:** usuario que ejecutó la operación de importación.
+
+- **Observaciones:** observaciones o comentarios opcionales.
+
+#### Consulta de Archivos Importados
+
+La página **Consulta de Archivos Importados** es una [Tabla de
+Consulta](#páginas-de-presentación-tabular) que trabaja con registros de
+la entidad **ArchivoImportado**, alias <u>Archivos Importados</u>.
+
+La siguiente imagen muestra la página **Consulta de Archivos
+Importados** de la aplicación showcase102.
+
+![](./operacion/media/image187.png)
+
+#### Consulta detallada de Archivos Importados
+
+La página **Consulta detallada de Archivos Importados** es un [Detalle
+de Consulta](#páginas-de-presentación-forma) que trabaja con registros
+de la entidad **ArchivoImportado**, alias <u>Archivos Importados</u>.
+
+La siguiente imagen muestra la página **Consulta detallada de Archivos
+Importados** de la aplicación showcase102.
+
+![](./operacion/media/image188.png)
+
+### Líneas o Nodos de Archivos Importados
+
+Puede ver la información de las líneas o nodos con errores de los
+archivos importados por las operaciones de importación de la aplicación
+en las páginas [Consulta de Líneas o Nodos de Archivo
+Importado](#consulta-de-archivos-adjuntos) y [Consulta detallada de
+Líneas o Nodos de Archivo
+Importado](#consulta-detallada-de-archivos-adjuntos). Ambas páginas
+trabajan con instancias de la entidad **LineaArchivoImportado**, alias
+<u>Líneas o Nodos de Archivo Importado</u>.
+
+Las principales propiedades de la entidad **LineaArchivoImportado** son:
+
+- **Archivo:** archivo importado al que pertenece esta línea o nodo.
+
+- **Número de Línea o Nodo:** número secuencial de la línea o nodo
+  dentro del archivo importado.
+
+- **Texto:** contenido de la línea o nodo del archivo importado.
+
+- **Observaciones:** observaciones o comentarios opcionales.
+
+- **Severidad:** nivel de gravedad asociado al procesamiento de esta
+  línea o nodo (tal como informativo, advertencia o error).
+
+#### Consulta de Líneas o Nodos de Archivos Importados
+
+La página **Consulta de Líneas o Nodos de Archivos Importados** es una
+[Tabla de Consulta](#páginas-de-presentación-tabular) que trabaja con
+registros de la entidad **LineaArchivoImportado**, alias <u>Líneas O
+Nodos de Archivos Importados</u>.
+
+La siguiente imagen muestra la página **Consulta de Líneas o Nodos de
+Archivos Importados** de la aplicación showcase102.
+
+![](./operacion/media/image189.png)
+
+#### Consulta detallada de Líneas o Nodos de Archivos Importados
+
+La página **Consulta detallada de Líneas o Nodos de Archivos
+Importados** es un [Detalle de Consulta](#páginas-de-presentación-forma)
+que trabaja con registros de la entidad **LineaArchivoImportado**, alias
+<u>Líneas o Nodos de Archivos Importados</u>.
+
+La siguiente imagen muestra la página **Consulta detallada de Líneas o
+Nodos de Archivos Importados** de la aplicación showcase102.
+
+![](./operacion/media/image190.png)
+
+## Configuración Avanzada
+
+El módulo de Configuración Avanzada permite personalizar el
+comportamiento de la aplicación en dos aspectos fundamentales: la
+generación de contenidos dinámicos en los informes del sistema y la
+definición de rutinas interactivas de procesamiento paso a paso.
+
+Para los informes del sistema, el módulo permite definir datos
+calculados mediante expresiones Java y plantillas de texto dinámico que
+se incorporan a los informes en tiempo de ejecución, además de ajustar
+el tamaño de las fuentes para asegurar una correcta presentación impresa
+o digital, sin requerir cambios en el diseño original ni
+*recompilación*.
+
+Para las rutinas de procesamiento, permite configurar flujos de trabajo
+guiados compuestos por secuencias de pasos operativos asociados a
+páginas específicas del sistema. El módulo gestiona la transferencia de
+datos entre pasos sucesivos mediante variables de entrada y salida,
+permitiendo activar o desactivar las rutinas y controlar su asignación a
+grupos de usuarios.
+
+El módulo de Configuración Avanzada incluye [páginas de
+registro](#páginas-de-consulta-y-registro) para las siguientes
+entidades:
+
+- [Clases de Informe](#clases-de-informe)
+
+- [Datos de Informe](#datos-de-informe)
+
+- [Expresiones de Informe](#expresiones-de-informe)
+
+- [Rutinas](#rutinas)
+
+- [Pasos de Rutina](#pasos-de-rutina)
+
+- [Variables de Rutina](#variables-de-rutina)
+
+Las páginas de Clases de Informe permiten gestionar los parámetros de
+configuración de cada informe de la aplicación. Permiten registrar
+ajustes en el tamaño de las fuentes tipográficas y administrar las
+colecciones de datos calculados y expresiones dinámicas asociadas al
+informe.
+
+Las páginas de Datos de Informe permiten definir campos de datos
+calculados en tiempo de ejecución para un informe. Permiten registrar el
+nombre del dato, una expresión Java que evalúa y obtiene el valor del
+campo a partir del contexto del informe, y una descripción funcional del
+cálculo realizado.
+
+Las páginas de Expresiones de Informe permiten gestionar textos
+dinámicos y plantillas de contenido asociadas a los informes. Permiten
+registrar el nombre de la expresión y el texto que será evaluado e
+inyectado en el documento durante la generación del informe.
+
+Las páginas de Rutinas permiten administrar las rutinas de procesamiento
+configuradas en la aplicación. Permiten registrar el código, nombre y
+descripción de cada rutina, asignarla a un grupo de usuarios, controlar
+su condición (activa o inactiva) mediante operaciones de activación y
+desactivación, y acceder a la configuración de sus pasos y variables.
+
+Las páginas de Pasos de Rutina permiten definir la secuencia ordenada de
+actividades que componen una rutina de usuario. Permiten especificar la
+página y función que se ejecutará en cada paso, indicar si el paso es
+obligatorio o condicional, y vincular las variables de entrada que
+alimentan la operación y las variables de salida que capturan su
+resultado.
+
+Las páginas de Variables de Rutina permiten definir los contenedores de
+datos que transfieren información entre los diferentes pasos de una
+rutina. Permiten registrar el nombre, descripción y tipo de cada
+variable, asegurando la consistencia en el intercambio de datos a lo
+largo de todo el flujo guiado.
+
+### Clases de Informe
+
+El módulo de Configuración Avanzada incluye [páginas de
+registro](#páginas-de-consulta-y-registro) para la entidad
+**ClaseInformeJasper**, alias <u>Clases de Informe</u>.
+
+Las principales propiedades de la entidad **ClaseInformeJasper** son:
+
+- **Código:** código alfanumérico que identifica de forma única la clase
+  de informe.
+
+- **Nombre:** nombre corto o descriptivo de la clase de informe.
+
+- **Descripción:** descripción detallada de la clase de informe y su
+  propósito.
+
+- **Función:** función de aplicación para la generación del informe. Una
+  misma función puede utilizar varias clases de informe. Cuando una
+  función tiene clases de informe asociadas, la Consola de Procesamiento
+  muestra una lista desplegable que permite elegir la que se quiere
+  utilizar, tal y como se aprecia en la imagen que aparece más abajo.
+
+- **Ajuste de Fuente:** cantidad a restar al tamaño de la fuente para
+  que el texto se imprima correctamente en el informe. El tamaño de
+  fuentes utilizado en las páginas del módulo se encuentra entre 12 y 24
+  pixeles; mediante esta propiedad es posible restar hasta 4 pixeles a
+  cada uno, obteniendo tamaños entre 8 y 20 pixeles, más apropiados para
+  un informe.
+
+- **Especial**: indica si se trata de una clase predefinida por el
+  sistema, cuyos campos y expresiones están protegidas contra
+  modificaciones.
+
+- **Inactiva**: indica si se trata de una clase temporalmente inactiva
+  para que no esté disponible en el catálogo de clases para los
+  usuarios.
+
+- **Inhabilitada**: indica si se trata de una clase permanentemente
+  inactiva y fuera de servicio, para que no pueda ser activada
+  nuevamente por los usuarios.
+
+- **Grupo**: grupo al que pertenece la clase. El grupo es la propiedad
+  segmento de la entidad, lo que permite otorgar permisos solo sobre
+  clases que pertenezcan un grupo determinado.
+
+Los procesos de negocio de la entidad **ClaseInformeJasper** son:
+
+- **Activar**: activa una clase de informe que se encuentra actualmente
+  inactiva.
+
+- **Desactivar**: desactiva una clase de informe que se encuentra
+  actualmente activa.
+
+- **Copiar**: copia una rutina con otro código y nombre; la copia
+  incluye los campos y las expresiones de la clase original.
+
+#### Registro de Clases de Informe
+
+La página **Registro de Clases de Informes** es una [Tabla de
+Registro](#páginas-de-presentación-tabular) que trabaja con registros de
+la entidad **ClaseInformeJasper**, alias <u>Clases de Informes</u>.
+
+La siguiente imagen muestra la página **Registro de Clases de Informes**
+de la aplicación showcase102.
+
+![](./operacion/media/image191.png)
+
+#### Registro detallado de Clases de Informe
+
+La página **Registro detallado de Clases de Informes** es un [Detalle de
+Registro](#páginas-de-presentación-forma) que trabaja con registros de
+la entidad **ClaseInformeJasper**, alias <u>Clases de Informes</u>.
+
+La siguiente imagen muestra la página **Registro detallado de Clases de
+Informes** de la aplicación showcase102.
+
+![](./operacion/media/image192.png)
+
+### Datos de Informe
+
+El módulo de Configuración Avanzada incluye [páginas de
+registro](#páginas-de-consulta-y-registro) para la entidad
+**DatoInformeJasper**, alias <u>Datos de Informe</u>.
+
+Las principales propiedades de la entidad **DatoInformeJasper** son:
+
+- **Clase de Informe:** clase de informe a la que pertenece este dato.
+
+- **Nombre:** nombre identificador del dato.
+
+- **Expresión Java:** expresión utilizada para construir [expresiones de
+  informe](#expresiones-de-informe); su valor por omisión es una
+  referencia a un campo de texto del informe con el mismo nombre, es
+  decir, **\$F{nombre}**; <u>también puede ser una expresión compleja,
+  pero debe cumplir estrictamente con la sintaxis de Java</u> y puede
+  incluir texto (entre comillas dobles), invocaciones a métodos y
+  referencias a campos, parámetros o variables disponibles en el
+  informe. Por ejemplo:\
+  `"¡Hola " + $F{nombre} + "! Su saldo es " + Util.getMontoEscrito($F{saldo}) + " y vence el " + Util.getDMY($F{fecha})`
+
+- **Descripción:** descripción detallada del propósito o uso del dato en
+  el informe.
+
+**Sugerencia**: utilice el generador de expresiones de Jaspersoft Studio
+para construir las expresiones complejas, y luego córtelas y péguelas
+para darle valor a la propiedad **Expresión Java**.
+
+#### Registro de Datos de Informe
+
+La página **Registro de Datos de Informes** es una [Tabla de
+Registro](#páginas-de-presentación-tabular) que trabaja con registros de
+la entidad **DatoInformeJasper**, alias <u>Datos de Informes</u>.
+
+La siguiente imagen muestra la página **Registro de Datos de Informes**
+de la aplicación showcase102.
+
+![](./operacion/media/image193.png)
+
+#### Registro detallado de Datos de Informe
+
+La página **Registro detallado de Datos de Informes** es un [Detalle de
+Registro](#páginas-de-presentación-forma) que trabaja con registros de
+la entidad **DatoInformeJasper**, alias <u>Datos de Informes</u>.
+
+La siguiente imagen muestra la página **Registro detallado de Datos de
+Informes** de la aplicación showcase102.
+
+![](./operacion/media/image194.png)
+
+### Expresiones de Informe
+
+El módulo de Configuración Avanzada incluye [páginas de
+registro](#páginas-de-consulta-y-registro) para la entidad
+**ExpresionInformeJasper**, alias <u>Expresiones de Informe</u>.
+
+Las principales propiedades de la entidad **ExpresionInformeJasper**
+son:
+
+- **Clase de Informe:** clase de informe a la que pertenece esta
+  expresión.
+
+- **Nombre:** nombre identificador de la expresión. <u>La expresión
+  reemplazará la definida en todos los campos de texto del informe cuyo
+  atributo **Key** sea igual a este nombre</u>.
+
+- **Texto:** contenido de la expresión (por ejemplo, condicionales o
+  cálculos) a evaluar en el informe.
+
+#### Registro de Expresiones de Informe
+
+La página **Registro de Expresiones de Informes** es una [Tabla de
+Registro](#páginas-de-presentación-tabular) que trabaja con registros de
+la entidad **ExpresionInformeJasper**, alias <u>Expresiones de
+Informes</u>.
+
+La siguiente imagen muestra la página **Registro de Expresiones de
+Informes** de la aplicación showcase102.
+
+![](./operacion/media/image195.png)
+
+#### Registro detallado de Expresiones de Informe
+
+La página **Registro detallado de Expresiones de Informes** es un
+[Detalle de Registro](#páginas-de-presentación-forma) que trabaja con
+registros de la entidad **ExpresionInformeJasper**, alias <u>Expresiones
+de Informes</u>.
+
+La siguiente imagen muestra la página **Registro detallado de
+Expresiones de Informes** de la aplicación showcase102.
+
+![](./operacion/media/image196.png)
+
+La expresión **saludo**, que muestra la imagen, reemplazará la expresión
+de todos los campos de texto del informe cuyo atributo **Key** sea igual
+**saludo**. Además de reemplazar la expresión de los campos, también se
+cambiará el valor de sus atributos **markup** a **styled**. Estas
+modificaciones no son permanentes; el archivo `jrxml` del informe
+permanece inalterado.
+
+![](./operacion/media/image197.png)
+
+El texto de la expresión puede incluir referencias a los datos del
+informe. La expresión **saludo**, que muestra la imagen incluye
+referencias a los datos **titulo**, **nombre** y **numero**. Las
+referencias a datos tienen la forma **\${nombre del dato}**. El último
+botón de la barra de botones de acción del editor de texto enriquecido
+muestra una lista desplegable que permite buscar y seleccionar un dato
+para pegar su referencia en la posición del cursor en el texto, como se
+muestra en la siguiente imagen.
+
+![](./operacion/media/image198.png)
+
+### Rutinas
+
+El módulo de Configuración Avanzada incluye [páginas de
+registro](#páginas-de-consulta-y-registro) para la entidad
+**RutinaUsuario**, alias <u>Rutinas</u>.
+
+Las principales propiedades de la entidad **RutinaUsuario** son:
+
+- **Código**: identificador alfanumérico único de la rutina dentro del
+  sistema.
+
+- **Nombre**: nombre descriptivo de la rutina que se muestra en los
+  menús y diálogos de selección.
+
+- **Descripción**: texto explicativo detallado sobre el objetivo y
+  alcance del procedimiento guiado, con soporte para formato
+  enriquecido.
+
+- **Especial**: indica si se trata de una rutina predefinida por el
+  sistema, cuyos pasos y estructura básica están protegidos contra
+  modificaciones.
+
+- **Inactiva**: indica si se trata de una rutina temporalmente inactiva
+  para que no esté disponible en el catálogo de inicio para los
+  usuarios.
+
+- **Inhabilitada**: indica si se trata de una rutina permanentemente
+  inactiva y fuera de servicio, para que no pueda ser activada
+  nuevamente por los usuarios.
+
+- **Grupo**: grupo al que pertenece la rutina. El grupo es la propiedad
+  segmento de la entidad, lo que permite otorgar permisos solo sobre
+  rutinas que pertenezcan un grupo determinado.
+
+Los procesos de negocio de la entidad **RutinaUsuario** son:
+
+- **Activar**: activa una rutina de usuario que se encuentra actualmente
+  inactiva.
+
+- **Desactivar**: desactiva una rutina de usuario que se encuentra
+  actualmente activa.
+
+- **Copiar**: copia una rutina con otro código y nombre; la copia
+  incluye los pasos, las variables y las aplicaciones asociadas a la
+  rutina original.
+
+#### Registro de Rutinas
+
+La página **Registro de Rutinas** es una [Tabla de
+Registro](#páginas-de-presentación-tabular) que trabaja con registros de
+la entidad **RutinaUsuario**, alias <u>Rutinas</u>.
+
+La siguiente imagen muestra la página **Registro de Rutinas** de la
+aplicación showcase102.
+
+![](./operacion/media/image199.png)
+
+#### Registro detallado de Rutinas
+
+La página **Registro detallado de Rutinas** es un [Detalle de
+Registro](#páginas-de-presentación-forma) que trabaja con registros de
+la entidad **RutinaUsuario**, alias <u>Rutinas</u>.
+
+La siguiente imagen muestra la página **Registro detallado de Rutinas**
+de la aplicación showcase102.
+
+![](./operacion/media/image200.png)
+
+### Pasos de Rutina
+
+El módulo de Configuración Avanzada incluye [páginas de
+registro](#páginas-de-consulta-y-registro) para la entidad
+**PasoRutina**, alias <u>Pasos de Rutina</u>.
+
+Las principales propiedades de la entidad **PasoRutina** son:
+
+- **Rutina**: rutina a la que pertenece el paso.
+
+- **Número**: número correlativo que define el orden secuencial de
+  ejecución del paso dentro de la rutina.
+
+- **Nombre**: nombre del paso; por omisión adopta el nombre de la
+  función asociada.
+
+- **Descripción**: descripción de las acciones que el usuario debe
+  ejecutar en este paso.
+
+- **Página**: vista de la aplicación a través de la cual se ejecuta el
+  paso.
+
+- **Función**: operación de negocio o función del sistema que se ejecuta
+  en la página.
+
+- **Sin restricciones**: indica si la búsqueda o selección en el paso se
+  realiza sin aplicar filtros restrictivos predeterminados.
+
+- **Retorno al confirmar**: indica si, tras confirmar la acción en la
+  página invocada, el sistema debe retornar automáticamente a la página
+  **Ejecución de Rutina**.
+
+- **Entrada**: variable de la rutina que suministra la instancia o
+  identificador sobre el cual opera la función del paso.
+
+- **Salida**: variable de la rutina donde se almacena el recurso o
+  resultado obtenido al completar el paso.
+
+#### Registro de Pasos de Rutina
+
+La página **Registro de Pasos de Rutina** es una [Tabla de
+Registro](#páginas-de-presentación-tabular) que trabaja con registros de
+la entidad **PasoRutina**, alias <u>Pasos de Rutina</u>.
+
+La siguiente imagen muestra la página **Registro de Pasos de Rutina** de
+la aplicación showcase102.
+
+![](./operacion/media/image201.png)
+
+#### Registro detallado de Pasos de Rutina
+
+La página **Registro detallado de Pasos de Rutina** es un [Detalle de
+Registro](#páginas-de-presentación-forma) que trabaja con registros de
+la entidad **PasoRutina**, alias <u>Pasos de Rutina</u>.
+
+La siguiente imagen muestra la página **Registro detallado de Pasos de
+Rutina** de la aplicación showcase102.
+
+![](./operacion/media/image202.png)
+
+### Variables de Rutina
+
+El módulo de Configuración Avanzada incluye [páginas de
+registro](#páginas-de-consulta-y-registro) para la entidad
+**VariableRutina**, alias <u>Variables de Rutina</u>.
+
+Las principales propiedades de la entidad **VariableRutina** son:
+
+- **Rutina**: rutina a la que pertenece la variable.
+
+- **Nombre**: nombre o identificador de la variable dentro del contexto
+  de la rutina.
+
+- **Descripción**: explicación del dato o resultado que almacena la
+  variable a lo largo del procedimiento.
+
+- **Clase**: clase de recurso que contendrá la variable (por ejemplo,
+  Usuario, Rol, etc.).
+
+#### Registro de Variables de Rutina
+
+La página **Registro de Variables de Rutina** es una [Tabla de
+Registro](#páginas-de-presentación-tabular) que trabaja con registros de
+la entidad **VariableRutina**, alias <u>Variables de Rutina</u>.
+
+La siguiente imagen muestra la página **Registro de Variables de
+Rutina** de la aplicación showcase102.
+
+![](./operacion/media/image203.png)
+
+#### Registro detallado de Variables de Rutina
+
+La página **Registro detallado de Variables de Rutina** es un [Detalle
+de Registro](#páginas-de-presentación-forma) que trabaja con registros
+de la entidad **VariableRutina**, alias <u>Variables de Rutina</u>.
+
+La siguiente imagen muestra la página **Registro detallado de Variables
+de Rutina** de la aplicación showcase102.
+
+![](./operacion/media/image204.png)
 
 # Glosario de términos
 

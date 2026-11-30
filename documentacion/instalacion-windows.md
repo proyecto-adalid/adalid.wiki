@@ -1,4 +1,4 @@
-Proyecto Adalid, Plataforma jee2, versión 6.4\
+Proyecto Adalid, Plataforma jee2, versión 7.0\
 Guía de Instalación y Configuración en ambiente Windows
 =======================================================
 
@@ -8,6 +8,9 @@ Guía de Instalación y Configuración en ambiente Windows
 jee2](#archivos-necesarios-para-la-instalación-de-adalid-y-jee2)
 
 [Requisitos para la instalación](#requisitos-para-la-instalación)
+
+[Requisitos para el desarrollo de
+aplicaciones](#requisitos-para-el-desarrollo-de-aplicaciones)
 
 [Instalación de librerías de terceras
 partes](#instalación-de-librerías-de-terceras-partes)
@@ -53,6 +56,12 @@ jee2](#configuración-de-glassfish-para-proyectos-generados-con-jee2)
 [Configuración de WildFly para proyectos generados con
 jee2](#configuración-de-wildfly-para-proyectos-generados-con-jee2)
 
+[Configuración del servidor de aplicaciones para utilizar Single
+Sign-On](#configuración-del-servidor-de-aplicaciones-para-utilizar-single-sign-on)
+
+[Configuración del servidor de aplicaciones para autenticar contra
+LDAP](#configuración-del-servidor-de-aplicaciones-para-autenticar-contra-ldap)
+
 [Ejecución de proyectos generados con
 jee2](#ejecución-de-proyectos-generados-con-jee2)
 
@@ -63,12 +72,12 @@ jee2](#ejecución-de-proyectos-generados-con-jee2)
 Para instalar **Adalid** y su plataforma **jee2** son necesarios los
 siguientes archivos:
 
-- adalid-6.4.0.zip
+- adalid-7.0.0.zip
 
-- third‑party‑6.4.zip
+- third‑party‑7.0.zip
 
 Estos archivos se encuentran en el directorio raíz del disco de
-instalación. El archivo third‑party‑6.4.zip también se puede descargar
+instalación. El archivo third‑party‑7.0.zip también se puede descargar
 de Google Drive con [este
 hipervínculo](https://drive.google.com/file/d/1JNbg28G1nmjhgxi0aqSbF1lS6yHrQipd/view?usp=sharing).
 
@@ -78,48 +87,56 @@ Los siguientes productos son necesarios para el funcionamiento de Adalid
 y/o de los meta‑proyectos creados con el arquetipo
 **meta‑jee2‑archetype** y/o de los proyectos (aplicaciones) generados
 con la plataforma **jee2**. Las versiones corresponden a las versiones
-mínimas requeridas. Teóricamente debería funcionar con versiones
-superiores.
+sugeridas. Teóricamente debería funcionar con versiones superiores.
 
-- Windows 11 o superior.
+- Windows 11
 
-- Java JDK 21.\
-  URL: <http://www.oracle.com/technetwork/java/javase/downloads>
+- Java JDK 25\
+  URL: <https://www.oracle.com/java/technologies/downloads>
 
-- NetBeans 27 o superior.\
-  URL: <https://netbeans.apache.org/download/index.html>\
+- WildFly versión 41 (Jakarta EE 11)\
+  URL: <https://wildfly.org/downloads>\
   \
-  Alternativamente, Eclipse 2025-09 o superior.\
-  URL: <https://www.eclipse.org/downloads>
-
-- WildFly versión 37 o superior.\
-  URL: <http://wildfly.org/downloads/>\
-  \
-  Alternativamente, GlassFish 7 o superior\
+  Alternativamente, GlassFish 8 (Jakarta EE 11)\
   URL: <https://projects.eclipse.org/projects/ee4j.glassfish/downloads>
 
-- PostgreSQL 17.0 o superior.\
-  URL: <https://www.postgresql.org/download/>\
+- PostgreSQL 18.0\
+  URL: <https://www.postgresql.org/download>\
   \
-  Alternativamente, Oracle Express 21c.\
-  URL:
-  <http://www.oracle.com/technetwork/database/database-technologies/express-edition/downloads/index.html>
+  Alternativamente, Oracle Database 26ai Free\
+  URL: <https://www.oracle.com/database/free/get-started/#windows>
+
+# Requisitos para el desarrollo de aplicaciones
+
+Los siguientes productos son necesarios para el desarrollo de
+aplicaciones con la plataforma **jee2**. Las versiones corresponden a
+las versiones sugeridas.
+
+- IDE que utilice Maven y soporte el desarrollo de aplicaciones con JDK
+  25 y Jakarta EE 11.\
+  Por ejemplo:
+
+  - NetBeans 30\
+    URL: <https://netbeans.apache.org/download>
+
+  - Eclipse IDE for Enterprise Java and Web Developers 2026-03\
+    URL: <https://www.eclipse.org/downloads/packages>
 
 # Instalación de librerías de terceras partes
 
 Para instalar las librerías de terceras partes siga los siguientes
 pasos:
 
-- Descomprimir el archivo **third‑party‑6.4.zip** en la raíz de la
+- Descomprimir el archivo **third‑party‑7.0.zip** en la raíz de la
   unidad **C:**\
   \
-  Esta acción crea el directorio **C:\third‑party‑6.4**.\
+  Esta acción crea el directorio **C:\third‑party‑7.0**.\
   \
   **Nota**: si previamente ha instalado Adalid en **C:\\**, antes de
   ejecutar este paso debe eliminar o renombrar el directorio
-  **third‑party‑6.4** previamente instalado.
+  **third‑party‑7.0** previamente instalado.
 
-### Instalación de utilitarios para Windows
+## Instalación de utilitarios para Windows
 
 Para trabajar en Windows, se recomienda instalar los utilitarios
 **FileTouch** de SoftTree Technologies y **dos2unix** y **FART** de
@@ -129,25 +146,25 @@ SourceForge. Siga los siguientes pasos:
   Technologies](http://www.softtreetech.com/24x7/archive/47.htm).
 
 - Descomprima y copie el archivo **FileTouch.exe** en
-  **C:\third‑party‑6.4\tools\FileTouch**.
+  **C:\third‑party‑7.0\tools\FileTouch**.
 
 - Descargue el zip de **dos2unix** de la [página de descargas de
   SourceForge](http://sourceforge.net/projects/dos2unix/).
 
 - Cree el subdirectorio **dos2unix** en el directorio
-  **C:\third‑party‑6.4\tools**. **\**
+  **C:\third‑party‑7.0\tools**. **\**
   Luego descomprima el zip del utilitario en **dos2unix**. Esta acción
   debe crear los subdirectorios **bin** y **share** en
-  **C:\third‑party‑6.4\tools\dos2unix**. Los scripts de instalación
+  **C:\third‑party‑7.0\tools\dos2unix**. Los scripts de instalación
   generados podrán utilizar cualquier directorio de
-  **C:\third‑party‑6.4\tools** cuyo nombre comience por **dos2unix**.
-  Por ejemplo, **C:\third‑party‑6.4\tools\dos2unix-7.5.3-win64**.
+  **C:\third‑party‑7.0\tools** cuyo nombre comience por **dos2unix**.
+  Por ejemplo, **C:\third‑party‑7.0\tools\dos2unix-7.5.4-win64**.
 
 - Descargue el zip de **dos2unix** de la [página de descargas de
   SourceForge](http://sourceforge.net/projects/dos2unix/).
 
 - Descomprima y copie el archivo **fart.exe** en
-  **C:\third‑party‑6.4\tools\\fart**.
+  **C:\third‑party‑7.0\tools\\fart**.
 
 # Instalación de Adalid
 
@@ -172,7 +189,7 @@ Para instalar Adalid siga los siguientes pasos:
 
 <!-- -->
 
-- Descomprimir el archivo **adalid-6.4.0.zip** en
+- Descomprimir el archivo **adalid-7.0.0.zip** en
   **C:\workspace**.`  `Esta acción crea el directorio
   **C:\workspace\adalid\
   \
@@ -257,17 +274,33 @@ NetBeans. Para instalar estos complementos siga los siguientes pasos:
 
 # Configuración de NetBeans para meta-proyectos
 
-**A partir de la versión 6 los meta-proyectos requieren JDK 21**. Aun
-cuando la plataforma Java predeterminada de NetBeans sea JDK 21, es
-decir, “JDK 21 (Default)”, se debe definir la plataforma “JDK 21” y
-configurar los meta‑proyectos para que utilicen esa plataforma. La
-plataforma se define con el “Java Platform Manager” de NetBeans. La
-configuración se hace en la ventana de propiedades de cada
-meta‑proyecto, en el elemento “Java Platform” de la categoría
-“Build/Compile”. Al configurar el meta‑proyecto, se agrega el elemento
-netbeans.hint.jdkPlatform a su archivo nb‑configuration.xml; el valor de
-netbeans.hint.jdkPlatform es el nombre de la plataforma, con un guion
-bajo en lugar del espacio en blanco; es decir, JDK_21.
+**A partir de la versión 7.0.0 los meta-proyectos requieren JDK 25**.
+Aun cuando la plataforma Java predeterminada de NetBeans sea **JDK 25**,
+en otras palabras, aun cuando la plataforma **JDK 25 (Default)** esté
+definida, se debe definir la plataforma **JDK 25** y configurar los
+meta‑proyectos creados con versiones anteriores de **jee2** para que
+utilicen esa plataforma. Note que el nombre de la plataforma tiene un
+solo espacio en blanco entre **JDK** y **25**. La plataforma se define
+con el **Java Platform Manager** de NetBeans y la configuración se puede
+hacer en la ventana de propiedades de cada meta‑proyecto, en el elemento
+**Java Platform** de la categoría **Build/Compile**. Al configurar el
+meta‑proyecto, se agrega el elemento **netbeans.hint.jdkPlatform** a su
+archivo **nb‑configuration.xml**; el valor de
+**netbeans.hint.jdkPlatform** es el nombre de la plataforma, con un
+guion bajo en lugar del espacio en blanco; es decir, **JDK_25**. Por
+ejemplo:
+
+``` java
+<?xml version="1.0" encoding="UTF-8"?>
+<project-shared-configuration>
+    <properties xmlns="http://www.netbeans.org/ns/maven-properties-data/1">
+        <netbeans.hint.jdkPlatform>JDK_25</netbeans.hint.jdkPlatform>
+    </properties>
+</project-shared-configuration>
+```
+
+**NOTA**: Se recomienda mantener **JDK 21** como plataforma Java
+predeterminada de NetBeans.
 
 ![](./instalacion-windows/media/image4.png)
 
@@ -307,7 +340,7 @@ class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="
 <tr>
 <td><div class="sourceCode" id="cb3"><pre
 class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>Version</span></code></pre></div></td>
-<td><strong>6.4.0</strong></td>
+<td><strong>7.0.0</strong></td>
 </tr>
 <tr>
 <td><div class="sourceCode" id="cb4"><pre
@@ -353,7 +386,7 @@ Por ejemplo, utilizando NetBeans se deben ejecutar los siguientes pasos:
 
     - **Artifact ID**: meta‑jee2‑archetype
 
-    - **Version**: **6.4.0**
+    - **Version**: **7.0.0**
 
     - **Repository**: <http://repo.maven.apache.org/maven2/>
 
@@ -409,7 +442,7 @@ esta versión. Específicamente, compare:
 
 - src\main\resources\bootstrapping.properties
 
-- src\main\resources\log4j.properties
+- src\main\resources\log4j2.xml
 
 - src\main\resources\private.properties
 
@@ -423,12 +456,12 @@ Sin restar importancia a los cambios introducidos en los demás archivos,
 los más importantes están en los archivos pom.xml y private.properties.
 En el archivo pom.xml:
 
-- Actualice la propiedad `maven.compiler.release` para utilizar Java JDK
-  21.
+- Actualice la propiedad `maven.compiler.release` para utilizar Java
+  **JDK 25**.
 
 ``` java
     <properties>
-        <maven.compiler.release>21</maven.compiler.release>
+        <maven.compiler.release>25</maven.compiler.release>
     </properties>
 ```
 
@@ -439,7 +472,7 @@ En el archivo pom.xml:
         <dependency>
             <groupId>org.proyecto-adalid</groupId>
             <artifactId>adalid-alfa</artifactId>
-            <version>6.4.0</version>
+            <version>7.0.0</version>
         </dependency>
 ```
 
@@ -448,6 +481,14 @@ correspondientes a variables de ambiente (propiedades cuyo nombre
 comienza con `environment.variable`). Alternativamente, elimine todas
 esas propiedades para utilizar los valores predeterminados de la nueva
 versión.
+
+Además, copie los archivos que se agregaron En la versión 7.0.0:
+
+- \src\main\resources\html\en\project.html
+
+- \src\main\resources\html\es\project.html
+
+- \src\main\resources\tools\quill-editor.html
 
 Por último, se recomienda comparar y actualizar, o incluso reemplazar,
 las clases generadas en el paquete `util` con las generadas por el
@@ -476,29 +517,45 @@ Meta‑Programación](#GuiaMetaProgramacion).
 
 ***Plataforma Java***
 
-Los proyectos generados incluyen los archivos de configuración de
-NetBeans (archivos `nb‑configuration.xml`) de cada uno de los módulos
-(EJB, Web, etc.) de la aplicación. Esos archivos contienen la definición
-de la propiedad `netbeans.hint.jdkPlatform`, la cual identifica la
-plataforma Java utilizada por los módulos. El valor generado para la
-propiedad es `JDK_versión-mayor`; El valor de `versión-mayor` se deriva
-de la versión de Java que se establece en las clases **Maestro**,
-mediante la instrucción `putEnvironmentVariable`, tal como se explica en
-la sección [Generación de proyectos con la plataforma
+Los proyectos generados con la plataforma **jee2** incluyen los archivos
+de configuración de NetBeans (archivos **nb‑configuration.xml**) de cada
+uno de los módulos (EJB, Web, etc.) de la aplicación. Esos archivos
+contienen la definición de la propiedad **netbeans.hint.jdkPlatform**,
+la cual identifica la plataforma Java utilizada por los módulos. El
+valor generado para la propiedad es **JDK\_*versión-mayor***; El valor
+de ***versión-mayor*** se deriva de la versión de Java que se establece
+en la clase **Maestro**, mediante la instrucción
+**putEnvironmentVariable**, tal como se explica en la sección
+[Generación de proyectos con la plataforma
 jee2](#generación-de-proyectos-con-la-plataforma-jee2); la versión debe
 coincidir con la versión de Java utilizada por el servidor de
-aplicaciones (GlassFish o WildFly). A partir de la versión 6.0 se debe
-utilizar Java JDK 21. Puede modificar los archivos
-`nb‑configuration.xml` generados, ya que esos archivos solo se generan
-si no existen. Por otra parte, mediante el Java Platform Manager de
-NetBeans, puede definir la plataforma `JDK 21`. Note que, en lugar de un
-guion bajo, en el nombre de la plataforma tiene un espacio en blanco
-entre `JDK` y `versión-mayor`. Note también que, para utilizar la
-plataforma predeterminada de NetBeans, `JDK 21 (Default)` en la
-siguiente imagen, se debe eliminar la propiedad
-`netbeans.hint.jdkPlatform` de `nb‑configuration.xml`.
+aplicaciones (GlassFish o WildFly).
+
+**A partir de la versión 7.0.0 los proyectos generados requieren JDK
+25**. Aun cuando la plataforma Java predeterminada de NetBeans sea **JDK
+25**, en otras palabras, aun cuando la plataforma **JDK 25 (Default)**
+esté definida, se debe definir la plataforma **JDK 25** y configurar los
+proyectos generados con versiones anteriores de **jee2** para que
+utilicen esa plataforma. Note que el nombre de la plataforma tiene un
+solo espacio en blanco entre **JDK** y **25**. La plataforma se define
+con el **Java Platform Manager** de NetBeans y la configuración se puede
+hacer en la ventana de propiedades de cada proyecto generado, en el
+elemento **Java Platform** de la categoría **Build/Compile**. Al
+configurar el proyecto, se agrega el elemento
+**netbeans.hint.jdkPlatform** a su archivo **nb‑configuration.xml**; el
+valor de **netbeans.hint.jdkPlatform** es el nombre de la plataforma,
+con un guion bajo en lugar del espacio en blanco; es decir, **JDK_25**.
+
+La clase `root‑package.meta.util.config.UpdateNetbeansConfig`, en donde
+`root‑package` corresponde al nombre del paquete raíz que se especificó
+al crear el meta‑proyecto con el arquetipo, sirve para actualizar la
+versión de la plataforma Java en los archivos **nb-configuration.xml**
+de NetBeans.
 
 ![](./instalacion-windows/media/image4.png)
+
+**NOTA**: Se recomienda mantener **JDK 21** como plataforma Java
+predeterminada de NetBeans.
 
 ***Servidor de aplicaciones***
 
@@ -585,17 +642,7 @@ siguientes pasos:
   nombre de su proyecto como prefijo.\
   \
   **Nota**: en lo sucesivo se da por hecho que el alias y, por lo tanto,
-  el nombre del proyecto generado es **xyz2ap101**.\
-  \
-  **ADVERTENCIA**: en Windows la variable SQLPATH de Oracle tiene un
-  límite de 255 caracteres; si la ruta del directorio **workspace**
-  (creado en la [Instalación de
-  Adalid](#instalación-de-utilitarios-para-windows)) es larga, o si el
-  alias del proyecto es largo, la variable SQLPATH podría exceder ese
-  límite y, como consecuencia, algunos scripts podrían fallar. Por lo
-  tanto, para generar aplicaciones que utilicen Oracle como manejador de
-  base de datos, es preferible utilizar un alias de máximo 10 caracteres
-  de longitud.
+  el nombre del proyecto generado es **xyz2ap101**.
 
 - Especificar la variante de la plataforma **jee2** a utilizar para
   generar el proyecto, mediante el argumento del método `build` en la
@@ -610,15 +657,13 @@ siguientes pasos:
 - Ejecutar la clase **Maestro**.\
   \
   Esta acción genera el proyecto **xyz2ap101** en el directorio
-  **C:\workspace\xyz2ap101\source\\ xyz2ap101**\
-  \
-  Consulte la documentación del IDE seleccionado para obtener
-  información sobre cómo ejecutar una clase de un proyecto.
+  **C:\workspace\xyz2ap101\source\\ xyz2ap101**. Consulte la
+  documentación del IDE seleccionado para obtener información sobre cómo
+  ejecutar una clase de un proyecto.
 
-- Construir (build) el proyecto **xyz2ap101**.\
-  \
-  Consulte la documentación del IDE seleccionado para obtener
-  información sobre cómo construir un proyecto.
+- Construir (build) el proyecto **xyz2ap101**. Consulte la documentación
+  del IDE seleccionado para obtener información sobre cómo construir un
+  proyecto.
 
 - Construir (build) el proyecto **xyz2ap101-add-ons**.
 
@@ -708,10 +753,13 @@ aplicaciones, siga los siguientes pasos:
   **C:\workspace\xyz2ap101\source\management\resources\scripts\windows\\
   postgresql\makedb.bat**.
 
-El servidor de base de datos puede no estar instalado en el mismo
-computador que el servidor de aplicaciones. En esos casos es necesario
-instalar el Cliente PostgreSQL en el computador donde esté instalado el
-servidor de aplicaciones.
+**ADVERTENCIA**: El servidor de base de datos puede no estar instalado
+en el mismo computador que el servidor de aplicaciones. En esos casos es
+necesario instalar y configurar el Cliente PostgreSQL en el computador
+donde esté instalado el servidor de aplicaciones. Esto se debe a que los
+procesos nativos utilizan localmente el utilitario **psql** para
+conectarse y ejecutar los procedimientos almacenados en la base de datos
+remota.
 
 # Configuración de Oracle para proyectos generados con jee2
 
@@ -733,10 +781,24 @@ siga los siguientes pasos:
   **C:\workspace\xyz1ap101\source\management\resources\scripts\windows\\
   oracle\makedb.bat**.
 
-El servidor de base de datos puede no estar instalado en el mismo
-computador que el servidor de aplicaciones. En esos casos es necesario
-instalar el Cliente Oracle en el computador donde esté instalado el
-servidor de aplicaciones.
+**ADVERTENCIA**: El servidor de base de datos puede no estar instalado
+en el mismo computador que el servidor de aplicaciones. En esos casos es
+necesario instalar y configurar el Cliente Oracle en el computador donde
+esté instalado el servidor de aplicaciones. Esto se debe a que los
+procesos nativos utilizan localmente el utilitario **sqlplus** para
+conectarse y ejecutar los procedimientos almacenados en la base de datos
+remota.
+
+**ADVERTENCIA**: el valor predeterminado del parámetro de inicialización
+`MAX_STRING_SIZE` sigue siendo `STANDARD` y, por lo tanto, se aplican
+los límites de longitud de las versiones de Oracle Database anteriores a
+Oracle Database 12c; por ejemplo, 4000 bytes para `VARCHAR2` y
+`NVARCHAR2`, y 2000 bytes para `RAW`. Para que se aplique el límite de
+32767 bytes introducido en Oracle Database 12c es necesario cambiar el
+valor de `MAX_STRING_SIZE` a `EXTENDED`. Las instrucciones detalladas
+para realizar este cambio se encuentran en la documentación oficial
+disponible en el [Oracle Help
+Center](https://docs.oracle.com/en/database/oracle/oracle-database/21/refrn/MAX_STRING_SIZE.html).
 
 # Configuración de GlassFish para proyectos generados con jee2
 
@@ -764,14 +826,10 @@ Para configurar GlassFish para los proyectos generados con la plataforma
 
 <!-- -->
 
-- Copiar el archivo **log4j.properties** del directorio
+- Copiar el archivo **log4j2.xml** del directorio
   **C:\workspace\xyz2ap101\source\\
   management\setup\config\log4j\glassfish** al subdirectorio **config**
-  del subdirectorio **domain1**. En la propiedad
-  **log4j.appender.rolling.file**, reemplace GLASSFISH_HOME con la ruta
-  completa del directorio de inicio de GlassFish, usando barras oblicuas
-  en lugar de barras oblicuas invertidas; por ejemplo
-  `C:/`<!-- -->`glassfish-7.0`.
+  del subdirectorio **domain1**.
 
 - Ejecutar el script **install.bat**. Los scripts de instalación son
   generados en un subdirectorio de
@@ -791,6 +849,136 @@ Para configurar GlassFish para los proyectos generados con la plataforma
   proyecto, relativa al directorio **C:\workspace**; para el proyecto
   **xyz2ap101**, el valor predeterminado de `DIR` sería
   `xyz2ap101/source/management/resources/scripts/windows/release`.
+
+## Recomendaciones para ambientes de producción
+
+La configuración generada por los *scripts* de instalación está pensada
+para facilitar el desarrollo y las pruebas locales. Antes de pasar a un
+ambiente de producción, se recomienda aplicar los siguientes ajustes en
+el servidor GlassFish y en la construcción del despliegue:
+
+- **Ajustar los parámetros de la JVM.** En la sección `<java-config>`
+  del archivo **domain.xml**, asigne a GlassFish tanta memoria como sea
+  posible sin afectar negativamente los demás procesos del servidor,
+  configurando `-Xms` y `-Xmx` con el mismo valor (por ejemplo, `‑Xms8g`
+  y `‑Xmx8g`). En ambientes de producción se recomienda utilizar el
+  garbage collector `G1GC` conjuntamente con `UseStringDeduplication` y
+  `AlwaysPreTouch`:
+
+``` java
+<jvm-options>-Xms8g</jvm-options>
+<jvm-options>-Xmx8g</jvm-options>
+<jvm-options>-XX:+UseG1GC</jvm-options>
+<jvm-options>-XX:+UseStringDeduplication</jvm-options>
+<jvm-options>-XX:+AlwaysPreTouch</jvm-options>
+```
+
+> Alternativamente, el garbage collector `ZGC` es una buena opción para
+> reducir latencia:
+
+``` java
+<jvm-options>-XX:+UseZGC</jvm-options>
+<jvm-options>-XX:+AlwaysPreTouch</jvm-options>
+```
+
+- **Habilitar la compresión HTTP (GZIP).** En el archivo **domain.xml**,
+  agregue los atributos de compresión en los elementos `<http>` de los
+  protocolos `http-listener-1` y `http-listener-2` (dentro de
+  `server-config` y, si aplica, `default-config`). Esto reduce entre un
+  75% y un 85% el tamaño de transferencia de páginas XHTML, hojas de
+  estilo CSS, archivos JavaScript y respuestas parciales AJAX de
+  PrimeFaces:
+
+``` java
+<protocol name="http-listener-1">
+    <http max-connections="250" default-virtual-server="server"
+          compression="on"
+          compression-min-size-bytes="1024"
+          compressable-mime-type="text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json,application/xml,application/xhtml+xml,image/svg+xml">
+        <file-cache/>
+    </http>
+</protocol>
+<protocol name="http-listener-2" security-enabled="true">
+    <http max-connections="250" default-virtual-server="server"
+          compression="on"
+          compression-min-size-bytes="1024"
+          compressable-mime-type="text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json,application/xml,application/xhtml+xml,image/svg+xml">
+        <file-cache/>
+    </http>
+    <ssl classname="com.sun.enterprise.security.ssl.GlassfishSSLImpl" cert-nickname="s1as"/>
+</protocol>
+```
+
+- **Activar el caché de sentencias preparadas y dimensionar el** *pool*
+  **JDBC.** En el elemento `<jdbc-connection-pool>` correspondiente a la
+  aplicación dentro de **domain.xml**, habilite `statement-cache-size` y
+  ajuste el tamaño del *pool* según la concurrencia esperada (por
+  ejemplo, `steady-pool-size="8"` y `max-pool-size="50"`):
+
+``` java
+<jdbc-connection-pool
+    datasource-classname="org.postgresql.ds.PGSimpleDataSource"
+    name="xyz2ap101-pool"
+    res-type="javax.sql.DataSource"
+    steady-pool-size="8"
+    max-pool-size="50"
+    statement-cache-size="100">
+    ...
+</jdbc-connection-pool>
+```
+
+> **Nota**: en ambientes de desarrollo donde se ejecutan cambios de
+> estructura en la base de datos (`ALTER TABLE`) sin reiniciar
+> GlassFish, conviene mantener `statement-cache-size="0"` para evitar
+> errores por planes en caché obsoletos.
+
+- **Optimizar la configuración de registros** en el archivo
+  **log4j2.xml** del dominio:
+
+  - Mantenga los loggers de la aplicación en nivel `INFO` (o `WARN` en
+    producción estricta); evite dejar loggers en `DEBUG` o `TRACE`.
+
+  - Aumente el tamaño de rotación (por ejemplo, `10 MB` con `max="5"`)
+    para evitar rotaciones frecuentes bajo carga.
+
+  - Envuelva el appender `rolling` dentro de un appender asíncrono para
+    evitar que la escritura en disco bloquee los hilos de atención HTTP.
+    Opcionalmente, establezca `additivity="false"` en los loggers de
+    aplicación si no desea duplicar las entradas `INFO` hacia la consola
+    (stdout):
+
+``` java
+<RollingFile
+    name="rolling"
+    fileName="${sys:com.sun.aas.instanceRoot}/logs/log4j.appender.rolling.log"
+    filePattern="${sys:com.sun.aas.instanceRoot}/logs/log4j.appender.rolling-%i.log">
+    <PatternLayout pattern="%d{yy-MM-dd HH:mm:ss,SSS} | %-5p | %c{1} | %t | %m%n"/>
+    <Policies>
+        <SizeBasedTriggeringPolicy size="10 MB"/>
+    </Policies>
+    <DefaultRolloverStrategy max="5"/>
+</RollingFile>
+
+<Async name="asyncRolling" blocking="false">
+    <AppenderRef ref="rolling"/>
+</Async>
+```
+
+> Luego apunte el `<AppenderRef>` de los loggers de aplicación hacia
+> `asyncRolling`:
+
+``` java
+<Logger name="org.proyecto.adalid" level="INFO" additivity="false">
+    <AppenderRef ref="asyncRolling"/>
+</Logger>
+```
+
+- **Verificar la etapa del proyecto JSF.** Asegúrese de generar el
+  proyecto para producción. Con ello, **jee2** genera automáticamente
+  `jakarta.faces.PROJECT_STAGE` en `Production` y
+  `jakarta.faces.FACELETS_REFRESH_PERIOD` en `-1` dentro de **web.xml**,
+  desactivando la verificación periódica de plantillas Facelets en disco
+  y mejorando el rendimiento de caché de recursos estáticos.
 
 # Configuración de WildFly para proyectos generados con jee2
 
@@ -860,7 +1048,9 @@ debe especificar, al menos:\
 `‑Xmx4g`\
 ` ‑XX:MetaspaceSize=512m`\
 `‑XX:MaxMetaspaceSize=1g`\
-` `Agregue los parámetros de su configuración regional; por ejemplo:\
+` `
+
+Agregue los parámetros de su configuración regional; por ejemplo:\
 \
 `-Duser.language=es -Duser.country=VE `\
 Adicionalmente se recomienda utilizar el garbage collector `G1GC` (por
@@ -884,14 +1074,10 @@ la ventana Servers.
 
 > ![](./instalacion-windows/media/image11.png)
 
-- Copiar el archivo **log4j.properties** del directorio
+- Copiar el archivo **log4j2.xml** del directorio
   **C:\workspace\xyz2ap101\source\\
   management\setup\config\log4j\wildfly** al subdirectorio
-  **standalone\configuration** de WildFly. En la propiedad
-  **log4j.appender.rolling.file**, reemplace WILDFLY_HOME con la ruta
-  completa del directorio de inicio de WildFly, usando barras oblicuas
-  en lugar de barras oblicuas invertidas; por ejemplo,
-  `C:/wildfly-37.0.1.Final`.
+  **standalone\configuration** de WildFly.
 
 - Ejecutar el script **install.bat**. Los scripts de instalación son
   generados en un subdirectorio de
@@ -911,17 +1097,410 @@ la ventana Servers.
   **xyz2ap101**, el valor predeterminado de `DIR` sería
   `xyz2ap101/source/management/resources/scripts/windows/release`.
 
-## Configuración de Single Sign-On (SSO)
+## Recomendaciones para ambientes de producción
 
-Al configurar WildFly para que las aplicaciones utilicen SSO, es
-necesario especificar UTF-8 como codificación predeterminada del
-contenedor de servlets; por ejemplo:
+La configuración generada por los *scripts* de instalación está pensada
+para facilitar el desarrollo y las pruebas locales. Antes de pasar a un
+ambiente de producción, se recomienda aplicar los siguientes ajustes en
+el servidor WildFly y en la construcción del despliegue:
+
+- **Ajustar los parámetros de la JVM.** En el archivo
+  **standalone.conf.bat**
+
+  - Asigne a WildFly tanta memoria como sea posible sin afectar
+    negativamente los demás procesos del servidor, configurando `-Xms` y
+    `-Xmx` con el mismo valor (por ejemplo, `‑Xms8g` y `‑Xmx8g`) para
+    evitar redimensionamientos del heap en tiempo de ejecución.
+
+  - Omita el parámetro de desarrollo
+    `‑Djboss.modules.permgen.clearUnused=true`.
+
+  - En ambientes de producción se recomienda agregar `AlwaysPreTouch` al
+    garbage collector `G1GC` conjuntamente con `UseStringDeduplication`:
 
 ``` java
-<servlet-container name="default" default-encoding="UTF-8">
-    <jsp-config/>
-    <websockets/>
-</servlet-container>
+-XX:+UseG1GC -XX:+UseStringDeduplication -XX:+AlwaysPreTouch
+```
+
+- Alternativamente, el garbage collector `ZGC` es una buena opción para
+  reducir latencia:
+
+``` java
+-XX:+UseZGC -XX:+AlwaysPreTouch
+```
+
+- **Habilitar la compresión HTTP (GZIP).** En el subsistema `undertow`
+  del archivo **standalone-full.xml**, declare un filtro `<gzip>` dentro
+  de `<filters>` (respetando el orden del esquema XSD: antes de
+  `<rewrite>`) y referéncielo mediante `<filter-ref>` dentro de
+  `<host name="default-host">` (antes de `<http-invoker>`). Esto
+  comprime tanto recursos estáticos (CSS, JS, SVG) como respuestas
+  dinámicas JSF/AJAX con transferencia por bloques (chunked), omitiendo
+  respuestas menores a 1 KB:
+
+``` java
+<host name="default-host" alias="localhost">
+    <location name="/" handler="welcome-content"/>
+    <filter-ref name="gzipFilter" predicate="exists(%{o,Content-Type}) and regex(pattern='^(?:text/.*|application/(?:javascript|x-javascript|json|xml|xhtml\+xml)|image/svg\+xml)(?:;.*)?$', value=%{o,Content-Type}, case-sensitive=false) and not min-content-size(1024)"/>
+    <http-invoker http-authentication-factory="application-http-authentication"/>
+</host>
+```
+
+> Y en el bloque `<filters>`:
+
+``` java
+<filters>
+    <gzip name="gzipFilter"/>
+    <rewrite name="redirect-http-to-https" target="https://%v:8443%U%q" redirect="true"/>
+</filters>
+```
+
+- **Dimensionar el** *pool* **de conexiones y activar el caché de
+  sentencias preparadas JDBC.** En cada `<datasource>` de aplicación
+  dentro del subsistema `datasources` de **standalone-full.xml**,
+  agregue las secciones `<pool>` (entre `<driver>` y `<security>`) y
+  `<statement>` (después de `<security>`), ajustando el tamaño del
+  *pool* a la concurrencia esperada:
+
+``` java
+<datasource jta="true" jndi-name="java:/jdbc/xyz2ap101" pool-name="xyz2ap101-pool" enabled="true" use-java-context="true" spy="false" use-ccm="true">
+    <connection-url>jdbc:postgresql://localhost:5432/xyz2ap101</connection-url>
+    <driver>pgjdbc4</driver>
+    <pool>
+        <min-pool-size>5</min-pool-size>
+        <max-pool-size>50</max-pool-size>
+    </pool>
+    <security user-name="postgres" password="postgres"/>
+    <statement>
+        <prepared-statement-cache-size>100</prepared-statement-cache-size>
+        <share-prepared-statements>true</share-prepared-statements>
+    </statement>
+</datasource>
+```
+
+> **Nota**: en equipos de desarrollo con varias fuentes de datos
+> locales, conviene omitir `<min-pool-size>` (valor predeterminado `0`)
+> para no mantener conexiones inactivas consumiendo memoria RAM, y
+> omitir `<prepared-statement-cache-size>` si se ejecutan cambios DDL
+> (`ALTER TABLE`) en caliente sin reiniciar WildFly.
+
+- **Optimizar la configuración de registros** en el archivo
+  **standalone/configuration/log4j2.xml**:
+
+  - Mantenga todos los loggers en nivel `INFO` (o `WARN` en producción
+    estricta); verifique que no queden loggers de depuración en `DEBUG`
+    o `TRACE`.
+
+  - Aumente el umbral de rotación (por ejemplo, `10 MB` con `max="5"`) y
+    envuelva el appender `rolling` en un appender asíncrono para evitar
+    contención de E/S en los hilos HTTP. Opcionalmente, utilice
+    `additivity="false"` en los loggers de aplicación para evitar
+    escritura duplicada hacia `stdout`:
+
+``` java
+<RollingFile
+    name="rolling"
+    fileName="${sys:jboss.home.dir}/standalone/log/log4j.appender.rolling.log"
+    filePattern="${sys:jboss.home.dir}/standalone/log/log4j.appender.rolling-%i.log">
+    <PatternLayout pattern="%d{yy-MM-dd HH:mm:ss,SSS} | %-5p | %c{1} | %t | %m%n"/>
+    <Policies>
+        <SizeBasedTriggeringPolicy size="10 MB"/>
+    </Policies>
+    <DefaultRolloverStrategy max="5"/>
+</RollingFile>
+
+<Async name="asyncRolling" blocking="false">
+    <AppenderRef ref="rolling"/>
+</Async>
+```
+
+> Luego apunte el `<AppenderRef>` de los loggers de aplicación hacia
+> `asyncRolling`:
+
+``` java
+<Logger name="org.proyecto.adalid" level="INFO" additivity="false">
+    <AppenderRef ref="asyncRolling"/>
+</Logger>
+```
+
+- **Codificación UTF-8 y etapa del proyecto JSF.**
+
+  - Verifique que el contenedor de servlets en **standalone-full.xml**
+    declare `default-encoding="UTF-8"` para asegurar el manejo correcto
+    de caracteres acentuados en peticiones y formularios.
+
+  - Asegúrese de generar el proyecto para producción. Con ello, **jee2**
+    genera automáticamente `jakarta.faces.PROJECT_STAGE` en `Production`
+    y `jakarta.faces.FACELETS_REFRESH_PERIOD` en `-1` dentro de
+    **web.xml**, desactivando la verificación periódica de plantillas
+    Facelets en disco y mejorando el rendimiento de caché de recursos
+    estáticos.
+
+# Configuración del servidor de aplicaciones para utilizar Single Sign-On
+
+Independientemente del servidor de aplicaciones utilizado, los proyectos
+generados con la plataforma **jee2** implementan Single Sign-On (SSO) de
+manera nativa sobre Jakarta Security 4.0, por lo que **no requieren
+configurar SSO en el contenedor** (ni en GlassFish ni en
+Undertow/Elytron de WildFly). La configuración consiste únicamente en
+suministrar el archivo que contiene la clave secreta compartida por las
+aplicaciones de una misma suite para firmar y verificar la cookie de
+sesión SSO. Para ello debe escoger una de las siguientes opciones:
+
+- Almacenar el archivo de clave en un directorio al cual el servidor de
+  aplicaciones tenga acceso, y añadir la propiedad
+  ***suite*.sso.key.file**, donde ***suite*** corresponde al código de
+  la suite a la que pertenece el proyecto, a las propiedades del sistema
+  del servidor de aplicaciones; el valor de la propiedad sería la ruta
+  absoluta del archivo.
+
+- Almacenar el archivo de clave con el nombre ***suite*.sso.key**, en un
+  directorio al que el servidor de aplicaciones tenga acceso. La ruta
+  del archivo se determina de esta manera: si la propiedad del sistema
+  **credentials.dir** está definida y contiene la ruta de un directorio
+  legible, se utiliza esa ruta; de lo contrario, se utiliza la ruta del
+  subdirectorio **credenciales** del directorio de trabajo del usuario
+  (user working directory) del servidor de aplicaciones. En Java, el
+  directorio de trabajo del usuario corresponde al valor de la propiedad
+  del sistema `user.dir`; su valor por defecto es propio del servidor de
+  aplicaciones:
+
+  - GlassFish: GLASSFISH_HOME/domains/domain1/config
+
+  - WildFly: JBOSS_HOME/bin
+
+La propiedad **credentials.dir** se puede definir para un proyecto
+específico o para una suite de proyectos, utilizando el prefijo
+***alias*** o ***suite***, respectivamente; también para todos los
+proyectos en el servidor de aplicaciones, omitiendo el prefijo o
+utilizando el prefijo **application**. Por ejemplo:
+
+- ***alias*.credentials.dir**, donde ***alias*** corresponde al alias
+  del proyecto.
+
+- ***suite*.credentials.dir**, donde ***suite*** corresponde al código
+  de la suite a la que pertenece el proyecto.
+
+- **credentials.dir** o **application.credentials.dir**, para todos los
+  proyectos.
+
+El archivo de clave debe contener una cadena de texto secreta (se
+recomienda una clave aleatoria de 256 bits codificada en Base64; por
+ejemplo, generada con `openssl rand -base64 32`). Su comportamiento al
+iniciar la aplicación es el siguiente:
+
+- Si el archivo existe y contiene una clave válida, todas las
+  aplicaciones de la suite compartirán esa clave para firmar y verificar
+  los tokens SSO.
+
+- Si el archivo no existe o está vacío, el sistema intentará generar
+  automáticamente una clave aleatoria de 256 bits en Base64 y guardarla
+  en la ruta configurada (registrando un aviso según la etapa del
+  proyecto: `INFO` en desarrollo, `WARN` en aceptación y `ERROR` en
+  producción).
+
+- Si el directorio no tiene permisos de escritura y la clave no puede
+  generarse, en etapas de aceptación o producción **el despliegue se
+  aborta** para evitar comprometer la integridad de los tokens.
+
+**Nota**: en ambientes de producción se recomienda generar el archivo
+***suite*.sso.key**, asignarle permisos de solo lectura únicamente al
+usuario del sistema operativo que ejecuta el servidor de aplicaciones y
+distribuir exactamente el mismo archivo en todos los nodos cuando exista
+un clúster o balanceo de carga.
+
+Para el correcto funcionamiento de SSO entre aplicaciones de una misma
+suite, tenga en cuenta las siguientes consideraciones:
+
+- **Cookie de sesión**: al iniciar sesión en cualquiera de las
+  aplicaciones de la suite (mediante contraseña local o LDAP, passkey o
+  Google Sign-In), se emite la cookie volátil ***SUITE*\_SSO_TOKEN**
+  (donde ***SUITE*** es el código de la suite en mayúsculas), firmada
+  con HMAC‑SHA256 y configurada con `Path=/`, `HttpOnly`, `SameSite=Lax`
+  y `Max-Age=-1` (se descarta al cerrar el navegador y se revoca
+  automáticamente al cerrar sesión en cualquier aplicación de la suite).
+
+- **Mismo nombre de host**: dado que la cookie se emite con `Path=/` y
+  sin atributo `Domain`, todas las aplicaciones de la suite deben ser
+  accesibles bajo el mismo nombre de host (en el mismo servidor o detrás
+  de un mismo proxy inverso o balanceador).
+
+- **HTTPS en producción**: la bandera `Secure` de la cookie se activa
+  automáticamente cuando las peticiones llegan por HTTPS; en ambientes
+  de producción todas las aplicaciones de la suite deben publicarse
+  exclusivamente mediante HTTPS.
+
+- **Base de datos o directorio LDAP compartido**: las aplicaciones de la
+  suite deben compartir la misma base de datos de seguridad (o el mismo
+  directorio LDAP), ya que cada aplicación verifica que el usuario
+  permanezca activo y obtiene sus roles al validar el token SSO.
+
+- **WildFly**: para que Jakarta Security 4.0 opere sin interferencia de
+  Elytron, el dominio de seguridad predeterminado `other` en
+  **standalone-full.xml** requiere `integrated-jaspi="false"`, ajuste
+  que ya aplica automáticamente el script de instalación
+  (**install.bat** o **install.sh**). En caso de verificación manual,
+  puede ejecutarse mediante JBoss CLI:
+
+``` java
+/subsystem=undertow/application-security-domain=other:write-attribute(name=integrated-jaspi,value=false)
+```
+
+# Configuración del servidor de aplicaciones para autenticar contra LDAP
+
+Independientemente del servidor de aplicaciones utilizado, para que los
+proyectos generados con la plataforma **jee2** puedan realizar la
+autenticación contra un servidor LDAP, es necesario configurar el
+servidor de aplicaciones en el que se ejecutan. La configuración
+consiste en suministrar el archivo JSON que contiene los parámetros
+necesarios para conectarse con el servidor LDAP y llevar a cabo la
+autenticación. Para ello debe escoger una de las siguientes opciones:
+
+- Almacenar el archivo JSON en un directorio al cual el servidor de
+  aplicaciones tenga acceso, y añadir la propiedad
+  ***suite*.ldap.realm.json**, donde ***suite*** corresponde al código
+  de la suite a la que pertenece el proyecto, a las propiedades del
+  sistema del servidor de aplicaciones; el valor de la propiedad sería
+  la ruta absoluta del archivo.
+
+- Almacenar el archivo JSON con el nombre ***suite*.ldap.realm.json**,
+  en un directorio al que el servidor de aplicaciones tenga acceso. La
+  ruta del archivo se determina de esta manera: si la propiedad del
+  sistema **credentials.dir** está definida y contiene la ruta de un
+  directorio legible, se utiliza esa ruta; de lo contrario, se utiliza
+  la ruta del subdirectorio **credenciales** del directorio de trabajo
+  del usuario (user working directory) del servidor de aplicaciones. En
+  Java, el directorio de trabajo del usuario corresponde al valor de la
+  propiedad del sistema `user.dir`; su valor por defecto es propio del
+  servidor de aplicaciones:
+
+<!-- -->
+
+- GlassFish: **GLASSFISH_HOME/domains/domain1/config**
+
+- WildFly: **JBOSS_HOME/bin**
+
+La propiedad **credentials.dir** se puede definir para un proyecto
+específico o para una suite de proyectos, utilizando el prefijo
+***alias*** o ***suite***, respectivamente; también para todos los
+proyectos en el servidor de aplicaciones, omitiendo el prefijo o
+utilizando el prefijo **application**. Por ejemplo:
+
+- ***alias*.**<!-- -->**credentials.dir**, donde ***alias*** corresponde
+  al alias del proyecto.
+
+- ***suite*.**<!-- -->**credentials.dir**, donde ***suite*** corresponde
+  al código de la suite a la que pertenece el proyecto.
+
+- **credentials.dir** o **application.**<!-- -->**credentials.dir**,
+  para todos los proyectos.
+
+El archivo JSON debe contener los siguientes campos:
+
+- **url**: La URL de conexión al servidor LDAP. Debe incluir protocolo,
+  host y puerto.
+
+- **bindDn**: El DN (Distinguished Name) del usuario administrativo o
+  cuenta de servicio que la aplicación utilizará para conectarse al
+  servidor y realizar las búsquedas en el directorio.
+
+- **bindCredential**: La contraseña correspondiente a la cuenta de
+  servicio especificada en bindDn.
+
+- **connectTimeout**: El tiempo máximo de espera, en milisegundos, para
+  establecer la conexión inicial con el servidor LDAP. Si no se
+  especifica, se utiliza 5000.
+
+- **readTimeout**: El tiempo máximo de espera, en milisegundos, para
+  recibir una respuesta del servidor tras enviar una petición. Si no se
+  especifica, se utiliza 5000.
+
+- **userSearchBase**: El DN del nodo base o contexto a partir del cual
+  el sistema iniciará la búsqueda de usuarios.
+
+- **userSearchFilter**: El filtro LDAP empleado para localizar a un
+  usuario al momento de iniciar sesión. Debe contener el marcador {0},
+  el cual será reemplazado por el nombre de la cuenta (login) del
+  usuario, ingresado en la página de inicio de sesión.
+
+- **userNameAttribute**: El atributo del directorio LDAP que almacena el
+  nombre de la cuenta (login) del usuario. Si no se especifica, se
+  utiliza CN.
+
+- **userFullNameAttributes**: Un conjunto de atributos LDAP que el
+  sistema evaluará en orden para obtener el nombre completo del usuario.
+  Si no se especifica, se utiliza \["displayName", "name", "CN"\]. En
+  cualquier caso, el atributo especificado en userNameAttribute es
+  agregado automáticamente al final del conjunto. El valor por omisión
+  cubre los escenarios más comunes, y el userNameAttribute garantiza al
+  menos un valor válido. Los atributos por omisión son:
+
+  - **displayName**: Es el atributo estándar más utilizado globalmente
+    para representar el nombre completo y formateado del usuario.
+
+  - **name**: Es el atributo típicamente utilizado por Microsoft Active
+    Directory para representar el nombre completo y formateado del
+    usuario.
+
+  - **CN**: Es el atributo que representa el nombre común (Common Name)
+    de todos los objetos (no solo personas) en el directorio.
+
+  - **userNameAttribute**: Es el atributo del directorio LDAP que
+    almacena el nombre de la cuenta (login) del usuario.
+
+- **userRecursiveSearch**: Si es `true`, la búsqueda de usuarios se
+  realizará de manera recursiva en todos los subniveles (SUBTREE_SCOPE),
+  ideal si los usuarios están en OUs anidadas. Si es `false`, se buscará
+  únicamente en el primer nivel (ONELEVEL_SCOPE) del userSearchBase, lo
+  cual es más eficiente para estructuras planas.
+
+- **groupSearchBase**: El DN del nodo base o contexto a partir del cual
+  se iniciará la búsqueda de los grupos a los que pertenece el usuario.
+
+- **groupSearchFilter**: El filtro LDAP para recuperar los grupos del
+  usuario. Admite los marcadores {0} y {1}, que serán reemplazados por
+  el nombre de la cuenta (login) y el DN del usuario ya autenticado,
+  respectivamente.
+
+- **groupNameAttribute**: El atributo LDAP del objeto grupo que contiene
+  su nombre. Este valor será utilizado en el mapeo de roles.
+
+- **groupRecursiveSearch**: Si es `true`, la búsqueda de grupos se
+  realizará de manera recursiva en todos los subniveles (SUBTREE_SCOPE),
+  ideal si los usuarios están en OUs anidadas. Si es `false`, se buscará
+  únicamente en el primer nivel (ONELEVEL_SCOPE) del groupSearchBase, lo
+  cual es más eficiente para estructuras planas.
+
+- **roleMapping**: Un conjunto pares ordenados clave, valor, utilizado
+  para obtener roles a partir de los grupos del usuario. Las claves son
+  patrones regulares Java, que se comparan contra el nombre del grupo
+  (obtenido del groupNameAttribute), y los valores representan el código
+  del rol de la aplicación.
+
+Por ejemplo:
+
+``` java
+{
+    "url": "ldap://localhost:10389",
+    "bindDn": "uid=admin,ou=system",
+    "bindCredential": "secret",
+    "connectTimeout": 5000,
+    "readTimeout": 5000,
+    "userSearchBase": "ou=ADALID,dc=example,dc=com",
+    "userSearchFilter": "(cn={0})",
+    "userNameAttribute": "cn",
+    "userFullNameAttributes": ["displayName", "name", "sn"],
+    "userRecursiveSearch": true,
+    "groupSearchBase": "ou=ADALID,dc=example,dc=com",
+    "groupSearchFilter": "(member={1})",
+    "groupNameAttribute": "cn",
+    "groupRecursiveSearch": false,
+    "roleMapping": {
+        "Administradores": "SuperGestor",
+        "Auditores": "SuperLector",
+        "Usuarios\\w*": "Operador"
+    }
+}
 ```
 
 # Ejecución de proyectos generados con jee2
@@ -947,12 +1526,9 @@ los siguientes pasos:
 # Biblioteca
 
 La documentación de esta versión se puede descargar de [Google
-Drive](https://drive.google.com/drive/folders/1NPFlEQEmbJVuLEHHpmCp_kXOH06o6uDo?usp=sharing).
+Drive](https://drive.google.com/drive/folders/1ZDe7nRzvRo72LLX_bIoCF2cUshic7Pv0?usp=sharing).
 
 ### Guía de Instalación y Configuración en ambientes Linux
-
-[Descargar
-PDF](https://drive.google.com/file/d/1bnc8YsfZcfQU5rwz58LxmxoKxOMqEJMm/view?usp=sharing)
 
 - Archivos necesarios para la instalación de Adalid y jee2
 
@@ -990,9 +1566,6 @@ PDF](https://drive.google.com/file/d/1bnc8YsfZcfQU5rwz58LxmxoKxOMqEJMm/view?usp=
 - Configuración de WildFly para proyectos generados con jee2
 
 ### Guía de Instalación y Configuración en ambientes Windows
-
-[Descargar
-PDF](https://drive.google.com/file/d/1gPx_2WTUetUuJBAO-aUUfWoOR4-8HvET/view?usp=sharing)
 
 - Archivos necesarios para la instalación de Adalid y jee2
 
@@ -1035,9 +1608,6 @@ PDF](https://drive.google.com/file/d/1gPx_2WTUetUuJBAO-aUUfWoOR4-8HvET/view?usp=
 
 ### Guía de Meta-Programación
 
-[Descargar
-PDF](https://drive.google.com/file/d/1ZDNtCaL15otqTfExNJKV8ERddH6aff_k/view?usp=sharing)
-
 - Meta programación de entidades
 
 - Meta programación de operaciones de negocio
@@ -1064,9 +1634,6 @@ PDF](https://drive.google.com/file/d/1ZDNtCaL15otqTfExNJKV8ERddH6aff_k/view?usp=
 
 ### Guía de Operación
 
-[Descargar
-PDF](https://drive.google.com/file/d/1gJy8CL1QTgxG2c4X5fK0zfTVLUYkMaXD/view?usp=sharing)
-
 - Interfaz de Usuario
 
 - Servicios básicos de la plataforma jee2
@@ -1077,9 +1644,6 @@ PDF](https://drive.google.com/file/d/1gJy8CL1QTgxG2c4X5fK0zfTVLUYkMaXD/view?usp=
 
 ### Manual de Referencia
 
-[Descargar
-PDF](https://drive.google.com/file/d/1kZzC_HWX79180u_BkLLMGM59_QYJV8xe/view?usp=sharing)
-
 - Archivos bootstrapping.properties
 
 - Archivos de propiedades de plataformas
@@ -1087,9 +1651,6 @@ PDF](https://drive.google.com/file/d/1kZzC_HWX79180u_BkLLMGM59_QYJV8xe/view?usp=
 - Archivos de propiedades de plantillas
 
 ### Uso de Servicios en la Nube
-
-[Descargar
-PDF](https://drive.google.com/file/d/1d4DqIKxf4BPeoItKogzFHlsIZLVefucs/view?usp=sharing)
 
 - Uso de Google reCAPTCHA
 
@@ -1106,9 +1667,6 @@ PDF](https://drive.google.com/file/d/1d4DqIKxf4BPeoItKogzFHlsIZLVefucs/view?usp=
 - Uso de Twilio SMS
 
 ### Guía de Complementos Extraoficiales
-
-[Descargar
-PDF](https://drive.google.com/file/d/1whjeL3Hxx90B7t-lskA-FxHlZeExxwOw/view?usp=sharing)
 
 - Definición y generación de máquinas de estado
 

@@ -1,12 +1,9 @@
 ﻿# Biblioteca
 
 La documentación de esta versión se puede descargar de [Google
-Drive](https://drive.google.com/drive/folders/1NPFlEQEmbJVuLEHHpmCp_kXOH06o6uDo?usp=sharing).
+Drive](https://drive.google.com/drive/folders/1ZDe7nRzvRo72LLX_bIoCF2cUshic7Pv0?usp=sharing).
 
 ### **Guía de Instalación y Configuración en ambientes Linux**
-
-[Descargar
-PDF](https://drive.google.com/file/d/1bnc8YsfZcfQU5rwz58LxmxoKxOMqEJMm/view?usp=sharing)
 
 - Archivos necesarios para la instalación de Adalid y jee2
 
@@ -44,9 +41,6 @@ PDF](https://drive.google.com/file/d/1bnc8YsfZcfQU5rwz58LxmxoKxOMqEJMm/view?usp=
 - Configuración de WildFly para proyectos generados con jee2
 
 ### **Guía de Instalación y Configuración en ambientes Windows**
-
-[Descargar
-PDF](https://drive.google.com/file/d/1gPx_2WTUetUuJBAO-aUUfWoOR4-8HvET/view?usp=sharing)
 
 - Archivos necesarios para la instalación de Adalid y jee2
 
@@ -89,9 +83,6 @@ PDF](https://drive.google.com/file/d/1gPx_2WTUetUuJBAO-aUUfWoOR4-8HvET/view?usp=
 
 ### **Guía de Meta-Programación**
 
-[Descargar
-PDF](https://drive.google.com/file/d/1ZDNtCaL15otqTfExNJKV8ERddH6aff_k/view?usp=sharing)
-
 - Meta programación de entidades
 
 - Meta programación de operaciones de negocio
@@ -120,9 +111,6 @@ PDF](https://drive.google.com/file/d/1ZDNtCaL15otqTfExNJKV8ERddH6aff_k/view?usp=
 
 ### **Guía de Operación**
 
-[Descargar
-PDF](https://drive.google.com/file/d/1gJy8CL1QTgxG2c4X5fK0zfTVLUYkMaXD/view?usp=sharing)
-
 - Interfaz de Usuario
 
 - Servicios básicos de la plataforma jee2
@@ -133,9 +121,6 @@ PDF](https://drive.google.com/file/d/1gJy8CL1QTgxG2c4X5fK0zfTVLUYkMaXD/view?usp=
 
 ### **Manual de Referencia**
 
-[Descargar
-PDF](https://drive.google.com/file/d/1kZzC_HWX79180u_BkLLMGM59_QYJV8xe/view?usp=sharing)
-
 - Archivos bootstrapping.properties
 
 - Archivos de propiedades de plataformas
@@ -143,9 +128,6 @@ PDF](https://drive.google.com/file/d/1kZzC_HWX79180u_BkLLMGM59_QYJV8xe/view?usp=
 - Archivos de propiedades de plantillas
 
 ### **Uso de Servicios en la Nube**
-
-[Descargar
-PDF](https://drive.google.com/file/d/1d4DqIKxf4BPeoItKogzFHlsIZLVefucs/view?usp=sharing)
 
 - Uso de Google reCAPTCHA
 
@@ -162,9 +144,6 @@ PDF](https://drive.google.com/file/d/1d4DqIKxf4BPeoItKogzFHlsIZLVefucs/view?usp=
 - Uso de Twilio SMS
 
 ### **Guía de Complementos Extraoficiales**
-
-[Descargar
-PDF](https://drive.google.com/file/d/1whjeL3Hxx90B7t-lskA-FxHlZeExxwOw/view?usp=sharing)
 
 - Definición y generación de máquinas de estado
 

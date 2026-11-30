@@ -66,7 +66,7 @@ o tantas variantes como usted necesite para una plataforma específica.
 **jee2** es un generador de aplicaciones construido con Adalid, que
 cuenta con más de 1.200 plantillas. **jee2** genera aplicaciones Web
 militarizadas, transaccionales, centradas en base de datos, que ejecutan
-en la plataforma Java Enterprise Edition, con el servidor de
+en la plataforma Jakarta Enterprise Edition, con el servidor de
 aplicaciones GlassFish o WildFly, y con el servidor de bases de datos
 Oracle o PostgreSQL, bajo Linux o Windows. Entre los componentes más
 relevantes generados por **jee2** están los siguientes:
@@ -115,11 +115,12 @@ una plantilla de página para ejecutar procesos de negocio y otros
 procesos, tales como generación de informes y archivos, carga y descarga
 de archivos, etc.
 
-También se generan páginas de *Inicio de Sesión*, *Menú* y *Favoritos*.
-Por lo general, cada usuario mantiene su propia lista de favoritos, pero
-los roles definidos mediante el módulo de control de acceso también
-pueden tener estas listas, de modo que puedan ser compartidos por todos
-los usuarios asignados al rol.
+También se generan páginas de *Inicio de Sesión*, *Menú*, *Mapa del
+Sitio*, *Personalización*, *Ejecución de Rutinas* (guías paso a paso) y
+*Favoritos*. Por lo general, cada usuario mantiene su propia lista de
+favoritos, pero los roles definidos mediante el módulo de control de
+acceso también pueden tener estas listas, de modo que puedan ser
+compartidos por todos los usuarios asignados al rol.
 
 Cada página generada utiliza archivos de recursos (resource bundles)
 para implementar una interfaz de usuario multilingüe. Las páginas se
@@ -135,19 +136,19 @@ se almacena temporalmente en un caché de memoria; así se reduce la
 transferencia de datos entre el servidor de aplicaciones y el servidor
 de base de datos. El resultado de la consulta se puede almacenar de
 forma permanente como archivos o informes en formato PDF, o en formatos
-editables tales como CSV, TSV, RTF, ODT, ODS, HTML, DOCX, PPTX y XLSX,
-que pueden descargarse para ser procesados con la aplicación de oficina
-de su elección (OpenOffice, Microsoft Office, etc.). El resultado de la
-consulta se puede guardar como un informe detallado, resumido o gráfico,
-utilizando la vista predeterminada de la clase de entidad de la página o
-vistas definidas por el usuario final. Además de permitir seleccionar
-las propiedades de la entidad que se muestran en el informe, las vistas
-definidas por el usuario final también permiten especificar operadores
-de agregación, criterios de agrupación, criterios de ordenamiento, etc.
-Por lo general, cada usuario mantiene su propia lista de filtros y
-vistas, pero los roles definidos mediante el módulo de control de acceso
-también pueden tener estas listas, de modo que puedan ser compartidos
-por todos los usuarios asignados al rol.
+editables tales como CSV, TSV, JSON, RTF, ODT, ODS, HTML, DOCX, PPTX y
+XLSX, que pueden descargarse para ser procesados con la aplicación de
+oficina de su elección (OpenOffice, Microsoft Office, etc.). El
+resultado de la consulta se puede guardar como un informe detallado,
+resumido o gráfico, utilizando la vista predeterminada de la clase de
+entidad de la página o vistas definidas por el usuario final. Además de
+permitir seleccionar las propiedades de la entidad que se muestran en el
+informe, las vistas definidas por el usuario final también permiten
+especificar operadores de agregación, criterios de agrupación, criterios
+de ordenamiento, etc. Por lo general, cada usuario mantiene su propia
+lista de filtros y vistas, pero los roles definidos mediante el módulo
+de control de acceso también pueden tener estas listas, de modo que
+puedan ser compartidos por todos los usuarios asignados al rol.
 
 Todas las páginas generadas cumplen con las reglas de negocio
 especificadas en el modelo. La verificación de las reglas se lleva a
@@ -170,8 +171,8 @@ herencia distinta a TABLE_PER_CLASS.
 ### Archivos e Informes
 
 Con **jee2** se pueden generar diferentes tipos de archivos e informes
-para cada clase de entidad. Los archivos se generan en formato CSV y
-TSV, y pueden ser detallados o resumidos. Los informes se generan en
+para cada clase de entidad. Los archivos se generan en formato CSV, TSV
+y JSON, y pueden ser detallados o resumidos. Los informes se generan en
 formato PDF, RTF, ODT, ODS, HTML, DOCX, PPTX y XLSX, y pueden ser
 detallados, resumidos o gráficos. Tanto para los archivos como para los
 informes, el resultado de la correspondiente consulta se puede acotar
@@ -183,6 +184,12 @@ presentan a cada usuario en el idioma su elección, siempre que el
 archivo correspondiente esté disponible. Actualmente **jee2** genera
 estos archivos en español e inglés. Traducir estos archivos es todo lo
 que necesita hacer para agregar idiomas adicionales a su aplicación.
+
+A partir de la versión 7.0, las aplicaciones generadas también pueden
+importar archivos en formato CSV, JSON, incluyendo GEOJSON, y ZIP. Estos
+últimos permiten importar un conjunto de archivos CSV o JSON junto con
+archivos de imagen, audio y vídeo, que sean referenciados por los
+archivos CSV o JSON.
 
 ### Reglas de negocio e Interfaces de Servicio
 
@@ -258,12 +265,13 @@ El módulo de control de acceso provee mecanismos de autenticación con
 contraseñas, incluyendo la definición de reglas para validar
 contraseñas; autenticación con passkeys; autenticación con Google
 Sign‑In, autenticación de dos fases (2FA, por las siglas en inglés de
-2-Factor Authentication); notificación de inicios de sesión exitosos y/o
-fallidos, monitoreo de accesos anómalos y generación de mensajes de
-alerta y/o alarma para los siguientes eventos: fallos al iniciar sesión
-o al verificar la identidad, éxitos tras varios intentos fallidos,
-intentos de usuarios inactivos o desconocidos. Alternativamente, también
-puede utilizar un mecanismo de autenticación convencional, tal como LDAP
+2-Factor Authentication); verificación mediante códigos de un solo uso
+(OTP); notificación de inicios de sesión exitosos y/o fallidos,
+monitoreo de accesos anómalos y generación de mensajes de alerta y/o
+alarma para los siguientes eventos: fallos al iniciar sesión o al
+verificar la identidad, éxitos tras varios intentos fallidos, intentos
+de usuarios inactivos o desconocidos. Alternativamente, también puede
+utilizar un mecanismo de autenticación convencional, tal como LDAP
 (OpenLDAP, Active Directory, etc.).
 
 La gestión de tareas consiste en llevar el control de las tareas que
@@ -302,658 +310,529 @@ registro detallado de los inicios de sesión, exitosos y/o fallidos, de
 la ejecución de todas las funciones, procesos e informes de la
 aplicación, y de todos los archivos cargados (uploaded) al servidor.
 
-# ¿Qué hay de nuevo en la versión 6?
+# ¿Qué hay de nuevo en la versión 7?
 
-### Versión 6.0
+### Versión 7.0
 
-La versión 6.0 ofrece numerosas correcciones y mejoras, entre las que
-destacan:
+La versión 7.0 ofrece numerosas correcciones y mejoras. En primer lugar,
+da el salto hacia las especificaciones más recientes de la industria,
+generando aplicaciones sobre la última versión con soporte a largo plazo
+de Java (JDK 25) y la plataforma Jakarta EE 11, en servidores GlassFish
+versión 8 y WildFly versión 41. Esta evolución estructural,
+complementada con la actualización de diversas librerías de terceros
+(como Apache Log4j 2, Commons Lang 3 y Commons Collections 4),
+representa una mejora sustancial que garantiza vigencia y soporte
+técnico a largo plazo, reduce de manera significativa las
+vulnerabilidades de seguridad presentes en componentes anteriores,
+optimiza el rendimiento en tiempo de ejecución y permite aprovechar las
+capacidades más avanzadas del entorno empresarial. A esto se suma el
+soporte para la versión 26ai de Oracle.
 
-- Soporte para la versión 21 de Java.
+Aprovechando las bondades de la nueva plataforma, se incorporaron
+importantes mejoras en las plantillas de componentes de control de
+acceso, interfaz web y generación de bases de datos, tales como:
 
-- Soporte para la versión 17 de PostgreSQL.
+- Control de acceso y seguridad
 
-- Soporte para la plataforma Jakarta EE 10:
+  - Sustitución de los mecanismos dependientes del servidor de
+    aplicaciones por componentes nativos basados en Jakarta Security
+    4.0, tales como Custom Form Authentication y beans IdentityStore
+    desacoplados para la interfaz web y el API REST.
 
-  - Soporte para la versión 7 de GlassFish.
+  - Soporte para autenticación multimodal en las plantillas de inicio de
+    sesión, permitiendo el uso de llaves de acceso (Passkeys), inicio de
+    sesión con Google (GSI) y credenciales tradicionales bajo un mismo
+    flujo estándar.
 
-  - Soporte para la versión 34 de WildFly.
+  - Soporte para pruebas de presencia (verificación de usuario) usando
+    Passkeys para poder ejecutar operaciones críticas (de alto riesgo).
 
-- Soporte para la versión 14 de PrimeFaces.
+  - Verificación mediante códigos de un solo uso (OTP), enviados por
+    correo electrónico o SMS, para operaciones de actualización de datos
+    de contacto, tales como cambiar correo, cambiar cuenta de Google y
+    cambiar teléfonos.
 
-- Soporte para la versión 7 de JasperReports. Se mantiene el soporte
-  para la versión 6.21.4 y ésta es la versión predeterminada. La versión
-  a utilizar se puede establecer mediante la propiedad
-  `environment.variable.jasperreports.version` del archivo
-  `private.properties` de los meta-proyectos; también mediante el método
-  [putEnvironmentVariable](meta-programacion-proyectos#método-putenvironmentvariable).
+- Interfaz web
 
-- Nuevos campos predefinidos en los proyectos maestros para agregar
-  variables de ambiente:
+  - Generación de diálogos no modales para navegar rápidamente entre
+    registros en las páginas de consulta y/o registro detallado.
 
-  - **VERSION_JASPERREPORTS**: versión de JasperReports.
+  - Generación de diálogos no modales para previsualizar detalles en las
+    páginas de consulta y/o registro jerárquico.
 
-  - **JASPERREPORTS_DATA_ADAPTER**: ruta del archivo .`jrdax` que
-    contiene la definición del adaptador de datos predeterminado,
-    relativa a la raíz del proyecto Jaspersoft Studio.
+  - Generación del **Menú de Acciones**, para seleccionar y abrir
+    páginas de la aplicación especificando la acción que se desea
+    realizar.
 
-- Nuevo método [setGoogleSignInEnabled](meta-programacion-proyectos#método-setgooglesigninenabled)
-  para especificar si el proyecto generado permite, o no, el acceso con
-  Google.
+  - Generación del **Historial de Registros Reciente**, para acceder de
+    forma rápida a los registros que ha consultado, agregado o
+    modificado recientemente.
 
-- Nuevo método
-  [setGoogleCloudStorageEnabled](meta-programacion-proyectos#método-setgooglecloudstorageenabled)
-  para especificar si el proyecto generado permite, o no, almacenar
-  archivos en Google Cloud Storage.
+  - Generación del servicio de **Ejecución de Rutinas**, para la
+    ejecución de rutinas interactivas de procesamiento paso a paso.
 
-- Nuevo método
-  [setGoogleCloudStorageBucket](meta-programacion-proyectos#método-setgooglecloudstoragebucket)
-  para especificar el nombre del bucket de Google Cloud Storage de su
-  proyecto.
+- Generación de bases de datos
 
-- Nuevo elemento **rootLimit** en la anotación
-  [EntityTreeView](meta-programacion-entidades-parte-1#anotación-entitytreeview) para especificar el máximo
-  número de nodos raíz (sin nodo superior) que muestran las vistas
-  (páginas) de consulta y/o registro jerárquico.
-
-- Nuevo elemento **branchLimit** en la anotación
-  [EntityTreeView](meta-programacion-entidades-parte-1#anotación-entitytreeview) para especificar el máximo
-  número de nodos por rama que muestran las vistas (páginas) de consulta
-  y/o registro jerárquico.
-
-- Nuevos elementos en la anotación
-  [EntityCollectionField](meta-programacion-entidades-parte-3#anotación-entitycollectionfield):
-
-  - **afterReadingSnippet**, para especificar la ruta y el nombre del
-    snippet que se encuentra después de la colección de lectura en
-    vistas (páginas) de consulta y registro.
-
-  - **afterWritingSnippet**, para especificar la ruta y el nombre del
-    snippet que se encuentra después de la colección de escritura en
-    vistas (páginas) de registro.
-
-  - **beforeReadingSnippet**, para especificar la ruta y el nombre del
-    snippet que se encuentra antes de la colección de lectura en vistas
-    (páginas) de consulta y registro.
-
-  - **beforeWritingSnippet**, para especificar la ruta y el nombre del
-    snippet que se encuentra antes de la colección de escritura en
-    vistas (páginas) de registro.
-
-- Nuevo [atributo extraordinario para los proyectos
-  maestros](meta-programacion-proyectos#atributos-extraordinarios-predefinidos-para-los-proyectos-maestros)
-
-  - **ALLOW_OPEN_PROCESSING_CONSOLE_AS_DIALOG**, para establecer si la
-    interfaz gráfica de la aplicación generada puede abrir las consolas
-    de procesamiento como un diálogo cuando sea oportuno. El valor
-    predeterminado es true.
-
-- Nuevo elemento **dialogSize** en la anotación
-  [OperationClass](meta-programacion-operaciones#anotación-operationclass), para especificar el
-  tamaño de la ventana emergente para ejecutar la operación, cuando se
-  abre la consola de procesamiento como un diálogo.
-
-- Nuevos elementos **aboutStepCreatableFields** y
-  **aboutStepUpdatableFields** en la anotación
-  [EntityWarnings](meta-programacion-entidades-parte-1#anotación-entitywarnings) para especificar si se
-  debe, o no, emitir mensajes de advertencia acerca pasos del asistente
-  (wizard) de la entidad sin campos habilitados al agregar o modificar,
-  respectivamente.
-
-- Nuevo campo booleano `smsNumber`, y sus correspondientes métodos get y
-  set, en la clase **InternationalPhoneNumberProperty**, para definir si
-  la interfaz de la aplicación generada permite, o no, usar el valor de
-  las propiedades de esa clase para enviar mensajes de texto, siempre y
-  cuando el proyecto generado tenga acceso a un servidor de mensajería
-  de texto (SMS), como Twilio o Telemo SMS (vea los métodos
-  [setProjectTextingEnabled](meta-programacion-proyectos#método-setprojecttextingenabled) y
-  [setDefaultSMSProvider](meta-programacion-proyectos#método-setdefaultsmsprovider)).
-
-- Los parámetros de operaciones para generar archivos e informes pueden
-  ser validados agregando expresiones `Check` a la operación, tal como
-  se ha venido haciendo con operaciones de procesos de negocio.
-
-- Nuevo mecanismo para [establecer la visibilidad y la etiqueta de los
-  botones de la barra de botones de
-  acción](meta-programacion-apendices#establecer-la-visibilidad-y-la-etiqueta-de-los-botones-de-la-barra-de-botones-de-acción).
-
-#### ADVERTENCIAS
-
-- A partir de esta versión, los meta‑proyectos y los proyectos generados
-  requieren JDK 21. Se eliminó el soporte para versiones anteriores.
-
-- Si se han agregado snippets con componentes de PrimeFaces a sus
-  aplicaciones, lea la [guía de migración de
-  PrimeFaces](https://primefaces.github.io/primefaces/13_0_0/#/../migrationguide/13_0_0)
-  y asegúrese de que los componentes utilizados en esos snippets no
-  hayan sido eliminados y no tengan cambios que afecten negativamente
-  sus aplicaciones.
-
-- Algunos temas premium de PrimeFaces no son compatibles con la versión
-  14 de PrimeFaces. Por ejemplo, los temas Freya y Serenity que utiliza
-  el showcase; para poder continuar utilizando esos temas con la versión
-  14, fue necesario agregar la clase `SearchExpressionFacade` en el
-  paquete `org.primefaces.expression` del módulo web de la aplicación
-  showcase102. A la fecha de esta publicación, PrimeFaces aún no ha
-  liberado una versión de estos temas que sea compatible con la versión
-  14.
-
-- JasperReports versión 7 requiere Jackson 2.17. WildFly comenzó a
-  utilizar Jackson 2.17 a partir de su versión 34. Por lo tanto,
-  JasperReports versión 7 no es compatible con versiones de WildFly
-  anteriores a la 34.
-
-- Si al ejecutar las aplicaciones generadas se presentan problemas al
-  visualizar archivos PDF, es posible que una extensión de visor de PDF
-  esté interfiriendo con el visor integrado en el navegador. En este
-  caso, se recomienda deshabilitar cualquier extensión de visor de PDF o
-  habilitar la opción de descarga automática de archivos PDF en lugar de
-  visualizarlos directamente en el navegador.
-
-  - <u>Google Chrome</u>:
-
-    - Para deshabilitar una extensión de visor de PDF, acceda a la
-      configuración de Chrome a través de <chrome://extensions>, busque
-      la extensión de visor de PDF instalada y desactívela.
-
-    - Para habilitar la opción de descarga automática de archivos PDF,
-      acceda a <chrome://settings/content/pdfDocuments> y active la
-      opción "Descargar archivos PDF" (Download PDFs).
-
-  - <u>Mozilla Firefox</u>:
-
-    - Para deshabilitar una extensión de visor de PDF, acceda a la
-      configuración de Firefox a través de <about:addons>, seleccione la
-      sección de extensiones y desactive cualquier visor de PDF.
-
-    - Para habilitar la opción de descarga automática de archivos PDF,
-      acceda a través de <about:preferences#general>, en la sección
-      “Aplicaciones” (Applications) busque "Portable Document Format
-      (PDF)" en la lista y seleccione "Guardar archivo" (Save File).
-
-### Versión 6.1
-
-La versión 6.1 ofrece importantes correcciones y mejoras, casi en su
-totalidad en las plantillas de los componentes de consulta, de los
-servicios en la nube (Google reCAPTCHA, mensajería de texto, etc.) y de
-la interfaz Web, incluyendo soporte para la versión 15 de PrimeFaces y
-la versión 35 de WildFly.
+  - Generación de índices únicos basados en funciones (NVL) en las
+    plantillas para Oracle, que emulan el estándar NULLS DISTINCT y
+    eliminan por completo la necesidad de valores *centinela* en
+    columnas que admiten nulos.
 
 Para meta‑programación se agregó:
 
-- Nuevo elemento **columnFilter** en la anotación **PropertyField**,
-  para especificar si una columna debe tener, o no, el componente para
-  filtrar en la barra de títulos de la tabla.
+- Nuevos módulos opcionales (consulte el [Apéndice 1: Meta-entidades
+  predefinidas de jee2](meta-programacion-apendices#apéndice-1-meta-entidades-predefinidas-de-jee2)
+  para ver las entidades de cada módulo):
 
-- Nuevos [atributos extraordinarios para los proyectos
-  maestros](meta-programacion-proyectos#atributos-extraordinarios-predefinidos-para-los-proyectos-maestros)
+  - **AuditoriaImportacion: extensión del Módulo de Auditoría que
+    incluye las entidades del Módulo de Importación de Archivos.**
 
-  - **BIG_SCREEN_DEVICE_ZOOM**, para establecer el nivel de zoom
-    predeterminado de las páginas de la aplicación en dispositivos fijos
-    y portátiles con pantalla grande (desktops, laptops, etc.). El valor
-    predeterminado es 1, equivalente a 100%.
+  - **ConfiguracionAvanzada**: Módulo de Configuración Avanzada.
 
-  - **SMALL_SCREEN_DEVICE_ZOOM**, para establecer el nivel de zoom
-    predeterminado de las páginas de la aplicación en dispositivos
-    móviles con pantalla pequeña (tablets, smartphones, etc.). El valor
-    predeterminado es 0.75, equivalente a 75%.
+  - **ControlRutinas**: Módulo de Rutinas de Usuario.
 
-#### ADVERTENCIAS
+- Nuevos métodos para la [Implementación de operaciones de importación
+  de archivos
+  CSV](meta-programacion-apendices#implementación-de-operaciones-de-importación-de-archivos-csv)
 
-- Al momento de publicar este documento, los temas premium de PrimeFaces
-  disponibles en [PrimeStore](https://www.primefaces.org/store/) aún no
-  son compatibles con las versiones 14 y 15 de PrimeFaces.
+- Nuevos métodos para la [Implementación de operaciones de importación
+  de archivos
+  JSON](meta-programacion-apendices#implementación-de-operaciones-de-importación-de-archivos-json)
 
-- A partir de esta versión, los proyectos generados utilizan el cliente
-  HTTP propio de Java en lugar del cliente de Apache HttpComponents y,
-  por lo tanto, los correspondientes artefactos del grupo
-  `org.apache.httpcomponents` ya no son agregados automáticamente como
-  dependencias del proyecto. Si la refinación de su proyecto incluye
-  componentes que dependen de esos artefactos, deberán ser agregados en
-  el proyecto maestro, utilizando el método
-  [addProjectDependency](meta-programacion-proyectos#método-addprojectdependency).
+- Nuevas clases para la [Definición de clases de
+  informe](meta-programacion-proyectos#definición-de-clases-de-informe).
 
-- Con esta versión se debe utilizar la librería de terceras partes 6.1.
-  El archivo **third‑party‑6.1.zip** se puede descargar de Google Drive
-  con [este
-  hipervínculo](https://drive.google.com/file/d/1Ht195TPfz8okpI9nvxAQ8R3ztCA63JCg/view?usp=sharing).
-
-### Versión 6.2
-
-La versión 6.2 ofrece numerosas correcciones y mejoras, entre las que
-destacan las nuevas funciones del Módulo de Control de Acceso:
-
-- Definición de reglas para validar contraseñas:
-
-  - Longitud mínima y máxima.
-
-  - Número mínimo y máximo de dígitos, mayúsculas, minúsculas y
-    caracteres especiales.
-
-  - Número máximo de caracteres repetidos consecutivos.
-
-  - Número máximo de caracteres consecutivos en secuencia alfabética o
-    numérica.
-
-  - Número máximo de caracteres consecutivos en secuencias comunes del
-    teclado.
-
-  - Límite inferior y superior del rango de números que puede tener una
-    contraseña.
-
-  - Prohibición de espacios, código del usuario y *substrings* del
-    nombre de usuario.
-
-  - Número de contraseñas anteriores que no se pueden reutilizar.
-
-- Autenticación de dos fases (2FA, por las siglas en inglés de 2-Factor
-  Authentication), mediante:
-
-  - Códigos de acceso enviados por correo electrónico o mensajería de
-    texto.
-
-  - Códigos de acceso provistos por el app Google Authenticator en
-    teléfonos inteligentes.
-
-- Auditoría de inicios de sesión exitosos y/o fallidos.
-
-- Notificación de inicios de sesión exitosos y/o fallidos por correo
-  electrónico, SMS o ambos.
-
-- Monitoreo de accesos anómalos y generación de mensajes de alerta y/o
-  alarma por correo electrónico, SMS o ambos, para los siguientes
-  eventos:
-
-  - Fallos al iniciar sesión (primer factor) o al verificar la identidad
-    (segundo factor).
-
-  - Éxitos tras varios intentos fallidos.
-
-  - Intentos de usuarios inactivos.
-
-  - Intentos de usuarios desconocidos.
-
-Para meta‑programación se agregó:
-
-- [Definición de reglas para validar
-  contraseñas](meta-programacion-apendices#definición-de-reglas-para-validar-contraseñas),
-  descritas en el [apéndice
-  5](meta-programacion-apendices#apéndice-5-refinación-de-aplicaciones-jee2).
-
-- Nuevo método **setTwoFactorAuthenticationEnabled** para especificar si
-  el proyecto generado permite, o no, la autenticación de dos fases.
-
-- Nuevo método **setGoogleAuthenticatorEnabled** para especificar si el
-  proyecto generado permite, o no, la autenticación de dos fases
-  utilizando [Google
-  Authenticator](https://support.google.com/accounts/answer/1066447?hl=es-419&co=GENIE.Platform%3DAndroid).
-
-- Nuevo método **setTwoFactorVerificationTimeout** para especificar el
-  tiempo de espera de la función de verificación de códigos para la
-  autenticación de dos fases enviados por correo o SMS.
-
-- Nuevo método **setAnomalousAccessMonitoringEnabled** para especificar
-  si el proyecto generado tiene habilitado, o no, el monitoreo de
-  accesos anómalos.
-
-- Nuevo atributo extraordinario de proyecto maestro, **LOGIN_LOGGING**,
-  para especificar si la aplicación debe grabar, o no, una pista de
-  auditoría cada vez que se da inicio a una sesión de trabajo.
-
-- Nuevo atributo extraordinario de proyecto maestro,
-  **INVALID_LOGIN_LOGGING**, para especificar si la aplicación debe
-  grabar, o no, una pista de auditoría cada vez que se detecta un
-  intento fallido de inicio de sesión de trabajo.
-
-- Nuevo método **setProjectChangeOwnPhoneEnabled** para especificar si
-  el proyecto generado debe tener habilitada, o no, la función de cambio
-  de números telefónicos del propio usuario.
-
-- Nuevo elemento **hiddenWhenNull** en la anotación
-  [PropertyField](meta-programacion-entidades-parte-2#anotación-propertyfield), para especificar si la
-  propiedad se oculta, o no, al mostrar el resultado de la consulta en
-  las vistas (páginas) de consulta y registro, cuando su valor es nulo.
-
-- Nuevo elemento **hierarchicalKey** en la anotación
-  [EntityClass](meta-programacion-entidades-parte-1#anotación-entityclass), para especificar la posición
-  relativa de la entidad dentro de la jerarquía de clases a la que
-  pertenece. Cuando no se especifica, su valor será el valor del
-  discriminador de la entidad; por lo tanto, este elemento necesita
-  establecerse solo en entidades abstractas, ya que éstas no tienen un
-  valor de discriminador propio.
-
-- Nuevos elementos en la anotación
-  [EntityDocGen](meta-programacion-entidades-parte-1#anotación-entitydocgen), para especificar si los
-  diagramas son, o no, personalizados:
-
-  - **customMadeClassDiagram**
-
-  - **customMadeStateDiagram**
-
-  - **customMadeInsertActivityDiagram**
-
-  - **customMadeUpdateActivityDiagram**
-
-- Nuevos elementos **dialogWidth** y **dialogHeight** en la anotación
-  [OperationClass](meta-programacion-operaciones#anotación-operationclass), para especificar el
-  tamaño de la ventana emergente para ejecutar la operación, cuando se
-  abre la consola de procesamiento como un diálogo.
-
-- Nuevo elemento **autoProcess** en la anotación
-  [FileReference](#anotación-filereference-1), para especificar si la
-  operación de negocio que hace la carga debe, o no, ejecutarse
-  automáticamente al cargar los archivos.
-
-- Nuevo operador EVALUATE_PREDICATE, con su respectivo método
-  **evaluate** para construir expresiones lógicas personalizadas.
-
-- Nuevas firmas para los métodos **isIn**, **isNotIn**, **isNullOrIn**,
-  **isNullOrNotIn** para propiedades alfanuméricas, numéricas y
-  temporales.
-
-- Nuevo elemento **disabledDays** en las anotaciones **DateField** y
-  **TimestampField**, para especificar si el valor de la propiedad o
-  parámetro puede ser, o no, cualquier día de la semana que no sea
-  excluido por otro elemento de la anotación.
-
-- Nuevo elemento **disabledDates** en las anotaciones **DateField** y
-  **TimestampField**, para especificar si el valor de la propiedad o
-  parámetro puede ser, o no, cualquier fecha que no sea excluida por
-  otro elemento de la anotación.
-
-- Nuevo atributo extraordinario de proyecto maestro,
-  **CURRENT_SESSION_VALIDATION_ENABLED**, para especificar si las
-  páginas web de la aplicación generada deben abortar si ya existe otra
-  ventana abierta para la sesión actual.
-
-#### ADVERTENCIAS
-
-- Con esta versión se debe utilizar la librería de terceras partes 6.2.
-  El archivo **third‑party‑6.2.zip** se puede descargar de Google Drive
-  con [este
-  hipervínculo](https://drive.google.com/file/d/12qLFiK-4PRUfJfg2EDCS5Jq13o_wKRRu/view?usp=sharing).
-
-### Versión 6.3
-
-La versión 6.3 ofrece numerosas correcciones y mejoras, entre las que
-destacan:
-
-- Soporte para la versión 18 de PostgreSQL.
-
-- Soporte para la versión 38 de WildFly:
-
-- [Implementación de operaciones de importación de archivos
-  CSV](meta-programacion-apendices#implementación-de-operaciones-de-importación-de-archivos-csv).
-
-- Nuevo servicio REST para la [Regeneración de
-  Tokens](meta-programacion-apendices#regeneración-de-tokens).
-
-- Definición de parámetros de operaciones de negocio para una URL o un
-  documento incrustado, usando las anotaciones
-  [UniformResourceLocator](#anotación-uniformresourcelocator-1) y
-  [EmbeddedDocument](#anotación-embeddeddocument-1), respectivamente.
-
-- Nuevas clases de parámetros extendidos,
-  [GoogleCalendarParameter](#calendarios-de-google-calendar-1),
-  [GoogleMapParameter](#mapas-de-google-maps-1) y
-  [YouTubeParameter](#vídeos-de-youtube-1), para facilitar la definición
-  de parámetros que contengan la definición de calendarios de Google
-  Calendar, mapas de Google Maps y vídeos de YouTube, respectivamente.
-
-- Nuevas clases de propiedades extendidas,
-  [GoogleCalendarProperty](meta-programacion-operaciones#calendarios-de-google-calendar),
-  [GoogleMapProperty](meta-programacion-operaciones#mapas-de-google-maps) y
-  [YouTubeProperty](meta-programacion-operaciones#vídeos-de-youtube), para facilitar la definición de
-  propiedades que contengan la definición de calendarios de Google
-  Calendar, mapas de Google Maps y vídeos de YouTube, respectivamente.
-
-- Nuevo componente para la [generación de mapas de Google
-  Maps](meta-programacion-apendices#generación-de-mapas-de-google-maps).
-
-- Nuevo elemento **personalizedAccess** en la anotación
-  [OperationClass](meta-programacion-operaciones#anotación-operationclass) para especificar el tipo
-  de control de acceso personalizado de la operación.
-
-- Nuevo elemento **fileField** en la anotación
-  [InstanceReference](meta-programacion-operaciones#anotación-instancereference) para especificar el
-  nombre de la propiedad de la instancia donde se almacena la referencia
-  al archivo generado por la operación.
-
-- Nuevo elemento **bpi** en la anotación
-  [EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) para especificar si se
-  genera, o no, una implementación personalizable del código BPL
-  (Business Process Logic) para la entidad.
-
-- Nuevo elemento **assistants** en la anotación
-  [EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) para especificar las clases
-  de página de la entidad para las que se debe generar el asistente.
-
-- Nuevo atributo extraordinario de proyecto maestro,
-  **DISABLE_CSV_IMPORTER_GENERATION**, para inhabilitar la generación de
-  código de importación de archivos CSV.
+- Nuevas clases para la [Definición de rutinas de
+  usuario](meta-programacion-proyectos#definición-de-rutinas-de-usuario).
 
 - Nuevo método
-  [setPdfElectronicSignatureEnabled](meta-programacion-proyectos#método-setpdfelectronicsignatureenabledenabled)
-  para especificar si se agrega, o no, una firma electrónica a los
-  archivos PDF que producen las operaciones de negocio para generar
-  informes.
+  [setProjectChangeOwn2FAMethodEnabled](meta-programacion-proyectos#método-setprojectchangeown2famethodenabled)
+  para especificar si el proyecto generado debe tener habilitada, o no,
+  la función de registro del método de autenticación de dos factores
+  (2FA) del propio usuario.
 
 - Nuevo método
-  [setUrlHmacSignatureEnabled](meta-programacion-proyectos#método-seturlhmacsignatureenabled) para
-  especificar si se agrega, o no, una firma HMAC a las URL para
-  compartir los informes que producen las operaciones de negocio.
+  [setLoginPasswordAutoComplete](meta-programacion-proyectos#método-setloginpasswordautocomplete)
+  para especificar el valor del atributo autocomplete del password en la
+  página de login.
+
+- Nuevo elemento **proofOfPresence** en las anotaciones
+  [OperationClass](meta-programacion-operaciones#anotación-operationclass),
+  [EntityInsertOperation](meta-programacion-entidades-parte-1#anotación-entityinsertoperation),
+  [EntityUpdateOperation](meta-programacion-entidades-parte-1#anotación-entityupdateoperation) y
+  [EntityDeleteOperation](meta-programacion-entidades-parte-1#anotación-entitydeleteoperation), para
+  especificar si la operación requiere una prueba de presencia
+  (verificación de usuario) usando una passkey para poder ejecutarla.
+
+- Nuevo elemento **returnUponCommit** en la anotación
+  **EntityReferenceSearch**, para especificar si la vista (página) que
+  se utiliza para la búsqueda y selección debe retornar automáticamente
+  después de confirmar los cambios.
 
 - Nuevo método
-  [setUrlExpirationDateParameter](meta-programacion-operaciones#método-seturlexpirationdateparameter)
-  para establecer el parámetro de la operación que corresponde a la
-  fecha de expiración del URL del archivo del informe generado por la
+  [setFacadeServiceLenientCriteriaAllowed](meta-programacion-entidades-parte-1#método-setfacadeservicelenientcriteriaallowed)
+  para especificar si el servicio web de fachada generado para la
+  entidad permite, o no, que los criterios de búsqueda hagan referencia
+  a columnas cuyo acceso esté restringido para el usuario.
+
+- Nuevos métodos [setDefaultActionLabel](meta-programacion-operaciones#método-setdefaultactionlabel)
+  y [setLocalizedActionLabel](meta-programacion-operaciones#método-setlocalizedactionlabel) para
+  especificar la etiqueta de acción de la operación que se utiliza en el
+  Menú de Acciones.
+
+- Nuevo método [setE164RegionCode](meta-programacion-proyectos#método-sete164regioncode) para
+  especificar la región que determina el plan nacional de numeración
+  telefónica (E.164) predeterminado del proyecto.
+
+- Nuevas propiedades extendidas, para definir propiedades que
+  representan longitud, latitud y elevación: **LongitudeProperty**,
+  **LatitudeProperty** y **ElevationProperty**.
+
+- Nuevos parámetros extendidos, para definir parámetros que representan
+  longitud, latitud y elevación: **LongitudeParameter**,
+  **LatitudeParameter** y **ElevationParameter**.
+
+- Nuevo método **setGeoJsonCoordinates** para especificar las
+  propiedades que representan las coordenadas geográficas (longitud,
+  latitud y elevación) de la entidad.
+
+- Nuevo elemento JSON en la enumeración **ExportFileType**, para generar
+  archivos de valores en notación de objetos JavaScript, incluyendo JSON
+  en el valor del elemento **fileTypes** de la anotación
+  **ExportOperationClass**.
+
+- Nuevo elemento **defaultJsonPointer** en la anotación
+  **PropertyField**, para especificar el JSON Pointer (RFC 6901)
+  predeterminado de la propiedad.
+
+- Nuevo elemento **defaultJsonPointerType** en la anotación
+  **PropertyField**, para especificar el tipo de JSON Pointer
+  predeterminado de la propiedad.
+
+- Nuevo atributo extraordinario de proyecto maestro,
+  **DISABLE_JSON_IMPORTER_GENERATION**, para inhabilitar la generación
+  de código de importación de archivos JSON.
+
+- Nuevo elemento **mode** en las anotaciones **EntityTableView**,
+  **EntityDetailView** y **EntityTreeView**, para especificar el tipo de
+  vistas (páginas) que se generan para la entidad (páginas de Consulta,
+  Registro o ambas).
+
+- Nuevo elemento **CAPITALIZED_NAME** en la enumeración **LetterCase**,
+  para convertir el primer carácter de cada palabra a mayúscula,
+  exceptuando las partículas preposicionales o nobiliarias tales como
+  de, del, de la, d’, l’, o’, etc.
+
+- Nuevo elemento **repeatable** en la anotación
+  **ProcessOperationClass**, para especificar si si el proceso puede ser
+  ejecutado repetidamente sobre el mismo recurso o contexto; por
+  ejemplo, en operaciones idempotentes, recálculos, propagaciones o
+  pasos de rutinas de usuario ya completados.
+
+- Nuevo elemento **speakable** en la anotación **StringField**, para
+  especificar si la propiedad permite, o no, el dictado de su valor
+  mediante reconocimiento de voz en las vistas (páginas) de la
   aplicación.
 
-- Nuevo método
-  [setRequestClientCertificateEnabled](meta-programacion-proyectos#método-setrequestclientcertificateenabled)
-  para especificar si el servidor solicita (pero no exige) un
-  certificado digital en el protocolo SSL.
-
-- Nuevo método
-  [setRequireClientCertificateEnabled](meta-programacion-proyectos#método-setrequireclientcertificateenabled)
-  para especificar si el servidor exige un certificado digital en el
-  protocolo SSL.
-
-- Nuevo método
-  [setValidClientCertificateSubFor2FAEnabled](meta-programacion-proyectos#método-setvalidclientcertificatesubfor2faenabled)
-  para especificar si la aplicación puede omitir la segunda fase de
-  autenticación (2FA) cuando se presentó un certificado digital válido.
-
-- Nuevo método
-  [setWebTransportGuarantee](meta-programacion-proyectos#método-setwebtransportguarantee) para
-  especificar nivel de protección requerido para los datos durante la
-  transmisión entre cliente y servidor que debe utilizar el módulo Web
-  del proyecto generado.
-
-- Nuevo método
-  [setWebApiTransportGuarantee](meta-programacion-proyectos#método-setwebapitransportguarantee)
-  para especificar el nivel de protección requerido para los datos
-  durante la transmisión entre cliente y servidor que debe utilizar el
-  módulo Web API del proyecto generado.
-
-- Nuevos métodos [setWebTokenAuthMethod](meta-programacion-proyectos#método-getwebtokenauthmethod)
-  y [setWebApiTokenAuthMethod](meta-programacion-proyectos#método-getwebapitokenauthmethod) para
-  establecer el mecanismo de autenticación que utiliza el módulo Web y
-  el módulo Web API del proyecto para generar tokens JWT.
-
-- Nueva anotación [PasswordField](meta-programacion-operaciones#anotación-passwordfield) para definir
-  parámetros y propiedades de contraseñas.
-
-- Nueva sobrecarga del método **setInitialValue(ListOptionsReference)**
-  para establecer el valor inicial de parámetros y propiedades que
-  referencian una entidad, y cuyo valor se busca mediante una lista
-  desplegable (drop-down list) o un grupo de botones de radio (radio
-  buttons).
-
-- Nuevo método
-  [setDubiousKeyFieldsWarningEnabled](meta-programacion-entidades-parte-3#método-setdubiouskeyfieldswarningenabled)
-  para definir si se debe, o no, emitir un mensaje de advertencia cuando
-  una clave tiene campos considerados dudosos.
-
-- El valor predeterminado del elemento
-  **defaultEntityTableViewResponsiveMode** de los proyectos maestros,
-  establecido mediante el método
-  **setDefaultEntityTableViewResponsiveMode**, cambió de NONE a AUTO.
-
 #### ADVERTENCIAS
 
-- Con esta versión se debe utilizar la librería de terceras partes 6.3.
-  El archivo **third‑party‑6.3.zip** se puede descargar de Google Drive
+- Con esta versión se debe utilizar la librería de terceras partes 7.0.
+  El archivo **third‑party‑7.0.zip** se puede descargar de Google Drive
   con [este
-  hipervínculo](https://drive.google.com/file/d/1JNbg28G1nmjhgxi0aqSbF1lS6yHrQipd/view?usp=sharing).
+  hipervínculo](https://drive.google.com/file/d/1eFOaU5oMYr0o70eQ9dB-ROYK1CsKKcEz/view?usp=sharing).
 
-- El tipo de dato del elemento **descending** de la anotación
-  **EntityReferenceSearch** cambió de `boolean` a `Kleenean`. <u>Este
-  cambio provocará errores de compilación en los meta-proyectos que
-  actualmente utilizan este elemento</u>. A partir de ahora, en lugar de
-  usar `true` o `false`, debe usarse `Kleenean.TRUE` o `Kleenean.FALSE`,
-  respectivamente.
+- A partir de esta versión, los proyectos generados utilizan Apache
+  Log4j versión 2, reemplazando la antigua versión 1.2.17. Si, como
+  parte de la refinación de proyectos generados con versiones anteriores
+  de **jee2**, se han agregado clases Java que utilizan Log4j versión 1,
+  <u>tales clases deben ser actualizadas para que utilicen Log4j versión
+  2.</u> Para permitir que esta actualización pueda ser llevada por
+  etapas, los proyectos generados con esta versión incluyen entre sus
+  dependencias la librería puente de Log4j (log4j-1.2-api). Esto
+  significa que clases Java que utilizan Log4j versión 1 seguirán
+  funcionando correctamente y sus mensajes serán redirigidos de forma
+  transparente al motor de Log4j versión 2. **Sin embargo, el archivo
+  log4j.properties debe ser reemplazado por su equivalente log4j2.xml**.
 
-- La anotación [PasswordField](meta-programacion-operaciones#anotación-passwordfield) sustituye al
-  atributo **password** de las anotaciones **ParameterField** y
-  **PropertyField**, el cual ha sido etiquetado como obsoleto
-  (Deprecated) y ya no debe utilizarse. Por ahora no se elimina, para
-  mantener la compatibilidad con versiones anteriores, pero será
-  eliminado en una próxima versión.
+- La inclusión de la librería puente de Log4j es una medida transitoria
+  para facilitar la actualización. En una futura versión de **jee2**, la
+  librería ya no será agregada a las dependencias de los proyectos
+  generados.
 
-### Versión 6.4
+- A partir de esta versión, los proyectos generados utilizan Apache
+  Commons Lang versión 3, reemplazando la antigua versión 2.6. Si, como
+  parte de la refinación de proyectos generados con versiones anteriores
+  de **jee2**, se han agregado clases Java que utilizan Commons Lang
+  versión 2, <u>tales clases deben ser actualizadas para que utilicen la
+  versión 3</u>, cambiando los import de org.apache.commons.lang a
+  org.apache.commons.lang3. Además, ciertas clases como WordUtils y
+  StringEscapeUtils fueron transferidas al paquete
+  org.apache.commons.text de la librería Apache Commons Text; por lo
+  tanto, los proyectos generados también incluyen la librería Commons
+  Text entre sus dependencias.
 
-La versión 6.4 ofrece numerosas correcciones y mejoras, entre las que
-destacan:
+- A partir de esta versión, los proyectos generados utilizan Apache
+  Commons Collections versión 4, reemplazando la antigua versión 3.2.2.
+  Si, como parte de la refinación de proyectos generados con versiones
+  anteriores de **jee2**, se han agregado clases Java que utilizan
+  Commons Collections versión 3, <u>tales clases deben ser actualizadas
+  para que utilicen la versión 4</u>, cambiando los import de
+  org.apache.commons.collections a org.apache.commons.collections4.
+  Además, dado que la clase ExtendedProperties fue eliminada en la
+  versión 4, los proyectos generados incluyen entre sus dependencias la
+  librería Apache Commons Configuration 2 la cual contiene la clase
+  org.apache.commons.configuration2.PropertiesConfiguration que puede
+  ser utilizada como base para reemplazar ExtendedProperties.
 
-- Soporte para la versión 39 de WildFly.
+- Algunos componentes, previamente marcados como obsoletos, han sido
+  eliminados:
 
-- Nuevos métodos para especificar la política del acceso con Google a
-  nivel de módulo:
+  - Anotación **Filter**. En su lugar se debe utilizar el elemento
+    **restrictedAccess** de la anotación
+    **EntityReferenceConversionValidation**.
 
-  - [setWebGoogleSignIn](meta-programacion-proyectos#método-setwebgooglesignin)
+  - Elemento **password** de las anotaciones **ParameterField** y
+    **PropertyField**. En su lugar se debe utilizar la anotación
+    **PasswordField**.
 
-  - [setWebApiGoogleSignIn](meta-programacion-proyectos#método-setwebapigooglesignin)
+  - Enumeración **BusinessKeyType**. El tipo de datos de las claves de
+    negocio sigue siendo el tipo de datos de la propiedad anotada con
+    **BusinessKey**.
 
-- Nuevo campo **settings** en la clase **ImportarArchivoCSV** para
-  definir el formato de fechas y/u horas y números de las [operaciones
-  de importación de archivos
-  CSV](meta-programacion-apendices#implementación-de-operaciones-de-importación-de-archivos-csv).
+  - Campos PHONE_NUMBER_VALIDATOR y LOCAL_PHONE_NUMBER_VALIDATOR en
+    entidades y operaciones. En su lugar, las propiedades y parámetros
+    correspondientes a números telefónicos deben utilizar el convertidor
+    PHONE_NUMBER_CONVERTER y LOCAL_PHONE_NUMBER_CONVERTER, para números
+    telefónicos internacionales y locales, respectivamente. Las
+    propiedades y parámetros de las siguientes clases no necesitan
+    correcciones:
 
-- Nuevo método
-  [setAddOrderByToEntityViews](meta-programacion-proyectos#método-setaddorderbytoentityviews) para
-  establecer si el criterio de ordenamiento de las operaciones select,
-  export y report de las vistas (páginas) de consulta y/o registro de la
-  entidad debe ser, o no, agregado a la definición (DDL) de las vistas
-  (SQL) utilizadas por las páginas de la entidad. El valor
-  predeterminado de este atributo es `false`.
+    - InternationalPhoneNumberProperty
 
-- Nuevo método
-  [setClientCertificateLoggingEnabled](meta-programacion-proyectos#método-setclientcertificateloggingenabled)
-  para especificar si la aplicación puede omitir la segunda fase de
-  autenticación (2FA) cuando se presentó un certificado digital válido.
+    - InternationalSmartphoneNumberProperty
 
-- Nuevo método
-  [setProjectChangeOwnCalendarEnabled](meta-programacion-proyectos#método-setprojectchangeowncalendarenabled)
-  para especificar si el proyecto generado debe tener habilitada, o no,
-  la función de cambio de calendario del propio usuario.
+    - LocalPhoneNumberProperty
 
-- Nuevo método
-  [setProjectPasskeyLoginEnabled](meta-programacion-proyectos#método-setprojectpasskeyloginenabled)
-  para especificar si el proyecto generado debe tener habilitada, o no,
-  la función de autenticación con passkeys.
+    - LocalSmartphoneNumberProperty
 
-- Nuevo método
-  [setProjectChangeOwnPasskeyEnabled](meta-programacion-proyectos#método-setprojectchangeownpasskeyenabled)
-  para especificar si el proyecto generado debe tener habilitada, o no,
-  la función de registro de passkeys del propio usuario.
+    - InternationalPhoneNumberParameter
 
-- Nuevo atributo extraordinario de proyecto maestro,
-  **TOGGLE_PASSWORD_ALLOWED**, para especificar si la interfaz gráfica
-  de la aplicación puede utilizar íconos para mostrar u ocultar el valor
-  de los campos de contraseña en texto plano. Su valor por omisión es
-  `true`.
+    - InternationalSmartphoneNumberParameter
 
-- Nueva anotación [EntityHooks](meta-programacion-entidades-parte-1#anotación-entityhooks) para configurar
-  la generación de métodos de intercepción (hooks) en los componentes de
-  la capa de persistencia (Facades) de la entidad. Estos métodos
-  permiten la ejecución de lógica técnica o de preparación mediante
-  interceptores de Jakarta EE antes de las operaciones de base de datos.
+    - LocalPhoneNumberParameter
 
-- Nueva instancia **nativeProcessMonitorSchedule** de la clase
-  **JobSchedule** para definir el horario de ejecución del [monitor de
-  procesos nativos](meta-programacion-apendices#monitor-de-procesos-nativos) en el método
-  **configureGenerator** del proyecto maestro.
+    - LocalSmartphoneNumberParameter
 
-- Se agregaron plantillas de informes para JasperReports versión 7, que
-  pueden ser utilizadas por el *Asistente* para nuevos informes de
-  Jaspersoft Studio versión 7. Estas plantillas se generan en el
-  subdirectorio
-  <u>/source/development/resources/reporting/jasper/studio/templates/7</u>
-  del proyecto generado.
+- El atributo que determina el plan nacional de numeración telefónica
+  (E.164) predeterminado del proyecto no tiene un valor predefinido y,
+  por lo tanto, a partir de esta versión es necesario ejecutar el método
+  **setE164RegionCode** en los métodos **configureBuilder** de todos los
+  proyectos maestros.
 
-- Nueva función [AutoPreserve](meta-programacion-proyectos#autopreserve) para evitar la
-  sobreescritura de los archivos generados cuando su nuevo contenido sea
-  equivalente al del archivo existente.
+- Algunos componentes han sido marcados como obsoletos (@Deprecated) y
+  serán eliminados en una versión posterior.
 
-Además, la versión 6.4 incorpora importantes correcciones y mejoras en
-las plantillas de componentes del Módulo de Control de Acceso, los
-servicios Web y del [Gestor Contextual de Certificados de
-Cliente](meta-programacion-apendices#apéndice-7-gestor-contextual-de-certificados-de-cliente).
+  - Constante **HELP_WINDOW_WIDTH_KEY** de la clase
+    **ProjectAttributeKeys**. A partir de esta versión la ventana de
+    ayuda es *responsive*.
 
-#### ADVERTENCIAS
+  - Elemento **csv** de la anotación **EntityCodeGen**. A partir de esta
+    versión, cada entidad puede tener varias operaciones de importación,
+    no solo de archivos CSV, también de archivos JSON; el código de
+    importación se genera para las operaciones de clase que extiendan
+    ProcessOperation e implementen CsvImportOperation o
+    JsonImportOperation.
 
-- Con esta versión se debe utilizar la librería de terceras partes 6.4.
-  El archivo **third‑party‑6.4.zip** se puede descargar de Google Drive
-  con [este
-  hipervínculo](https://drive.google.com/file/d/19ll8pdUlcDUA-tKjivGjH9rn5zGisN41/view?usp=sharing).
+  - Método **of()** de la clase **CsvImportSettings**. En su lugar se
+    debe utilizar el método **of(ProcessOperation operation)** en
+    operaciones de procesos que implementan la interfaz
+    **CsvImportOperation**, pasando `this` como parámetro.
 
-- El módulo de Control de Acceso de esta versión incorpora un mecanismo
-  de protección de la tabla **usuario** que permite las inserciones de
-  filas y las actualizaciones de las columnas que definen la identidad,
-  los canales de comunicación y recuperación y los privilegios
-  especiales del usuario solo a través de la interfaz Web de las
-  aplicaciones generadas. En consecuencia, el uso de herramientas de
-  gestión de bases de datos tales como DBeaver, SQL Developer, pgAdmin,
-  etc., requiere la desactivación de los disparadores `BEFORE INSERT`
-  y/o `BEFORE UPDATE`, y su posterior reactivación tan pronto haya
-  concluido la tarea.
+  - Métodos de proyectos Maestro:
 
-- A partir de esta versión, las plantillas de informes para
-  JasperReports versión 6 son generadas en el subdirectorio
-  <u>/</u><u>source/development/resources/reporting/jasper/studio/templates/6</u>
-  del proyecto generado; las plantillas generadas por versiones
-  anteriores no son eliminadas, ya que podrían estar siendo utilizadas
-  por Jaspersoft Studio versión 6. Se recomienda cambiar la ruta de las
-  plantillas en Jaspersoft Studio y luego eliminar el subdirectorio que
-  contiene las plantillas anteriores, es decir, el subdirectorio
-  <u>/</u><u>source/development/resources/reporting/jasper//templates</u>.
-  Por otra parte, a partir de esta versión, las plantillas y los
-  informes generados para JasperReports versión 6 utilizan las hojas de
-  estilo generadas con sufijo **jr6**; por ejemplo,
-  showcase1020**jr6**.jrtx. Las hojas de estilo generadas por la versión
-  anterior (sin sufijo jr6) no se eliminan porque podrían haber sido
-  personalizadas; en ese caso, es necesario eliminar la hoja generada y
-  copiar la personalizada, agregándole el sufijo jr6. Las hojas de
-  estilo de para JasperReports versión 7 siempre han sido generadas con
-  sufijo **jr7**, de modo que nada hay que hacer al respecto.
+    - **setWebAuthMethod** y **setWebApiAuthMethod**, dado que a partir
+      de esta versión la autenticación se hace mediante Jakarta Security
+      4.0, ejecutar estos métodos no tiene ningún efecto.
 
-- El mecanismo de validación de carga de archivos en las aplicaciones
-  generadas posee una arquitectura de seguridad sumamente robusta basada
-  en la inspección profunda de bytes. Esta implementación es 100%
-  efectiva para detectar e impedir la suplantación de extensiones en
-  formatos que poseen firmas binarias estáticas o *magic numbers*, tales
-  como documentos PDF, imágenes (GIF, JPG, JPEG, PNG), ejecutables, y
-  archivos multimedia. Sin embargo, la validación no es 100% efectiva
-  frente a archivos de texto plano (CSV, TXT, etc.) o formatos
-  documentales modernos basados en contenedores ZIP como los documentos
-  de MS Office (DOCX, XLSX, PPTX, etc.), dado que la lectura parcial en
-  memoria por motivos de rendimiento impide descomprimir el contenedor,
-  forzando al sistema a activar un protocolo de contingencia que confía
-  en los encabezados MIME declarados por el navegador del cliente. Por
-  tal motivo, se recomienda restringir el acceso a las operaciones que
-  permiten cargar archivos de este segundo grupo a usuarios capaces de
-  verificar el contenido de los archivos antes de cargarlos.
+    - Métodos para controlar advertencias adicionales y sugerencias
+      durante la compilación: **isShowDeprecation**,
+      **setShowDeprecation**, **isLintDeprecation**,
+      **setLintDeprecation**, **isLintUnchecked**, **setLintUnchecked**.
+      En su lugar se deben utilizar los métodos del campo
+      **xlintSettings** del proyecto Maestro; por ejemplo:
+
+``` java
+@Override
+public void configureGenerator() {
+    super.configureGenerator();
+    xlintSettings.deprecation(true).unchecked(true);
+}
+```
+
+- A partir de esta versión, `CascadeType.REFRESH` ya no siempre se
+  agrega automáticamente al elemento `cascade` de las anotaciones
+  `@OneToMany` cuando incluya `CascadeType.PERSIST`, `CascadeType.MERGE`
+  o `CascadeType.REMOVE`; por lo tanto, `CascadeType.REFRESH` debe ser
+  agregado en las anotaciones donde sea necesario.
+
+- A partir de esta versión, cambia la nomenclatura de las clases de
+  importación de archivos CSV que se generan en el paquete
+  ***root*.ejb.csv.importer.impl** del subdirectorio **src\main\java**
+  del módulo EJB de la aplicación, donde ***root*** corresponde al
+  nombre del paquete raíz del proyecto. Anteriormente se generaba una
+  sola clase por entidad, con el nombre ***Entidad*CsvImporterImpl**,
+  donde ***Entidad*** corresponde al nombre de la entidad. A partir de
+  esta versión, se genera una clase por cada operación de importación de
+  la entidad; y las clases se llaman ***EntidadOperacion*Impl**, donde
+  ***Operacion*** corresponde al nombre de la operación. Las clases
+  generadas por las versiones anteriores, ***Entidad*CsvImporterImpl**,
+  tendrán errores de compilación, y deberán ser eliminadas después de
+  copiar el código personalizado que se les haya agregado, si hubiere, a
+  las nuevas clases ***EntidadOperacion*Impl**. Además, los métodos
+  `dateParser()`, `timeParser()`, `timestampParser()` y
+  `numberParser()`han sido marcados como obsoletos (Deprecated) y ya no
+  deben utilizarse. En su lugar, se debe configurar la operación de
+  importación en el meta-proyecto, utilizando los *fluent setters* del
+  campo `settings` de la clase `ImportarArchivoCSV` en el método
+  `settleOperations` de la entidad. Por ahora estos métodos no se
+  eliminan, para mantener la compatibilidad con versiones anteriores;
+  pero podrían eliminarse en una futura versión. Adicionalmente, los
+  campos de la clase **FileImporterBaseLine**, utilizados en las clases
+  ***EntidadOperacion*Impl** (que sustituyen a las clases
+  ***Entidad*CsvImporterImpl**), han sido renombrados para evitar
+  colisiones con los nombres de las propiedades de la entidad.
+
+<table style="width:98%;" data-custom-style="Tablaconcuadrcula">
+<colgroup>
+<col style="width: 48%" />
+<col style="width: 49%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Nombre anterior</strong></th>
+<th><strong>Nuevo nombre</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="sourceCode" id="cb1"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>archivo</span></code></pre></div></td>
+<td><div class="sourceCode" id="cb2"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>importedFile</span></code></pre></div></td>
+</tr>
+<tr>
+<td><div class="sourceCode" id="cb3"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>linea</span></code></pre></div></td>
+<td><div class="sourceCode" id="cb4"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>lineNumber</span></code></pre></div></td>
+</tr>
+<tr>
+<td><div class="sourceCode" id="cb5"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>campos</span></code></pre></div></td>
+<td><div class="sourceCode" id="cb6"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>lineFields</span></code></pre></div></td>
+</tr>
+<tr>
+<td><div class="sourceCode" id="cb7"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>texto</span></code></pre></div></td>
+<td><div class="sourceCode" id="cb8"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>lineString</span></code></pre></div></td>
+</tr>
+<tr>
+<td><div class="sourceCode" id="cb9"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>errores</span></code></pre></div></td>
+<td><div class="sourceCode" id="cb10"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>lineErrors</span></code></pre></div></td>
+</tr>
+</tbody>
+</table>
+
+> Estos campos se utilizan en el método **iniciar** de la clase interna
+> **Linea*Entidad*** de las clases ***EntidadOperacion*Impl**.
+
+- A partir de esta versión, algunos campos estáticos de la clase
+  **TimeUtils** han sido eliminados. Estos son:
+
+  - ``` java
+    DEFAULT_DATE_FORMATTER
+    ```
+
+  - ``` java
+    DEFAULT_TIME_FORMATTER
+    ```
+
+  - ``` java
+    DEFAULT_TIMESTAMP_FORMATTER
+    ```
+
+- Otros campos estáticos de la clase **TimeUtils**, que antes eran
+  públicos, ahora son privados y, por lo tanto, ya no son accesibles
+  desde otras clases. Esto causará errores de compilación en las clases
+  que actualmente los utilizan. En su lugar, se agregaron campos con el
+  mismo nombre más el sufijo \_V7, que son *thread-safe*. Los campos
+  ahora privados son de clase **SimpleDateFormat**. Los nuevos campos
+  son de clase **DateTimeFormatter**. La siguiente tabla muestra la
+  correspondencia entre los campos privados y públicos.
+
+<table style="width:98%;" data-custom-style="Tablaconcuadrcula">
+<colgroup>
+<col style="width: 48%" />
+<col style="width: 49%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>private static final SimpleDateFormat</strong></th>
+<th><strong>public static final DateTimeFormatter</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="sourceCode" id="cb1"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>JDBC_DATE_FORMATTER</span></code></pre></div></td>
+<td><div class="sourceCode" id="cb2"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>JDBC_DATE_FORMATTER_V7</span></code></pre></div></td>
+</tr>
+<tr>
+<td><div class="sourceCode" id="cb3"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>JDBC_TIME_FORMATTER</span></code></pre></div></td>
+<td><div class="sourceCode" id="cb4"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>JDBC_TIME_FORMATTER_V7</span></code></pre></div></td>
+</tr>
+<tr>
+<td><div class="sourceCode" id="cb5"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>JDBC_TIMESTAMP_FORMATTER</span></code></pre></div></td>
+<td><div class="sourceCode" id="cb6"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>JDBC_TIMESTAMP_FORMATTER_V7</span></code></pre></div></td>
+</tr>
+<tr>
+<td><div class="sourceCode" id="cb7"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>SIMPLE_DATE_FORMATTER</span></code></pre></div></td>
+<td><div class="sourceCode" id="cb8"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>SIMPLE_DATE_FORMATTER_V7</span></code></pre></div></td>
+</tr>
+<tr>
+<td><div class="sourceCode" id="cb9"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>SIMPLE_TIME_FORMATTER</span></code></pre></div></td>
+<td><div class="sourceCode" id="cb10"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>SIMPLE_TIME_FORMATTER_V7</span></code></pre></div></td>
+</tr>
+<tr>
+<td><div class="sourceCode" id="cb11"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>SIMPLE_TIMESTAMP_FORMATTER</span></code></pre></div></td>
+<td><div class="sourceCode" id="cb12"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>SIMPLE_TIMESTAMP_FORMATTER_V7</span></code></pre></div></td>
+</tr>
+<tr>
+<td><div class="sourceCode" id="cb13"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>VERY_SIMPLE_DATE_FORMATTER</span></code></pre></div></td>
+<td><div class="sourceCode" id="cb14"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>VERY_SIMPLE_DATE_FORMATTER_V7</span></code></pre></div></td>
+</tr>
+<tr>
+<td><div class="sourceCode" id="cb15"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>VERY_SIMPLE_TIME_FORMATTER</span></code></pre></div></td>
+<td><div class="sourceCode" id="cb16"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>VERY_SIMPLE_TIME_FORMATTER_V7</span></code></pre></div></td>
+</tr>
+<tr>
+<td><div class="sourceCode" id="cb17"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>VERY_SIMPLE_TIMESTAMP_FORMATTER</span></code></pre></div></td>
+<td><div class="sourceCode" id="cb18"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>VERY_SIMPLE_TIMESTAMP_FORMATTER_V7</span></code></pre></div></td>
+</tr>
+</tbody>
+</table>
+
+> Tenga en cuenta que existen dos sutiles diferencias de comportamiento
+> algorítmico entre **SimpleDateFormat** y **DateTimeFormatter** al
+> utilizar los campos V7:
+
+- Fechas históricas: **SimpleDateFormat** utiliza el calendario Juliano
+  para fechas previas al 15 de octubre de 1582, mientras que
+  **DateTimeFormatter** proyecta el calendario Gregoriano de forma
+  retrospectiva, aplicando sus reglas matemáticas hacia el pasado de
+  forma infinita. Esto causará que la misma fecha histórica se formatee
+  con una diferencia de varios días con el resultado de
+  **SimpleDateFormat**.
+
+- Configuración Regional: Los campos **SimpleDateFormat** utilizan el
+  Locale del proyecto y marcadores personalizados para AM y PM. Los
+  nuevos campos **DateTimeFormatter** utilizan el Locale por defecto de
+  la máquina virtual (JVM). Aunque los patrones de formato actuales son
+  estrictamente numéricos y el resultado es idéntico, si algún patrón se
+  modifica para incluir texto, por ejemplo, MMM para meses o para
+  agregar marcadores AM/PM, el idioma del texto dependerá directamente
+  de la configuración del sistema operativo del servidor y no de la
+  configuración del proyecto.
+
+<!-- -->
+
+- A partir de esta versión, el campo estático GLOBAL_NUMBER_FORMATTER de
+  la clase **NumUtils** ha sido eliminado porque **NumberFormat** no es
+  *thread-safe*. Esto causará errores de compilación en las clases que
+  actualmente lo utilizan. En su lugar, utilice el método
+  **getNumberFormat() de NumUtils**, el cual retorna una nueva instancia
+  de **NumberFormat** configurada con el **Locale** del proyecto.
 
 # Meta‑programación
 

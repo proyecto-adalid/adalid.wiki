@@ -1,4 +1,4 @@
-Proyecto Adalid, Plataforma jee2, versión 6.4\
+Proyecto Adalid, Plataforma jee2, versión 7.0\
 Manual de Referencia
 ==============================================
 

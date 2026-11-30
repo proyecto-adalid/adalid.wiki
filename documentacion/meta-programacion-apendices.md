@@ -25,7 +25,7 @@ generadas.
 
 10. ClaseRecurso
 
-11. CilenteServicioWeb
+11. ClienteServicioWeb
 
 12. ColumnasOcultas
 
@@ -75,127 +75,157 @@ generadas.
 
 35. Parametro
 
-36. RangoAgregacion
+36. PorUltimaVez
 
-37. RangoComparacion
+37. RangoAgregacion
 
-38. RastroFuncion
+38. RangoComparacion
 
-39. RastroFuncionPar
+39. RastroFuncion
 
-40. RastroInforme
+40. RastroFuncionPar
 
-41. RastroProceso
+41. RastroInforme
 
-42. RastroProcesoNativo
+42. RastroProceso
 
-43. Recurso
+43. RastroProcesoNativo
 
-44. RecursoValor
+44. Recurso
 
-45. Rol
+45. RecursoUsuario
 
-46. RolAplicacion
+46. RecursoValor
 
-47. RolFiltroFuncion
+47. Rol
 
-48. RolFuncion
+48. RolAplicacion
 
-49. RolFuncionPar
+49. RolFiltroFuncion
 
-50. RolPagina
+50. RolFuncion
 
-51. RolPaginaEspecial
+51. RolFuncionPar
 
-52. RolUsuario
+52. RolPagina
 
-53. RolVistaFuncionSegmento
+53. RolPaginaEspecial
 
-54. Segmento
+54. RolUsuario
 
-55. SeveridadAccesoAnomalo
+55. RolVistaFuncionSegmento
 
-56. SeveridadMensaje
+56. Segmento
 
-57. SubtipoGrafico
+57. SeveridadAccesoAnomalo
 
-58. TareaUsuario
+58. SeveridadMensaje
 
-59. TareaUsuarioCorreo
+59. SubtipoGrafico
 
-60. TareaVirtual
+60. TareaUsuario
 
-61. TipoAccesoAnomalo
+61. TareaUsuarioCorreo
 
-62. TipoAgregacion
+62. TareaVirtual
 
-63. TipoClaseRecurso
+63. TipoAccesoAnomalo
 
-64. TipoComparacion
+64. TipoAgregacion
 
-65. TipoDatoPar
+65. TipoClaseRecurso
 
-66. TipoDominio
+66. TipoComparacion
 
-67. TipoFuncion
+67. TipoDatoPar
 
-68. TipoGrafico
+68. TipoDominio
 
-69. TipoInforme
+69. TipoFuncion
 
-70. TipoNodo
+70. TipoGrafico
 
-71. TipoPagina
+71. TipoInforme
 
-72. TipoParametro
+72. TipoNodo
 
-73. TipoParametroDom
+73. TipoPagina
 
-74. TipoRastroFun
+74. TipoParametro
 
-75. TipoRecurso
+75. TipoParametroDom
 
-76. TipoRestriccionFormatos
+76. TipoRastroFun
 
-77. TipoRol
+77. TipoRecurso
 
-78. TipoUsuario
+78. TipoRestriccionFormatos
 
-79. TipoValor
+79. TipoRol
 
-80. TipoValorCriterio
+80. TipoUsuario
 
-81. TransicionTareaUsuario
+81. TipoValor
 
-82. Usuario
+82. TipoValorCriterio
 
-83. UsuarioFuncion
+83. TransicionTareaUsuario
 
-84. UsuarioFuncionPar
+84. Usuario
 
-85. UsuarioModulo
+85. UsuarioFuncion
 
-86. UsuarioPasskey
+86. UsuarioFuncionPar
 
-87. UsuarioPassword
+87. UsuarioModulo
 
-88. UsuarioSegmento
+88. UsuarioPasskey
 
-89. UsuarioTipoAccesoAnomalo
+89. UsuarioPassword
 
-90. VersionAdalid
+90. UsuarioSegmento
 
-91. VistaFuncion
+91. UsuarioTipoAccesoAnomalo
 
-92. VistaFuncionCol
+92. VersionAdalid
 
-### Entidades opcionales
+93. VistaFuncion
 
-Las siguientes entidades son utilizadas solo por el módulo de Control de
-Pruebas; por lo tanto, solo forman parte de las aplicaciones generadas
-que incluyen ese módulo.
+94. VistaFuncionCol
 
-<!-- -->
+### ENTIDADES OPCIONALES
+
+Las siguientes entidades son utilizadas por módulos o servicios
+específicos y; por lo tanto, solo forman parte de las aplicaciones
+generadas que explícitamente incluyen esos módulos o servicios.
+
+#### Módulo de Configuración Avanzada
+
+1.  ClaseInformeJasper
+
+2.  DatoInformeJasper
+
+3.  ExpresionInformeJasper
+
+4.  PasoRutina
+
+5.  RutinaUsuario
+
+6.  VariableRutina
+
+#### Módulo de Importación de Archivos 
+
+1.  ArchivoImportado
+
+2.  CodigoCaracteres
+
+3.  FormatoArchivoImportado
+
+4.  LineaArchivoImportado
+
+5.  TipoArchivoImportado
+
+#### Módulo de Control de Pruebas
 
 1.  AmbientePrueba
 
@@ -239,21 +269,23 @@ que incluyen ese módulo.
 
 21. TipoResultadoPrueba
 
-#### Otras entidades opcionales
+#### Módulo de Rutinas de Usuario
 
-Las siguientes entidades son utilizadas por el servicio de importación
-de archivos CSV y solo forman parte de las aplicaciones que las incluyan
-explícitamente en alguno de sus módulos.
+1.  CondicionEjecucionPaso
 
-<!-- -->
+2.  CondicionEjecucionRutina
 
-1.  ArchivoImportado
+3.  EjecucionRutinaUsuario
 
-2.  CodigoCaracteres
+4.  EjecucionPasoRutina
 
-3.  LineaArchivoImportado
+5.  EjecucionVariableRutina
 
-4.  TipoArchivoImportado
+6.  PasoRutina
+
+7.  RutinaUsuario
+
+8.  VariableRutina
 
 # Apéndice 2: Operadores de comparación estándar
 
@@ -1113,6 +1145,15 @@ Configuración.
 - [Implementación de operaciones de negocio mediante métodos de clases
   EJB](#implementación-de-operaciones-de-negocio-mediante-métodos-de-clases-ejb)
 
+- [Implementación de operaciones de importación de archivos
+  CSV](#implementación-de-operaciones-de-importación-de-archivos-csv)
+
+- [Implementación de operaciones de importación de archivos
+  JSON](#implementación-de-operaciones-de-importación-de-archivos-json)
+
+- [Implementación de operaciones de importación de archivos
+  ZIP](#implementación-de-operaciones-de-importación-de-archivos-zip)
+
 - [Implementación de operaciones de negocio
   calendarizadas](#implementación-de-operaciones-de-negocio-calendarizadas)
 
@@ -1158,6 +1199,9 @@ Configuración.
 
 - [Firma HMAC de las URL para compartir
   informes](#firma-hmac-de-las-url-para-compartir-informes)
+
+- [Generación de Monolitos
+  Modulares](#generación-de-monolitos-modulares)
 
 ### Visión general
 
@@ -1762,22 +1806,87 @@ los siguientes pasos:
 
 #### *En el meta-proyecto*
 
-Agregar los elementos `importer` y `csv` a la anotación
-[@EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) de la entidad; por ejemplo:
-
-``` java
-@EntityCodeGen(csv = Kleenean.TRUE, importer = "importar")
-```
-
 Agregar a la entidad la operación de importación `ImportarArchivoCSV`
 que se encuentra en el paquete
-`meta.entidad.comun.operacion.importacion`. El nombre del campo debe
-coincidir con el valor del elemento `importer` de la anotación
-`@EntityCodeGen`; por ejemplo:
+`meta.entidad.comun.operacion.importacion`; por ejemplo:
 
 ``` java
-protected ImportarArchivoCSV importar;
+protected ImportarArchivoCSV importarCsv;
 ```
+
+Opcionalmente, configurar la operación de importación utilizando los
+*fluent setters* del campo `settings` de la clase `ImportarArchivoCSV`
+en el método `settleOperations` de la entidad:
+
+- `setLocale(Locale locale)`, para especificar la configuración regional
+  que debe utilizar el método `parse`. Su valor predeterminado es el
+  `Locale` predeterminado del proyecto.
+
+- `setDatePattern(String pattern)`, para especificar el formato de fecha
+  que debe utilizar el método `parse`. Su valor predeterminado es
+  `yyyy-MM-dd`
+
+- `setTimePattern(String pattern)`, para especificar el formato de hora
+  que debe utilizar el método `parse`. Su valor predeterminado es
+  `HH:mm`
+
+- `setTimestampPattern(String pattern)`, para especificar el formato de
+  fecha y hora que debe utilizar el método `parse`. Su valor
+  predeterminado es `dd/MM/yyyy HH:mm`
+
+- `setAmPm(String am, String pm)`, para especificar los marcadores de AM
+  y PM que debe utilizar el método `parse`. Sus valores predeterminados
+  son `AM` y `PM`, respectivamente.
+
+- `setLenient(boolean lenient)`, para especificar si se debe utilizar, o
+  no, la validación flexible de fechas y horas en el método `parse`. Su
+  valor predeterminado es `false`
+
+- `setSeparator(char separator)`, para especificar el carácter utilizado
+  para separar los campos en el archivo CSV. Su valor predeterminado es
+  una coma.
+
+- `setQuoteChar(char quoteChar)`, para especificar el carácter utilizado
+  para encerrar los valores de los campos en el archivo CSV. Su valor
+  predeterminado es una comilla doble.
+
+- `setSkipFirstLine(boolean skip)`, para especificar si se debe omitir
+  la primera línea del archivo CSV porque contiene los nombres de los
+  campos del resto de las líneas. Su valor predeterminado es `false`
+
+Por ejemplo:
+
+``` java
+protected void settleOperations() {
+    super.settleOperations();
+    importarCsv.settings
+        .setLocale(SPANISH)
+        .setDatePattern("dd-MM-yyyy")
+        .setTimePattern("hh:mm a")
+        .setTimestampPattern("dd-MM-yyyy hh:mm a")
+        .setAmPm("A.M.", "P.M.")
+        .setLenient(true);
+}
+```
+
+La clase `ImportarArchivoCSV` tiene métodos públicos que permiten marcar
+grupos de parámetros como campos ocultos, y así forzar el uso de sus
+valores predeterminados. Estos métodos son:
+
+- `hideFieldOptionParameters()`: oculta los parámetros correspondientes
+  a la configuración regional; los patrones de fecha, de hora y de fecha
+  y hora; los marcadores de AM y PM; y la validación flexible.
+
+- `hideFileOptionParameters()`: oculta los parámetros correspondientes
+  al conjunto de caracteres, el separador, las comillas y la omisión de
+  la primera línea del archivo.
+
+- `hideLineActionParameters()`: oculta los parámetros correspondientes a
+  las acciones de actualizar y agregar filas a la base de datos.
+
+- `hideLineOptionParameters()`: oculta los parámetros correspondientes a
+  la cantidad de líneas esperadas y a la de líneas agrupadas para
+  confirmar en lote.
 
 Incluir las siguientes entidades del paquete
 `meta.entidad.comun.operacion.importacion` en alguno de los módulos del
@@ -1796,6 +1905,7 @@ importar archivos CSV de las entidades `Cliente`, `PersonaFisica` y
 `PersonaJurídica`:
 
 ``` java
+package showcase.meta.entidad.configuracion.fija;
 public class TipoArchivoImportado
 extends meta.entidad.comun.operacion.importacion.TipoArchivoImportado {
     public TipoArchivoImportado(Artifact da, Field df) {
@@ -1805,29 +1915,83 @@ extends meta.entidad.comun.operacion.importacion.TipoArchivoImportado {
 }
 ```
 
+A partir de la versión 7.0, las aplicaciones generadas con la plataforma
+**jee2** pueden incluir el módulo
+`meta.proyecto.comun.EntidadesImportacion` en el proyecto maestro; ese
+módulo contiene todas las entidades del paquete
+`meta.entidad.comun.operacion.importacion`; pero aun agregando ese
+módulo al proyecto maestro, sigue siendo necesario incluir la extensión
+de la entidad `TipoArchivoImportado` en alguno de los módulos del
+proyecto maestro.
+
+La opción más recomendable es sustituir el módulo de auditoría en el
+proyecto maestro con una extensión del módulo
+`meta.proyecto.comun.AuditoriaImportacion` en la que se incluya la
+extensión de la entidad `TipoArchivoImportado`; por ejemplo:
+
+package showcase.meta.modulo;
+
+import showcase.meta.entidad.configuracion.fija.TipoArchivoImportado;
+
+public class Auditoria extends meta.proyecto.comun.AuditoriaImportacion
+{
+
+protected TipoArchivoImportado TipoArchivoImportadoExtendido;
+
+}
+
+En el proyecto maestro se sustituye el módulo común de auditoria por la
+extensión anterior:
+
+``` java
+@ProjectModule(menu = Kleenean.TRUE, role = Kleenean.TRUE, roleTypes = {RoleType.PROCESSOR, RoleType.READER})
+protected showcase.meta.modulo.Auditoria modx10;
+```
+
 #### *En el proyecto generado*
 
 Revisar y, en caso de que sea necesario, realizar ajustes a la plantilla
 de implementación de componentes de importación de archivos CSV;
-generada. La plantilla es una clase llamada
-***Entidad*CsvImporterImpl**, donde ***Entidad*** corresponde al nombre
-de la entidad y se genera en el paquete ***root*.ejb.csv.importer.impl**
-en el subdirectorio **src\main\java** del módulo EJB de la aplicación.
+generada. La plantilla es una clase llamada ***EntidadOperacion*Impl**,
+donde ***Entidad*** y ***Operacion*** corresponden al nombre de la
+entidad y de la operación, respectivamente, que se genera en el paquete
+***root*.ejb.csv.importer.impl** en el subdirectorio **src\main\java**
+del módulo EJB de la aplicación.
 
-La clase ***Entidad*CsvImporterImpl** extiende la clase
+La clase ***EntidadOperacion*Impl** extiende la clase
 ***Entidad*CsvImporterBase** e implementa la interfaz
-***Entidad*CsvImporterLocal**. La clase ***Entidad*CsvImporterImpl**
+***Entidad*CsvImporterLocal**. La clase ***EntidadOperacion*Impl**
 contiene la clase interna **Linea*Entidad***. La clase
 **Linea*Entidad*** representa una línea del archivo CSV; sus métodos se
 encargan del análisis sintáctico (*parsing*) de los campos de la línea,
 validar su contenido y obtener valores de campos que no están presentes
 en el archivo.
 
-Los ajustes más frecuentes a la clase ***Entidad*CsvImporterImpl** son:
+Los ajustes más frecuentes a la clase ***EntidadOperacion*Impl** son:
 
-- Reordenar las instrucciones del método `parsear()`de la clase
-  **Linea*Entidad*** para que se ejecuten en el orden en el que se
-  encuentran los campos en el archivo.
+- Agregar los `addPointer` faltantes en el método
+  `newFileImporterContext`; debe haber un `addPointer` para cada campo
+  del archivo, aunque su valor no sea necesario y no se obtenga en el
+  método `parsear`. El método `addPointer` tiene 2 parámetros:
+  `fieldName` y `pointer`. El primero de ellos, `fieldName`, es un
+  nombre arbitrario de campo, que se usa luego en el método `parse`;
+  debe ser único en todo el contexto, es decir, no se debe ejecutar más
+  de un `addPointer` con el mismo `fieldName`. Los métodos `parse`
+  ejecutados en el método `parsear` reciben un `fieldName` como segundo
+  parámetro; el valor del campo se obtiene solo si ese parámetro es
+  igual al `fieldName` de un `addPointer`; de lo contrario, su valor
+  será `null`, pero no dará error, aunque sea requerido; por lo tanto,
+  no es necesario eliminar asignaciones del método `parsear`, basta con
+  no usar el `fieldName` de su método `parse` en un `addPointer`. El
+  segundo parámetro, `pointer`, es uno de los nombres arbitrarios
+  utilizados como `fieldName` en un `addPointer`; por lo general,
+  `pointer` tiene el mismo valor que `fieldName`; pero, en los casos en
+  los que se quiera dar un mismo valor a varias columnas de la tabla en
+  la base de datos, puede ser el `fieldName` de otro `addPointer` cuyo
+  pointer sea igual a su `fieldName`.
+
+- <u>Reordenar los `addPointer` para que queden exactamente en el orden
+  de las columnas en el archivo</u>.
 
 - Codificar métodos para obtener el valor de propiedades que hacen
   referencia a entidades, o hacer *override* de los métodos generados
@@ -1849,63 +2013,13 @@ protected Banco banco(String pdq) {
     return pdq == null ? null : bancoFacade.findByCodigo(pdq);
 }
 
-formaPago = formaPago(parse(this, index++,
+formaPago = formaPago(parse(this, "formaPago",
     CsvImporterDataType.INTEGER, false,
     missing("<cliente.forma_pago>")));
 
-banco = banco (parse(this, index++,
+banco = banco (parse(this, "banco",
     CsvImporterDataType.STRING, false, 30,
     missing("<cliente.banco>")));
-```
-
-- Especificar el formato de fecha que debe utilizar el método `parse`.
-  El formato de fecha predeterminado es `yyyy-MM-dd.` Para especificar
-  uno diferente se debe hacer *override* del método `dateParser()` de la
-  clase *Entidad*CsvImporterBase. Por ejemplo:
-
-``` java
-@Override
-protected SimpleDateFormat dateParser() {
-    return TimeUtils.getSimpleDateFormat("dd/MM/yyyy");
-}
-```
-
-- Especificar el formato de hora que debe utilizar el método `parse`. El
-  formato de hora predeterminado es `HH:mm:ss.` Para especificar uno
-  diferente se debe hacer *override* del método `timeParser()` de la
-  clase *Entidad*CsvImporterBase. Por ejemplo:
-
-``` java
-@Override
-protected SimpleDateFormat timeParser() {
-    return TimeUtils.getSimpleDateFormat("HH:mm");
-}
-```
-
-- Especificar el formato de fecha y hora que debe utilizar el método
-  `parse`. El formato de fecha y hora predeterminado es
-  `yyyy-MM-dd HH:mm:ss.` Para especificar uno diferente se debe hacer
-  *override* del método `timestampParser()` de la clase
-  *Entidad*CsvImporterBase. Por ejemplo:
-
-``` java
-@Override
-protected SimpleDateFormat timestampParser() {
-    return TimeUtils.getSimpleDateFormat("dd/MM/yyyy HH:mm");
-}
-```
-
-- Especificar el formato de números que debe utilizar el método `parse`.
-  El formato de números predeterminado es. El formato correspondiente al
-  `Locale` predeterminado de la aplicación generada. Para especificar
-  uno diferente se debe hacer *override* del método `numberParser()` de
-  la clase *Entidad*CsvImporterBase. Por ejemplo:
-
-``` java
-@Override
-protected NumberFormat numberParser() {
-    return NumUtils.getNumberFormat(Locale.ENGLISH);
-}
 ```
 
 - Codificar métodos para transformar el valor de propiedades de un tipo
@@ -1943,28 +2057,519 @@ protected String getRowSearchCriteria() {
 }
 ```
 
-**NOTA**: A partir de la versión 6.4, el formato de fechas y/u horas y
-números puede ser definido en el meta‑proyecto, utilizando los *setters*
-del campo **settings** de la clase de la operación de importación
-**ImportarArchivoCSV** en el método **settleOperations** de la entidad.
-Por ejemplo, si el nombre del campo de **ImportarArchivoCSV** es
-**importar**:
+**ADVERTENCIA**: A partir de la versión 7.0, cambia la nomenclatura de
+las clases de importación de archivos CSV que se generan en el paquete
+***root*.ejb.csv.importer.impl** del subdirectorio **src\main\java** del
+módulo EJB de la aplicación, donde ***root*** corresponde al nombre del
+paquete raíz del proyecto. Anteriormente se generaba una sola clase por
+entidad, con el nombre ***Entidad*CsvImporterImpl**, donde ***Entidad***
+corresponde al nombre de la entidad. A partir de esta versión, se genera
+una clase por cada operación de importación de la entidad; y las clases
+se llaman ***EntidadOperacion*Impl**, donde ***Operacion*** corresponde
+al nombre de la operación. Las clases generadas por las versiones
+anteriores, ***Entidad*CsvImporterImpl**, tendrán errores de
+compilación, y deberán ser eliminadas después de copiar el código
+personalizado que se les haya agregado, si hubiere, a las nuevas clases
+***EntidadOperacion*Impl**. Además, los métodos `dateParser()`,
+`timeParser()`, `timestampParser()` y `numberParser()`han sido marcados
+como obsoletos (Deprecated) y ya no deben utilizarse. En su lugar, se
+debe configurar la operación de importación en el meta-proyecto,
+utilizando los *fluent setters* del campo `settings` de la clase
+`ImportarArchivoCSV` en el método `settleOperations` de la entidad. Por
+ahora estos métodos no se eliminan, para mantener la compatibilidad con
+versiones anteriores; pero podrían eliminarse en una futura versión.
+
+**Las clases *EntidadOperacion*Impl que ya existen no son regeneradas**.
+Por lo tanto, los ajustes realizados no se pierden al regenerar la
+aplicación; se puede forzar la regeneración de una de estas clases
+eliminando su archivo antes de regenerar la aplicación.
+
+### Implementación de operaciones de importación de archivos JSON
+
+La generación de código para la importación de archivos JSON solo aplica
+a entidades persistentes que no sean enumeraciones. Para generar la
+operación de importación de archivos JSON de una entidad, se deben
+seguir los siguientes pasos:
+
+#### *En el meta-proyecto*
+
+Agregar a la entidad la operación de importación `ImportarArchivoJSON`
+que se encuentra en el paquete
+`meta.entidad.comun.operacion.importacion`; por ejemplo:
+
+``` java
+protected ImportarArchivoJSON importarJson;
+```
+
+Opcionalmente, configurar la operación de importación utilizando los
+*fluent setters* del campo `settings` de la clase `ImportarArchivoJSON`
+en el método `settleOperations` de la entidad:
+
+- `setLocale(Locale locale)`, para especificar la configuración regional
+  que debe utilizar el método `parse`. Su valor predeterminado es el
+  `Locale` predeterminado del proyecto.
+
+- `setDatePattern(String pattern)`, para especificar el formato de fecha
+  que debe utilizar el método `parse`. Su valor predeterminado es
+  `yyyy-MM-dd`
+
+- `setTimePattern(String pattern)`, para especificar el formato de hora
+  que debe utilizar el método `parse`. Su valor predeterminado es
+  `HH:mm`
+
+- `setTimestampPattern(String pattern)`, para especificar el formato de
+  fecha y hora que debe utilizar el método `parse`. Su valor
+  predeterminado es `dd/MM/yyyy HH:mm`
+
+- `setAmPm(String am, String pm)`, para especificar los marcadores de AM
+  y PM que debe utilizar el método `parse`. Sus valores predeterminados
+  son `AM` y `PM`, respectivamente.
+
+- `setLenient(boolean lenient)`, para especificar si se debe utilizar, o
+  no, la validación flexible de fechas y horas en el método `parse`. Su
+  valor predeterminado es `false`
+
+- `setGeoJson(boolean geoJson)`, para especificar que el formato de los
+  archivos a importar es GeoJSON (RFC 7946). Su valor predeterminado es
+  `false`
+
+- `setPrimaryNodePointer(String pointer)`, para especificar el JSON
+  Pointer (RFC 6901) donde comienza el nodo primario del archivo. Para
+  los archivos GeoJSON, su valor predeterminado es `/features`. Para los
+  archivos con formato estándar no hay un valor predeterminado. Para más
+  información sobre el nodo primario, consulte la sección [Archivos JSON
+  con headers y footers](#archivos-json-con-headers-y-footers).
+
+- `setStopperNodePointer(String pointer)`, para especificar el JSON
+  Pointer (RFC 6901) donde finalizan los footers del archivo. No tiene
+  valor predeterminado. Para más información sobre el nodo primario,
+  consulte la sección [Archivos JSON con headers y
+  footers](#archivos-json-con-headers-y-footers).
+
+Por ejemplo:
 
 ``` java
 protected void settleOperations() {
     super.settleOperations();
-    importar.settings.setLocale(SPANISH);
-    importar.settings.setDatePattern("dd-MM-yyyy");
-    importar.settings.setTimePattern("hh:mm a");
-    importar.settings.setTimestampPattern("dd-MM-yyyy hh:mm a");
-    importar.settings.setAmPm("A.M.", "P.M.");
-    importar.settings.setLenient(true);
+    importarJson.settings
+        .setGeoJson(false)
+        .setPrimaryNodePointer("/estaciones")
+        .setStopperNodePointer("/contadores")
+        .setLocale(SPANISH)
+        .setDatePattern("dd-MM-yyyy")
+        .setTimePattern("hh:mm a")
+        .setTimestampPattern("dd-MM-yyyy hh:mm a")
+        .setAmPm("A.M.", "P.M.")
+        .setLenient(true);
 }
 ```
 
-**Las clases *Entidad*CsvImporterImpl que ya existen no son
-regeneradas**. Por lo tanto, los ajustes realizados no se pierden al
-regenerar la aplicación.
+La clase `ImportarArchivoJSON` tiene métodos públicos que permiten
+marcar grupos de parámetros como campos ocultos, y así forzar el uso de
+sus valores predeterminados. Estos métodos son:
+
+- `hideFieldOptionParameters()`: oculta los parámetros correspondientes
+  a la configuración regional; los patrones de fecha, de hora y de fecha
+  y hora; los marcadores de AM y PM; y la validación flexible.
+
+- `hideFileOptionParameters()`: oculta el parámetro correspondiente al
+  conjunto de caracteres del archivo.
+
+- `hideLineActionParameters()`: oculta los parámetros correspondientes a
+  las acciones de actualizar y agregar filas a la base de datos.
+
+- `hideLineOptionParameters()`: oculta los parámetros correspondientes a
+  la cantidad de líneas esperadas y a la de líneas agrupadas para
+  confirmar en lote.
+
+Opcionalmente, especificar los elementos **defaultJsonPointer** y
+**defaultJsonPointerType** en la anotación
+[PropertyField](meta-programacion-entidades-parte-2#anotación-propertyfield) las propiedades de la entidad.
+Por ejemplo:
+
+``` java
+@BusinessKey
+@PropertyField(defaultJsonPointer = "/metadatos/codigo")
+public StringProperty codigo;
+
+@NameProperty
+@PropertyField(defaultJsonPointer = "/metadatos/nombre")
+public StringProperty nombre;
+
+@PropertyField(defaultJsonPointer = "/estados/actualizado/min_value", defaultJsonPointerType = JsonPointerType.HEADER)
+public IntegerProperty minActualizado;
+
+@PropertyField(defaultJsonPointer = "/estados/actualizado/max_value", defaultJsonPointerType = JsonPointerType.HEADER)
+public IntegerProperty maxActualizado;
+```
+
+Incluir las siguientes entidades del paquete
+`meta.entidad.comun.operacion.importacion` en alguno de los módulos del
+proyecto Maestro:
+
+`meta.entidad.comun.operacion.importacion.ArchivoImportado`
+
+`meta.entidad.comun.operacion.importacion.LineaArchivoImportado`
+
+También se debe incluir una extensión de la entidad
+`TipoArchivoImportado` del paquete
+`meta.entidad.comun.operacion.importacion` en alguno de los módulos del
+proyecto Maestro; en esa extensión se debe agregar la instancia
+correspondiente a cada entidad con importación; por ejemplo, para
+importar archivos JSON de las entidades `Cliente`, `PersonaFisica` y
+`PersonaJurídica`:
+
+``` java
+public class TipoArchivoImportado
+extends meta.entidad.comun.operacion.importacion.TipoArchivoImportado {
+    public TipoArchivoImportado(Artifact da, Field df) {
+        super(da, df);
+    }
+    public Instance CLIENTE, PERSONA_FISICA, PERSONA_JURIDICA;
+}
+```
+
+A partir de la versión 7.0, las aplicaciones generadas con la plataforma
+**jee2** pueden incluir el módulo
+`meta.proyecto.comun.EntidadesImportacion` en el proyecto maestro; ese
+módulo contiene todas las entidades del paquete
+`meta.entidad.comun.operacion.importacion`; pero aun agregando ese
+módulo al proyecto maestro, sigue siendo necesario incluir la extensión
+de la entidad `TipoArchivoImportado` en alguno de los módulos del
+proyecto maestro.
+
+La opción más recomendable es sustituir el módulo de auditoría en el
+proyecto maestro con una extensión del módulo
+`meta.proyecto.comun.AuditoriaImportacion` en la que se incluya la
+extensión de la entidad `TipoArchivoImportado`; por ejemplo:
+
+package showcase.meta.modulo;
+
+import showcase.meta.entidad.configuracion.fija.TipoArchivoImportado;
+
+public class Auditoria extends meta.proyecto.comun.AuditoriaImportacion
+{
+
+protected TipoArchivoImportado TipoArchivoImportadoExtendido;
+
+}
+
+En el proyecto maestro se sustituye el módulo común de auditoria por la
+extensión anterior:
+
+``` java
+@ProjectModule(menu = Kleenean.TRUE, role = Kleenean.TRUE, roleTypes = {RoleType.PROCESSOR, RoleType.READER})
+protected showcase.meta.modulo.Auditoria modx10;
+```
+
+#### *En el proyecto generado*
+
+Revisar y, en caso de que sea necesario, realizar ajustes a la plantilla
+de implementación de componentes de importación de archivos JSON;
+generada. La plantilla es una clase llamada ***EntidadOperacion*Impl**,
+donde ***Entidad*** y ***Operacion*** corresponden al nombre de la
+entidad y de la operación, respectivamente, que se genera en el paquete
+***root*.ejb.json.importer.impl** en el subdirectorio **src\main\java**
+del módulo EJB de la aplicación.
+
+La clase ***EntidadOperacion*Impl** extiende la clase
+***Entidad*JsonImporterBase** e implementa la interfaz
+***Entidad*JsonImporterLocal**. La clase ***EntidadOperacion*Impl**
+contiene la clase interna **Linea*Entidad***. La clase
+**Linea*Entidad*** representa un objeto del archivo JSON; sus métodos se
+encargan del análisis sintáctico (*parsing*) de los campos de la línea,
+validar su contenido y obtener valores de campos que no están presentes
+en el archivo.
+
+Los ajustes más frecuentes a la clase ***EntidadOperacion*Impl** son:
+
+- Agregar los `addPointer` faltantes en el método
+  `newFileImporterContext`; debe haber un `addPointer` para cada campo
+  del archivo cuyo valor se deba obtener en el método `parsear`. El
+  método `addPointer` tiene 2 parámetros: `fieldName` y `pointer`. El
+  primero de ellos, `fieldName`, es un nombre arbitrario de campo, que
+  se usa luego en el método `parse`; debe ser único en todo el contexto,
+  es decir, no se debe ejecutar más de un `addPointer` con el mismo
+  `fieldName`. Los métodos `parse` ejecutados en el método `parsear`
+  reciben un `fieldName` como segundo parámetro; el valor del campo se
+  obtiene solo si ese parámetro es igual al `fieldName` de un
+  `addPointer`; de lo contrario, su valor será `null`, pero no dará
+  error, aunque sea requerido; por lo tanto, no es necesario eliminar
+  asignaciones del método `parsear`, basta con eliminar los `addPointer`
+  de los campos que no sean necesarios. El segundo parámetro, `pointer`,
+  es el JSON Pointer (RFC 6901) correspondiente a un campo del archivo;
+  revise y cambie los pointers de ser necesario; en los casos en los que
+  se quiera dar un mismo valor a varias columnas de la tabla en la base
+  de datos, puede ser el `pointer` de otro `addPointer`. Dado que JSON
+  utiliza rutas explícitas (JSON Pointers), el orden en el que se
+  declaran los métodos `addPointer` es completamente irrelevante.
+
+- Codificar métodos para obtener el valor de propiedades que hacen
+  referencia a entidades, o hacer *override* de los métodos generados
+  con este propósito. Los métodos generados tienen un solo parámetro.
+  Para entidades que representan una enumeración, el parámetro es un
+  `Integer` que corresponde a la propiedad número de la entidad. Para
+  las demás entidades, el parámetro puede ser un `String` o un `Long`,
+  que corresponde a la propiedad código o a la propiedad ID de la
+  entidad, respectivamente. El siguiente ejemplo muestra el código
+  generado para obtener las instancias de `FormaPago` y `Banco`, y luego
+  las instrucciones del método `parsear()` que las utilizan.
+
+``` java
+protected Formapago formaPago(Integer pdq) {
+    return pdq == null ? null : formaPagoFacade.find(pdq);
+}
+
+protected Banco banco(String pdq) {
+    return pdq == null ? null : bancoFacade.findByCodigo(pdq);
+}
+
+formaPago = formaPago(parse(this, "formaPago",
+    JsonImporterDataType.INTEGER, false,
+    missing("<cliente.forma_pago>")));
+
+banco = banco (parse(this, "banco",
+    JsonImporterDataType.STRING, false, 30,
+    missing("<cliente.banco>")));
+```
+
+- Codificar métodos para transformar el valor de propiedades de un tipo
+  primitivo o elemental
+  (`Boolean, Character, String, BigDecimal, BigInteger, Byte, Double, Float, Integer, Long, Short, Date, Time`
+  o `Timestamp`), cuando el valor obtenido por el método `parse` no sea
+  el esperado por la aplicación.
+
+- Cuando la entidad tiene clave de negocio con valor predeterminado
+  incondicional; se debe usar el método `rematar()` de la clase
+  **Linea*Entidad*** para darle valor. Por ejemplo:
+
+``` java
+private void rematar() {
+    codigo = letraNacionalidad + "-" + numeroCedula;
+}
+```
+
+- Cuando la entidad no tiene clave de negocio y se quiere actualizar
+  instancias ya existentes, se debe usar el método
+  `getRowSearchCriteria()` de la clase **Linea*Entidad*** para obtener
+  la cláusula WHERE que utiliza el método `getRow()`. El método
+  `getRow()` obtiene la instancia ya existente de la entidad que
+  corresponde a la línea. Por ejemplo:
+
+``` java
+@Override
+protected String getRowSearchCriteria() {
+    if (archivo.getActualizarFilas()) {
+        return usuario == null || rol == null ? null
+            : "usuario=" + usuario.getId() + " AND "
+            + "rol=" + rol.getId();
+    }
+    return null;
+}
+```
+
+**Las clases *EntidadOperacion*Impl que ya existen no son regeneradas**.
+Por lo tanto, los ajustes realizados no se pierden al regenerar la
+aplicación; se puede forzar la regeneración de una de estas clases
+eliminando su archivo antes de regenerar la aplicación.
+
+#### Importación de archivos GeoJSON
+
+Un archivo JSON estándar (JavaScript Object Notation) es un formato de
+texto genérico diseñado para almacenar e intercambiar datos
+estructurados. Un archivo GeoJSON es un archivo JSON, pero estructurado
+bajo un estándar estricto diseñado *específicamente* para representar
+datos geográficos espaciales. Por lo tanto, todo archivo GeoJSON es un
+archivo JSON válido, pero no todo archivo JSON es un GeoJSON.
+
+Además de los pasos necesarios para la importación de archivos JSON
+descritos en la sección anterior, para generar la de archivos GeoJSON,
+en el meta-proyecto también se deben seguir los siguientes pasos:
+
+- Definir las propiedades que representan las coordenadas geográficas de
+  la entidad; por ejemplo:
+
+``` java
+@ColumnField(nullable = Kleenean.FALSE)
+public LongitudeProperty longitud;
+
+@ColumnField(nullable = Kleenean.FALSE)
+public LatitudeProperty latitud;
+
+@ColumnField(nullable = Kleenean.TRUE)
+public ElevationProperty elevacion;
+
+@Override
+protected void settleProperties() {
+    super.settleProperties();
+    setGeoJsonCoordinates(longitud, latitud, elevacion);
+}
+```
+
+- Utilizar el campo `settings` de la clase `ImportarArchivoJSON` para
+  establecer su atributo `geoJson` en `true`. Por ejemplo, si el nombre
+  del campo de `ImportarArchivoJSON` es `importarJson`:
+
+``` java
+@Override
+protected void settleOperations() {
+    super.settleOperations();
+    importarJson.settings
+        .setGeoJson(true)
+        .setLocale(SPANISH)
+        .setDatePattern("dd-MM-yyyy")
+        .setTimePattern("hh:mm a")
+        .setTimestampPattern("dd-MM-yyyy hh:mm a")
+        .setAmPm("A.M.", "P.M.")
+        .setLenient(true);
+}
+```
+
+#### Archivos JSON con headers y footers
+
+El propósito principal de los importadores de archivos JSON generados
+por la plataforma **jee2** es leer un archivo e insertar o actualizar
+una fila en alguna tabla de la base de datos por cada objeto JSON
+contenido en el "nodo primario" del archivo. El nodo primario es un nodo
+que contiene un arreglo o mapa de objetos JSON.
+
+El archivo JSON podría consistir únicamente en el nodo primario, pero
+éste podría estar precedido y/o seguido por otros nodos. Los nodos que
+preceden al nodo primario se denominan "headers" y los nodos que le
+siguen se denominan "footers".
+
+Estos nodos adicionales no se limitan a almacenar metadatos generales
+(como la versión del formato, el sistema de origen, la fecha de
+generación o el identificador de lote). Muchas veces, los headers
+incluyen datos que son comunes a todos los objetos del nodo primario, lo
+cual evita la redundancia de información en cada registro individual.
+Por su parte, los footers resultan de gran utilidad para incorporar
+totales de control (como la cantidad de registros procesados o la
+sumatoria de importes), firmas de validación o marcadores de cierre que
+garantizan la integridad y completitud del archivo importado.
+
+Para que el motor de importación sepa exactamente cómo delimitar estas
+secciones, se utilizan dos propiedades del contexto:
+`primaryNodePointer` y `stopperNodePointer`; ambos utilizan la sintaxis
+de JSON Pointer (RFC 6901). El `primaryNodePointer` le indica al motor
+dónde terminan los headers y comienza el nodo primario. Por otro lado,
+el `stopperNodePointer` funciona como un límite para la recolección de
+los footers; una vez que el motor termina de procesar el último objeto
+del nodo primario, comienza a leer los nodos subsecuentes hasta
+encontrarse con el `stopperNodePointer`. Esta barrera de detención sirve
+para optimizar el proceso, de modo que el motor no tenga que continuar
+leyendo hasta el final del archivo. Para establecer los punteros
+`primaryNodePointer` y `stopperNodePointer` se utilizan los respectivos
+métodos del contexto en el método `newFileImporterContext`:
+
+- `setPrimaryNodePointer(String pointer)`
+
+- `setStopperNodePointer(String pointer)`
+
+Por ejemplo:
+
+``` java
+return super.newFileImporterContext(ai, dp, tp, tsp, np)
+    .addPointer("codigo", "/properties/C_I_Nro")
+    .addPointer("nombre", "/properties/NOMBRE_R_1")
+    .setPrimaryNodePointer("/personas")
+    .setStopperNodePointer("EOF");
+```
+
+En el ejemplo anterior, note que el valor especificado para el
+`stopperNodePointer` (`EOF`) no es un JSON Pointer válido según la norma
+RFC 6901. Al proveer deliberadamente un puntero inexistente, el motor de
+importación nunca encontrará el nodo de detención y continuará
+procesando el archivo hasta el final. Esta técnica se puede utilizar
+para que todos los nodos ubicados después del nodo primario sean
+recolectados como footers.
+
+Para procesar y aprovechar la información contenida en estos nodos, la
+plataforma incluye los siguientes métodos en la clase
+`JsonImporterBase`:
+
+- ``` java
+  afterHeaderParsing(JsonImporterContext context)
+  ```
+
+- ``` java
+  afterFooterParsing(JsonImporterContext context).
+  ```
+
+Durante la lectura del archivo, el importador analiza y extrae
+automáticamente los nodos correspondientes a headers y footers, y los
+almacena directamente en el objeto `JsonImporterContext` mediante la
+ejecución interna de los métodos `setHeaders` y `setFooters`.
+
+Para utilizar esta funcionalidad, debe hacer `override` de los métodos
+`afterHeaderParsing` y/o `afterFooterParsing` en la clase de
+implementación generada ***EntidadOperacion*Impl**. Dentro de estos
+métodos, se puede acceder directamente a los valores extraídos invocando
+los métodos utilitarios `context.getHeader(String pointer)` y
+`context.getFooter(String pointer)`; también se puede acceder a los
+mapas completos invocando `context.getHeaders()` y
+`context.getFooters().` Esto permite inyectar lógica de negocio
+personalizada; por ejemplo, puede obtener un dato común del header para
+ser asignado a todas las filas agregadas o actualizadas, abortar la
+importación en `afterHeaderParsing` si la versión del archivo no es
+compatible, o validar en `afterFooterParsing` que la cantidad de
+registros procesados coincida exactamente con los totales de control del
+footer.
+
+### Implementación de operaciones de importación de archivos ZIP
+
+La generación de código para la importación de archivos ZIP solo aplica
+a entidades que tengan definida alguna operación de importación de
+archivos CSV o JSON. Los archivos ZIP pueden contener un conjunto de
+archivos CSV o JSON, y, opcionalmente, archivos de imagen, audio y
+vídeo, referenciados por los archivos CSV o JSON. Para generar la
+operación de importación de archivos ZIP de una entidad, se deben seguir
+los siguientes pasos:
+
+#### *En el meta-proyecto*
+
+Agregar a la entidad la operación de importación `ImportarArchivoZIP`
+que se encuentra en el paquete
+`meta.entidad.comun.operacion.importacion`; por ejemplo:
+
+``` java
+protected ImportarArchivoZIP importarZip;
+```
+
+Configurar la operación de importación vinculando la operación de
+procesamiento interno (CSV o JSON) utilizando los *fluent setters* del
+campo `settings` de la clase `ImportarArchivoZIP` en el método
+`settleOperations` de la entidad:
+
+- `setProcessOperation(ProcessOperation processOperation)`, para
+  especificar la operación de importación (CSV o JSON) que se ejecutará
+  sobre los archivos extraídos del ZIP. Este método es requerido y
+  acepta una instancia de la operación de importación correspondiente.
+
+- `setMediaRootFolder(String folder)`, para especificar el nombre de la
+  carpeta raíz dentro del archivo ZIP que contiene los archivos
+  multimedia (imágenes, audio, vídeo) referenciados. Su valor
+  predeterminado es "Media".
+
+Por ejemplo:
+
+``` java
+protected void settleOperations() {
+    super.settleOperations();
+    importarZip.settings
+        .setProcessOperation(importarCsv)
+        .setMediaRootFolder("ArchivosAdjuntos");
+}
+```
+
+#### *En el proyecto generado*
+
+A diferencia de las operaciones de importación de archivos CSV o JSON,
+la importación de archivos ZIP genera código 100% funcional y no
+requiere de la intervención manual del desarrollador. No se genera
+ninguna plantilla de implementación para refinar, ya que el importador
+ZIP actúa exclusivamente como un contenedor que extrae y delega el
+análisis de los archivos a las operaciones CSV o JSON subyacentes.
 
 ### Implementación de operaciones de negocio calendarizadas
 
@@ -3164,6 +3769,43 @@ aplicación cancela automáticamente la revisión periódica, omite
 cualquier intento de registrar rastros nativos en la base de datos y
 oculta la Bitácora de Procesos Nativos Activos de las vistas del
 sistema.
+
+#### Identificación del nodo de ejecución
+
+En este contexto, un "nodo" representa una instancia específica del
+servidor de aplicaciones. En entornos distribuidos (como clústeres) o en
+configuraciones donde múltiples instancias comparten la misma base de
+datos, es fundamental que cada instancia monitoree exclusivamente los
+procesos nativos que ella misma ha iniciado. Esto garantiza que un nodo
+no intente inspeccionar o cancelar procesos que se están ejecutando en
+el sistema operativo de un nodo diferente.
+
+Para aislar y gestionar correctamente estos procesos, el monitor de
+procesos nativos filtra los registros temporales utilizando el
+identificador único del nodo. La aplicación determina este identificador
+siguiendo este orden de prelación:
+
+- **Propiedad del sistema**: La aplicación busca el valor de la
+  propiedad del sistema **native.process.monitor.node.id**. Los
+  administradores de la plataforma pueden asignar un nombre unívoco a
+  cada nodo definiendo esta propiedad en la configuración del servidor
+  de aplicaciones (ya sea GlassFish o WildFly). Esta configuración es
+  especialmente crítica cuando se ejecutan múltiples instancias del
+  servidor de aplicaciones sobre el mismo computador.
+
+- **Nombre del equipo (Hostname)**: Si la propiedad del sistema no se
+  encuentra definida, la aplicación intenta resolver y utilizar el
+  nombre de host de la máquina.
+
+- **Valor por omisión**: Si la resolución del nombre de host falla por
+  restricciones de red o del sistema operativo, la aplicación utiliza
+  como último recurso la cadena "unknown-host-name".
+
+Configurar explícitamente la propiedad
+**native.process.monitor.node.id** es una práctica de administración
+recomendada, ya que facilita la trazabilidad de los procesos asíncronos
+y evita comportamientos impredecibles en el monitoreo nativo en
+arquitecturas complejas.
 
 ### Envío de mensajes de tareas
 
@@ -6245,8 +6887,9 @@ cuales se describen a continuación.
 
 prohibit()
 
-Prohíbe el conjunto de *substrings* predefinido: `clave`, `contraseña`,
-`password` y `secret`.
+Prohíbe el conjunto de *substrings* predefinido: `admin`, `change`,
+`clave`, `contrase`, `demo`, `guest`, `letmein`, `login`, `passw`,
+`root`, `secret`, `test` y `welcome`.
 
 ``` java
 strongPasswordValidatorRules.prohibit();
@@ -6282,65 +6925,74 @@ siguientes opciones:
 
 - Almacenar el archivo en un directorio al cual el servidor de
   aplicaciones tenga acceso, y añadir la propiedad
-  ***alias*.electronic.signature.file** a las propiedades del sistema
-  del servidor de aplicaciones, donde *alias* corresponde al alias del
-  proyecto generado; el valor de la propiedad sería la ruta absoluta del
-  archivo. El formato del archivo puede ser .pfx o .p12.
+  **electronic.signature.file** a las propiedades del sistema del
+  servidor de aplicaciones; el valor de la propiedad sería la ruta
+  absoluta del archivo. El formato del archivo puede ser .pfx o .p12.
 
 - Almacenar el archivo en formato .p12 con el nombre ***alias*.p12**,
-  donde *alias* corresponde al alias del proyecto generado, en un
-  directorio al que el servidor de aplicaciones tenga acceso. Para
-  determinar la ruta del archivo se evalúan las siguientes opciones en
-  orden:
+  donde ***alias*** corresponde al alias del proyecto, en un directorio
+  al que el servidor de aplicaciones tenga acceso. La ruta del archivo
+  se determina de esta manera: si la propiedad del sistema
+  **credentials.dir** está definida y contiene la ruta de un directorio
+  legible, se utiliza esa ruta; de lo contrario, se utiliza la ruta del
+  subdirectorio **credenciales** del directorio de trabajo del usuario
+  (*user working directory*) del servidor de aplicaciones. En Java, El
+  directorio de trabajo del usuario corresponde al valor de la propiedad
+  del sistema `user.dir`; su valor por defecto es propio del servidor de
+  aplicaciones:
 
-  1.  Si la propiedad del sistema ***alias*.credentials.dir** está
-      definida y contiene la ruta de un directorio legible, se utiliza
-      esa ruta.
+<!-- -->
 
-  2.  Si la propiedad del sistema **application.credentials.dir** está
-      definida y contiene la ruta de un directorio legible, se utiliza
-      esa ruta.
+- GlassFish: **GLASSFISH_HOME/domains/domain1/config**
 
-  3.  Si ninguna de las condiciones anteriores se cumple, entonces se
-      utiliza la ruta del subdirectorio **credenciales** del directorio
-      de trabajo del usuario (*user working directory*) del servidor de
-      aplicaciones. En Java, el directorio de trabajo del usuario
-      corresponde al valor de la propiedad del sistema `user.dir`; por
-      defecto, en GlassFish es **GLASSFISH_HOME/domains/domain1/config**
-      y en WildFly es **JBOSS_HOME/bin**.
+- WildFly: **JBOSS_HOME/bin**
 
-Para suministrar el archivo que contiene la contraseña debe escoger una
-de las siguientes opciones:
+Para suministrar el archivo que contiene la contraseña del archivo de
+firma electrónica debe escoger una de las siguientes opciones:
 
 - Almacenar el archivo en un directorio al cual el servidor de
   aplicaciones tenga acceso, y añadir la propiedad
-  ***alias*.electronic.signature.password.file** a las propiedades del
-  sistema del servidor de aplicaciones, donde *alias* corresponde al
-  alias del proyecto generado; el valor de la propiedad sería la ruta
+  **electronic.signature.password.file** a las propiedades del sistema
+  del servidor de aplicaciones; el valor de la propiedad sería la ruta
   absoluta del archivo.
 
-- Almacenar el archivo con el nombre ***alias*.pwd**, donde *alias*
-  corresponde al alias del proyecto generado, en un directorio al que el
-  servidor de aplicaciones tenga acceso. Para determinar la ruta del
-  archivo se evalúan las siguientes opciones en orden:
+- Almacenar el archivo con el nombre ***alias*.pwd** a las propiedades
+  del sistema del servidor de aplicaciones, donde ***alias***
+  corresponde al alias del proyecto, en un directorio al que el servidor
+  de aplicaciones tenga acceso. La ruta del archivo se determina de esta
+  manera: si la propiedad del sistema **credentials.dir** está definida
+  y contiene la ruta de un directorio legible, se utiliza esa ruta; de
+  lo contrario, se utiliza la ruta del subdirectorio **credenciales**
+  del directorio de trabajo del usuario (*user working directory*) del
+  servidor de aplicaciones. En Java, El directorio de trabajo del
+  usuario corresponde al valor de la propiedad del sistema `user.dir`;
+  su valor por defecto es propio del servidor de aplicaciones:
 
-  1.  Si la propiedad del sistema ***alias*.credentials.dir** está
-      definida y contiene la ruta de un directorio legible, se utiliza
-      esa ruta.
+<!-- -->
 
-  2.  Si la propiedad del sistema **application.credentials.dir** está
-      definida y contiene la ruta de un directorio legible, se utiliza
-      esa ruta.
+- GlassFish: **GLASSFISH_HOME/domains/domain1/config**
 
-  3.  Si ninguna de las condiciones anteriores se cumple, entonces se
-      utiliza la ruta del subdirectorio **credenciales** del directorio
-      de trabajo del usuario (*user working directory*) del servidor de
-      aplicaciones. En Java, el directorio de trabajo del usuario
-      corresponde al valor de la propiedad del sistema `user.dir`; por
-      defecto, en GlassFish es **GLASSFISH_HOME/domains/domain1/config**
-      y en WildFly es **JBOSS_HOME/bin**.
+- WildFly: **JBOSS_HOME/bin**
 
-Por motivos de seguridad, es conveniente restringir el acceso a ambos
+Las propiedades **electronic.signature.file**,
+**electronic.signature.password.file** y **credentials.dir** se pueden
+definir para un proyecto específico o para una suite de proyectos,
+utilizando el prefijo ***alias*** o ***suite***, respectivamente;
+también para todos los proyectos en el servidor de aplicaciones,
+omitiendo el prefijo o utilizando el prefijo **application**. Por
+ejemplo:
+
+- ***alias***<!-- -->**.electronic.signature.file**, donde ***alias***
+  corresponde al alias del proyecto.
+
+- ***suite***<!-- -->**.electronic.signature.file**, donde ***suite***
+  corresponde al código de la suite a la que pertenece el proyecto.
+
+- **electronic.signature.file** o
+  **application**<!-- -->**.electronic.signature.file**, para todos los
+  proyectos.
+
+Por motivos de seguridad, es conveniente restringir el acceso a los
 archivos.
 
 ### Firma HMAC de las URL para compartir informes
@@ -6353,35 +7005,485 @@ escoger una de las siguientes opciones:
 
 - Almacenar la clave secreta en un archivo ubicado en un directorio al
   cual el servidor de aplicaciones tenga acceso, y añadir la propiedad
-  ***alias*.hmac.key.file** a las propiedades del sistema del servidor
-  de aplicaciones, donde *alias* corresponde al alias del proyecto
-  generado; el valor de la propiedad sería la ruta absoluta del archivo.
+  **hmac.key.file** a las propiedades del sistema del servidor de
+  aplicaciones; el valor de la propiedad sería la ruta absoluta del
+  archivo.
 
 - Almacenar la clave secreta en un archivo llamado ***alias*.hmac.key**,
-  donde *alias* corresponde al alias del proyecto generado, en un
-  directorio al que el servidor de aplicaciones tenga acceso. Para
-  determinar la ruta del archivo se evalúan las siguientes opciones en
-  orden:
+  donde ***alias*** corresponde al alias del proyecto, en un directorio
+  al que el servidor de aplicaciones tenga acceso. La ruta del archivo
+  se determina de esta manera: si la propiedad del sistema
+  **credentials.dir** está definida y contiene la ruta de un directorio
+  legible, se utiliza esa ruta; de lo contrario, se utiliza la ruta del
+  subdirectorio **credenciales** del directorio de trabajo del usuario
+  (*user working directory*) del servidor de aplicaciones. En Java, El
+  directorio de trabajo del usuario corresponde al valor de la propiedad
+  del sistema `user.dir`; su valor por defecto es propio del servidor de
+  aplicaciones:
 
-  1.  Si la propiedad del sistema ***alias*.credentials.dir** está
-      definida y contiene la ruta de un directorio legible, se utiliza
-      esa ruta.
+<!-- -->
 
-  2.  Si la propiedad del sistema **application.credentials.dir** está
-      definida y contiene la ruta de un directorio legible, se utiliza
-      esa ruta.
+- GlassFish: **GLASSFISH_HOME/domains/domain1/config**
 
-  3.  Si ninguna de las condiciones anteriores se cumple, entonces se
-      utiliza la ruta del subdirectorio **credenciales** del directorio
-      de trabajo del usuario (*user working directory*) del servidor de
-      aplicaciones. En Java, el directorio de trabajo del usuario
-      corresponde al valor de la propiedad del sistema `user.dir`; por
-      defecto, en GlassFish es **GLASSFISH_HOME/domains/domain1/config**
-      y en WildFly es **JBOSS_HOME/bin**.
+- WildFly: **JBOSS_HOME/bin**
+
+Las propiedades **hmac.key.file** y **credentials.dir** se pueden
+definir para un proyecto específico o para una suite de proyectos,
+utilizando el prefijo ***alias*** o ***suite***, respectivamente;
+también para todos los proyectos en el servidor de aplicaciones,
+omitiendo el prefijo o utilizando el prefijo **application**. Por
+ejemplo:
+
+- ***alias***<!-- -->**.hmac.key.file**, donde ***alias*** corresponde
+  al alias del proyecto.
+
+- ***suite***<!-- -->**.hmac.key.file**, donde ***suite*** corresponde
+  al código de la suite a la que pertenece el proyecto.
+
+- **hmac.key.file** o **application**<!-- -->**.hmac.key.file**, para
+  todos los proyectos.
 
 Dado que las claves secretas deben mantenerse protegidas por motivos de
 seguridad, es conveniente restringir el acceso al archivo que las
 contiene.
+
+Opcionalmente, se pueden definir otras dos propiedades del sistema para
+controlar el ciclo de vida y la frecuencia de acceso a los informes
+compartidos, mitigando así posibles ataques de denegación de servicio
+(DoS) por saturación de sesiones en el servidor. Estas propiedades son:
+
+- **max.inactive.interval**: Define el tiempo máximo de vida (en
+  minutos) de la sesión HTTP temporal que se crea al acceder al informe.
+  Su valor debe estar comprendido entre 1 y 10. Si se omite o se
+  suministra un valor fuera de este rango, se utilizará un límite por
+  defecto de 3 minutos.
+
+- **requests.per.interval**: Establece la cantidad máxima de peticiones
+  permitidas para un mismo informe dentro del período de tiempo definido
+  por la propiedad max.inactive.interval. Su valor debe estar
+  comprendido entre 1 y 10. Si se omite o se suministra un valor fuera
+  de este rango, se utilizará un límite por defecto de 5 peticiones.
+
+Al igual que las anteriores, estas propiedades también se pueden definir
+para un proyecto específico o para una suite de proyectos, utilizando el
+prefijo ***alias*** o ***suite***, respectivamente; o para todos los
+proyectos en el servidor de aplicaciones, omitiendo el prefijo o
+utilizando el prefijo **application**.
+
+### Generación de Monolitos Modulares
+
+En el ciclo de vida de una aplicación empresarial Jakarta EE (JEE) es
+común iniciar el desarrollo consolidando todos los módulos de la
+aplicación en un único artefacto desplegable, es decir, en un Monolito.
+Sin embargo, por razones de escalabilidad, rendimiento o segmentación,
+puede ser conveniente dividirla en Monolitos Modulares, es decir, en
+múltiples aplicaciones empresariales independientes que interactúan
+entre sí y comparten una misma base de datos.
+
+Este anexo describe el particionamiento de un sistema monolítico en un
+conjunto de unidades de despliegue:
+
+- Una base de datos centralizada.
+
+- Una aplicación transversal para la los servicios y módulos provistos
+  por la plataforma **jee2**, tales como Control de Acceso, Auditoría,
+  Gestión de Tareas, etc.
+
+- Varias aplicaciones independientes dedicadas a los módulos específicos
+  del negocio.
+
+Este particionamiento se configura a nivel del PSM, es decir, el
+Platform Specific Model. El PIM, o Platform Independent Model, que
+define las entidades, reglas de negocio y operaciones, no sufre
+alteraciones. Por lo tanto, la configuración se realiza solo a través de
+las clases correspondientes a proyectos Maestros, indicando el
+empaquetado, la raíz de contexto y las interfaces gráficas que deben
+generarse.
+
+#### *El Monolito Original*
+
+En el ejemplo de este anexo, el modelo monolítico original se configura
+mediante dos clases principales:
+
+- **MaestroBase**: define los módulos que componen el sistema. En este
+  modelo, se asume que todos los módulos deben contar con su interfaz
+  gráfica y reglas de seguridad generadas localmente, activando los
+  parámetros menú y role de la anotación **@ProjectModule**.
+
+``` java
+public abstract class MaestroBase extends ProyectoPrime {
+    @ProjectModule(menu = Kleenean.TRUE, role = Kleenean.TRUE)
+    protected ModuloClientes mod1;
+    @ProjectModule(menu = Kleenean.TRUE, role = Kleenean.TRUE)
+    protected ModuloPedidos mod2;
+    @ProjectModule(menu = Kleenean.TRUE, role = Kleenean.TRUE)
+    protected ModuloDocumentos mod3;
+    @ProjectModule(menu = Kleenean.TRUE, role = Kleenean.TRUE,
+        roleTypes = {RoleType.PROCESSOR, RoleType.READER})
+    protected Auditoria modx1;
+    @ProjectModule(menu = Kleenean.TRUE, role = Kleenean.TRUE)
+    protected ControlAcceso modx2;
+    @ProjectModule(role = Kleenean.TRUE, roleTypes = RoleType.PROCESSOR)
+    protected ControlProcesos modx3;
+    @ProjectModule(role = Kleenean.TRUE,
+        roleTypes = {RoleType.PROCESSOR, RoleType.READER})
+    protected ControlServicios modx6;
+    @ProjectModule(role = Kleenean.TRUE,
+        roleTypes = {RoleType.PROCESSOR, RoleType.READER})
+    protected ControlTareas modx7;
+}
+```
+
+- **MaestroMonolito**: genera el monolito original; utiliza la anotación
+  **@MasterProject** y los métodos **configureBuilder** y
+  **configureGenerator** para definir el artefacto final y su base de
+  datos asociada.
+
+``` java
+@MasterProject(alias = MaestroMonolito.ALIAS, ...)
+public class MaestroMonolito extends MaestroBase {
+    public static final String ALIAS = "xyz2ap101";
+    public static final String DATABASE = "xyz2db101";
+    @Override
+    public void configureBuilder() {
+        super.configureBuilder();
+        setRoleWebAppDissociationAllowed(true);
+    }
+     @Override
+    public void configureGenerator() {
+        super.configureGenerator();
+        setDatabaseName(DATABASE);
+    }
+}
+```
+
+#### *La Jerarquía Modular*
+
+Para lograr la separación física, se sustituye **MaestroMonolito** por
+una familia de generadores especializados:
+
+- **MaestroPostgreSQL**: genera la base de datos compartida; extiende
+  **MaestroBase**, donde todos los módulos están activos, para asegurar
+  que el generador construya el esquema completo. Utiliza los siguientes
+  métodos:
+
+  - **setRoleWebAppDissociationAllowed**: para incluir componentes que
+    permitan disociar roles y aplicaciones Web. De manera
+    predeterminada, todos los roles están asociados con todas las
+    aplicaciones; si hubiese roles que no deban ser utilizados por
+    algunas aplicaciones, esta configuración permite disociarlos. Por lo
+    general, se utiliza solamente en proyectos maestros que generan una
+    base de datos y un Control de Acceso compartidos.
+
+  - **addWebApplication**: para agregar cada aplicación a la lista de
+    aplicaciones Web del proyecto. Dado que automáticamente se genera
+    una sola aplicación Web, este método permite agregar aplicaciones
+    adicionales para proyectos maestros que generan una base de datos
+    compartida por múltiples aplicaciones.
+
+``` java
+@MasterProject(acronym = XYZ.ACRONYM, alias = "xyz2db101")
+public class MaestroPostgreSQL extends MaestroMonolito {
+    @Override
+    public void configureBuilder() {
+        super.configureBuilder();
+        setRoleWebAppDissociationAllowed(true);
+        addWebApplication(WebApplication.of("xyz2ap10100-web",
+            "Infraestructura Compartida"));
+        addWebApplication(WebApplication.of("xyz2ap10101-web",
+            "Gestión de Clientes"));
+        addWebApplication(WebApplication.of("xyz2ap10102-web",
+            "Gestión de Pedidos"));
+        addWebApplication(WebApplication.of("xyz2ap10103-web",
+            "Gestión de Documentos"));
+    }
+}
+```
+
+- **MaestroModulosJEE2**: genera la aplicación de servicios
+  transversales. Utiliza los siguientes métodos y anotaciones:
+
+  - **setMultiApplication**: para especificar que el proyecto generado
+    puede utilizar vistas (páginas) del módulo Web de aplicaciones
+    empresariales de otros proyectos.
+
+  - **setApplicationContextRoot**: para establecer la raíz de contexto
+    del módulo Web de la aplicación empresarial que contiene las vistas
+    (páginas) de los módulos foráneos.
+
+  - **@ProjectModule**: para mantener activa la infraestructura, pero
+    silenciando la compilación local de las vistas e interfaces de los
+    módulos de negocio (omitiendo los parámetros **menu** y **role**).
+
+``` java
+@MasterProject(alias = "xyz2ap10100")
+public class MaestroModulosJEE2 extends ProyectoPrime {
+    @Override
+    public void configureBuilder() {
+        super.configureBuilder();
+        setMultiApplication(true);
+    }
+    @Override
+    public void configureGenerator() {
+        super.configureGenerator();
+        setApplicationContextRoot("xyz2ap10101-web",
+            ModuloClientes.class);
+        setApplicationContextRoot("xyz2ap10102-web",
+            ModuloPedidos.class);
+        setApplicationContextRoot("xyz2ap10103-web",
+            ModuloDocumentos.class);
+    }
+    @ProjectModule
+    protected ModuloClientes mod1;
+    @ProjectModule
+    protected ModuloPedidos mod2;
+    @ProjectModule
+    protected ModuloDocumentos mod3;
+    @ProjectModule(menu = Kleenean.TRUE, role = Kleenean.TRUE,
+        roleTypes = {RoleType.PROCESSOR, RoleType.READER})
+    protected Auditoria modx1;
+    @ProjectModule(menu = Kleenean.TRUE, role = Kleenean.TRUE)
+    protected ControlAcceso modx2;
+    @ProjectModule(role = Kleenean.TRUE, roleTypes = RoleType.PROCESSOR)
+    protected ControlProcesos modx3;
+    @ProjectModule(role = Kleenean.TRUE,
+        roleTypes = {RoleType.PROCESSOR, RoleType.READER})
+    protected ControlServicios modx6;
+    @ProjectModule(role = Kleenean.TRUE,
+        roleTypes = {RoleType.PROCESSOR, RoleType.READER})
+    protected ControlTareas modx7;
+}
+```
+
+- **MaestroBaseModulosNegocio**: superclase común para las aplicaciones
+  de negocio. - Utiliza los siguientes métodos y anotaciones:
+
+  - **setDisablePrivateAndOtherContextEntitiesBplCodeGen**: para
+    inhabilitar la generación de código BPL (Business Process Logic) de
+    entidades cuyas vistas se encuentran en el módulo Web de otra
+    aplicación.
+
+  - **setDisablePrivateAndOtherContextEntitiesBwsCodeGen**: para
+    inhabilitar la generación de código BWS (Business Web Service) de
+    esas mismas entidades.
+
+  - **configureGenerator**: para mapear en bloque las dependencias
+    transversales estableciendo sus raíces de contexto hacia la
+    aplicación de infraestructura.
+
+``` java
+public abstract class MaestroBaseModulosNegocio extends ProyectoPrime {
+    @Override
+    public void configureBuilder() {
+        super.configureBuilder();
+        setMultiApplication(true);
+    }
+    @Override
+    public void configureGenerator() {
+        super.configureGenerator();
+        setDisablePrivateAndOtherContextEntitiesBplCodeGen(true);
+        setDisablePrivateAndOtherContextEntitiesBwsCodeGen(true);
+        configureGenerator("xyz2ap10100");
+    }
+    protected void configureGenerator(String alias) {
+        setApplicationContextRoot(alias + "-web", ControlAcceso.class);
+        setApplicationContextRoot(alias + "-web", ControlProcesos.class);
+    }
+    protected Usuario Usuario;
+    @ProjectModule
+    protected Auditoria modx1;
+    @ProjectModule
+    protected ControlAcceso modx2;
+    @ProjectModule
+    protected ControlProcesos modx3;
+    @ProjectModule
+    protected ControlServicios modx6;
+    @ProjectModule
+    protected ControlTareas modx7;
+}
+```
+
+- **MaestroClientes**<!-- -->**,** **MaestroPedidos**<!-- -->**,**
+  **MaestroDocumentos**: generan las aplicaciones para los módulos
+  específicos del negocio. Utilizan los siguientes métodos:
+
+  - **setApplicationContextRoot**: Establece la raíz de contexto del
+    módulo Web; el valor null especifica que las vistas correspondientes
+    residen en la aplicación empresarial actual.
+
+  - **setApplicationContextRoot**: Establece la raíz de contexto de
+    dominios hermanos ubicados en aplicaciones empresariales de otros
+    proyectos.
+
+  - **setBwsCodeGenEnabled**: Especifica si se debe, o no, generar
+    código BWS (Business Web Service) para una entidad determinada.
+
+  - **setFwsCodeGenEnabled** Especifica si se debe, o no, generar código
+    FWS (Façade Web Service) para una entidad determinada.
+
+``` java
+@MasterProject(alias = "xyz2ap10101")
+public class MaestroClientes extends MaestroBaseModulosNegocio {
+    @Override
+    public void configureGenerator() {
+        super.configureGenerator();
+        setApplicationContextRoot(null, ModuloClientes.class);
+        setApplicationContextRoot("xyz2ap10102-web",
+            ModuloPedidos.class);
+        setApplicationContextRoot("xyz2ap10103-web",
+            ModuloDocumentos.class);
+        setApplicationContextRoot(null, Segmento.class);
+    }
+    @ProjectModule(menu = Kleenean.TRUE, role = Kleenean.TRUE)
+    protected ModuloClientes mod1;
+    @ProjectModule
+    protected ModuloPedidos mod2;
+    @ProjectModule
+    protected ModuloDocumentos mod3;
+}
+@MasterProject(alias = "xyz2ap10102")
+public class MaestroPedidos extends MaestroBaseModulosNegocio {
+    protected Cliente Cliente;
+    @Override
+    public void configureGenerator() {
+        super.configureGenerator();
+        setApplicationContextRoot("xyz2ap10101-web",
+            ModuloClientes.class);
+        setApplicationContextRoot(null, ModuloPedidos.class);
+        setApplicationContextRoot("xyz2ap10103-web",
+            ModuloDocumentos.class);
+        setApplicationContextRoot(null, Segmento.class);
+        setApplicationContextRoot(null, DocumentoProducto.class);
+    }
+    @Override
+    protected void disablePrivateAndOtherContextEntitiesCodeGen() {
+        super.disablePrivateAndOtherContextEntitiesCodeGen();
+        setBwsCodeGenEnabled(false, DocumentoProducto.class);
+        setFwsCodeGenEnabled(false, DocumentoProducto.class);
+    }
+    @ProjectModule
+    protected ModuloClientes mod1;
+    @ProjectModule(menu = Kleenean.TRUE, role = Kleenean.TRUE)
+    protected ModuloPedidos mod2;
+    @ProjectModule
+    protected ModuloDocumentos mod3;
+}
+@MasterProject(alias = "xyz2ap10103")
+public class MaestroDocumentos extends MaestroBaseModulosNegocio {
+    protected Cliente Cliente;
+    protected Producto Producto;
+    protected DocumentoCliente DocumentoCliente;
+    protected DocumentoProducto DocumentoProducto;
+    @Override
+    public void configureGenerator() {
+        super.configureGenerator();
+        setApplicationContextRoot("xyz2ap10101-web",
+            ModuloClientes.class);
+        setApplicationContextRoot("xyz2ap10102-web",
+            ModuloPedidos.class);
+        setApplicationContextRoot(null, ModuloDocumentos.class);
+        setApplicationContextRoot(null, Segmento.class);
+    }
+    @ProjectModule
+    protected ModuloClientes mod1;
+    @ProjectModule
+    protected ModuloPedidos mod2;
+    @ProjectModule(menu = Kleenean.TRUE, role = Kleenean.TRUE)
+    protected ModuloDocumentos mod3;
+}
+```
+
+#### *Principales Métodos para la Configuración de Monolitos Modulares*
+
+A continuación, se presenta un resumen de los principales métodos
+descritos en la Guía de Meta-Programación, directamente relacionados con
+la configuración y enrutamiento de Monolitos Modulares.
+
+- **Gestión de Aplicaciones y Enrutamiento (Topología)**
+
+  - **addWebApplication**: Agrega una aplicación a la lista de
+    aplicaciones Web del proyecto. Indispensable en proyectos maestros
+    que generan una base de datos compartida por múltiples aplicaciones.
+
+  - **setMultiApplication**: Especifica si el proyecto generado puede
+    utilizar vistas (páginas) del módulo Web de aplicaciones
+    empresariales de otros proyectos.
+
+  - **setApplicationContextRoot**: Establece la raíz de contexto del
+    módulo Web de la aplicación empresarial que contiene las vistas de
+    una entidad o de un conjunto de entidades.
+
+  - **setApplicationOrigin**: Establece el origen de la aplicación
+    empresarial que contiene las vistas (páginas) de la entidad (ej.
+    protocolo, IP o nombre del servidor y puerto).
+
+  - **setApplicationConsolePath**: Establece la parte intermedia del
+    path de las vistas (páginas) de consola de procesamiento de una
+    entidad.
+
+  - **setApplicationReadingPath**: Establece la parte intermedia del
+    path de las vistas (páginas) de consulta de una entidad.
+
+  - **setApplicationRegistrationPath**: Establece la parte intermedia
+    del path de las vistas (páginas) de registro de una entidad.
+
+- **Configuración de Base de Datos y Control de Acceso Distribuido**
+
+  - **setRoleWebAppDissociationAllowed**: Especifica si se deben incluir
+    componentes que permitan disociar roles y aplicaciones Web en el
+    módulo de Control de Acceso.
+
+  - **setSecurityRealmType**: Establece el tipo de dominio de seguridad
+    del proyecto, vital para coordinar el acceso entre diferentes
+    dominios aislados.
+
+- **Inhabilitación de Generación de Código Transversal** Evita la
+  generación de código inerte para entidades que pertenecen a
+  aplicaciones empresariales de otros proyectos:
+
+  - **setDisablePrivateAndOtherContextEntitiesBplCodeGen**: Inhabilita
+    la generación de código BPL (Business Process Logic) de entidades
+    ajenas al contexto actual.
+
+  - **setDisablePrivateAndOtherContextEntitiesBwsCodeGen**: Inhabilita
+    la generación de código BWS (Business Web Service) de entidades
+    ajenas.
+
+  - **setDisablePrivateAndOtherContextEntitiesDafCodeGen**: Inhabilita
+    la generación de fachadas DAF (Data Access Façade) de entidades
+    ajenas.
+
+  - **setDisablePrivateAndOtherContextEntitiesFwsCodeGen**: Inhabilita
+    la generación de código FWS (Façade Web Service) de entidades
+    ajenas.
+
+- **Valores por Defecto de Generación de Código** Establecen el
+  comportamiento base de un proyecto modular:
+
+  - **setDefaultEntityCodeGenBPL**: Establece el valor por defecto de
+    generación de código BPL para el proyecto.
+
+  - **setDefaultEntityCodeGenBWS**: Ídem para código BWS.
+
+  - **setDefaultEntityCodeGenDAF**: Ídem para fachadas DAF.
+
+  - **setDefaultEntityCodeGenFWS**: Ídem para código FWS.
+
+- **Configuración Específica por Entidad** Controlan puntualmente la
+  generación de capas lógicas para entidades específicas (por ejemplo,
+  entidades foráneas importadas localmente):
+
+  - **setBplCodeGenEnabled**: Especifica si se debe generar código BPL
+    para una entidad.
+
+  - **setBwsCodeGenEnabled**: Especifica si se debe generar código BWS
+    para una entidad.
+
+  - **setDafCodeGenEnabled**: Especifica si se debe generar una fachada
+    de acceso a datos (DAF) para una entidad.
+
+  - **setFwsCodeGenEnabled**: Especifica si se debe generar código FWS
+    para una entidad.
 
 # Apéndice 6: Uso de los servicios Web generados
 
@@ -6399,9 +7501,10 @@ utilizando un conjunto de operaciones simples y bien definidas.
 
 Dependiendo de las opciones seleccionadas, el proyecto generado puede
 incluir servicios para ejecutar operaciones de negocio y para
-operaciones de consulta y registro (vea el método
-[setWebServicesEnabled](meta-programacion-proyectos#método-setwebservicesenabled) y las anotaciones
-[EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) y
+operaciones de consulta y registro (vea los métodos
+[setInternetAccessAllowed](meta-programacion-proyectos#método-setwebservicesenabled) y
+[setWebServicesEnabled](meta-programacion-proyectos#método-setwebservicesenabled) del proyecto
+maestro y las anotaciones [EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) y
 [ProcessOperationClass](meta-programacion-operaciones#anotación-processoperationclass)).
 
 Para construir clientes de servicios Web RESTful con Java, se utiliza el
@@ -6414,6 +7517,28 @@ Tutorial](https://eclipse-ee4j.github.io/jakartaee-tutorial/) es un buen
 punto de partida). Las secciones siguientes proveen la información
 necesaria para la construcción de clientes con cualquiera de las
 opciones disponibles.
+
+Las rutas de los servicios siempre son relativas a la raíz de contexto
+(context-root) del módulo Web que contiene el API REST del proyecto. El
+formato de la URL completa (absoluta) de un servicio es
+**protocolo://servidor:puerto/context-root/ruta-relativa-del-servicio**,
+combinado:
+
+- El **protocolo**, **servidor** y **puerto** donde está desplegado el
+  servidor de aplicaciones.
+
+- El **context-root** del módulo Web que contiene el API REST. En los
+  proyectos generados la raíz de contexto de este módulo es el alias del
+  proyecto generado con el sufijo `-web-api`.
+
+- La ruta relativa del servicio.
+
+Por ejemplo, si el servidor está en **http://localhost:8080** y el alias
+del proyecto es **showcase102**, la URL completa para acceder al
+servicio de inicio de sesión, cuya ruta relativa es
+**/services/auth/login**, sería:
+
+**http://localhost:8080/showcase102-web-api/services/auth/login**
 
 ### Servicios para ejecutar operaciones de negocio
 
@@ -6491,7 +7616,23 @@ los 10 primeros clientes con un límite de crédito mayor que 5000 sería
 
 El parámetro **criteria** debe cumplir con las siguientes restricciones:
 
-- Su longitud no puede exceder 1000 caracteres.
+- Su longitud debe ser menor o igual al valor establecido para la
+  propiedad del sistema **sql.parser.max.criteria.length** en el archivo
+  de configuración del servidor de aplicaciones, cuyo valor por omisión
+  es de 1000 caracteres. Este valor se puede definir para un proyecto
+  específico, para una suite de proyectos o para todos los proyectos en
+  el servidor de aplicaciones, estableciendo la correspondiente
+  propiedad del sistema:
+
+  - ***alias*.sql.parser.max.criteria.length**, donde *alias*
+    corresponde al alias del proyecto.
+
+  - ***suite*.sql.parser.max.criteria.length**, donde *suite*
+    corresponde al código de la suite a la que pertenece el proyecto.
+
+  - **sql.parser.max.criteria.length** o
+    **application.sql.parser.max.criteria.length** para todos los
+    proyectos.
 
 - Solo puede contener espacios y caracteres ANSI visibles, a excepción
   del punto y coma.
@@ -6980,38 +8121,38 @@ de los servicios de autenticación también incluye:
 #### *Vigencia de los Tokens*
 
 La vigencia de los tokens la determina el valor de varias propiedades de
-sistema del servidor de aplicaciones. El nombre de tales propiedades
-comienza por el ***alias*** del proyecto generado.
+sistema del servidor de aplicaciones, como se explica en la sección
+[Configuración del Servidor de
+Aplicaciones](#configuración-del-servidor-de-aplicaciones-1).
 
 Cada token tiene una duración (TTL) predeterminada. Las solicitudes que
 utilizan tokens vencidos son rechazadas y por respuesta reciben el error
 HTTP **401/035 · Expired bearer token**.
 
 La duración de los token de acceso (ATTL) la determina la propiedad
-***alias*.jwt.ttl**. <u>Este valor se expresa en minutos</u>. Su valor
-debe ser un número entero entre 5 y 120. Su valor por omisión es 15.
+**jwt.ttl**. <u>Este valor se expresa en minutos</u>. Su valor debe ser
+un número entero entre 5 y 120. Su valor por omisión es 15.
 
 La duración de los token de regeneración (RTTL) la determina el valor de
-la propiedad ***alias*.refresh.jwt.ttl**. <u>Este valor se expresa en
+la propiedad **refresh.jwt.ttl**. <u>Este valor se expresa en
 minutos</u>. Para habilitar el servicio de Regeneración de Tokens, su
 valor debe ser un número entero entre el doble de ATTL y 480. Su valor
 por omisión es el cuádruple de ATTL. Para inhabilitar el servicio se
 debe especificar 0.
 
 El periodo de espera para la activación de los token de regeneración
-(RTOH) lo determina el valor de la propiedad
-***alias*.refresh.jwt.toh**. <u>Este valor se expresa en minutos</u>. Su
-valor debe ser un número entero entre 1 y ATTL; si es mayor que ATTL se
-utilizará su valor por omisión. Su valor por omisión es ATTL menos 1.
-Las solicitudes que utilizan tokens de regeneración durante su periodo
-de espera son rechazadas y por respuesta reciben el error HTTP **401/036
-· Dormant bearer token**.
+(RTOH) lo determina el valor de la propiedad **refresh.jwt.toh**.
+<u>Este valor se expresa en minutos</u>. Su valor debe ser un número
+entero entre 1 y ATTL; si es mayor que ATTL se utilizará su valor por
+omisión. Su valor por omisión es ATTL menos 1. Las solicitudes que
+utilizan tokens de regeneración durante su periodo de espera son
+rechazadas y por respuesta reciben el error HTTP **401/036 · Dormant
+bearer token**.
 
 El margen de tolerancia del desfase de reloj para la validación de la
 duración y del periodo de espera de los tokens lo determina la propiedad
-***alias*.jwt.clock.skew**. <u>Este valor se expresa en segundos</u>. Su
-valor debe ser un número entero entre 5 y 60. Su valor por omisión es
-30.
+**jwt.clock.skew**. <u>Este valor se expresa en segundos</u>. Su valor
+debe ser un número entero entre 5 y 60. Su valor por omisión es 30.
 
 La siguiente tabla muestra algunos modelos frecuentemente utilizados
 para la configuración de la vigencia de los tokens.
@@ -7064,6 +8205,44 @@ servicio de autenticación para obtener uno nuevo.
     tokens usando el servicio de Regeneración de Tokens. De esta manera,
     solo en caso de inactividad prolongada será necesario volver a
     autenticar para obtener una nueva pareja de tokens.
+
+### Configuración del Servidor de Aplicaciones
+
+Opcionalmente, se pueden definir las siguientes propiedades del sistema
+en el archivo de configuración del servidor de aplicaciones:
+
+- **error.response.body.format**: formato del cuerpo de las respuestas
+  de error; éste puede ser HTML o JSON. Su valor por omisión es JSON.
+
+- **jwt.ttl**: duración de los token de acceso, expresado en minutos.
+  Debe ser un número entero entre 5 y 120. Su valor por omisión es 15.
+
+- **refresh.jwt.ttl**: duración de los token de recuperación, expresado
+  en minutos. Debe ser un número entero entre el doble de **jwt.ttl**
+  y 480. Su valor por omisión es el cuádruple de **jwt.ttl**.
+
+- **refresh.jwt.toh**: periodo de espera para la activación de los token
+  de regeneración, expresado en minutos. Debe ser un número entero entre
+  1 y **jwt.ttl**. Su valor por omisión es **jwt.ttl** menos 1.
+
+- **jwt.clock.skew**: margen de tolerancia de reloj, expresado en
+  segundos. Debe ser un número entero entre 5 y 60. Su valor por omisión
+  es 30.
+
+Estas propiedades se pueden definir para un proyecto específico o para
+una suite de proyectos, utilizando el prefijo ***alias*** o ***suite***,
+respectivamente; también para todos los proyectos en servidor de
+aplicaciones, omitiendo el prefijo o utilizando el prefijo
+**application**. Por ejemplo:
+
+- ***alias*.error.response.body.format**, donde *alias* corresponde al
+  alias del proyecto.
+
+- ***suite*.error.response.body.format**, donde *suite* corresponde al
+  código de la suite a la que pertenece el proyecto.
+
+- **error.response.body.format** o
+  **application.error.response.body.format**, para todos los proyectos.
 
 ### Uso de Jackson 2.x como proveedor de JSON en GlassFish 5.x
 
@@ -7627,6 +8806,8 @@ keytool -importcert
 
 # Apéndice 8: Generación de meta-java a partir de una base de datos
 
+## Generación de Entidades
+
 Para generar meta‑java de entidades a partir de las tablas de una base
 de datos, ejecute la clase `root‑package.meta.util.SQLWriter` del
 proyecto **meta**, donde `root‑package` corresponde al nombre del
@@ -7634,13 +8815,14 @@ paquete raíz especificado al crear el meta‑proyecto con el arquetipo.
 
 `SQLWriter` es una helper class que utiliza la clase
 `adalid.util.sql.SqlWriter`, la cual a su vez utiliza la plataforma
-**meta‑java‑sql**. El constructor de `adalid.util.sql.SqlWriter`
-requiere los siguientes argumentos: manejador (`dbms`), servidor
-(`host`), puerto (`port`), usuario (`user`), contraseña (`password`),
-base de datos (`database`) y esquema (`schema`). Para ejecutar
-`SQLWriter`, utilice el IDE para especificar los argumentos del programa
-o agregue una propiedad al archivo **private.properties** o al archivo
-**bootstrapping properties**. En el último caso, los argumentos deben
+**meta‑java‑sql**.
+
+El constructor de `adalid.util.sql.SqlWriter` requiere los siguientes
+argumentos: manejador (`dbms`), servidor (`host`), puerto (`port`),
+usuario (`user`), contraseña (`password`), base de datos (`database`) y
+esquema (`schema`). Para ejecutar `SQLWriter`, utilice el IDE para
+especificar los argumentos del programa o agregue una propiedad al
+archivo **private.properties**. En el último caso, los argumentos deben
 escribirse como una lista de valores separada por comas en el valor de
 la propiedad; por ejemplo:
 
@@ -7652,17 +8834,24 @@ la propiedad; por ejemplo:
     ```
 
 - Para conectarse a Oracle XE 21c y generar a partir del esquema
-  `zxcvbnm` de la base de datos de tipo "pluggable" `XEPDB1`:
+  `zxcvbnm` de la base de datos `XEPDB1`:
 
   - ``` java
     root‑package.meta.util.SQLWriter.args=oracle, localhost, 1521, XYZ2AP112, oracle, XEPDB1, zxcvbnm
     ```
 
+- Para conectarse a Oracle 26ai Free y generar a partir del esquema
+  `zxcvbnm` de la base de datos `FREEPDB1`:
+
+  - ``` java
+    root‑package.meta.util.SQLWriter.args=oracle, localhost, 1521, XYZ2AP112, oracle, FREEPDB1, zxcvbnm
+    ```
+
 **ADVERTENCIA**: para conectarse a una base de datos se utiliza el
 correspondiente driver JDBC. Revise las dependencias de Runtime en el
-archivo **pom.xml** del meta‑proyecto; asegúrese de que el driver sea
-compatible con la versión del manejador de base de datos al que se va a
-conectar.
+archivo **pom.xml** del proyecto **meta**; asegúrese de que el driver
+sea compatible con la versión del manejador de base de datos al que se
+va a conectar.
 
 Alternativamente, si se utiliza más de un manejador de base de datos con
 frecuencia, podría escribir una propiedad para cada manejador, de la
@@ -7676,11 +8865,17 @@ siguiente manera:
     ```
 
 - Para conectarse a Oracle XE 21c y generar a partir del esquema
-  `zxcvbnm` de la base de datos de tipo "pluggable" (pluggable database)
-  `XEPDB1`:
+  `zxcvbnm` de la base de datos `XEPDB1`:
 
   - ``` java
     adalid.util.sql.SqlWriter.oracle.args=localhost, 1521, XYZ2AP112, oracle, XEPDB1, zxcvbnm
+    ```
+
+- Para conectarse a Oracle 26ai Free y generar a partir del esquema
+  `zxcvbnm` de la base de datos `FREEPDB1`:
+
+  - ``` java
+    adalid.util.sql.SqlWriter.oracle.args=localhost, 1521, XYZ2AP112, oracle, FREEPDB1, zxcvbnm
     ```
 
 En este caso, se le pedirá que elija el manejador en tiempo de ejecución
@@ -7695,6 +8890,270 @@ para obtener más información acerca del archivo
 
 **ADVERTENCIA**: `SQLWriter` no procesa todas las tablas de la base de
 datos; excluye aquellas cuyo nombre comienza por `ZYX_`.
+
+## Generación de Clases de Informe
+
+Para generar meta‑java de clases de informe a partir de las clases
+definidas en la base de datos de la aplicación, ejecute la clase
+`root‑package.meta.util.JasperWriter` del proyecto **meta**, donde
+`root‑package` corresponde al nombre del paquete raíz especificado al
+crear el meta‑proyecto con el arquetipo.
+
+`JasperWriter` es una helper class que utiliza la clase
+`adalid.util.sql.etc.JasperWriter`, la cual a su vez utiliza la
+plataforma **meta-java-jasper**.
+
+El constructor de `adalid.util.sql.etc.JasperWriter` requiere los
+siguientes argumentos: manejador (`dbms`), servidor (`host`), puerto
+(`port`), usuario (`user`), contraseña (`password`), base de datos
+(`database`) y esquema (`schema`). Para ejecutar `JasperWriter`, utilice
+el IDE para especificar los argumentos del programa o agregue una
+propiedad al archivo **private.properties**. En el último caso, los
+argumentos deben escribirse como una lista de valores separada por comas
+en el valor de la propiedad; por ejemplo:
+
+- Para conectarse a PostgreSQL y generar a partir del esquema `public`
+  de la base de datos `zxcvbnm`:
+
+  - ``` java
+    root‑package.meta.util.JasperWriter.args=postgresql, localhost, 5432, postgres, postgres, zxcvbnm, public
+    ```
+
+- Para conectarse a Oracle XE 21c y generar a partir del esquema
+  `zxcvbnm` de la base de datos `XEPDB1`:
+
+  - ``` java
+    root‑package.meta.util.JasperWriter.args=oracle, localhost, 1521, XYZ2AP112, oracle, XEPDB1, zxcvbnm
+    ```
+
+- Para conectarse a Oracle 26ai Free y generar a partir del esquema
+  `zxcvbnm` de la base de datos `FREEPDB1`:
+
+  - ``` java
+    root‑package.meta.util.JasperWriter.args=oracle, localhost, 1521, XYZ2AP112, oracle, FREEPDB1, zxcvbnm
+    ```
+
+**ADVERTENCIA**: para conectarse a una base de datos se utiliza el
+correspondiente driver JDBC. Revise las dependencias de Runtime en el
+archivo **pom.xml** del proyecto **meta**; asegúrese de que el driver
+sea compatible con la versión del manejador de base de datos al que se
+va a conectar.
+
+Alternativamente, si se utiliza más de un manejador de base de datos con
+frecuencia, podría escribir una propiedad para cada manejador, de la
+siguiente manera:
+
+- Para conectarse a PostgreSQL y generar a partir del esquema `public`
+  de la base de datos `zxcvbnm`:
+
+  - ``` java
+    adalid.util.sql.etc.JasperWriter.postgresql.args=localhost, 5432, postgres, postgres, zxcvbnm, public
+    ```
+
+- Para conectarse a Oracle XE 21c y generar a partir del esquema
+  `zxcvbnm` de la base de datos `XEPDB1`:
+
+  - ``` java
+    adalid.util.sql.etc.JasperWriter.oracle.args=localhost, 1521, XYZ2AP112, oracle, XEPDB1, zxcvbnm
+    ```
+
+- Para conectarse a Oracle 26ai Free y generar a partir del esquema
+  `zxcvbnm` de la base de datos `FREEPDB1`:
+
+  - ``` java
+    adalid.util.sql.etc.JasperWriter.oracle.args=localhost, 1521, XYZ2AP112, oracle, FREEPDB1, zxcvbnm
+    ```
+
+En este caso, se le pedirá que elija el manejador en tiempo de ejecución
+para determinar la lista de argumentos a utilizar.
+
+Las meta‑clases se generan en el paquete `meta.jasper`, el cual se
+almacena en el subdirectorio definido por la propiedad `metajava.path`
+del archivo **bootstrapping.properties**, y cuyo valor predeterminado es
+`src/test/java`. Consulte el [Manual de Referencia](#ManualReferencia)
+para obtener más información acerca del archivo
+**bootstrapping.properties**.
+
+Los fragmentos HTML de las expresiones se generan en el subdirectorio
+`html/meta/jasper/NombreClaseInforme`, donde `NombreClaseInforme`
+corresponde al nombre simple de la meta-clase generada, en el
+subdirectorio `resources` que corresponde al subdirectorio `java`
+definido por la propiedad `metajava.path` del archivo
+**bootstrapping.properties**; por lo tanto, su valor predeterminado es
+`src/test/resources/html/meta/jasper/NombreClaseInforme`.
+
+## Generación de Rutinas de Usuario
+
+Para generar meta‑java de rutinas de usuario a partir de las rutinas
+definidas en la base de datos de la aplicación, ejecute la clase
+`root‑package.meta.util.RoutineWriter` del proyecto **meta**, donde
+`root‑package` corresponde al nombre del paquete raíz especificado al
+crear el meta‑proyecto con el arquetipo.
+
+`RoutineWriter` utiliza la clase `adalid.util.sql.etc.RoutineWriter`, la
+cual a su vez utiliza la plataforma **meta-java-routine**.
+
+El constructor de `adalid.util.sql.etc.RoutineWriter` requiere los
+siguientes argumentos: manejador (`dbms`), servidor (`host`), puerto
+(`port`), usuario (`user`), contraseña (`password`), base de datos
+(`database`) y esquema (`schema`). Para ejecutar `RoutineWriter`,
+utilice el IDE para especificar los argumentos del programa o agregue
+una propiedad al archivo **private.properties**. En el último caso, los
+argumentos deben escribirse como una lista de valores separada por comas
+en el valor de la propiedad; por ejemplo:
+
+- Para conectarse a PostgreSQL y generar a partir del esquema `public`
+  de la base de datos `zxcvbnm`:
+
+  - ``` java
+    root‑package.meta.util.RoutineWriter.args=postgresql, localhost, 5432, postgres, postgres, zxcvbnm, public
+    ```
+
+- Para conectarse a Oracle XE 21c y generar a partir del esquema
+  `zxcvbnm` de la base de datos `XEPDB1`:
+
+  - ``` java
+    root‑package.meta.util.RoutineWriter.args=oracle, localhost, 1521, XYZ2AP112, oracle, XEPDB1, zxcvbnm
+    ```
+
+- Para conectarse a Oracle 26ai Free y generar a partir del esquema
+  `zxcvbnm` de la base de datos `FREEPDB1`:
+
+  - ``` java
+    root‑package.meta.util.RoutineWriter.args=oracle, localhost, 1521, XYZ2AP112, oracle, FREEPDB1, zxcvbnm
+    ```
+
+**ADVERTENCIA**: para conectarse a una base de datos se utiliza el
+correspondiente driver JDBC. Revise las dependencias de Runtime en el
+archivo **pom.xml** del proyecto **meta**; asegúrese de que el driver
+sea compatible con la versión del manejador de base de datos al que se
+va a conectar.
+
+Alternativamente, si se utiliza más de un manejador de base de datos con
+frecuencia, podría escribir una propiedad para cada manejador, de la
+siguiente manera:
+
+- Para conectarse a PostgreSQL y generar a partir del esquema `public`
+  de la base de datos `zxcvbnm`:
+
+  - ``` java
+    adalid.util.sql.etc.RoutineWriter.postgresql.args=localhost, 5432, postgres, postgres, zxcvbnm, public
+    ```
+
+- Para conectarse a Oracle XE 21c y generar a partir del esquema
+  `zxcvbnm` de la base de datos `XEPDB1`:
+
+  - ``` java
+    adalid.util.sql.etc.RoutineWriter.oracle.args=localhost, 1521, XYZ2AP112, oracle, XEPDB1, zxcvbnm
+    ```
+
+- Para conectarse a Oracle 26ai Free y generar a partir del esquema
+  `zxcvbnm` de la base de datos `FREEPDB1`:
+
+  - ``` java
+    adalid.util.sql.etc.RoutineWriter.oracle.args=localhost, 1521, XYZ2AP112, oracle, FREEPDB1, zxcvbnm
+    ```
+
+En este caso, se le pedirá que elija el manejador en tiempo de ejecución
+para determinar la lista de argumentos a utilizar.
+
+Las meta‑clases se generan en el paquete `meta.rutina`, el cual se
+almacena en el subdirectorio definido por la propiedad `metajava.path`
+del archivo **bootstrapping.properties**, y cuyo valor predeterminado es
+`src/test/java`. Consulte el [Manual de Referencia](#ManualReferencia)
+para obtener más información acerca del archivo
+**bootstrapping.properties**.
+
+Los fragmentos HTML se generan en el subdirectorio
+`html/meta/rutina/NombreClaseRutina`, donde `NombreClaseRutina`
+corresponde al nombre simple de la meta-clase generada, en el
+subdirectorio `resources` que corresponde al subdirectorio `java`
+definido por la propiedad `metajava.path` del archivo
+**bootstrapping.properties**; por lo tanto, su valor predeterminado es
+`src/test/resources/html/meta/rutina/NombreClaseRutina`.
+
+## Generación de Vistas de Entidad
+
+Para generar meta‑java de vistas de entidad a partir de las vistas
+definidas en la base de datos de la aplicación, ejecute la clase
+`root‑package.meta.util.EntityViewWriter` del proyecto **meta**, donde
+`root‑package` corresponde al nombre del paquete raíz especificado al
+crear el meta‑proyecto con el arquetipo.
+
+`EntityViewWriter` utiliza la clase
+`adalid.util.sql.etc.EntityViewWriter`, la cual a su vez utiliza la
+plataforma **meta-java-view**.
+
+El constructor de `adalid.util.sql.etc.EntityViewWriter` requiere los
+siguientes argumentos: manejador (`dbms`), servidor (`host`), puerto
+(`port`), usuario (`user`), contraseña (`password`), base de datos
+(`database`) y esquema (`schema`). Para ejecutar `EntityViewWriter`,
+utilice el IDE para especificar los argumentos del programa o agregue
+una propiedad al archivo **private.properties**. En el último caso, los
+argumentos deben escribirse como una lista de valores separada por comas
+en el valor de la propiedad; por ejemplo:
+
+- Para conectarse a PostgreSQL y generar a partir del esquema `public`
+  de la base de datos `zxcvbnm`:
+
+  - ``` java
+    root‑package.meta.util.EntityViewWriter.args=postgresql, localhost, 5432, postgres, postgres, zxcvbnm, public
+    ```
+
+- Para conectarse a Oracle XE 21c y generar a partir del esquema
+  `zxcvbnm` de la base de datos `XEPDB1`:
+
+  - ``` java
+    root‑package.meta.util.EntityViewWriter.args=oracle, localhost, 1521, XYZ2AP112, oracle, XEPDB1, zxcvbnm
+    ```
+
+- Para conectarse a Oracle 26ai Free y generar a partir del esquema
+  `zxcvbnm` de la base de datos `FREEPDB1`:
+
+  - ``` java
+    root‑package.meta.util.EntityViewWriter.args=oracle, localhost, 1521, XYZ2AP112, oracle, FREEPDB1, zxcvbnm
+    ```
+
+**ADVERTENCIA**: para conectarse a una base de datos se utiliza el
+correspondiente driver JDBC. Revise las dependencias de Runtime en el
+archivo **pom.xml** del proyecto **meta**; asegúrese de que el driver
+sea compatible con la versión del manejador de base de datos al que se
+va a conectar.
+
+Alternativamente, si se utiliza más de un manejador de base de datos con
+frecuencia, podría escribir una propiedad para cada manejador, de la
+siguiente manera:
+
+- Para conectarse a PostgreSQL y generar a partir del esquema `public`
+  de la base de datos `zxcvbnm`:
+
+  - ``` java
+    adalid.util.sql.etc.EntityViewWriter.postgresql.args=localhost, 5432, postgres, postgres, zxcvbnm, public
+    ```
+
+- Para conectarse a Oracle XE 21c y generar a partir del esquema
+  `zxcvbnm` de la base de datos `XEPDB1`:
+
+  - ``` java
+    adalid.util.sql.etc.EntityViewWriter.oracle.args=localhost, 1521, XYZ2AP112, oracle, XEPDB1, zxcvbnm
+    ```
+
+- Para conectarse a Oracle 26ai Free y generar a partir del esquema
+  `zxcvbnm` de la base de datos `FREEPDB1`:
+
+  - ``` java
+    adalid.util.sql.etc.EntityViewWriter.oracle.args=localhost, 1521, XYZ2AP112, oracle, FREEPDB1, zxcvbnm
+    ```
+
+En este caso, se le pedirá que elija el manejador en tiempo de ejecución
+para determinar la lista de argumentos a utilizar.
+
+Las meta‑clases se generan en el paquete `meta.vista`, el cual se
+almacena en el subdirectorio definido por la propiedad `metajava.path`
+del archivo **bootstrapping.properties**, y cuyo valor predeterminado es
+`src/test/java`. Consulte el [Manual de Referencia](#ManualReferencia)
+para obtener más información acerca del archivo
+**bootstrapping.properties**.
 
 # Apéndice 9: Generación del archivo zip de instalación
 
@@ -9177,3 +10636,654 @@ destacan:
   agregar la variable de ambiente que define el nombre del subdirectorio
   en el directorio de contenido estático de la aplicación. El nombre
   predeterminado del subdirectorio es el alias del proyecto.
+
+### Versión 6.0
+
+La versión 6.0 ofrece numerosas correcciones y mejoras, entre las que
+destacan:
+
+- Soporte para la versión 21 de Java.
+
+- Soporte para la versión 17 de PostgreSQL.
+
+- Soporte para la plataforma Jakarta EE 10:
+
+  - Soporte para la versión 7 de GlassFish.
+
+  - Soporte para la versión 34 de WildFly.
+
+- Soporte para la versión 14 de PrimeFaces.
+
+- Soporte para la versión 7 de JasperReports. Se mantiene el soporte
+  para la versión 6.21.4 y ésta es la versión predeterminada. La versión
+  a utilizar se puede establecer mediante la propiedad
+  `environment.variable.jasperreports.version` del archivo
+  `private.properties` de los meta-proyectos; también mediante el método
+  [putEnvironmentVariable](meta-programacion-proyectos#método-putenvironmentvariable).
+
+- Nuevos campos predefinidos en los proyectos maestros para agregar
+  variables de ambiente:
+
+  - **VERSION_JASPERREPORTS**: versión de JasperReports.
+
+  - **JASPERREPORTS_DATA_ADAPTER**: ruta del archivo .`jrdax` que
+    contiene la definición del adaptador de datos predeterminado,
+    relativa a la raíz del proyecto Jaspersoft Studio.
+
+- Nuevo método [setGoogleSignInEnabled](meta-programacion-proyectos#método-setgooglesigninenabled)
+  para especificar si el proyecto generado permite, o no, el acceso con
+  Google.
+
+- Nuevo método
+  [setGoogleCloudStorageEnabled](meta-programacion-proyectos#método-setgooglecloudstorageenabled)
+  para especificar si el proyecto generado permite, o no, almacenar
+  archivos en Google Cloud Storage.
+
+- Nuevo método
+  [setGoogleCloudStorageBucket](meta-programacion-proyectos#método-setgooglecloudstoragebucket)
+  para especificar el nombre del bucket de Google Cloud Storage de su
+  proyecto.
+
+- Nuevo elemento **rootLimit** en la anotación
+  [EntityTreeView](meta-programacion-entidades-parte-1#anotación-entitytreeview) para especificar el máximo
+  número de nodos raíz (sin nodo superior) que muestran las vistas
+  (páginas) de consulta y/o registro jerárquico.
+
+- Nuevo elemento **branchLimit** en la anotación
+  [EntityTreeView](meta-programacion-entidades-parte-1#anotación-entitytreeview) para especificar el máximo
+  número de nodos por rama que muestran las vistas (páginas) de consulta
+  y/o registro jerárquico.
+
+- Nuevos elementos en la anotación
+  [EntityCollectionField](meta-programacion-entidades-parte-3#anotación-entitycollectionfield):
+
+  - **afterReadingSnippet**, para especificar la ruta y el nombre del
+    snippet que se encuentra después de la colección de lectura en
+    vistas (páginas) de consulta y registro.
+
+  - **afterWritingSnippet**, para especificar la ruta y el nombre del
+    snippet que se encuentra después de la colección de escritura en
+    vistas (páginas) de registro.
+
+  - **beforeReadingSnippet**, para especificar la ruta y el nombre del
+    snippet que se encuentra antes de la colección de lectura en vistas
+    (páginas) de consulta y registro.
+
+  - **beforeWritingSnippet**, para especificar la ruta y el nombre del
+    snippet que se encuentra antes de la colección de escritura en
+    vistas (páginas) de registro.
+
+- Nuevo [atributo extraordinario para los proyectos
+  maestros](meta-programacion-proyectos#atributos-extraordinarios-predefinidos-para-los-proyectos-maestros)
+
+  - **ALLOW_OPEN_PROCESSING_CONSOLE_AS_DIALOG**, para establecer si la
+    interfaz gráfica de la aplicación generada puede abrir las consolas
+    de procesamiento como un diálogo cuando sea oportuno. El valor
+    predeterminado es true.
+
+- Nuevo elemento **dialogSize** en la anotación
+  [OperationClass](meta-programacion-operaciones#anotación-operationclass), para especificar el
+  tamaño de la ventana emergente para ejecutar la operación, cuando se
+  abre la consola de procesamiento como un diálogo.
+
+- Nuevos elementos **aboutStepCreatableFields** y
+  **aboutStepUpdatableFields** en la anotación
+  [EntityWarnings](meta-programacion-entidades-parte-1#anotación-entitywarnings) para especificar si se
+  debe, o no, emitir mensajes de advertencia acerca pasos del asistente
+  (wizard) de la entidad sin campos habilitados al agregar o modificar,
+  respectivamente.
+
+- Nuevo campo booleano `smsNumber`, y sus correspondientes métodos get y
+  set, en la clase **InternationalPhoneNumberProperty**, para definir si
+  la interfaz de la aplicación generada permite, o no, usar el valor de
+  las propiedades de esa clase para enviar mensajes de texto, siempre y
+  cuando el proyecto generado tenga acceso a un servidor de mensajería
+  de texto (SMS), como Twilio o Telemo SMS (vea los métodos
+  [setProjectTextingEnabled](meta-programacion-proyectos#método-setprojecttextingenabled) y
+  [setDefaultSMSProvider](meta-programacion-proyectos#método-setdefaultsmsprovider)).
+
+- Los parámetros de operaciones para generar archivos e informes pueden
+  ser validados agregando expresiones `Check` a la operación, tal como
+  se ha venido haciendo con operaciones de procesos de negocio.
+
+- Nuevo mecanismo para [establecer la visibilidad y la etiqueta de los
+  botones de la barra de botones de
+  acción](#establecer-la-visibilidad-y-la-etiqueta-de-los-botones-de-la-barra-de-botones-de-acción).
+
+#### ADVERTENCIAS
+
+- A partir de esta versión, los meta‑proyectos y los proyectos generados
+  requieren JDK 21. Se eliminó el soporte para versiones anteriores.
+
+- Si se han agregado snippets con componentes de PrimeFaces a sus
+  aplicaciones, lea la [guía de migración de
+  PrimeFaces](https://primefaces.github.io/primefaces/13_0_0/#/../migrationguide/13_0_0)
+  y asegúrese de que los componentes utilizados en esos snippets no
+  hayan sido eliminados y no tengan cambios que afecten negativamente
+  sus aplicaciones.
+
+- Algunos temas premium de PrimeFaces no son compatibles con la versión
+  14 de PrimeFaces. Por ejemplo, los temas Freya y Serenity que utiliza
+  el showcase; para poder continuar utilizando esos temas con la versión
+  14, fue necesario agregar la clase `SearchExpressionFacade` en el
+  paquete `org.primefaces.expression` del módulo web de la aplicación
+  showcase102. A la fecha de esta publicación, PrimeFaces aún no ha
+  liberado una versión de estos temas que sea compatible con la versión
+  14.
+
+- JasperReports versión 7 requiere Jackson 2.17. WildFly comenzó a
+  utilizar Jackson 2.17 a partir de su versión 34. Por lo tanto,
+  JasperReports versión 7 no es compatible con versiones de WildFly
+  anteriores a la 34.
+
+- Si al ejecutar las aplicaciones generadas se presentan problemas al
+  visualizar archivos PDF, es posible que una extensión de visor de PDF
+  esté interfiriendo con el visor integrado en el navegador. En este
+  caso, se recomienda deshabilitar cualquier extensión de visor de PDF o
+  habilitar la opción de descarga automática de archivos PDF en lugar de
+  visualizarlos directamente en el navegador.
+
+  - <u>Google Chrome</u>:
+
+    - Para deshabilitar una extensión de visor de PDF, acceda a la
+      configuración de Chrome a través de <chrome://extensions>, busque
+      la extensión de visor de PDF instalada y desactívela.
+
+    - Para habilitar la opción de descarga automática de archivos PDF,
+      acceda a <chrome://settings/content/pdfDocuments> y active la
+      opción "Descargar archivos PDF" (Download PDFs).
+
+  - <u>Mozilla Firefox</u>:
+
+    - Para deshabilitar una extensión de visor de PDF, acceda a la
+      configuración de Firefox a través de <about:addons>, seleccione la
+      sección de extensiones y desactive cualquier visor de PDF.
+
+    - Para habilitar la opción de descarga automática de archivos PDF,
+      acceda a través de <about:preferences#general>, en la sección
+      “Aplicaciones” (Applications) busque "Portable Document Format
+      (PDF)" en la lista y seleccione "Guardar archivo" (Save File).
+
+### Versión 6.1
+
+La versión 6.1 ofrece importantes correcciones y mejoras, casi en su
+totalidad en las plantillas de los componentes de consulta, de los
+servicios en la nube (Google reCAPTCHA, mensajería de texto, etc.) y de
+la interfaz Web, incluyendo soporte para la versión 15 de PrimeFaces y
+la versión 35 de WildFly.
+
+Para meta‑programación se agregó:
+
+- Nuevo elemento **columnFilter** en la anotación **PropertyField**,
+  para especificar si una columna debe tener, o no, el componente para
+  filtrar en la barra de títulos de la tabla.
+
+- Nuevos [atributos extraordinarios para los proyectos
+  maestros](meta-programacion-proyectos#atributos-extraordinarios-predefinidos-para-los-proyectos-maestros)
+
+  - **BIG_SCREEN_DEVICE_ZOOM**, para establecer el nivel de zoom
+    predeterminado de las páginas de la aplicación en dispositivos fijos
+    y portátiles con pantalla grande (desktops, laptops, etc.). El valor
+    predeterminado es 1, equivalente a 100%.
+
+  - **SMALL_SCREEN_DEVICE_ZOOM**, para establecer el nivel de zoom
+    predeterminado de las páginas de la aplicación en dispositivos
+    móviles con pantalla pequeña (tablets, smartphones, etc.). El valor
+    predeterminado es 0.75, equivalente a 75%.
+
+#### ADVERTENCIAS
+
+- Al momento de publicar este documento, los temas premium de PrimeFaces
+  disponibles en [PrimeStore](https://www.primefaces.org/store/) aún no
+  son compatibles con las versiones 14 y 15 de PrimeFaces.
+
+- A partir de esta versión, los proyectos generados utilizan el cliente
+  HTTP propio de Java en lugar del cliente de Apache HttpComponents y,
+  por lo tanto, los correspondientes artefactos del grupo
+  `org.apache.httpcomponents` ya no son agregados automáticamente como
+  dependencias del proyecto. Si la refinación de su proyecto incluye
+  componentes que dependen de esos artefactos, deberán ser agregados en
+  el proyecto maestro, utilizando el método
+  [addProjectDependency](meta-programacion-proyectos#método-addprojectdependency).
+
+- Con esta versión se debe utilizar la librería de terceras partes 6.1.
+  El archivo **third‑party‑6.1.zip** se puede descargar de Google Drive
+  con [este
+  hipervínculo](https://drive.google.com/file/d/1Ht195TPfz8okpI9nvxAQ8R3ztCA63JCg/view?usp=sharing).
+
+### Versión 6.2
+
+La versión 6.2 ofrece numerosas correcciones y mejoras, entre las que
+destacan las nuevas funciones del Módulo de Control de Acceso:
+
+- Definición de reglas para validar contraseñas:
+
+  - Longitud mínima y máxima.
+
+  - Número mínimo y máximo de dígitos, mayúsculas, minúsculas y
+    caracteres especiales.
+
+  - Número máximo de caracteres repetidos consecutivos.
+
+  - Número máximo de caracteres consecutivos en secuencia alfabética o
+    numérica.
+
+  - Número máximo de caracteres consecutivos en secuencias comunes del
+    teclado.
+
+  - Límite inferior y superior del rango de números que puede tener una
+    contraseña.
+
+  - Prohibición de espacios, código del usuario y *substrings* del
+    nombre de usuario.
+
+  - Número de contraseñas anteriores que no se pueden reutilizar.
+
+- Autenticación de dos fases (2FA, por las siglas en inglés de 2-Factor
+  Authentication), mediante:
+
+  - Códigos de acceso enviados por correo electrónico o mensajería de
+    texto.
+
+  - Códigos de acceso provistos por el app Google Authenticator en
+    teléfonos inteligentes.
+
+- Auditoría de inicios de sesión exitosos y/o fallidos.
+
+- Notificación de inicios de sesión exitosos y/o fallidos por correo
+  electrónico, SMS o ambos.
+
+- Monitoreo de accesos anómalos y generación de mensajes de alerta y/o
+  alarma por correo electrónico, SMS o ambos, para los siguientes
+  eventos:
+
+  - Fallos al iniciar sesión (primer factor) o al verificar la identidad
+    (segundo factor).
+
+  - Éxitos tras varios intentos fallidos.
+
+  - Intentos de usuarios inactivos.
+
+  - Intentos de usuarios desconocidos.
+
+Para meta‑programación se agregó:
+
+- [Definición de reglas para validar
+  contraseñas](#definición-de-reglas-para-validar-contraseñas),
+  descritas en el [apéndice
+  5](#apéndice-5-refinación-de-aplicaciones-jee2).
+
+- Nuevo método **setTwoFactorAuthenticationEnabled** para especificar si
+  el proyecto generado permite, o no, la autenticación de dos fases.
+
+- Nuevo método **setGoogleAuthenticatorEnabled** para especificar si el
+  proyecto generado permite, o no, la autenticación de dos fases
+  utilizando [Google
+  Authenticator](https://support.google.com/accounts/answer/1066447?hl=es-419&co=GENIE.Platform%3DAndroid).
+
+- Nuevo método **setTwoFactorVerificationTimeout** para especificar el
+  tiempo de espera de la función de verificación de códigos para la
+  autenticación de dos fases enviados por correo o SMS.
+
+- Nuevo método **setAnomalousAccessMonitoringEnabled** para especificar
+  si el proyecto generado tiene habilitado, o no, el monitoreo de
+  accesos anómalos.
+
+- Nuevo atributo extraordinario de proyecto maestro, **LOGIN_LOGGING**,
+  para especificar si la aplicación debe grabar, o no, una pista de
+  auditoría cada vez que se da inicio a una sesión de trabajo.
+
+- Nuevo atributo extraordinario de proyecto maestro,
+  **INVALID_LOGIN_LOGGING**, para especificar si la aplicación debe
+  grabar, o no, una pista de auditoría cada vez que se detecta un
+  intento fallido de inicio de sesión de trabajo.
+
+- Nuevo método **setProjectChangeOwnPhoneEnabled** para especificar si
+  el proyecto generado debe tener habilitada, o no, la función de cambio
+  de números telefónicos del propio usuario.
+
+- Nuevo elemento **hiddenWhenNull** en la anotación
+  [PropertyField](meta-programacion-entidades-parte-2#anotación-propertyfield), para especificar si la
+  propiedad se oculta, o no, al mostrar el resultado de la consulta en
+  las vistas (páginas) de consulta y registro, cuando su valor es nulo.
+
+- Nuevo elemento **hierarchicalKey** en la anotación
+  [EntityClass](meta-programacion-entidades-parte-1#anotación-entityclass), para especificar la posición
+  relativa de la entidad dentro de la jerarquía de clases a la que
+  pertenece. Cuando no se especifica, su valor será el valor del
+  discriminador de la entidad; por lo tanto, este elemento necesita
+  establecerse solo en entidades abstractas, ya que éstas no tienen un
+  valor de discriminador propio.
+
+- Nuevos elementos en la anotación
+  [EntityDocGen](meta-programacion-entidades-parte-1#anotación-entitydocgen), para especificar si los
+  diagramas son, o no, personalizados:
+
+  - **customMadeClassDiagram**
+
+  - **customMadeStateDiagram**
+
+  - **customMadeInsertActivityDiagram**
+
+  - **customMadeUpdateActivityDiagram**
+
+- Nuevos elementos **dialogWidth** y **dialogHeight** en la anotación
+  [OperationClass](meta-programacion-operaciones#anotación-operationclass), para especificar el
+  tamaño de la ventana emergente para ejecutar la operación, cuando se
+  abre la consola de procesamiento como un diálogo.
+
+- Nuevo elemento **autoProcess** en la anotación
+  [FileReference](#anotación-filereference-1), para especificar si la
+  operación de negocio que hace la carga debe, o no, ejecutarse
+  automáticamente al cargar los archivos.
+
+- Nuevo operador EVALUATE_PREDICATE, con su respectivo método
+  **evaluate** para construir expresiones lógicas personalizadas.
+
+- Nuevas firmas para los métodos **isIn**, **isNotIn**, **isNullOrIn**,
+  **isNullOrNotIn** para propiedades alfanuméricas, numéricas y
+  temporales.
+
+- Nuevo elemento **disabledDays** en las anotaciones **DateField** y
+  **TimestampField**, para especificar si el valor de la propiedad o
+  parámetro puede ser, o no, cualquier día de la semana que no sea
+  excluido por otro elemento de la anotación.
+
+- Nuevo elemento **disabledDates** en las anotaciones **DateField** y
+  **TimestampField**, para especificar si el valor de la propiedad o
+  parámetro puede ser, o no, cualquier fecha que no sea excluida por
+  otro elemento de la anotación.
+
+- Nuevo atributo extraordinario de proyecto maestro,
+  **CURRENT_SESSION_VALIDATION_ENABLED**, para especificar si las
+  páginas web de la aplicación generada deben abortar si ya existe otra
+  ventana abierta para la sesión actual.
+
+#### ADVERTENCIAS
+
+- Con esta versión se debe utilizar la librería de terceras partes 6.2.
+  El archivo **third‑party‑6.2.zip** se puede descargar de Google Drive
+  con [este
+  hipervínculo](https://drive.google.com/file/d/12qLFiK-4PRUfJfg2EDCS5Jq13o_wKRRu/view?usp=sharing).
+
+### Versión 6.3
+
+La versión 6.3 ofrece numerosas correcciones y mejoras, entre las que
+destacan:
+
+- Soporte para la versión 18 de PostgreSQL.
+
+- Soporte para la versión 38 de WildFly:
+
+- [Implementación de operaciones de importación de archivos
+  CSV](#implementación-de-operaciones-de-importación-de-archivos-csv).
+
+- Nuevo servicio REST para la [Regeneración de
+  Tokens](#regeneración-de-tokens).
+
+- Definición de parámetros de operaciones de negocio para una URL o un
+  documento incrustado, usando las anotaciones
+  [UniformResourceLocator](#anotación-uniformresourcelocator-1) y
+  [EmbeddedDocument](#anotación-embeddeddocument-1), respectivamente.
+
+- Nuevas clases de parámetros extendidos,
+  [GoogleCalendarParameter](#calendarios-de-google-calendar-1),
+  [GoogleMapParameter](#mapas-de-google-maps-1) y
+  [YouTubeParameter](#vídeos-de-youtube-1), para facilitar la definición
+  de parámetros que contengan la definición de calendarios de Google
+  Calendar, mapas de Google Maps y vídeos de YouTube, respectivamente.
+
+- Nuevas clases de propiedades extendidas,
+  [GoogleCalendarProperty](meta-programacion-operaciones#calendarios-de-google-calendar),
+  [GoogleMapProperty](meta-programacion-operaciones#mapas-de-google-maps) y
+  [YouTubeProperty](meta-programacion-operaciones#vídeos-de-youtube), para facilitar la definición de
+  propiedades que contengan la definición de calendarios de Google
+  Calendar, mapas de Google Maps y vídeos de YouTube, respectivamente.
+
+- Nuevo componente para la [generación de mapas de Google
+  Maps](#generación-de-mapas-de-google-maps).
+
+- Nuevo elemento **personalizedAccess** en la anotación
+  [OperationClass](meta-programacion-operaciones#anotación-operationclass) para especificar el tipo
+  de control de acceso personalizado de la operación.
+
+- Nuevo elemento **fileField** en la anotación
+  [InstanceReference](meta-programacion-operaciones#anotación-instancereference) para especificar el
+  nombre de la propiedad de la instancia donde se almacena la referencia
+  al archivo generado por la operación.
+
+- Nuevo elemento **bpi** en la anotación
+  [EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) para especificar si se
+  genera, o no, una implementación personalizable del código BPL
+  (Business Process Logic) para la entidad.
+
+- Nuevo elemento **assistants** en la anotación
+  [EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) para especificar las clases
+  de página de la entidad para las que se debe generar el asistente.
+
+- Nuevo atributo extraordinario de proyecto maestro,
+  **DISABLE_CSV_IMPORTER_GENERATION**, para inhabilitar la generación de
+  código de importación de archivos CSV.
+
+- Nuevo método
+  [setPdfElectronicSignatureEnabled](meta-programacion-proyectos#método-setpdfelectronicsignatureenabledenabled)
+  para especificar si se agrega, o no, una firma electrónica a los
+  archivos PDF que producen las operaciones de negocio para generar
+  informes.
+
+- Nuevo método
+  [setUrlHmacSignatureEnabled](meta-programacion-proyectos#método-seturlhmacsignatureenabled) para
+  especificar si se agrega, o no, una firma HMAC a las URL para
+  compartir los informes que producen las operaciones de negocio.
+
+- Nuevo método
+  [setUrlExpirationDateParameter](meta-programacion-operaciones#método-seturlexpirationdateparameter)
+  para establecer el parámetro de la operación que corresponde a la
+  fecha de expiración del URL del archivo del informe generado por la
+  aplicación.
+
+- Nuevo método
+  [setRequestClientCertificateEnabled](meta-programacion-proyectos#método-setrequestclientcertificateenabled)
+  para especificar si el servidor solicita (pero no exige) un
+  certificado digital en el protocolo SSL.
+
+- Nuevo método
+  [setRequireClientCertificateEnabled](meta-programacion-proyectos#método-setrequireclientcertificateenabled)
+  para especificar si el servidor exige un certificado digital en el
+  protocolo SSL.
+
+- Nuevo método
+  [setValidClientCertificateSubFor2FAEnabled](meta-programacion-proyectos#método-setvalidclientcertificatesubfor2faenabled)
+  para especificar si la aplicación puede omitir la segunda fase de
+  autenticación (2FA) cuando se presentó un certificado digital válido.
+
+- Nuevo método
+  [setWebTransportGuarantee](meta-programacion-proyectos#método-setwebtransportguarantee) para
+  especificar nivel de protección requerido para los datos durante la
+  transmisión entre cliente y servidor que debe utilizar el módulo Web
+  del proyecto generado.
+
+- Nuevo método
+  [setWebApiTransportGuarantee](meta-programacion-proyectos#método-setwebapitransportguarantee)
+  para especificar el nivel de protección requerido para los datos
+  durante la transmisión entre cliente y servidor que debe utilizar el
+  módulo Web API del proyecto generado.
+
+- Nuevos métodos [setWebTokenAuthMethod](meta-programacion-proyectos#método-getwebtokenauthmethod)
+  y [setWebApiTokenAuthMethod](meta-programacion-proyectos#método-getwebapitokenauthmethod) para
+  establecer el mecanismo de autenticación que utiliza el módulo Web y
+  el módulo Web API del proyecto para generar tokens JWT.
+
+- Nueva anotación [PasswordField](meta-programacion-operaciones#anotación-passwordfield) para definir
+  parámetros y propiedades de contraseñas.
+
+- Nueva sobrecarga del método **setInitialValue(ListOptionsReference)**
+  para establecer el valor inicial de parámetros y propiedades que
+  referencian una entidad, y cuyo valor se busca mediante una lista
+  desplegable (drop-down list) o un grupo de botones de radio (radio
+  buttons).
+
+- Nuevo método
+  [setDubiousKeyFieldsWarningEnabled](meta-programacion-entidades-parte-3#método-setdubiouskeyfieldswarningenabled)
+  para definir si se debe, o no, emitir un mensaje de advertencia cuando
+  una clave tiene campos considerados dudosos.
+
+- El valor predeterminado del elemento
+  **defaultEntityTableViewResponsiveMode** de los proyectos maestros,
+  establecido mediante el método
+  **setDefaultEntityTableViewResponsiveMode**, cambió de NONE a AUTO.
+
+#### ADVERTENCIAS
+
+- Con esta versión se debe utilizar la librería de terceras partes 6.3.
+  El archivo **third‑party‑6.3.zip** se puede descargar de Google Drive
+  con [este
+  hipervínculo](https://drive.google.com/file/d/1JNbg28G1nmjhgxi0aqSbF1lS6yHrQipd/view?usp=sharing).
+
+- El tipo de dato del elemento **descending** de la anotación
+  **EntityReferenceSearch** cambió de `boolean` a `Kleenean`. <u>Este
+  cambio provocará errores de compilación en los meta-proyectos que
+  actualmente utilizan este elemento</u>. A partir de ahora, en lugar de
+  usar `true` o `false`, debe usarse `Kleenean.TRUE` o `Kleenean.FALSE`,
+  respectivamente.
+
+- La anotación [PasswordField](meta-programacion-operaciones#anotación-passwordfield) sustituye al
+  atributo **password** de las anotaciones **ParameterField** y
+  **PropertyField**, el cual ha sido etiquetado como obsoleto
+  (Deprecated) y ya no debe utilizarse. Por ahora no se elimina, para
+  mantener la compatibilidad con versiones anteriores, pero será
+  eliminado en una próxima versión.
+
+### Versión 6.4
+
+La versión 6.4 ofrece numerosas correcciones y mejoras, entre las que
+destacan:
+
+- Soporte para la versión 39 de WildFly.
+
+- Nuevos métodos para especificar la política del acceso con Google a
+  nivel de módulo:
+
+  - [setWebGoogleSignIn](meta-programacion-proyectos#método-setwebgooglesignin)
+
+  - [setWebApiGoogleSignIn](meta-programacion-proyectos#método-setwebapigooglesignin)
+
+- Nuevo campo **settings** en la clase **ImportarArchivoCSV** para
+  definir el formato de fechas y/u horas y números de las [operaciones
+  de importación de archivos
+  CSV](#implementación-de-operaciones-de-importación-de-archivos-csv).
+
+- Nuevo método
+  [setAddOrderByToEntityViews](meta-programacion-proyectos#método-setaddorderbytoentityviews) para
+  establecer si el criterio de ordenamiento de las operaciones select,
+  export y report de las vistas (páginas) de consulta y/o registro de la
+  entidad debe ser, o no, agregado a la definición (DDL) de las vistas
+  (SQL) utilizadas por las páginas de la entidad. El valor
+  predeterminado de este atributo es `false`.
+
+- Nuevo método
+  [setClientCertificateLoggingEnabled](meta-programacion-proyectos#método-setclientcertificateloggingenabled)
+  para especificar si la aplicación puede omitir la segunda fase de
+  autenticación (2FA) cuando se presentó un certificado digital válido.
+
+- Nuevo método
+  [setProjectChangeOwnCalendarEnabled](meta-programacion-proyectos#método-setprojectchangeowncalendarenabled)
+  para especificar si el proyecto generado debe tener habilitada, o no,
+  la función de cambio de calendario del propio usuario.
+
+- Nuevo método
+  [setProjectPasskeyLoginEnabled](meta-programacion-proyectos#método-setprojectpasskeyloginenabled)
+  para especificar si el proyecto generado debe tener habilitada, o no,
+  la función de autenticación con passkeys.
+
+- Nuevo método
+  [setProjectChangeOwnPasskeyEnabled](meta-programacion-proyectos#método-setprojectchangeownpasskeyenabled)
+  para especificar si el proyecto generado debe tener habilitada, o no,
+  la función de registro de passkeys del propio usuario.
+
+- Nuevo atributo extraordinario de proyecto maestro,
+  **TOGGLE_PASSWORD_ALLOWED**, para especificar si la interfaz gráfica
+  de la aplicación puede utilizar íconos para mostrar u ocultar el valor
+  de los campos de contraseña en texto plano. Su valor por omisión es
+  `true`.
+
+- Nueva anotación [EntityHooks](meta-programacion-entidades-parte-1#anotación-entityhooks) para configurar
+  la generación de métodos de intercepción (hooks) en los componentes de
+  la capa de persistencia (Facades) de la entidad. Estos métodos
+  permiten la ejecución de lógica técnica o de preparación mediante
+  interceptores de Jakarta EE antes de las operaciones de base de datos.
+
+- Nueva instancia **nativeProcessMonitorSchedule** de la clase
+  **JobSchedule** para definir el horario de ejecución del [monitor de
+  procesos nativos](#monitor-de-procesos-nativos) en el método
+  **configureGenerator** del proyecto maestro.
+
+- Se agregaron plantillas de informes para JasperReports versión 7, que
+  pueden ser utilizadas por el *Asistente* para nuevos informes de
+  Jaspersoft Studio versión 7. Estas plantillas se generan en el
+  subdirectorio
+  <u>/source/development/resources/reporting/jasper/studio/templates/7</u>
+  del proyecto generado.
+
+- Nueva función [AutoPreserve](meta-programacion-proyectos#autopreserve) para evitar la
+  sobreescritura de los archivos generados cuando su nuevo contenido sea
+  equivalente al del archivo existente.
+
+Además, la versión 6.4 incorpora importantes correcciones y mejoras en
+las plantillas de componentes del Módulo de Control de Acceso, los
+servicios Web y del [Gestor Contextual de Certificados de
+Cliente](#apéndice-7-gestor-contextual-de-certificados-de-cliente).
+
+#### ADVERTENCIAS
+
+- Con esta versión se debe utilizar la librería de terceras partes 6.4.
+  El archivo **third‑party‑6.4.zip** se puede descargar de Google Drive
+  con [este
+  hipervínculo](https://drive.google.com/file/d/19ll8pdUlcDUA-tKjivGjH9rn5zGisN41/view?usp=sharing).
+
+- El módulo de Control de Acceso de esta versión incorpora un mecanismo
+  de protección de la tabla **usuario** que permite las inserciones de
+  filas y las actualizaciones de las columnas que definen la identidad,
+  los canales de comunicación y recuperación y los privilegios
+  especiales del usuario solo a través de la interfaz Web de las
+  aplicaciones generadas. En consecuencia, el uso de herramientas de
+  gestión de bases de datos tales como DBeaver, SQL Developer, pgAdmin,
+  etc., requiere la desactivación de los disparadores `BEFORE INSERT`
+  y/o `BEFORE UPDATE`, y su posterior reactivación tan pronto haya
+  concluido la tarea.
+
+- A partir de esta versión, las plantillas de informes para
+  JasperReports versión 6 son generadas en el subdirectorio
+  <u>/</u><u>source/development/resources/reporting/jasper/studio/templates/6</u>
+  del proyecto generado; las plantillas generadas por versiones
+  anteriores no son eliminadas, ya que podrían estar siendo utilizadas
+  por Jaspersoft Studio versión 6. Se recomienda cambiar la ruta de las
+  plantillas en Jaspersoft Studio y luego eliminar el subdirectorio que
+  contiene las plantillas anteriores, es decir, el subdirectorio
+  <u>/</u><u>source/development/resources/reporting/jasper//templates</u>.
+  Por otra parte, a partir de esta versión, las plantillas y los
+  informes generados para JasperReports versión 6 utilizan las hojas de
+  estilo generadas con sufijo **jr6**; por ejemplo,
+  showcase1020**jr6**.jrtx. Las hojas de estilo generadas por la versión
+  anterior (sin sufijo jr6) no se eliminan porque podrían haber sido
+  personalizadas; en ese caso, es necesario eliminar la hoja generada y
+  copiar la personalizada, agregándole el sufijo jr6. Las hojas de
+  estilo de para JasperReports versión 7 siempre han sido generadas con
+  sufijo **jr7**, de modo que nada hay que hacer al respecto.
+
+- El mecanismo de validación de carga de archivos en las aplicaciones
+  generadas posee una arquitectura de seguridad sumamente robusta basada
+  en la inspección profunda de bytes. Esta implementación es 100%
+  efectiva para detectar e impedir la suplantación de extensiones en
+  formatos que poseen firmas binarias estáticas o *magic numbers*, tales
+  como documentos PDF, imágenes (GIF, JPG, JPEG, PNG), ejecutables, y
+  archivos multimedia. Sin embargo, la validación no es 100% efectiva
+  frente a archivos de texto plano (CSV, TXT, etc.) o formatos
+  documentales modernos basados en contenedores ZIP como los documentos
+  de MS Office (DOCX, XLSX, PPTX, etc.), dado que la lectura parcial en
+  memoria por motivos de rendimiento impide descomprimir el contenedor,
+  forzando al sistema a activar un protocolo de contingencia que confía
+  en los encabezados MIME declarados por el navegador del cliente. Por
+  tal motivo, se recomienda restringir el acceso a las operaciones que
+  permiten cargar archivos de este segundo grupo a usuarios capaces de
+  verificar el contenido de los archivos antes de cargarlos.

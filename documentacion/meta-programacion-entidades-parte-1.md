@@ -425,21 +425,30 @@ elementos de la anotación son:
   proyecto maestro. El valor de este elemento también se puede
   especificar mediante los métodos **setBwsCodeGenEnabled** de la
   meta‑entidad y del proyecto maestro. La generación del código BWS
-  también depende del valor especificado mediante el método
-  [setInternetAccessAllowed](meta-programacion-proyectos#método-setwebservicesenabled) del proyecto
+  también depende del valor especificado mediante los métodos
+  [setInternetAccessAllowed](meta-programacion-proyectos#método-setwebservicesenabled) y
+  [setWebServicesEnabled](meta-programacion-proyectos#método-setwebservicesenabled) del proyecto
   maestro, y del elemento serviceable de la anotación
   [ProcessOperationClass](meta-programacion-operaciones#anotación-processoperationclass) de cada
   operación de la entidad. Las aplicaciones generadas con **jee2**
   implementan los Business Web Services mediante servicios web RESTful.
 
-- **csv** {<u>UNSPECIFIED</u>, TRUE, FALSE}: indica si se debe, o no,
+- ~~**csv** {<u>UNSPECIFIED</u>, TRUE, FALSE}: indica si se debe, o no,
   generar código de importación de archivos CSV para la entidad. Su
   valor es uno de los elementos de la enumeración **Kleenean**.
   Seleccione TRUE para generar código para importar; en caso contrario,
   seleccione FALSE. Alternativamente, omita el elemento o seleccione
   UNSPECIFIED para utilizar el valor predeterminado del atributo. El
   valor predeterminado del atributo es FALSE, pero se puede cambiar
-  utilizando el método **setCsvCodeGenEnabled** de la meta‑entidad.
+  utilizando el método **setCsvCodeGenEnabled** de la meta‑entidad~~.
+  **ADVERTENCIA**: este elemento ha sido marcado como obsoleto. A partir
+  de la versión 7.0, cada entidad puede tener varias operaciones de
+  importación, no solo de archivos CSV, también de archivos JSON; el
+  código de importación se genera para las operaciones de clase que
+  extiendan **ProcessOperation** e implementen **CsvImportOperation** o
+  **JsonImportOperation**. Por ahora no se elimina, para mantener la
+  compatibilidad con versiones anteriores, pero será eliminado en una
+  próxima versión.
 
 - **daf** {<u>UNSPECIFIED</u>, TRUE, FALSE}: indica si se debe, o no,
   generar una fachada de acceso a datos (código DAF, por las siglas en
@@ -465,8 +474,9 @@ elementos de la anotación son:
   proyecto maestro. El valor de este elemento también se puede
   especificar mediante los métodos **setFwsCodeGenEnabled** de la
   meta‑entidad y del proyecto maestro. La generación del código FWS
-  también depende del valor especificado mediante el método
-  [setInternetAccessAllowed](meta-programacion-proyectos#método-setwebservicesenabled) del proyecto
+  también depende del valor especificado mediante los métodos
+  [setInternetAccessAllowed](meta-programacion-proyectos#método-setwebservicesenabled) y
+  [setWebServicesEnabled](meta-programacion-proyectos#método-setwebservicesenabled) del proyecto
   maestro. Las aplicaciones generadas con **jee2** implementan los
   Façade Web Services mediante servicios web RESTful.
 
@@ -504,10 +514,6 @@ elementos de la anotación son:
   del atributo es TRUE, pero se puede cambiar utilizando el método
   [setDefaultEntityCodeGenSMC](meta-programacion-proyectos#método-setdefaultentitycodegensmc) del
   proyecto maestro.
-
-- **importer:** especifica el nombre de la operación de importación de
-  archivos CSV de la entidad. El valor predeterminado del atributo es
-  "importar".
 
 - **assistants:** especifica una o más clases de página para las que se
   debe generar el asistente. Su valor es una lista de elementos de la
@@ -717,6 +723,35 @@ anotación son**:**
   [setDatabaseOperationConfirmationRequired](meta-programacion-proyectos#método-setdatabaseoperationconfirmationrequired)
   del proyecto maestro.
 
+- **proofOfPresence** {<u>UNSPECIFIED</u>, TRUE, FALSE}: indica si la
+  operación requiere una prueba de presencia (verificación de usuario)
+  usando una passkey para poder ejecutarla. Su valor es uno de los
+  elementos de la enumeración **Kleenean**. Seleccione TRUE para
+  solicitar el passkey; en caso contrario, seleccione FALSE.
+  Alternativamente, omita el elemento o seleccione UNSPECIFIED para
+  utilizar el valor predeterminado del atributo. El valor predeterminado
+  del atributo es FALSE. Opcionalmente, para definir el periodo de
+  validez de las pruebas de presencia, se pueden agregar al archivo de
+  configuración del servidor de aplicaciones las propiedades del sistema
+  ***alias*.project.pop.absolute.timeout** y
+  ***alias*.project.pop.idle.timeout**, donde ***alias*** corresponde al
+  alias del proyecto. También se pueden agregar omitiendo el prefijo
+  ***alias.*** para que sean comunes a todos los proyectos. Estas
+  propiedades determinan conjuntamente por cuánto tiempo sigue siendo
+  válida una prueba de presencia. La propiedad
+  **project.pop.absolute.timeout** establece el límite de validez
+  absoluto: una vez transcurrido este tiempo, la prueba caduca
+  indefectiblemente. Por su parte, la propiedad
+  **project.pop.idle.timeout** actúa como un límite por inactividad:
+  determina el tiempo máximo entre ejecuciones de operaciones que
+  requieren prueba de presencia antes de que la prueba caduque
+  prematuramente. El valor de ambas propiedades se expresa en minutos.
+  El rango válido de **project.pop.idle.timeout** es de 0 a 15, y su
+  valor por omisión es 5. El rango válido de
+  **project.pop.absolute.timeout** es de **project.pop.idle.timeout** a
+  60, y su valor por omisión es 4 veces el valor de
+  **project.pop.idle.timeout**.
+
 - **access** {<u>UNSPECIFIED</u>, PRIVATE, PUBLIC, PROTECTED,
   RESTRICTED}: especifica el tipo de control de acceso de la operación.
   Este elemento solo se utiliza si el valor especificado, o determinado,
@@ -782,6 +817,16 @@ Registro**, respectivamente. Los elementos de la anotación son:
   contrario, seleccione FALSE. Alternativamente, omita el elemento o
   seleccione UNSPECIFIED para utilizar el valor predeterminado del
   atributo. El valor predeterminado del atributo es TRUE.
+
+- **mode** {READING, WRITING, <u>BOTH</u>}: especifica el tipo de vistas
+  (páginas) de presentación detallada que se generan para la entidad.
+  Este elemento es relevante solo si el valor especificado, o
+  determinado, para el elemento **enabled** es TRUE. Su valor es uno de
+  los elementos de la enumeración **EntityViewMode**. Seleccione READING
+  o WRITING para generar solo vistas de consulta o de registro,
+  respectivamente. Seleccione BOTH u omita el elemento para generar
+  vistas de consulta y de registro. El valor predeterminado del atributo
+  es BOTH.
 
 - **menu** {NONE, READING, WRITING, <u>ALL</u>}: especifica el tipo de
   vistas (páginas) generadas que deben ser accesibles desde el menú
@@ -1071,6 +1116,35 @@ anotación son**:**
   [setDatabaseOperationConfirmationRequired](meta-programacion-proyectos#método-setdatabaseoperationconfirmationrequired)
   del proyecto maestro.
 
+- **proofOfPresence** {<u>UNSPECIFIED</u>, TRUE, FALSE}: indica si la
+  operación requiere una prueba de presencia (verificación de usuario)
+  usando una passkey para poder ejecutarla. Su valor es uno de los
+  elementos de la enumeración **Kleenean**. Seleccione TRUE para
+  solicitar el passkey; en caso contrario, seleccione FALSE.
+  Alternativamente, omita el elemento o seleccione UNSPECIFIED para
+  utilizar el valor predeterminado del atributo. El valor predeterminado
+  del atributo es FALSE. Opcionalmente, para definir el periodo de
+  validez de las pruebas de presencia, se pueden agregar al archivo de
+  configuración del servidor de aplicaciones las propiedades del sistema
+  ***alias*.project.pop.absolute.timeout** y
+  ***alias*.project.pop.idle.timeout**, donde ***alias*** corresponde al
+  alias del proyecto. También se pueden agregar omitiendo el prefijo
+  ***alias.*** para que sean comunes a todos los proyectos. Estas
+  propiedades determinan conjuntamente por cuánto tiempo sigue siendo
+  válida una prueba de presencia. La propiedad
+  **project.pop.absolute.timeout** establece el límite de validez
+  absoluto: una vez transcurrido este tiempo, la prueba caduca
+  indefectiblemente. Por su parte, la propiedad
+  **project.pop.idle.timeout** actúa como un límite por inactividad:
+  determina el tiempo máximo entre ejecuciones de operaciones que
+  requieren prueba de presencia antes de que la prueba caduque
+  prematuramente. El valor de ambas propiedades se expresa en minutos.
+  El rango válido de **project.pop.idle.timeout** es de 0 a 15, y su
+  valor por omisión es 5. El rango válido de
+  **project.pop.absolute.timeout** es de **project.pop.idle.timeout** a
+  60, y su valor por omisión es 4 veces el valor de
+  **project.pop.idle.timeout**.
+
 - **access** {<u>UNSPECIFIED</u>, PRIVATE, PUBLIC, PROTECTED,
   RESTRICTED}: especifica el tipo de control de acceso de la operación.
   Este elemento solo se utiliza si el valor especificado, o determinado,
@@ -1310,6 +1384,18 @@ instancia de la entidad referenciada. Los elementos de la anotación son:
   predeterminado del atributo. El valor predeterminado del atributo es
   READING.
 
+- **returnUponCommit** {<u>UNSPECIFIED</u>, TRUE, FALSE}: específica si
+  la vista (página) que se utiliza para la búsqueda y selección debe
+  retornar automáticamente después de confirmar los cambios. Este
+  elemento solo se utiliza cuando se selecciona mediante una página de
+  lectura y escritura. Su valor es uno de los elementos de la
+  enumeración **Kleenean**. Seleccione TRUE para retornar
+  automáticamente después de confirmar; seleccione FALSE para permitir
+  al usuario retornar manualmente. Alternativamente, omita el elemento o
+  seleccione UNSPECIFIED para utilizar el valor predeterminado del
+  atributo. El valor predeterminado del atributo es FALSE (retornar
+  manualmente).
+
 #### Anotación EntityReportOperation
 
 La anotación **EntityReportOperation** se utiliza para establecer
@@ -1515,6 +1601,15 @@ respectivamente. Los elementos de la anotación son**:**
   o seleccione UNSPECIFIED para que se utilice el valor establecido
   mediante el método **setDefaultEntityTableViewResponsiveMode** del
   meta-proyecto, cuyo valor inicial es AUTO.
+
+- **mode** {READING, WRITING, <u>BOTH</u>}: especifica el tipo de vistas
+  (páginas) de presentación tabular que se generan para la entidad. Este
+  elemento es relevante solo si el valor especificado, o determinado,
+  para el elemento **enabled** es TRUE. Su valor es uno de los elementos
+  de la enumeración **EntityViewMode**. Seleccione READING o WRITING
+  para generar solo vistas de consulta o de registro, respectivamente.
+  Seleccione BOTH u omita el elemento para generar vistas de consulta y
+  de registro. El valor predeterminado del atributo es BOTH.
 
 - **menu** {NONE, READING, WRITING, <u>ALL</u>}: especifica el tipo de
   vistas (páginas) generadas que deben ser accesibles desde el menú
@@ -1827,6 +1922,16 @@ elementos de la anotación son:
   o seleccione UNSPECIFIED para utilizar el valor predeterminado del
   atributo. El valor predeterminado del atributo es FALSE.
 
+- **mode** {READING, WRITING, <u>BOTH</u>}: especifica el tipo de vistas
+  (páginas) de presentación jerárquica que se generan para la entidad.
+  Este elemento es relevante solo si el valor especificado, o
+  determinado, para el elemento **enabled** es TRUE. Su valor es uno de
+  los elementos de la enumeración **EntityViewMode**. Seleccione READING
+  o WRITING para generar solo vistas de consulta o de registro,
+  respectivamente. Seleccione BOTH u omita el elemento para generar
+  vistas de consulta y de registro. El valor predeterminado del atributo
+  es BOTH.
+
 - **menu** {<u>NONE</u>, READING, WRITING, ALL}: especifica el tipo de
   vistas (páginas) generadas que deben ser accesibles desde el menú
   principal de la aplicación. Su valor es uno de los elementos de la
@@ -2098,6 +2203,35 @@ anotación son**:**
   del atributo es el establecido con el método
   [setDatabaseOperationConfirmationRequired](meta-programacion-proyectos#método-setdatabaseoperationconfirmationrequired)
   del proyecto maestro.
+
+- **proofOfPresence** {<u>UNSPECIFIED</u>, TRUE, FALSE}: indica si la
+  operación requiere una prueba de presencia (verificación de usuario)
+  usando una passkey para poder ejecutarla. Su valor es uno de los
+  elementos de la enumeración **Kleenean**. Seleccione TRUE para
+  solicitar el passkey; en caso contrario, seleccione FALSE.
+  Alternativamente, omita el elemento o seleccione UNSPECIFIED para
+  utilizar el valor predeterminado del atributo. El valor predeterminado
+  del atributo es FALSE. Opcionalmente, para definir el periodo de
+  validez de las pruebas de presencia, se pueden agregar al archivo de
+  configuración del servidor de aplicaciones las propiedades del sistema
+  ***alias*.project.pop.absolute.timeout** y
+  ***alias*.project.pop.idle.timeout**, donde ***alias*** corresponde al
+  alias del proyecto. También se pueden agregar omitiendo el prefijo
+  ***alias.*** para que sean comunes a todos los proyectos. Estas
+  propiedades determinan conjuntamente por cuánto tiempo sigue siendo
+  válida una prueba de presencia. La propiedad
+  **project.pop.absolute.timeout** establece el límite de validez
+  absoluto: una vez transcurrido este tiempo, la prueba caduca
+  indefectiblemente. Por su parte, la propiedad
+  **project.pop.idle.timeout** actúa como un límite por inactividad:
+  determina el tiempo máximo entre ejecuciones de operaciones que
+  requieren prueba de presencia antes de que la prueba caduque
+  prematuramente. El valor de ambas propiedades se expresa en minutos.
+  El rango válido de **project.pop.idle.timeout** es de 0 a 15, y su
+  valor por omisión es 5. El rango válido de
+  **project.pop.absolute.timeout** es de **project.pop.idle.timeout** a
+  60, y su valor por omisión es 4 veces el valor de
+  **project.pop.idle.timeout**.
 
 - **access** {<u>UNSPECIFIED</u>, PRIVATE, PUBLIC, PROTECTED,
   RESTRICTED}: especifica el tipo de control de acceso de la operación.
@@ -2556,6 +2690,10 @@ los siguientes grupos:
 
   - [setBwsCodeGenEnabled](meta-programacion-proyectos#método-setbwscodegenenabled)
 
+  - [setFacadeServiceLenientCriteriaAllowed](#método-setfacadeservicelenientcriteriaallowed)
+
+  - [setGeoJsonCoordinates](#método-setgeojsoncoordinates)
+
 - Métodos relacionados con la base de datos:
 
   - [setAddOrderByToEntityViews](meta-programacion-proyectos#método-setaddorderbytoentityviews)
@@ -2896,6 +3034,69 @@ parámetro es:
 
 - **enabled**: `true` o `false` para generar, o no, código SQL para la
   entidad.
+
+#### Método setGeoJsonCoordinates
+
+El método **setGeoJsonCoordinates** de la meta‑entidad se utiliza para
+especificar las propiedades que representan las coordenadas geográficas
+de esta entidad. Estos valores se utilizan típicamente para mapear la
+ubicación del punto de la instancia, obtenida usualmente mediante la
+importación de un archivo GeoJSON.
+
+El método **setGeoJsonCoordinates** debe ejecutarse en el método
+**settleProperties** de la meta‑entidad y tiene una sola firma, la cual
+se describe a continuación.
+
+setGeoJsonCoordinates(LongitudeProperty longitude, LatitudeProperty
+latitude, ElevationProperty elevation)
+
+Establece las propiedades que representan las coordenadas geográficas de
+esta entidad. Sus parámetros son:
+
+- **longitude**: propiedad de la entidad que almacena la longitud
+  geográfica.
+
+- **latitude**: propiedad de la entidad que almacena la latitud
+  geográfica.
+
+- **elevation**: propiedad de la entidad que almacena la elevación
+  geográfica.
+
+#### Método setFacadeServiceLenientCriteriaAllowed
+
+El método **setFacadeServiceLenientCriteriaAllowed** se utiliza para
+especificar si el servicio web de fachada (FWS, por las siglas en inglés
+de Façade Web Service) generado para la entidad permite, o no, que los
+criterios de búsqueda (el parámetro **criteria**) hagan referencia a
+columnas cuyo acceso esté restringido para el usuario.
+
+El valor predeterminado de este atributo es `false` (modo estricto):
+cuando la función select de la entidad tiene parámetros con acceso
+restringido, cualquier criterio de búsqueda que mencione una columna no
+autorizada para el usuario es rechazado por el analizador SQL (HTTP
+400), evitando que se puedan inferir valores ocultos mediante consultas
+de sondeo.
+
+Establezca este atributo en `true` (modo permisivo) únicamente cuando
+necesite mantener compatibilidad hacia atrás con clientes existentes
+(por ejemplo, aplicaciones móviles desplegadas) cuyos criterios de
+búsqueda filtren por columnas ocultas al rol del usuario. Aun en modo
+permisivo, las columnas no autorizadas continúan enmascarándose como
+`NULL` en la cláusula `SELECT` de la consulta y el control de acceso a
+nivel de filas (propietario y segmentos) sigue aplicándose normalmente.
+
+El método **setFacadeServiceLenientCriteriaAllowed** debe ejecutarse en
+el método **settleAttributes** de la meta‑entidad y tiene una sola
+firma, la cual se describe a continuación.
+
+setFacadeServiceLenientCriteriaAllowed(boolean allowed)
+
+Establece si el servicio web de fachada generado para la entidad
+permite, o no, que los criterios de búsqueda hagan referencia a columnas
+cuyo acceso esté restringido para el usuario. Su único parámetro es:
+
+- allowed: `true` o `false` para permitir, o no, criterios de búsqueda
+  con columnas restringidas en el servicio web de fachada de la entidad.
 
 #### Método setForeignEntityClass
 

@@ -1,4 +1,4 @@
-Proyecto Adalid, Plataforma jee2, versión 6.4\
+Proyecto Adalid, Plataforma jee2, versión 7.0\
 Uso de Servicios en la Nube
 ==============================================
 
@@ -139,26 +139,36 @@ escoger una de las siguientes opciones:
   absoluta del archivo.
 
 - Almacenar su clave secreta en un archivo llamado
-  **google.recaptcha.secret.key**, donde *alias* corresponde al alias
-  del proyecto generado, en un directorio al que el servidor de
-  aplicaciones tenga acceso. Para determinar la ruta del archivo se
-  evalúan las siguientes opciones en orden:
+  **google.recaptcha.secret.key**, en un directorio al que el servidor
+  de aplicaciones tenga acceso. La ruta del archivo se determina de esta
+  manera: si la propiedad del sistema **credentials.dir** está definida
+  y contiene la ruta de un directorio legible, se utiliza esa ruta; de
+  lo contrario, se utiliza la ruta del subdirectorio **credenciales**
+  del directorio de trabajo del usuario (*user working directory*) del
+  servidor de aplicaciones. En Java, El directorio de trabajo del
+  usuario corresponde al valor de la propiedad del sistema `user.dir`;
+  su valor por defecto es propio del servidor de aplicaciones:
 
-  1.  Si la propiedad del sistema ***alias*.credentials.dir** está
-      definida y contiene la ruta de un directorio legible, se utiliza
-      esa ruta.
+<!-- -->
 
-  2.  Si la propiedad del sistema **application.credentials.dir** está
-      definida y contiene la ruta de un directorio legible, se utiliza
-      esa ruta.
+- GlassFish: **GLASSFISH_HOME/domains/domain1/config**
 
-  3.  Si ninguna de las condiciones anteriores se cumple, entonces se
-      utiliza la ruta del subdirectorio **credenciales** del directorio
-      de trabajo del usuario (*user working directory*) del servidor de
-      aplicaciones. En Java, el directorio de trabajo del usuario
-      corresponde al valor de la propiedad del sistema `user.dir`; por
-      defecto, en GlassFish es **GLASSFISH_HOME/domains/domain1/config**
-      y en WildFly es **JBOSS_HOME/bin**.
+- WildFly: **JBOSS_HOME/bin**
+
+La propiedad **credentials.dir** se puede definir para un proyecto
+específico o para una suite de proyectos, utilizando el prefijo
+***alias*** o ***suite***, respectivamente; también para todos los
+proyectos en el servidor de aplicaciones, omitiendo el prefijo o
+utilizando el prefijo **application**. Por ejemplo:
+
+- ***alias*.**<!-- -->**credentials.dir**, donde ***alias*** corresponde
+  al alias del proyecto.
+
+- ***suite*.**<!-- -->**credentials.dir**, donde ***suite*** corresponde
+  al código de la suite a la que pertenece el proyecto.
+
+- **credentials.dir** o **application.**<!-- -->**credentials.dir**,
+  para todos los proyectos.
 
 Dado que la clave secreta debe mantenerse protegida por motivos de
 seguridad, es conveniente restringir el acceso al archivo que la
@@ -217,26 +227,30 @@ escoger una de las siguientes opciones:
   absoluta del archivo.
 
 - Almacenar su clave del API en un archivo llamado
-  **google.maps.embed.api.key**, donde *alias* corresponde al alias del
-  proyecto generado, en un directorio al que el servidor de aplicaciones
-  tenga acceso. Para determinar la ruta del archivo se evalúan las
-  siguientes opciones en orden:
+  **google.maps.embed.api.key**, en un directorio al que el servidor de
+  aplicaciones tenga acceso. La ruta del archivo se determina de esta
+  manera: si la propiedad del sistema **credentials.dir** está definida
+  y contiene la ruta de un directorio legible, se utiliza esa ruta; de
+  lo contrario, se utiliza la ruta del subdirectorio **credenciales**
+  del directorio de trabajo del usuario (*user working directory*) del
+  servidor de aplicaciones. En Java, el directorio de trabajo del
+  usuario corresponde al valor de la propiedad del sistema `user.dir`;
+  su valor por defecto es propio del servidor de aplicaciones.
 
-  1.  Si la propiedad del sistema ***alias*.credentials.dir** está
-      definida y contiene la ruta de un directorio legible, se utiliza
-      esa ruta.
+La propiedad **credentials.dir** se puede definir para un proyecto
+específico o para una suite de proyectos, utilizando el prefijo
+***alias*** o ***suite***, respectivamente; también para todos los
+proyectos en el servidor de aplicaciones, omitiendo el prefijo o
+utilizando el prefijo **application**. Por ejemplo:
 
-  2.  Si la propiedad del sistema **application.credentials.dir** está
-      definida y contiene la ruta de un directorio legible, se utiliza
-      esa ruta.
+- ***alias*.**<!-- -->**credentials.dir**, donde ***alias*** corresponde
+  al alias del proyecto.
 
-  3.  Si ninguna de las condiciones anteriores se cumple, entonces se
-      utiliza la ruta del subdirectorio **credenciales** del directorio
-      de trabajo del usuario (*user working directory*) del servidor de
-      aplicaciones. En Java, el directorio de trabajo del usuario
-      corresponde al valor de la propiedad del sistema `user.dir`; por
-      defecto, en GlassFish es **GLASSFISH_HOME/domains/domain1/config**
-      y en WildFly es **JBOSS_HOME/bin**.
+- ***suite*.**<!-- -->**credentials.dir**, donde ***suite*** corresponde
+  al código de la suite a la que pertenece el proyecto.
+
+- **credentials.dir** o **application.**<!-- -->**credentials.dir**,
+  para todos los proyectos.
 
 Dado que la clave del API debe mantenerse protegida por motivos de
 seguridad, es conveniente restringir el acceso al archivo que la
@@ -299,32 +313,41 @@ proyecto. Para ello debe escoger una de las siguientes opciones:
   absoluta del archivo.
 
 - Almacenar el ID del Cliente en un archivo llamado
-  **google.sign.in.client.id**, donde *alias* corresponde al alias del
-  proyecto generado, en un directorio al que el servidor de aplicaciones
-  tenga acceso. Para determinar la ruta del archivo se evalúan las
-  siguientes opciones en orden:
+  **google.sign.in.client.id**, en un directorio al que el servidor de
+  aplicaciones tenga acceso. La ruta del archivo se determina de esta
+  manera: si la propiedad del sistema **credentials.dir** está definida
+  y contiene la ruta de un directorio legible, se utiliza esa ruta; de
+  lo contrario, se utiliza la ruta del subdirectorio **credenciales**
+  del directorio de trabajo del usuario (*user working directory*) del
+  servidor de aplicaciones. En Java, el directorio de trabajo del
+  usuario corresponde al valor de la propiedad del sistema `user.dir`;
+  su valor por defecto es propio del servidor de aplicaciones.
 
-  1.  Si la propiedad del sistema ***alias*.credentials.dir** está
-      definida y contiene la ruta de un directorio legible, se utiliza
-      esa ruta.
+La propiedad **credentials.dir** se puede definir para un proyecto
+específico o para una suite de proyectos, utilizando el prefijo
+***alias*** o ***suite***, respectivamente; también para todos los
+proyectos en el servidor de aplicaciones, omitiendo el prefijo o
+utilizando el prefijo **application**. Por ejemplo:
 
-  2.  Si la propiedad del sistema **application.credentials.dir** está
-      definida y contiene la ruta de un directorio legible, se utiliza
-      esa ruta.
+- ***alias*.**<!-- -->**credentials.dir**, donde ***alias*** corresponde
+  al alias del proyecto.
 
-  3.  Si ninguna de las condiciones anteriores se cumple, entonces se
-      utiliza la ruta del subdirectorio **credenciales** del directorio
-      de trabajo del usuario (*user working directory*) del servidor de
-      aplicaciones. En Java, el directorio de trabajo del usuario
-      corresponde al valor de la propiedad del sistema `user.dir`; por
-      defecto, en GlassFish es **GLASSFISH_HOME/domains/domain1/config**
-      y en WildFly es **JBOSS_HOME/bin**.
+- ***suite*.**<!-- -->**credentials.dir**, donde ***suite*** corresponde
+  al código de la suite a la que pertenece el proyecto.
+
+- **credentials.dir** o **application.**<!-- -->**credentials.dir**,
+  para todos los proyectos.
 
 Dado que el ID del Cliente debe mantenerse protegido por motivos de
 seguridad, es conveniente restringir el acceso al archivo que lo
 contiene. Esto aplica a cualquiera de las opciones anteriores, ya que
 las propiedades del sistema del servidor de aplicaciones se almacenan en
 un archivo del directorio de configuración del servidor.
+
+Adicionalmente, se puede definir la propiedad del sistema
+**google.sign.in.timeout**. Esta propiedad permite especificar el tiempo
+de espera (timeout) de conexión al servidor de autenticación, expresado
+en segundos. Su valor por omisión es de 60 segundos.
 
 # Uso de Google Authenticator (Autenticador de Google)
 
@@ -353,31 +376,42 @@ Authenticator. Para ello debe escoger una de las siguientes opciones:
 
 - Almacenar la clave AES-GCM en un archivo ubicado en un directorio al
   cual el servidor de aplicaciones tenga acceso, y añadir la propiedad
-  ***alias*.aes.key.file** a las propiedades del sistema del servidor de
-  aplicaciones, donde *alias* corresponde al alias del proyecto
-  generado; el valor de la propiedad sería la ruta absoluta del archivo.
+  **aes.key.file** a las propiedades del sistema del servidor de
+  aplicaciones; el valor de la propiedad sería la ruta absoluta del
+  archivo.
 
 - Almacenar la clave AES-GCM en un archivo llamado ***alias*.aes.key**,
-  donde *alias* corresponde al alias del proyecto generado, en un
-  directorio al que el servidor de aplicaciones tenga acceso. Para
-  determinar la ruta del archivo se evalúan las siguientes opciones en
-  orden:
+  donde ***alias*** corresponde al alias del proyecto, en un directorio
+  al que el servidor de aplicaciones tenga acceso. La ruta del archivo
+  se determina de esta manera: si la propiedad del sistema
+  **credentials.dir** está definida y contiene la ruta de un directorio
+  legible, se utiliza esa ruta; de lo contrario, se utiliza la ruta del
+  subdirectorio **credenciales** del directorio de trabajo del usuario
+  (*user working directory*) del servidor de aplicaciones. En Java, el
+  directorio de trabajo del usuario corresponde al valor de la propiedad
+  del sistema `user.dir`; su valor por defecto es propio del servidor de
+  aplicaciones:
 
-  1.  Si la propiedad del sistema ***alias*.credentials.dir** está
-      definida y contiene la ruta de un directorio legible, se utiliza
-      esa ruta.
+<!-- -->
 
-  2.  Si la propiedad del sistema **application.credentials.dir** está
-      definida y contiene la ruta de un directorio legible, se utiliza
-      esa ruta.
+- GlassFish: **GLASSFISH_HOME/domains/domain1/config**
 
-  3.  Si ninguna de las condiciones anteriores se cumple, entonces se
-      utiliza la ruta del subdirectorio **credenciales** del directorio
-      de trabajo del usuario (*user working directory*) del servidor de
-      aplicaciones. En Java, el directorio de trabajo del usuario
-      corresponde al valor de la propiedad del sistema `user.dir`; por
-      defecto, en GlassFish es **GLASSFISH_HOME/domains/domain1/config**
-      y en WildFly es **JBOSS_HOME/bin**.
+- WildFly: **JBOSS_HOME/bin**
+
+Las propiedades **aes.key.file** y **credentials.dir** se pueden definir
+para un proyecto específico o para una suite de proyectos, utilizando el
+prefijo ***alias*** o ***suite***, respectivamente; también para todos
+los proyectos en el servidor de aplicaciones, omitiendo el prefijo o
+utilizando el prefijo **application**. Por ejemplo:
+
+- ***alias*.**<!-- -->**aes.key.file**, donde ***alias*** corresponde al
+  alias del proyecto.
+
+- ***suite*.**<!-- -->**aes.key.file**, donde ***suite*** corresponde al
+  código de la suite a la que pertenece el proyecto.
+
+- **aes.key.file** o **application.**<!-- -->**aes.key.file**, para
+  todos los proyectos.
 
 Dado que las claves AES-GCM deben mantenerse protegidas por motivos de
 seguridad, es conveniente restringir el acceso al archivo que las
@@ -473,26 +507,37 @@ de las siguientes opciones:
   absoluta del archivo.
 
 - Almacenar el archivo JSON con el nombre
-  **google.cloud.storage.api.key.json**, donde *alias* corresponde al
-  alias del proyecto generado, en un directorio al que el servidor de
-  aplicaciones tenga acceso. Para determinar la ruta del archivo se
-  evalúan las siguientes opciones en orden:
+  **google.cloud.storage.api.key.json**, en un directorio al que el
+  servidor de aplicaciones tenga acceso. La ruta del archivo se
+  determina de esta manera: si la propiedad del sistema
+  **credentials.dir** está definida y contiene la ruta de un directorio
+  legible, se utiliza esa ruta; de lo contrario, se utiliza la ruta del
+  subdirectorio **credenciales** del directorio de trabajo del usuario
+  (*user working directory*) del servidor de aplicaciones. En Java, el
+  directorio de trabajo del usuario corresponde al valor de la propiedad
+  del sistema `user.dir`; su valor por defecto es propio del servidor de
+  aplicaciones:
 
-  1.  Si la propiedad del sistema ***alias*.credentials.dir** está
-      definida y contiene la ruta de un directorio legible, se utiliza
-      esa ruta.
+<!-- -->
 
-  2.  Si la propiedad del sistema **application.credentials.dir** está
-      definida y contiene la ruta de un directorio legible, se utiliza
-      esa ruta.
+- GlassFish: **GLASSFISH_HOME/domains/domain1/config**
 
-  3.  Si ninguna de las condiciones anteriores se cumple, entonces se
-      utiliza la ruta del subdirectorio **credenciales** del directorio
-      de trabajo del usuario (*user working directory*) del servidor de
-      aplicaciones. En Java, el directorio de trabajo del usuario
-      corresponde al valor de la propiedad del sistema `user.dir`; por
-      defecto, en GlassFish es **GLASSFISH_HOME/domains/domain1/config**
-      y en WildFly es **JBOSS_HOME/bin**.
+- WildFly: **JBOSS_HOME/bin**
+
+La propiedad **credentials.dir** se puede definir para un proyecto
+específico o para una suite de proyectos, utilizando el prefijo
+***alias*** o ***suite***, respectivamente; también para todos los
+proyectos en el servidor de aplicaciones, omitiendo el prefijo o
+utilizando el prefijo **application**. Por ejemplo:
+
+- ***alias*.**<!-- -->**credentials.dir**, donde ***alias*** corresponde
+  al alias del proyecto.
+
+- ***suite*.**<!-- -->**credentials.dir**, donde ***suite*** corresponde
+  al código de la suite a la que pertenece el proyecto.
+
+- **credentials.dir** o **application.**<!-- -->**credentials.dir**,
+  para todos los proyectos.
 
 Dado que las claves de cuenta de servicio deben mantenerse protegidas
 por motivos de seguridad, es conveniente restringir el acceso al archivo
@@ -548,26 +593,37 @@ siguientes opciones:
   absoluta del archivo.
 
 - Almacenar sus credenciales, en el formato descrito en el primer punto,
-  en un archivo llamado **telemo.sms.credentials**, donde *alias*
-  corresponde al alias del proyecto generado, en un directorio al que el
-  servidor de aplicaciones tenga acceso. Para determinar la ruta del
-  archivo se evalúan las siguientes opciones en orden:
+  en un archivo llamado **telemo.sms.credentials**, en un directorio al
+  que el servidor de aplicaciones tenga acceso. La ruta del archivo se
+  determina de esta manera: si la propiedad del sistema
+  **credentials.dir** está definida y contiene la ruta de un directorio
+  legible, se utiliza esa ruta; de lo contrario, se utiliza la ruta del
+  subdirectorio **credenciales** del directorio de trabajo del usuario
+  (*user working directory*) del servidor de aplicaciones. En Java, el
+  directorio de trabajo del usuario corresponde al valor de la propiedad
+  del sistema `user.dir`; su valor por defecto es propio del servidor de
+  aplicaciones:
 
-  1.  Si la propiedad del sistema ***alias*.credentials.dir** está
-      definida y contiene la ruta de un directorio legible, se utiliza
-      esa ruta.
+<!-- -->
 
-  2.  Si la propiedad del sistema **application.credentials.dir** está
-      definida y contiene la ruta de un directorio legible, se utiliza
-      esa ruta.
+- GlassFish: **GLASSFISH_HOME/domains/domain1/config**
 
-  3.  Si ninguna de las condiciones anteriores se cumple, entonces se
-      utiliza la ruta del subdirectorio **credenciales** del directorio
-      de trabajo del usuario (*user working directory*) del servidor de
-      aplicaciones. En Java, el directorio de trabajo del usuario
-      corresponde al valor de la propiedad del sistema `user.dir`; por
-      defecto, en GlassFish es **GLASSFISH_HOME/domains/domain1/config**
-      y en WildFly es **JBOSS_HOME/bin**.
+- WildFly: **JBOSS_HOME/bin**
+
+La propiedad **credentials.dir** se puede definir para un proyecto
+específico o para una suite de proyectos, utilizando el prefijo
+***alias*** o ***suite***, respectivamente; también para todos los
+proyectos en el servidor de aplicaciones, omitiendo el prefijo o
+utilizando el prefijo **application**. Por ejemplo:
+
+- ***alias*.**<!-- -->**credentials.dir**, donde ***alias*** corresponde
+  al alias del proyecto.
+
+- ***suite*.**<!-- -->**credentials.dir**, donde ***suite*** corresponde
+  al código de la suite a la que pertenece el proyecto.
+
+- **credentials.dir** o **application.**<!-- -->**credentials.dir**,
+  para todos los proyectos.
 
 Dado que las credenciales deben mantenerse protegidas por motivos de
 seguridad, es conveniente restringir el acceso al archivo que las
@@ -651,26 +707,37 @@ siguientes opciones:
   absoluta del archivo.
 
 - Almacenar sus credenciales, en el formato descrito en el primer punto,
-  en un archivo llamado **twilio.sms.credentials**, donde *alias*
-  corresponde al alias del proyecto generado, en un directorio al que el
-  servidor de aplicaciones tenga acceso. Para determinar la ruta del
-  archivo se evalúan las siguientes opciones en orden:
+  en un archivo llamado **twilio.sms.credentials**, en un directorio al
+  que el servidor de aplicaciones tenga acceso. La ruta del archivo se
+  determina de esta manera: si la propiedad del sistema
+  **credentials.dir** está definida y contiene la ruta de un directorio
+  legible, se utiliza esa ruta; de lo contrario, se utiliza la ruta del
+  subdirectorio **credenciales** del directorio de trabajo del usuario
+  (*user working directory*) del servidor de aplicaciones. En Java, el
+  directorio de trabajo del usuario corresponde al valor de la propiedad
+  del sistema `user.dir`; su valor por defecto es propio del servidor de
+  aplicaciones:
 
-  1.  Si la propiedad del sistema ***alias*.credentials.dir** está
-      definida y contiene la ruta de un directorio legible, se utiliza
-      esa ruta.
+<!-- -->
 
-  2.  Si la propiedad del sistema **application.credentials.dir** está
-      definida y contiene la ruta de un directorio legible, se utiliza
-      esa ruta.
+- GlassFish: **GLASSFISH_HOME/domains/domain1/config**
 
-  3.  Si ninguna de las condiciones anteriores se cumple, entonces se
-      utiliza la ruta del subdirectorio **credenciales** del directorio
-      de trabajo del usuario (*user working directory*) del servidor de
-      aplicaciones. En Java, el directorio de trabajo del usuario
-      corresponde al valor de la propiedad del sistema `user.dir`; por
-      defecto, en GlassFish es **GLASSFISH_HOME/domains/domain1/config**
-      y en WildFly es **JBOSS_HOME/bin**.
+- WildFly: **JBOSS_HOME/bin**
+
+La propiedad **credentials.dir** se puede definir para un proyecto
+específico o para una suite de proyectos, utilizando el prefijo
+***alias*** o ***suite***, respectivamente; también para todos los
+proyectos en el servidor de aplicaciones, omitiendo el prefijo o
+utilizando el prefijo **application**. Por ejemplo:
+
+- ***alias*.**<!-- -->**credentials.dir**, donde ***alias*** corresponde
+  al alias del proyecto.
+
+- ***suite*.**<!-- -->**credentials.dir**, donde ***suite*** corresponde
+  al código de la suite a la que pertenece el proyecto.
+
+- **credentials.dir** o **application.**<!-- -->**credentials.dir**,
+  para todos los proyectos.
 
 Dado que las credenciales deben mantenerse protegidas por motivos de
 seguridad, es conveniente restringir el acceso al archivo que las

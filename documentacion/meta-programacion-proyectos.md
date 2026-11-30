@@ -65,17 +65,40 @@ predefinidos de ese generador. Los módulos predefinidos de **jee2** son:
   usuario son la suma de los permisos de los roles a los que se ha
   asignado el usuario.
 
+- **ControlImportacion**: módulo de control de importación de archivos;
+  este módulo mantiene un registro de los archivos importados por los
+  procesos de importación de la aplicación. Este módulo es opcional;
+  para la importación de archivos basta con incluir las entidades de
+  este módulo en cualquier otro módulo y seguir las instrucciones de las
+  secciones [Implementación de operaciones de importación de archivos
+  CSV](meta-programacion-apendices#implementación-de-operaciones-de-importación-de-archivos-csv) e
+  [Implementación de operaciones de importación de archivos
+  JSON](meta-programacion-apendices#implementación-de-operaciones-de-importación-de-archivos-json)
+  del apéndice 5.
+
 - **ControlProcesos**: módulo de control de procesos; este módulo
   permite consultar los grupos de procesamiento y cancelar procesos que
   se encuentran en ejecución.
 
+- **ControlServicios**: módulo de control de los servicios
+  complementarios de la plataforma: gestión de vistas y de filtros de
+  búsqueda. Este módulo solo es necesario para generar los roles
+  predefinidos de esos servicios.
+
 - **ControlPruebas**: módulo de control de pruebas; este módulo permite
-  registrar casos, escenarios, programas y paquetes (suites) de prueba,
-  y llevar control sobre la ejecución de las pruebas y sus resultados.
+  registrar casos, escenarios, programas y paquetes de prueba, y llevar
+  control sobre la ejecución de las pruebas y sus resultados. Este
+  módulo es opcional y solo es conveniente incluirlo en las fases de
+  desarrollo y pruebas.
 
 - **ControlTareas**: módulo de control de tareas; este módulo permite
   consultar y llevar el control de las tareas que cada usuario debe
   realizar.
+
+- **ConfiguracionAvanzada**: módulo de configuración avanzada; este
+  módulo permite la definición de textos dinámicos para los informes de
+  la aplicación. Este módulo es opcional. Solo es necesario si la
+  aplicación incluye informes con textos definidos por el usuario final.
 
 Para generar la aplicación, el proyecto maestro debe incluir un método
 main (público, estático, de tipo void y con un arreglo de tipo String
@@ -108,16 +131,26 @@ public class Maestro extends ProyectoPrime {
     ModuloDocumentos mod2;
     @ProjectModule(menu = Kleenean.TRUE, role = Kleenean.TRUE)
     ModuloPedidos mod3;
+    @ProjectModule(menu = Kleenean.TRUE, role = Kleenean.TRUE,
+        roleTypes = {RoleType.PROCESSOR, RoleType.READER})
+    protected Auditoria modx10;
     @ProjectModule(menu = Kleenean.TRUE, role = Kleenean.TRUE)
-    Auditoria modx1;
-    @ProjectModule(menu = Kleenean.TRUE, role = Kleenean.TRUE)
-    ControlAcceso modx2;
-    @ProjectModule(menu = Kleenean.TRUE, role = Kleenean.TRUE)
-    ControlProcesos modx3;
-    @ProjectModule(menu = Kleenean.TRUE, role = Kleenean.TRUE)
-    ControlPruebas modx4;
-    @ProjectModule(menu = Kleenean.FALSE, role = Kleenean.TRUE)
-    ControlTareas modx5;
+    protected ControlAcceso modx20;
+    @ProjectModule(menu = Kleenean.TRUE, menuType = MenuType.INQUIRY,
+        role = Kleenean.TRUE, roleTypes = RoleType.READER)
+    protected ControlImportacion modx30;
+    @ProjectModule(role = Kleenean.TRUE, roleTypes = RoleType.PROCESSOR)
+    protected ControlProcesos modx40;
+    @ProjectModule(role = Kleenean.TRUE,
+        roleTypes = {RoleType.PROCESSOR, RoleType.READER})
+    protected ControlServicios modx50;
+    @ProjectModule(role = Kleenean.TRUE,
+        roleTypes = {RoleType.PROCESSOR, RoleType.READER})
+    protected ControlTareas modx60;
+    @ProjectModule(menu = Kleenean.TRUE, menuType = MenuType.REGISTRATION,
+        role = Kleenean.TRUE,
+        roleTypes = {RoleType.CONFIGURATOR, RoleType.READER})
+    protected ConfiguracionAvanzada mody10;
 }
 ```
 
@@ -311,6 +344,12 @@ proyecto maestro. Los elementos de la anotación son**:**
   alias que tenga el nombre de su proyecto como prefijo.
   Alternativamente, el alias se puede especificar mediante el método
   [setAlias](#método-setalias) del proyecto maestro.
+
+- **suite**: especifica el código de la suite de proyectos a la que
+  pertenece el proyecto. Este código solo puede contener letras
+  minúsculas y números, debe comenzar por una letra, y no puede ser
+  **meta** o workspace. El valor predeterminado del atributo es el alias
+  del proyecto.
 
 - **acronym**: especifica el acrónimo del proyecto. El acrónimo solo
   puede contener letras y números, debe comenzar por una letra, y no
@@ -689,6 +728,8 @@ de meta‑proyectos son:
 
 - [setDisablePrivateAndOtherContextEntitiesFwsCodeGen](#método-setdisableprivateandothercontextentitiesfwscodegen)
 
+- [setE164RegionCode](#método-sete164regioncode)
+
 - [setExporterShellEnabled](#método-setexportershellenabled)
 
 - [setForeignEntityClass](#método-setforeignentityclass-1)
@@ -760,6 +801,8 @@ de meta‑proyectos son:
 - [setProjectChangeOwnCalendarEnabled](#método-setprojectchangeowncalendarenabled)
 
 - [setProjectChangeOwnPasskeyEnabled](#método-setprojectchangeownpasskeyenabled)
+
+- [setProjectChangeOwn2FAMethodEnabled](#método-setprojectchangeown2famethodenabled)
 
 - [setProjectPasskeyLoginEnabled](#método-setprojectpasskeyloginenabled)
 
@@ -930,8 +973,9 @@ ese atributo también fue omitido, entonces el valor predeterminado es
 <code>false</code>. El valor de este atributo se usa para dar valor a la
 variable de ambiente del mismo nombre, la cual a su vez se usa al
 configurar el servidor de aplicaciones para dar valor a la propiedad de
-sistema <em>alias</em>.alternate.document.root.secured, donde
-<em>alias</em> corresponde al alias del proyecto generado.</td>
+sistema <em><strong>alias</strong></em>.alternate.document.root.secured,
+donde <em><strong>alias</strong></em> corresponde al alias del proyecto
+generado.</td>
 </tr>
 <tr>
 <td>ALLOW_OPEN_PROCESSING_CONSOLE_AS_DIALOG</td>
@@ -1067,6 +1111,15 @@ directorio <strong>src/main</strong> del módulo EJB del proyecto
 generado; las plantillas que ya existen no son regeneradas.</td>
 </tr>
 <tr>
+<td>DISABLE_JSON_IMPORTER_GENERATION</td>
+<td>Especifique <code>true</code> si no desea generar plantillas de
+implementación de componentes de importación de archivos JSON; de lo
+contrario <code>false</code>. El valor predeterminado es
+<code>false</code>. Las plantillas se almacenan en subdirectorios del
+directorio <strong>src/main</strong> del módulo EJB del proyecto
+generado; las plantillas que ya existen no son regeneradas.</td>
+</tr>
+<tr>
 <td>DISABLE_PAGE_ASSISTANT_GENERATION</td>
 <td>Especifique <code>true</code> si no desea generar plantillas de
 asistentes de página; de lo contrario <code>false</code>. El valor
@@ -1128,15 +1181,17 @@ Web de la aplicación. El valor predeterminado de este atributo es
 <code>resources/help/custom-made</code>.</td>
 </tr>
 <tr>
-<td>HELP_WINDOW_WIDTH_KEY</td>
-<td>Especifique el número de ancho de la ventana de ayuda de la interfaz
-gráfica de la aplicación generada. El valor mínimo es 0. El valor máximo
-es 6. El valor predeterminado es 3. El ancho de la ventana de ayuda será
-el ancho disponible de la pantalla multiplicado por 2/(2+n), donde n es
-el valor de este atributo. Por ejemplo, si es 0, el ancho será igual al
-ancho disponible de la pantalla; si es 3, será 2/5 del ancho disponible
-de la pantalla; y si es 6, será la cuarta parte del ancho disponible de
-la pantalla.</td>
+<td><del>HELP_WINDOW_WIDTH_KEY<br />
+</del>Obsoleto. A partir de la versión 7, la ventana de ayuda es
+<em>responsive</em>.</td>
+<td><del>Especifique el número de ancho de la ventana de ayuda de la
+interfaz gráfica de la aplicación generada. El valor mínimo es 0. El
+valor máximo es 6. El valor predeterminado es 3. El ancho de la ventana
+de ayuda será el ancho disponible de la pantalla multiplicado por
+2/(2+n), donde n es el valor de este atributo. Por ejemplo, si es 0, el
+ancho será igual al ancho disponible de la pantalla; si es 3, será 2/5
+del ancho disponible de la pantalla; y si es 6, será la cuarta parte del
+ancho disponible de la pantalla.</del></td>
 </tr>
 <tr>
 <td>HTML_SANITIZER_VERSION</td>
@@ -1243,8 +1298,9 @@ usuario. El valor predeterminado es <code>false</code>. El valor de este
 atributo se usa para dar valor a la variable de ambiente del mismo
 nombre, la cual a su vez se usa al configurar el servidor de
 aplicaciones para dar valor a la propiedad
-<em>alias</em>.media.file.exposure.risk.acceptable, donde <em>alias</em>
-corresponde al alias del proyecto generado.</td>
+<em><strong>alias</strong></em>.media.file.exposure.risk.acceptable,
+donde <em><strong>alias</strong></em> corresponde al alias del proyecto
+generado.</td>
 </tr>
 <tr>
 <td>PARTIAL_STATE_SAVING</td>
@@ -1257,14 +1313,15 @@ página salvada en el caso de que el usuario deba regresar a ella.</td>
 </tr>
 <tr>
 <td>PERSISTENCE_UNIT_ECLIPSELINK_LOGGER</td>
-<td>Especifique el logger de <a
-href="https://wiki.eclipse.org/EclipseLink/Examples/JPA/Logging">EclipseLink</a>:
-<strong>JavaLogger</strong> para utilizar
-<code>java.util.logging</code>; <strong>ServerLogger</strong> para
-integrarse con el logging del servidor de aplicaciones; enabled o
-<strong>DefaultLogger</strong> para utilizar el logger predeterminado y
-poder establecer el nivel de logging en EclipseLink. El valor
-predeterminado es disabled.</td>
+<td style="text-align: left;"><p>Especifique el logger de <a
+href="https://wiki.eclipse.org/EclipseLink/Examples/JPA/Logging">EclipseLink</a>:</p>
+<p><strong>JavaLogger</strong> para utilizar java.util.
+logging.Logger.</p>
+<p><strong>ServerLogger</strong> para integrarse con el logger del
+servidor de aplicaciones.</p>
+<p><strong>DefaultLogger</strong> para utilizar el logger predeterminado
+(interno) de EclipseLink.</p>
+<p>El valor predeterminado es <strong>JavaLogger</strong>.</p></td>
 </tr>
 <tr>
 <td>PERSISTENCE_UNIT_HIBERNATE_STATISTICS</td>
@@ -2452,8 +2509,9 @@ directorio en lugar del predeterminado.</p>
 <p>Por ejemplo: <code>/opt/content-root</code></p>
 <p>El valor de esta variable se usa al configurar el servidor de
 aplicaciones para dar valor a la propiedad de sistema
-<em>alias</em>.content.root.dir, donde <em>alias</em> corresponde al
-alias del proyecto generado.</p></td>
+<em><strong>alias</strong></em>.content.root.dir, donde
+<em><strong>alias</strong></em> corresponde al alias del proyecto
+generado.</p></td>
 </tr>
 <tr>
 <td style="text-align: left;"><p>CONTENT_ROOT_DIR_WINDOWS</p>
@@ -2467,8 +2525,9 @@ directorio en lugar del predeterminado.</p>
 <p>Por ejemplo: <code>%SystemDrive%\content-root</code></p>
 <p>El valor de esta variable se usa al configurar el servidor de
 aplicaciones para dar valor a la propiedad de sistema
-<em>alias</em>.content.root.dir, donde <em>alias</em> corresponde al
-alias del proyecto generado.</p></td>
+<em><strong>alias</strong></em>.content.root.dir, donde
+<em><strong>alias</strong></em> corresponde al alias del proyecto
+generado.</p></td>
 </tr>
 <tr>
 <td style="text-align: left;"><p>CONTENT_ROOT_SUBDIR</p>
@@ -2482,8 +2541,9 @@ utilizar este subdirectorio en lugar del predeterminado. El nombre
 predeterminado del subdirectorio es el alias del proyecto.</p>
 <p>El valor de esta variable se usa al configurar el servidor de
 aplicaciones para dar valor a la propiedad de sistema
-<em>alias</em>.content.root.subdir, donde <em>alias</em> corresponde al
-alias del proyecto generado.</p></td>
+<em><strong>alias</strong></em>.content.root.subdir, donde
+<em><strong>alias</strong></em> corresponde al alias del proyecto
+generado.</p></td>
 </tr>
 <tr>
 <td style="text-align: left;"><p>GLASSFISH_HOME_DIR_LINUX</p>
@@ -2547,7 +2607,7 @@ VERSION_JAVA</p></td>
 class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>oracle<span class="op">.</span><span class="fu">driver</span><span class="op">.</span><span class="fu">artifact</span><span class="op">.</span><span class="fu">id</span></span></code></pre></div></td>
 <td style="text-align: left;"><p>ID del artefacto Maven del driver JDBC
 de Oracle.</p>
-<p>Valor predeterminado: <code>ojdbc11</code></p></td>
+<p>Valor predeterminado: <code>ojdbc17</code></p></td>
 </tr>
 <tr>
 <td style="text-align: left;"><p>ORACLE_DRIVER_GROUP_ID</p>
@@ -2563,7 +2623,7 @@ Oracle.</p>
 class="sourceCode java"><code class="sourceCode java"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>oracle<span class="op">.</span><span class="fu">driver</span><span class="op">.</span><span class="fu">id</span></span></code></pre></div></td>
 <td style="text-align: left;"><p>ID del módulo WildFly del driver JDBC
 de Oracle.</p>
-<p>Valor predeterminado: <code>ojdbc11</code></p></td>
+<p>Valor predeterminado: <code>ojdbc17</code></p></td>
 </tr>
 <tr>
 <td style="text-align: left;"><p>ORACLE_DRIVER_JAR</p>
@@ -2572,14 +2632,14 @@ class="sourceCode java"><code class="sourceCode java"><span id="cb12-1"><a href=
 <td style="text-align: left;"><p>Archivo jar del driver JDBC de Oracle
 del subdirectorio <code>/lib/jdbc/oracle</code> del directorio
 third-party.</p>
-<p>Valor predeterminado: <code>ojdbc11.jar</code></p></td>
+<p>Valor predeterminado: <code>ojdbc17.jar</code></p></td>
 </tr>
 <tr>
 <td style="text-align: left;"><p>ORACLE_DRIVER_VERSION</p>
 <div class="sourceCode" id="cb13"><pre
 class="sourceCode java"><code class="sourceCode java"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>oracle<span class="op">.</span><span class="fu">driver</span><span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
 <td style="text-align: left;"><p>Versión del driver JDBC de Oracle.</p>
-<p>Valor predeterminado: <code>23.26.1.0.0</code></p></td>
+<p>Valor predeterminado: <code>23.26.3.0.0</code></p></td>
 </tr>
 <tr>
 <td style="text-align: left;"><p>ORACLE_HOME_DIR_LINUX</p>
@@ -2587,10 +2647,8 @@ class="sourceCode java"><code class="sourceCode java"><span id="cb13-1"><a href=
 class="sourceCode java"><code class="sourceCode java"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>oracle<span class="op">.</span><span class="fu">home</span><span class="op">.</span><span class="fu">dir</span><span class="op">.</span><span class="fu">linux</span></span></code></pre></div></td>
 <td style="text-align: left;"><p>Ruta del directorio HOME de Oracle en
 Linux.</p>
-<p>Valor predeterminado:</p>
-<blockquote>
-<p><code>/opt/oraclexe/</code><!-- --><em><strong>versión</strong></em><!-- --><code>/dbhomeXE</code></p>
-</blockquote>
+<p>Valor predeterminado:
+<code>/opt/oracle/product/</code><!-- --><em><strong>versión</strong></em><!-- --><code>/dbhomeFree</code></p>
 <p>donde <em><strong>versión</strong></em> es el valor de
 VERSION_ORACLE</p></td>
 </tr>
@@ -2600,10 +2658,8 @@ VERSION_ORACLE</p></td>
 class="sourceCode java"><code class="sourceCode java"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>oracle<span class="op">.</span><span class="fu">home</span><span class="op">.</span><span class="fu">dir</span><span class="op">.</span><span class="fu">windows</span></span></code></pre></div></td>
 <td style="text-align: left;"><p>Ruta del directorio HOME de Oracle en
 Windows.</p>
-<p>Valor predeterminado:</p>
-<blockquote>
-<p><code>%SystemDrive%\oraclexe\</code><!-- --><em><strong>versión</strong></em><!-- --><code>\ dbhomeXE</code></p>
-</blockquote>
+<p>Valor predeterminado:
+<code>%SystemDrive%\oracle\product\</code><!-- --><em><strong>versión</strong></em><!-- --><code>\ dbhomeFree</code></p>
 <p>donde <em><strong>versión</strong></em> es el valor de
 VERSION_ORACLE</p></td>
 </tr>
@@ -2614,15 +2670,15 @@ class="sourceCode java"><code class="sourceCode java"><span id="cb16-1"><a href=
 <td style="text-align: left;"><p>ID del Servicio de Oracle.</p>
 <p>Valor predeterminado:</p>
 <blockquote>
-<p><code>XEPDB1</code></p>
+<p><code>FREEPDB1</code></p>
 </blockquote></td>
 </tr>
 <tr>
 <td style="text-align: left;"><p>PLATAFORMA_JAVA</p>
 <div class="sourceCode" id="cb17"><pre
 class="sourceCode java"><code class="sourceCode java"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>java<span class="op">.</span><span class="fu">platform</span></span></code></pre></div></td>
-<td style="text-align: left;">Valor predeterminado:
-<code>jakarta</code></td>
+<td style="text-align: left;">Valor: <code>jakarta </code>Inmutable a
+partir de la versión 7 de <strong>jee2</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><p>POSTGRESQL_DRIVER_ARTIFACT_ID</p>
@@ -2646,7 +2702,7 @@ PostgreSQL.</p>
 class="sourceCode java"><code class="sourceCode java"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>postgresql<span class="op">.</span><span class="fu">driver</span><span class="op">.</span><span class="fu">id</span></span></code></pre></div></td>
 <td style="text-align: left;"><p>ID del módulo WildFly del driver JDBC
 de PostgreSQL.</p>
-<p>Valor predeterminado: <code>pgdbc4</code></p></td>
+<p>Valor predeterminado: <code>pgjdbc4</code></p></td>
 </tr>
 <tr>
 <td style="text-align: left;"><p>POSTGRESQL_DRIVER_JAR</p>
@@ -2656,7 +2712,7 @@ class="sourceCode java"><code class="sourceCode java"><span id="cb21-1"><a href=
 PostgreSQL del subdirectorio <code>/lib/jdbc/postgresql</code> del
 directorio third-party.</p>
 <p>Valor predeterminado:
-<code>postgresql</code>‑<em><strong>versión</strong></em></p>
+<code>postgresql</code>‑<em><strong>versión</strong></em><!-- --><code>.jar</code></p>
 <p>donde <em><strong>versión</strong></em> es el valor de
 POSTGRESQL_DRIVER_VERSION</p></td>
 </tr>
@@ -2666,7 +2722,7 @@ POSTGRESQL_DRIVER_VERSION</p></td>
 class="sourceCode java"><code class="sourceCode java"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>postgresql<span class="op">.</span><span class="fu">driver</span><span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
 <td style="text-align: left;"><p>Versión del driver JDBC de
 PostgreSQL.</p>
-<p>Valor predeterminado: <code>42.7.11</code></p></td>
+<p>Valor predeterminado: <code>42.7.13</code></p></td>
 </tr>
 <tr>
 <td style="text-align: left;"><p>POSTGRESQL_HOME_DIR_LINUX</p>
@@ -2713,88 +2769,18 @@ Windows.</p>
 VERSION_THIRD_PARTY_DIR</p></td>
 </tr>
 <tr>
-<td style="text-align: left;"><p>VERSION_ECLIPSELINK</p>
+<td style="text-align: left;"><p>THIRD_PARTY_DIR_ZIP_URL</p>
 <div class="sourceCode" id="cb27"><pre
-class="sourceCode java"><code class="sourceCode java"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>eclipselink<span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
-<td style="text-align: left;"><p>Versión de EclipseLink.</p>
-<p>Valor predeterminado: <code>4.0.8</code></p></td>
-</tr>
-<tr>
-<td style="text-align: left;"><p>VERSION_GLASSFISH</p>
-<div class="sourceCode" id="cb28"><pre
-class="sourceCode java"><code class="sourceCode java"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>glassfish<span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
-<td style="text-align: left;"><p>Versión de GlassFish.</p>
-<p>Valor predeterminado: <code>7</code></p></td>
-</tr>
-<tr>
-<td style="text-align: left;"><p>VERSION_JASPERREPORTS</p>
-<div class="sourceCode" id="cb29"><pre
-class="sourceCode java"><code class="sourceCode java"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>jasperreports<span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
-<td style="text-align: left;"><p>Versión de JasperReports.</p>
-<p>Valor predeterminado: <code>6.21.5</code></p></td>
-</tr>
-<tr>
-<td style="text-align: left;"><p>VERSION_JAVA</p>
-<div class="sourceCode" id="cb30"><pre
-class="sourceCode java"><code class="sourceCode java"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>java<span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
-<td style="text-align: left;"><p>Versión de Java.</p>
-<p>Valor predeterminado: <code>21</code></p></td>
-</tr>
-<tr>
-<td style="text-align: left;"><p>VERSION_ORACLE</p>
-<div class="sourceCode" id="cb31"><pre
-class="sourceCode java"><code class="sourceCode java"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>oracle<span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
-<td style="text-align: left;"><p>Versión de Oracle.</p>
-<p>Valor predeterminado: <code>21c</code></p></td>
-</tr>
-<tr>
-<td style="text-align: left;"><p>VERSION_POSTGRESQL</p>
-<div class="sourceCode" id="cb32"><pre
-class="sourceCode java"><code class="sourceCode java"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>postgresql<span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
-<td style="text-align: left;"><p>Versión de PostgreSQL.</p>
-<p>Valor predeterminado: <code>18</code></p></td>
-</tr>
-<tr>
-<td style="text-align: left;"><p>VERSION_PRIMEFACES</p>
-<div class="sourceCode" id="cb33"><pre
-class="sourceCode java"><code class="sourceCode java"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>primefaces<span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
-<td style="text-align: left;"><p>Versión de PrimeFaces.</p>
-<p>Valor predeterminado: <code>15.0.15</code></p></td>
-</tr>
-<tr>
-<td style="text-align: left;"><div class="sourceCode" id="cb34"><pre
-class="sourceCode java"><code class="sourceCode java"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>VERSION_GOOGLE_CLOUD</span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>google<span class="op">.</span><span class="fu">code</span><span class="op">.</span><span class="fu">cloud</span><span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
-<td style="text-align: left;">Versión de la librería de Google
-Cloud<br />
-Valor predeterminado: <code>26.76.0</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><div class="sourceCode" id="cb35"><pre
-class="sourceCode java"><code class="sourceCode java"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>VERSION_GOOGLE_GSON</span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>google<span class="op">.</span><span class="fu">code</span><span class="op">.</span><span class="fu">gson</span><span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
-<td style="text-align: left;">Versión de la librería GSON de
-Google<br />
-Valor predeterminado: <code>2.13.2</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><p>VERSION_THIRD_PARTY_DIR</p>
-<div class="sourceCode" id="cb36"><pre
-class="sourceCode java"><code class="sourceCode java"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>third<span class="op">.</span><span class="fu">party</span><span class="op">.</span><span class="fu">dir</span><span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
-<td style="text-align: left;"><p>Versión del directorio third-party.</p>
-<p>Valor predeterminado: <code>6.2</code></p></td>
-</tr>
-<tr>
-<td style="text-align: left;"><p>VERSION_WILDFLY</p>
-<div class="sourceCode" id="cb37"><pre
-class="sourceCode java"><code class="sourceCode java"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>jboss<span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
-<td style="text-align: left;"><p>Versión de WildFly.</p>
-<p>Valor predeterminado: <code>39.0.1.Final</code></p></td>
+class="sourceCode java"><code class="sourceCode java"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>third<span class="op">.</span><span class="fu">party</span><span class="op">.</span><span class="fu">dir</span><span class="op">.</span><span class="fu">zip</span><span class="op">.</span><span class="fu">url</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>URL del zip del directorio
+third-party</p>
+<p>Valor predeterminado:</p>
+<p>https://drive.google.com/file/...</p></td>
 </tr>
 <tr>
 <td style="text-align: left;"><p>WILDFLY_HOME_DIR_LINUX</p>
-<div class="sourceCode" id="cb38"><pre
-class="sourceCode java"><code class="sourceCode java"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>jboss<span class="op">.</span><span class="fu">home</span><span class="op">.</span><span class="fu">dir</span><span class="op">.</span><span class="fu">linux</span></span></code></pre></div></td>
+<div class="sourceCode" id="cb28"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>jboss<span class="op">.</span><span class="fu">home</span><span class="op">.</span><span class="fu">dir</span><span class="op">.</span><span class="fu">linux</span></span></code></pre></div></td>
 <td style="text-align: left;"><p>Ruta del directorio HOME de WildFly en
 Linux.</p>
 <p>Valor predeterminado:
@@ -2804,14 +2790,247 @@ VERSION_WILDFLY</p></td>
 </tr>
 <tr>
 <td style="text-align: left;"><p>WILDFLY_HOME_DIR_WINDOWS</p>
-<div class="sourceCode" id="cb39"><pre
-class="sourceCode java"><code class="sourceCode java"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>jboss<span class="op">.</span><span class="fu">home</span><span class="op">.</span><span class="fu">dir</span><span class="op">.</span><span class="fu">windows</span></span></code></pre></div></td>
+<div class="sourceCode" id="cb29"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>jboss<span class="op">.</span><span class="fu">home</span><span class="op">.</span><span class="fu">dir</span><span class="op">.</span><span class="fu">windows</span></span></code></pre></div></td>
 <td style="text-align: left;"><p>Ruta del directorio HOME de WildFly en
 Windows.</p>
 <p>Valor predeterminado:</p>
 <p><code>%SystemDrive%\wildfly‑</code><!-- --><em><strong>versión</strong></em></p>
 <p>donde <em><strong>versión</strong></em> es el valor de
 VERSION_WILDFLY</p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_ECLIPSELINK</p>
+<div class="sourceCode" id="cb30"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>eclipselink<span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de EclipseLink.</p>
+<p>Valor predeterminado: <code>5.0.1</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_GLASSFISH</p>
+<div class="sourceCode" id="cb31"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>glassfish<span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de GlassFish.</p>
+<p>Valor predeterminado: <code>8</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_JAKARTA</p>
+<div class="sourceCode" id="cb32"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>jakarta<span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de Jakarta EE.</p>
+<p>Valor predeterminado: <code>11</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_JASPERREPORTS</p>
+<div class="sourceCode" id="cb33"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>jasperreports<span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de JasperReports.</p>
+<p>Valor predeterminado: <code>6.21.5</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_JAVA</p>
+<div class="sourceCode" id="cb34"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>java<span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de Java.</p>
+<p>Valor predeterminado: <code>25</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_ORACLE</p>
+<div class="sourceCode" id="cb35"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>oracle<span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de Oracle.</p>
+<p>Valor predeterminado: <code>26ai</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_POSTGRESQL</p>
+<div class="sourceCode" id="cb36"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>postgresql<span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de PostgreSQL.</p>
+<p>Valor predeterminado: <code>18</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_PRIMEFACES</p>
+<div class="sourceCode" id="cb37"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>primefaces<span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de PrimeFaces.</p>
+<p>Valor predeterminado: <code>15.0.20</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><div class="sourceCode" id="cb38"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>VERSION_GOOGLE_CLOUD</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>google<span class="op">.</span><span class="fu">cloud</span><span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;">Versión de la librería de Google
+Cloud<br />
+Valor predeterminado: <code>26.87.0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><div class="sourceCode" id="cb39"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>VERSION_GOOGLE_GSON</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>google<span class="op">.</span><span class="fu">gson</span><span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;">Versión de la librería GSON de
+Google<br />
+Valor predeterminado: <code>2.13.2</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_THIRD_PARTY_DIR</p>
+<div class="sourceCode" id="cb40"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>third<span class="op">.</span><span class="fu">party</span><span class="op">.</span><span class="fu">dir</span><span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión del directorio third-party.</p>
+<p>Valor predeterminado: <code>7.0</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_WILDFLY</p>
+<div class="sourceCode" id="cb41"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>jboss<span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de WildFly.</p>
+<p>Valor predeterminado: <code>41.0.0.Final</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_APACHE_COMMONS_CODEC</p>
+<div class="sourceCode" id="cb42"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>apache<span class="op">.</span><span class="fu">commons</span><span class="op">.</span><span class="fu">codec</span><span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de Apache Commons Codec.</p>
+<p>Valor predeterminado: <code>1.19.0</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_APACHE_PDFBOX</p>
+<div class="sourceCode" id="cb43"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>apache<span class="op">.</span><span class="fu">pdfbox</span><span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de Apache PDFBox.</p>
+<p>Valor predeterminado: <code>3.0.8</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_APACHE_TIKA</p>
+<div class="sourceCode" id="cb44"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>apache<span class="op">.</span><span class="fu">tika</span><span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de Apache Tika.</p>
+<p>Valor predeterminado: <code>4.0.0</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_APACHE_VELOCITY</p>
+<div class="sourceCode" id="cb45"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>apache<span class="op">.</span><span class="fu">velocity</span><span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de Apache Velocity.</p>
+<p>Valor predeterminado: <code>2.4.1</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_BARCODE4J</p>
+<div class="sourceCode" id="cb46"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>net<span class="op">.</span><span class="fu">sf</span><span class="op">.</span><span class="fu">barcode4j</span><span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de Barcode4J.</p>
+<p>Valor predeterminado: <code>2.1</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_BATIK_BRIDGE</p>
+<div class="sourceCode" id="cb47"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>org<span class="op">.</span><span class="fu">apache</span><span class="op">.</span><span class="fu">xmlgraphics</span><span class="op">.</span><span class="fu">batik</span><span class="op">-</span>bridge<span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de Batik Bridge.</p>
+<p>Valor predeterminado: <code>1.19</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_BOUNCYCASTLE_PKIX</p>
+<div class="sourceCode" id="cb48"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>bouncycastle<span class="op">.</span><span class="fu">pkix</span><span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de BouncyCastle PKIX.</p>
+<p>Valor predeterminado: <code>1.85</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_BOUNCYCASTLE_PROV</p>
+<div class="sourceCode" id="cb49"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>bouncycastle<span class="op">.</span><span class="fu">prov</span><span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de BouncyCastle PROV.</p>
+<p>Valor predeterminado: <code>1.85.2</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_CHARTJS_JAVA_MODEL</p>
+<div class="sourceCode" id="cb50"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>chartjs<span class="op">.</span><span class="fu">java</span><span class="op">.</span><span class="fu">model</span><span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de ChartJS Java Model.</p>
+<p>Valor predeterminado: <code>3.0.2</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_CRYPTACULAR</p>
+<div class="sourceCode" id="cb51"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>cryptacular<span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de Cryptacular.</p>
+<p>Valor predeterminado: <code>1.3.0</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_GOOGLE_AUTHENTICATOR</p>
+<div class="sourceCode" id="cb52"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>warrenstrange<span class="op">.</span><span class="fu">googleauth</span><span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de Google Authenticator.</p>
+<p>Valor predeterminado: <code>1.5.0</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_GOOGLE_GUAVA</p>
+<div class="sourceCode" id="cb53"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>google<span class="op">.</span><span class="fu">guava</span><span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de Google Guava.</p>
+<p>Valor predeterminado: <code>33.5.0-jre</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_GOOGLE_ZXING</p>
+<div class="sourceCode" id="cb54"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>com<span class="op">.</span><span class="fu">google</span><span class="op">.</span><span class="fu">zxing</span><span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de Google ZXing.</p>
+<p>Valor predeterminado: <code>3.5.4</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_JACKSON_BOM</p>
+<div class="sourceCode" id="cb55"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>jackson<span class="op">.</span><span class="fu">bom</span><span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de Jackson BOM.</p>
+<p>Valor predeterminado: <code>2.22.2</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_JSQLPARSER</p>
+<div class="sourceCode" id="cb56"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>jsqlparser<span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de JSQLParser.</p>
+<p>Valor predeterminado: <code>5.3</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_LOG4J</p>
+<div class="sourceCode" id="cb57"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>log4j<span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de Log4J.</p>
+<p>Valor predeterminado: <code>2.26.1</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>COMPATIBILIDAD_LOG4J1</p>
+<div class="sourceCode" id="cb58"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>log4j1<span class="op">.</span><span class="fu">compatibility</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Compatibilidad con Log4J 1.</p>
+<p>Valor predeterminado: <code>log4j-1.2-api</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_PASSAY</p>
+<div class="sourceCode" id="cb59"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>passay<span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de Passay.</p>
+<p>Valor predeterminado: <code>2.0.0</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_PLANTUML</p>
+<div class="sourceCode" id="cb60"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>plantuml<span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de PlantUML.</p>
+<p>Valor predeterminado: <code>1.2026.8</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_TWILIO</p>
+<div class="sourceCode" id="cb61"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>twilio<span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de Twilio.</p>
+<p>Valor predeterminado: <code>13.0.0</code></p></td>
+</tr>
+<tr>
+<td style="text-align: left;"><p>VERSION_WEBAUTHN4J</p>
+<div class="sourceCode" id="cb62"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>webauthn4j<span class="op">.</span><span class="fu">version</span></span></code></pre></div></td>
+<td style="text-align: left;"><p>Versión de WebAuthn4J.</p>
+<p>Valor predeterminado: <code>0.31.9.RELEASE</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -3425,8 +3644,8 @@ Si utiliza el generador **jee2**, el valor establecido con este método
 se usa para dar valor a la variable de ambiente
 RBAC_USER_AUTO_INSERT_ENABLED, la cual a su vez se usa al configurar el
 servidor de aplicaciones para dar valor a la propiedad de sistema
-*alias*.rbac.user.auto.insert, donde *alias* corresponde al alias del
-proyecto generado.
+***alias***.rbac.user.auto.insert, donde ***alias*** corresponde al
+alias del proyecto generado.
 
 El método **setAuthenticatedUserAutomaticRegistrationEnabled** debe
 ejecutarse en el método **configureGenerator** del proyecto maestro y
@@ -3454,8 +3673,8 @@ Si utiliza el generador **jee2**, el valor establecido con este método
 se usa para dar valor a la variable de ambiente
 RBAC_USER_AUTO_SYNC_ENABLED, la cual a su vez se usa al configurar el
 servidor de aplicaciones para dar valor a la propiedad de sistema
-*alias*.rbac.user.auto.sync, donde *alias* corresponde al alias del
-proyecto generado.
+***alias***.rbac.user.auto.sync, donde ***alias*** corresponde al alias
+del proyecto generado.
 
 El método **setAuthenticatedUserAutomaticSynchronizationEnabled** debe
 ejecutarse en el método **configureGenerator** del proyecto maestro y
@@ -4375,6 +4594,26 @@ parámetro es:
   Especifique TRACE, DEBUG o INFO para emitir los mensajes con uno de
   esos niveles.
 
+#### Método setE164RegionCode
+
+El método **setE164RegionCode** del meta‑proyecto se utiliza para
+especificar la región que determina el plan nacional de numeración
+telefónica (E.164) predeterminado del proyecto. En otras palabras,
+define la región predeterminada para validar, normalizar y formatear
+números telefónicos internacionales y locales.
+
+El método **setE164RegionCode** debe ejecutarse en el método
+**configureBuilder** del proyecto maestro; tiene una sola firma, la cual
+se describe a continuación.
+
+setE164RegionCode(String region)
+
+Establece la región que determina el plan nacional de numeración
+telefónica (E.164) predeterminado del proyecto. Su único parámetro es:
+
+- **region**: código de país de dos letras (ISO 3166-1 alfa-2) que
+  represente una región telefónica válida conforme a la norma E.164.
+
 #### Método setExporterShellEnabled
 
 El método **setExporterShellEnabled** del meta‑proyecto se utiliza para
@@ -4386,8 +4625,8 @@ procesos nativos).
 Si utiliza el generador jee2, el valor establecido con este método se
 usa para dar valor a la variable de ambiente EXPORTER_SHELL_ENABLED, la
 cual a su vez se usa al configurar el servidor de aplicaciones para dar
-valor a la propiedad de sistema *alias*.exporter.shell, donde *alias*
-corresponde al alias del proyecto generado.
+valor a la propiedad de sistema ***alias***.exporter.shell, donde
+***alias*** corresponde al alias del proyecto generado.
 
 Tal como se menciona en la sección **Configuración de proyectos
 generados con jee2** de la [Guía de Instalación](#GuiaInstalacionLinux),
@@ -4397,11 +4636,11 @@ en los scripts **variables-java** (**.bat** y **.sh**). En esos scripts
 se asigna el valor de la variable CLASSPATH a EXPORTER_CLASSPATH. El
 valor de CLASSPATH lo establecen otros scripts. CLASSPATH incluye, en
 orden alfabético, los archivos .jar de las dependencias de la librería
-***alias‑*lib‑dir** de la aplicación ***alias‑*add‑ons** (donde *alias*
-corresponde al alias del proyecto generado). Entre las dependencias de
-***alias‑*lib‑dir** está la librería ***alias‑*lib** de la aplicación
-empresarial y, por transitividad, todas las dependencias de
-***alias‑*lib**; por lo tanto, se debe construir (build) el proyecto
+***alias‑*lib‑dir** de la aplicación ***alias‑*add‑ons** (donde
+***alias*** corresponde al alias del proyecto generado). Entre las
+dependencias de ***alias‑*lib‑dir** está la librería ***alias‑*lib** de
+la aplicación empresarial y, por transitividad, todas las dependencias
+de ***alias‑*lib**; por lo tanto, se debe construir (build) el proyecto
 ***alias‑*add‑ons** después de modificar la lista de dependencias de
 ***alias‑*lib‑dir** y/o de ***alias‑*lib**. De ser necesario agregar
 archivos .jar a CLASSPATH, se deben agregar las correspondientes
@@ -4510,15 +4749,13 @@ Establece la clave de sitio del proyecto. Su único parámetro es:
 
 El método **setGoogleSignInEnabled** del meta‑proyecto se utiliza para
 especificar si el proyecto generado permite, o no, el acceso con Google.
+Su valor predeterminado es `false` (función inhabilitada).
 
-Para utilizar el acceso con Google, el tipo de dominio de seguridad del
-proyecto tiene que ser JDBC (vea el método
-[setSecurityRealmType](#método-setsecurityrealmtype)). Por otra parte,
-es necesario obtener el ID del Cliente OAuth 2.0 definido para su
-proyecto y configurar el servidor de aplicaciones en el que se ejecuta
-la aplicación, como se explica en el capítulo **Uso de Google**
-**Sign-In** del documento [Uso de Servicios en la
-Nube](#UsoServiciosNube).
+Para utilizar el acceso con Google es necesario obtener el ID del
+Cliente OAuth 2.0 definido para su proyecto y configurar el servidor de
+aplicaciones en el que se ejecuta la aplicación, como se explica en el
+capítulo **Uso de Google** **Sign-In** del documento [Uso de Servicios
+en la Nube](#UsoServiciosNube).
 
 El método **setGoogleSignInEnabled** debe ejecutarse en el método
 **configureGenerator** del proyecto maestro y tiene una sola firma, la
@@ -4642,21 +4879,19 @@ Su único parámetro es:
 - **bucketName**: nombre del bucket. Debe cumplir los siguientes
   requisitos:
 
-<!-- -->
+  - Solo puede contener letras minúsculas, caracteres numéricos, guiones
+    (-), guiones bajos (\_) y puntos (.). No se permiten espacios. Los
+    nombres que contienen puntos se deben verificar.
 
-- Solo puede contener letras minúsculas, caracteres numéricos, guiones
-  (-), guiones bajos (\_) y puntos (.). No se permiten espacios. Los
-  nombres que contienen puntos se deben verificar.
+  - Debe comenzar y terminar con un número o una letra.
 
-- Debe comenzar y terminar con un número o una letra.
+  - Puede contener entre 3 y 63 caracteres. Los nombres que contienen
+    puntos pueden contener hasta 222 caracteres, pero cada componente
+    separado por puntos no puede tener más de 63 caracteres. No puede
+    semejar una dirección IP (por ejemplo, 192.168.4.16).
 
-- Puede contener entre 3 y 63 caracteres. Los nombres que contienen
-  puntos pueden contener hasta 222 caracteres, pero cada componente
-  separado por puntos no puede tener más de 63 caracteres. No puede
-  semejar una dirección IP (por ejemplo, 192.168.4.16).
-
-- No puede comenzar con el prefijo "goog", ni contener “google” o
-  términos similares, como “g00gle”.
+  - No puede comenzar con el prefijo "goog", ni contener “google” o
+    términos similares, como “g00gle”.
 
 ##### *Consideraciones sobre el nombre del bucket*
 
@@ -4828,8 +5063,8 @@ características que requieren acceso a internet).
 Si utiliza el generador jee2, el valor establecido con este método se
 usa para dar valor a la variable de ambiente INTERNET_ACCESS_ALLOWED, la
 cual a su vez se usa al configurar el servidor de aplicaciones para dar
-valor a la propiedad de sistema *alias*.internet.access, donde *alias*
-corresponde al alias del proyecto generado.
+valor a la propiedad de sistema ***alias***.internet.access, donde
+***alias*** corresponde al alias del proyecto generado.
 
 El método **setInternetAccessAllowed** debe ejecutarse en el método
 **configureGenerator** del proyecto maestro y tiene una sola firma, la
@@ -4950,6 +5185,24 @@ Establece la etiqueta corta del proyecto. Sus parámetros son:
 - **localizedLabel**: sustantivo singular, preferiblemente sin
   complementos, que se usa como etiqueta corta del proyecto.
 
+#### Método setLoginPasswordAutoComplete
+
+El método **setLoginPasswordAutoComplete** del meta‑proyecto se utiliza
+para especificar el valor del atributo autocomplete del password en la
+página de login.
+
+El método **setLoginPasswordAutoComplete** debe ejecutarse en el método
+**configureBuilder** del proyecto maestro y tiene una sola firma, la
+cual se describe a continuación.
+
+setLoginPasswordAutoComplete(AutoComplete autoComplete)
+
+Su único parámetro es:
+
+- **autoComplete**: elemento de la enumeración **AutoComplete**. Puede
+  ser: OFF, ON, CURRENT_PASSWORD, NEW_PASSWORD o ONE_TIME_CODE. Su valor
+  predeterminado es CURRENT_PASSWORD.
+
 #### Método setMultiApplication
 
 El método **setMultiApplication** del meta‑proyecto se utiliza para
@@ -4980,8 +5233,9 @@ generado. El valor predeterminado de esta propiedad es MD5.
 Si utiliza el generador jee2, el valor establecido con este método se
 usa para dar valor a la variable de ambiente MESSAGE_DIGEST_ALGORITHM,
 la cual a su vez se usa al configurar el servidor de aplicaciones para
-dar valor a la propiedad de sistema *alias*.message.digest.algorithm,
-donde *alias* corresponde al alias del proyecto generado.
+dar valor a la propiedad de sistema
+***alias***.message.digest.algorithm, donde ***alias*** corresponde al
+alias del proyecto generado.
 
 El método **setMessageDigestAlgorithm** debe ejecutarse en el método
 **configureGenerator** del proyecto maestro y tiene una sola firma, la
@@ -5081,8 +5335,8 @@ Si utiliza el generador jee2, el valor establecido con este método se
 usa para dar valor a la variable de ambiente
 OPERATING_SYSTEM_SHELL_KEEP_TEMP_FILES, la cual a su vez se usa al
 configurar el servidor de aplicaciones para dar valor a la propiedad de
-sistema *alias*.operating.system.shell.keep.temp.files, donde *alias*
-corresponde al alias del proyecto generado.
+sistema ***alias***.operating.system.shell.keep.temp.files, donde
+***alias*** corresponde al alias del proyecto generado.
 
 El método **setOperatingSystemShellKeepTempFiles** debe ejecutarse en el
 método **configureGenerator** del proyecto maestro y tiene una sola
@@ -5240,6 +5494,9 @@ utiliza para especificar si el proyecto generado debe tener habilitada,
 o no, la función de cambio de correos electrónicos del propio usuario.
 Esa función permite a cada usuario cambiar su propio correo electrónico.
 Su valor predeterminado es `true` (función habilitada).
+<u>Ocasionalmente se exigirá una prueba de presencia (verificación de
+usuario) usando una passkey; en esas ocasiones, si el usuario no dispone
+de una passkey no podrá ejecutar la operación</u>.
 
 El método **setProjectChangeOwnEmailEnabled** debe ejecutarse en el
 método **configureGenerator** del proyecto maestro y tiene una sola
@@ -5262,6 +5519,9 @@ utiliza para especificar si el proyecto generado debe tener habilitada,
 o no, la función de cambio de números telefónicos del propio usuario.
 Esa función permite a cada usuario cambiar sus propio número telefónico.
 Su valor predeterminado es `true` (función habilitada).
+<u>Ocasionalmente se exigirá una prueba de presencia (verificación de
+usuario) usando una passkey; en esas ocasiones, si el usuario no dispone
+de una passkey no podrá ejecutar la operación</u>.
 
 El método **setProjectChangeOwnPhoneEnabled** debe ejecutarse en el
 método **configureGenerator** del proyecto maestro y tiene una sola
@@ -5323,15 +5583,61 @@ es:
   función de registro de passkeys del propio usuario; de lo contrario
   `false`.
 
+#### Método setProjectChangeOwn2FAMethodEnabled
+
+El método **setProjectChangeOwn2FAMethodEnabled** del meta‑proyecto se
+utiliza para especificar si el proyecto generado debe tener habilitada,
+o no, la función de registro del método de autenticación de dos factores
+(2FA) del propio usuario. Esa función permite a cada usuario cambiar su
+método 2FA. Su valor predeterminado es `true` (función habilitada).
+<u>Ocasionalmente se exigirá una prueba de presencia (verificación de
+usuario) usando una passkey; en esas ocasiones, si el usuario no dispone
+de una passkey no podrá ejecutar la operación</u>.
+
+Los métodos posibles son: **Ninguno**, **Correo Electrónico**, **Mensaje
+de Texto** y **Autenticador de Google**. Dependiendo de la configuración
+de la aplicación, solo algunas de las opciones estarán disponibles.
+Además, para seleccionar **Correo Electrónico**, el usuario debe tener
+una cuenta de correo electrónico registrada en la aplicación; para
+**Mensaje de Texto**, un número de teléfono móvil. capaz de recibir
+mensajes SMS. registrado en la aplicación; y para **Autenticador de
+Google**, un dispositivo en el cual tenga instalada la aplicación
+[Google
+Authenticator](https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&hl=es).
+
+Al seleccionar **Autenticador de Google**, si la cuenta del usuario aún
+no está inscrita en el Autenticador de Google, la aplicación mostrará un
+código QR en la pantalla. El usuario debe escanear ese código con Google
+Authenticator en su dispositivo, lo que inscribe su cuenta mediante una
+clave secreta. Luego, debe ingresar el código de 6 dígitos que aparece
+en Google Authenticator para confirmar que la inscripción fue exitosa.
+En caso de que sea necesario anular una inscripción previa, por ejemplo,
+por pérdida de un dispositivo que no tenía la sincronización con su
+Cuenta de Google activada, debe cambiar el método de autenticación a
+**Ninguno**. Solo después de anular la anterior podrá realizar una nueva
+inscripción.
+
+El método **setProjectChangeOwn2FAMethodEnabled** debe ejecutarse en el
+método **configureGenerator** del proyecto maestro y tiene una sola
+firma, la cual se describe a continuación.
+
+setProjectChangeOwn2FAMethodEnabled(boolean enabled)
+
+Especifica si el proyecto generado debe tener habilitada, o no, la
+función de registro del método de autenticación de dos factores (2FA)
+del propio usuario. Su único parámetro es:
+
+- **enabled**: `true`, si el proyecto generado debe tener habilitada la
+  función de registro del método 2FA del propio usuario; de lo contrario
+  `false`.
+
 #### Método setProjectPasskeyLoginEnabled
 
 El método **setProjectPasskeyLoginEnabled** del meta‑proyecto se utiliza
 para especificar si el proyecto generado debe tener habilitada, o no, la
 función de autenticación con passkeys. Esa función permite a cada
-usuario utilizar un passkey para autenticación sin contraseña. Esta
-propiedad es utilizada solo si el tipo de dominio de seguridad del
-proyecto es JDBC, en cuyo caso su valor predeterminado es `true`
-(función habilitada).
+usuario utilizar un passkey para autenticación sin contraseña. Su valor
+predeterminado es `true` (función habilitada).
 
 El método **setProjectPasskeyLoginEnabled** debe ejecutarse en el método
 **configureGenerator** del proyecto maestro y tiene una sola firma, la
@@ -5344,6 +5650,14 @@ función de autenticación con passkeys. Su único parámetro es:
 
 - **enabled**: `true`, si el proyecto generado debe tener habilitada la
   función de autenticación con passkeys; de lo contrario `false`.
+
+##### *Configuración del Servidor de Aplicaciones*
+
+Opcionalmente, se puede definir la propiedad del sistema
+**passkey.log.in.timeout** en el archivo de configuración del servidor
+de aplicaciones. El valor de esta propiedad determina el tiempo de
+espera (timeout) de conexión al servidor de autenticación, expresado en
+segundos. Su valor por omisión es de 60 segundos.
 
 #### Método setProjectFilterSnippetPath
 
@@ -5388,8 +5702,8 @@ servidor de correo electrónico).
 Si utiliza el generador jee2, el valor establecido con este método se
 usa para dar valor a la variable de ambiente PROJECT_MAILING_ENABLED, la
 cual a su vez se usa al configurar el servidor de aplicaciones para dar
-valor a la propiedad de sistema *alias*.project.mailing, donde *alias*
-corresponde al alias del proyecto generado.
+valor a la propiedad de sistema ***alias***.project.mailing, donde
+***alias*** corresponde al alias del proyecto generado.
 
 El método **setProjectMailingEnabled** debe ejecutarse en el método
 **configureGenerator** del proyecto maestro y tiene una sola firma, la
@@ -5417,8 +5731,8 @@ se incluyen características que requieren acceso a un servidor de SMS).
 Si utiliza el generador jee2, el valor establecido con este método se
 usa para dar valor a la variable de ambiente PROJECT_TEXTING_ENABLED, la
 cual a su vez se usa al configurar el servidor de aplicaciones para dar
-valor a la propiedad de sistema *alias*.project.texting, donde *alias*
-corresponde al alias del proyecto generado.
+valor a la propiedad de sistema ***alias***.project.texting, donde
+***alias*** corresponde al alias del proyecto generado.
 
 El método **setProjectTextingEnabled** debe ejecutarse en el método
 **configureGenerator** del proyecto maestro y tiene una sola firma, la
@@ -5443,8 +5757,8 @@ El valor predeterminado de esta propiedad es DEVELOPMENT.
 Si utiliza el generador jee2, el valor establecido con este método se
 usa para dar valor a la variable de ambiente PROJECT_STAGE, la cual a su
 vez se usa al configurar el servidor de aplicaciones para dar valor a la
-propiedad de sistema *alias*.project.stage, donde *alias* corresponde al
-alias del proyecto generado.
+propiedad de sistema ***alias***.project.stage, donde ***alias***
+corresponde al alias del proyecto generado.
 
 El método **setProjectStage** debe ejecutarse en el método
 **configureGenerator** del proyecto maestro y tiene una sola firma, la
@@ -5471,8 +5785,8 @@ documento [Uso de Servicios en la Nube](#UsoServiciosNube).
 Si utiliza el generador jee2, el valor establecido con este método se
 usa para dar valor a la variable de ambiente PROJECT_RECAPTCHA_ENABLED,
 la cual a su vez se usa al configurar el servidor de aplicaciones para
-dar valor a la propiedad de sistema *alias*.project.recaptcha, donde
-*alias* corresponde al alias del proyecto generado.
+dar valor a la propiedad de sistema ***alias***.project.recaptcha, donde
+***alias*** corresponde al alias del proyecto generado.
 
 El método **setProjectRecaptchaEnabled** debe ejecutarse en el método
 **configureGenerator** del proyecto maestro y tiene una sola firma, la
@@ -5501,8 +5815,8 @@ Si utiliza el generador jee2, el valor establecido con este método se
 usa para dar valor a la variable de ambiente
 PROJECT_RECAPTCHA_SITE_VERIFICATION_ENABLED, la cual a su vez se usa al
 configurar el servidor de aplicaciones para dar valor a la propiedad de
-sistema *alias*.project.recaptcha.site.verification, donde *alias*
-corresponde al alias del proyecto generado.
+sistema ***alias***.project.recaptcha.site.verification, donde
+***alias*** corresponde al alias del proyecto generado.
 
 El método **setProjectRecaptchaSiteVerificationEnabled** debe ejecutarse
 en el método **configureGenerator** del proyecto maestro y tiene una
@@ -5528,8 +5842,8 @@ procesos nativos).
 Si utiliza el generador jee2, el valor establecido con este método se
 usa para dar valor a la variable de ambiente REPORTER_SHELL_ENABLED, la
 cual a su vez se usa al configurar el servidor de aplicaciones para dar
-valor a la propiedad de sistema *alias*.reporter.shell, donde *alias*
-corresponde al alias del proyecto generado.
+valor a la propiedad de sistema ***alias***.reporter.shell, donde
+***alias*** corresponde al alias del proyecto generado.
 
 Tal como se menciona en la sección **Configuración de proyectos
 generados con jee2** de la [Guía de Instalación](#GuiaInstalacionLinux),
@@ -5539,11 +5853,11 @@ scripts **variables-java** (**.bat** y **.sh**). En esos scripts se
 asigna el valor de la variable CLASSPATH a REPORTER_CLASSPATH. El valor
 de CLASSPATH lo establecen otros scripts. CLASSPATH incluye, en orden
 alfabético, los archivos .jar de las dependencias de la librería
-***alias‑*lib‑dir** de la aplicación ***alias‑*add‑ons** (donde *alias*
-corresponde al alias del proyecto generado). Entre las dependencias de
-***alias‑*lib‑dir** está la librería ***alias‑*lib** de la aplicación
-empresarial y, por transitividad, todas las dependencias de
-***alias‑*lib**; por lo tanto, se debe construir (build) el proyecto
+***alias‑*lib‑dir** de la aplicación ***alias‑*add‑ons** (donde
+***alias*** corresponde al alias del proyecto generado). Entre las
+dependencias de ***alias‑*lib‑dir** está la librería ***alias‑*lib** de
+la aplicación empresarial y, por transitividad, todas las dependencias
+de ***alias‑*lib**; por lo tanto, se debe construir (build) el proyecto
 ***alias‑*add‑ons** después de modificar la lista de dependencias de
 ***alias‑*lib‑dir** y/o de ***alias‑*lib**. De ser necesario agregar
 archivos .jar a CLASSPATH, se deben agregar las correspondientes
@@ -5661,8 +5975,8 @@ proyecto.
 Si utiliza el generador jee2, el valor establecido con este método se
 usa para dar valor a la variable de ambiente RBAC_ROLE_USER_SOURCE, la
 cual a su vez se usa al configurar el servidor de aplicaciones para dar
-valor a la propiedad de sistema *alias*.rbac.role.user.source, donde
-*alias* corresponde al alias del proyecto generado.
+valor a la propiedad de sistema ***alias***.rbac.role.user.source, donde
+***alias*** corresponde al alias del proyecto generado.
 
 El método **setRoleBasedAccessControllerName** debe ejecutarse en el
 método **configureGenerator** del proyecto maestro y tiene varias
@@ -5674,35 +5988,32 @@ Establece el nombre del controlador de seguridad del proyecto. Su único
 parámetro es:
 
 - **roleBasedAccessControllerName**: nombre del controlador de seguridad
-  del proyecto. Especifique LDAP o CIAM, si el controlador de seguridad
-  del proyecto cumple el protocolo LDAP (Lightweight Directory Access
-  Protocol), o es un gestor de CIAM (Customer Identity and Access
-  Management), y desea que el controlador o el gestor, además de la
-  autenticación, también controle la asignación de los roles de los
-  usuarios. Especifique el alias del proyecto si el controlador de
-  seguridad del proyecto es un controlador de base de datos, o si desea
-  que el controlador LDAP o el gestor de CIAM solamente controle la
-  autenticación, y la aplicación controle la asignación de los roles de
-  los usuarios con la información almacenada en su base de datos.
+  del proyecto. Especifique LDAP, si el controlador de seguridad del
+  proyecto cumple el protocolo LDAP (Lightweight Directory Access
+  Protocol) y desea que el controlador, además de la autenticación,
+  también controle la asignación de los roles de los usuarios.
+  Especifique el alias del proyecto si el controlador de seguridad del
+  proyecto es un controlador de base de datos, o si desea que el
+  controlador LDAP solamente controle la autenticación, y la aplicación
+  controle la asignación de los roles de los usuarios con la información
+  almacenada en su base de datos.
 
 setRoleBasedAccessControllerName(SecurityRealmType securityRealmType)
 
 Establece el nombre del controlador de seguridad del proyecto. Su único
 parámetro es:
 
-- **securityRealmType** {JDBC, LDAP, CIAM}: elemento de la enumeración
+- **securityRealmType** {JDBC, LDAP}: elemento de la enumeración
   **SecurityRealmType** que corresponde al tipo de dominio de seguridad
-  del proyecto. Especifique LDAP o CIAM, si el controlador de seguridad
-  del proyecto cumple el protocolo LDAP (Lightweight Directory Access
-  Protocol), o es un gestor de CIAM (Customer Identity and Access
-  Management), y desea que el controlador o el gestor, además de la
-  autenticación, también controle la asignación de los roles de los
-  usuarios. Especifique JDBC (Java Database Connectivity) si el
-  controlador de seguridad del proyecto es un controlador de base de
-  datos, o si desea que el controlador LDAP o el gestor de CIAM
-  solamente controle la autenticación, y la aplicación controle la
-  asignación de los roles de los usuarios con la información almacenada
-  en su base de datos.
+  del proyecto. Especifique LDAP, si el controlador de seguridad del
+  proyecto cumple el protocolo LDAP (Lightweight Directory Access
+  Protocol) y desea que el controlador, además de la autenticación,
+  también controle la asignación de los roles de los usuarios.
+  Especifique JDBC (Java Database Connectivity) si el controlador de
+  seguridad del proyecto es un controlador de base de datos, o si desea
+  que el controlador LDAP solamente controle la autenticación, y la
+  aplicación controle la asignación de los roles de los usuarios con la
+  información almacenada en su base de datos.
 
 #### Método setRoleCodePrefix
 
@@ -5719,8 +6030,8 @@ código definido en la aplicación.
 Si utiliza el generador jee2, el valor establecido con este método se
 usa para dar valor a la variable de ambiente RBAC_ROLE_CODE_PREFIX, la
 cual a su vez se usa al configurar el servidor de aplicaciones para dar
-valor a la propiedad de sistema *alias*.rbac.role.code.prefix, donde
-*alias* corresponde al alias del proyecto generado.
+valor a la propiedad de sistema ***alias***.rbac.role.code.prefix, donde
+***alias*** corresponde al alias del proyecto generado.
 
 El método **setRoleCodePrefix** debe ejecutarse en el método
 **configureGenerator** del proyecto maestro y tiene una sola firma, la
@@ -5772,14 +6083,12 @@ setSecurityRealmType(SecurityRealmType securityRealmType)
 Establece el tipo de dominio de seguridad del proyecto. Su único
 parámetro es:
 
-- **securityRealmType** {JDBC, LDAP, CIAM}: elemento de la enumeración
+- **securityRealmType** {JDBC, LDAP}: elemento de la enumeración
   **SecurityRealmType** que corresponde al tipo de dominio de seguridad
   del proyecto. Especifique JDBC (Java Database Connectivity) si el
   controlador de seguridad del proyecto es un controlador de base de
   datos. Especifique LDAP si el controlador de seguridad del proyecto
   cumple el protocolo LDAP (Lightweight Directory Access Protocol).
-  Especifique CIAM si el controlador es un gestor de CIAM (Customer
-  Identity and Access Management).
 
 #### Método setSqlAgentShellEnabled
 
@@ -5792,8 +6101,8 @@ en la base de datos. El valor predeterminado de esta propiedad es `true`
 Si utiliza el generador jee2, el valor establecido con este método se
 usa para dar valor a la variable de ambiente SQLAGENT_SHELL_ENABLED, la
 cual a su vez se usa al configurar el servidor de aplicaciones para dar
-valor a la propiedad de sistema *alias*.sqlagent.shell, donde *alias*
-corresponde al alias del proyecto generado.
+valor a la propiedad de sistema ***alias***.sqlagent.shell, donde
+***alias*** corresponde al alias del proyecto generado.
 
 El método **setSqlAgentShellEnabled** debe ejecutarse en el método
 **configureGenerator** del proyecto maestro y tiene una sola firma, la
@@ -5807,6 +6116,16 @@ datos. Su único parámetro es:
 
 - **enabled**: `true`, si el proyecto generado utiliza procesos nativos
   del sistema operativo; de lo contrario `false`.
+
+**ADVERTENCIA**: El servidor de base de datos puede no estar instalado
+en el mismo computador que el servidor de aplicaciones. En esos casos,
+al habilitar la ejecución de procedimientos almacenados mediante
+procesos nativos del sistema operativo, es necesario instalar y
+configurar el Cliente de la base de datos en el computador donde esté
+instalado el servidor de aplicaciones. Esto se debe a que los procesos
+nativos utilizan localmente utilitarios como **sqlplus** o **psql** para
+conectarse y ejecutar los procedimientos almacenados en la base de datos
+remota.
 
 #### Método setSupportedLocales
 
@@ -6551,9 +6870,9 @@ proyecto utiliza para generar tokens JWT. Su único parámetro es:
 #### Método setWebServicesEnabled
 
 El método **setWebServicesEnabled** del meta‑proyecto se utiliza para
-especificar si el proyecto generado incluye, o no, servicios web. El
-valor predeterminado de esta propiedad es `false` (no se incluyen
-servicios web).
+especificar si el proyecto generado incluye, o no, servicios web
+RESTful. El valor predeterminado de esta propiedad es `false` (no se
+incluyen servicios web).
 
 El método **setWebServicesEnabled** debe ejecutarse en el método
 **configureGenerator** del proyecto maestro y tiene una sola firma, la
@@ -6565,16 +6884,21 @@ Especifica si el proyecto generado incluye, o no, servicios web. Su
 único parámetro es:
 
 - **enabled**: `true`, si el proyecto generado incluye servicios web; de
-  lo contrario `false`. La generación de los servicios para ejecutar
-  operaciones de negocio también depende del elemento **bws** de la
-  anotación [EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) de cada entidad, y
-  del elemento serviceable de la anotación
-  [ProcessOperationClass](meta-programacion-operaciones#anotación-processoperationclass) de cada
-  operación. La generación de los servicios para ejecutar operaciones de
-  consulta y registro (CRUD) también depende del elemento **fws** de la
-  anotación [EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) de cada entidad.
-  Las aplicaciones generadas con **jee2** implementan los Business Web
-  Services y los Façade Web Services mediante servicios web RESTful.
+  lo contrario `false`.
+
+La generación de los servicios web también depende del valor
+especificado mediante el método
+[setInternetAccessAllowed](#método-setwebservicesenabled).
+Adicionalmente, la generación de *Façade Web Services* (servicios para
+ejecutar operaciones de consulta y registro) también depende del
+elemento **fws** de la anotación
+[EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) de cada entidad; y la
+generación de *Business Web Services* (servicios para ejecutar
+operaciones de negocio) también depende del elemento **bws** de la
+anotación [EntityCodeGen](meta-programacion-entidades-parte-1#anotación-entitycodegen) de cada entidad y
+del elemento **serviceable** de la anotación
+[ProcessOperationClass](meta-programacion-operaciones#anotación-processoperationclass) de cada
+operación.
 
 #### Método setWebTransportGuarantee
 
@@ -6623,4 +6947,895 @@ del proyecto. Su único parámetro es:
   **WebTransportGuarantee** que corresponde al nivel de protección
   requerido para los datos durante la transmisión entre cliente y
   servidor que debe utilizar el módulo Web API del proyecto.
+
+## Definición de clases de informe
+
+Una Clase de Informe es un componente que modela una configuración
+personalizada para una operación de generación de informe dinámico
+dentro de la aplicación generada. Su objetivo fundamental es definir
+datos calculados, expresiones de texto enriquecido y ajustes de formato
+que complementan la emisión del informe, incorporando dichas
+definiciones directamente en el metamodelo de la aplicación.
+
+A diferencia de las clases de informe que los usuarios crean y modifican
+en tiempo de ejecución desde el asistente de informes dinámicos de la
+aplicación, las clases de informe definidas en el metamodelo constituyen
+configuraciones predefinidas del sistema. Al generarse los scripts de
+base de datos, estas definiciones quedan disponibles de inmediato y se
+preservan ante regeneraciones completas del proyecto y reconstrucciones
+de la base de datos.
+
+Las clases de informe se descubren y registran automáticamente a nivel
+de proyecto. Para incluir una clase de informe en la aplicación
+generada, basta con declarar un campo cuyo tipo extienda de
+**JasperReportClass** en un módulo de proyecto o directamente en el
+proyecto maestro. El analizador sintáctico de Adalid inspecciona las
+clases mediante reflexión e incorpora la definición de la clase de
+informe en el modelo PIM (Platform Independent Model) del sistema. Por
+ejemplo:
+
+``` java
+    protected InformePedidosResumidos InformePedidosResumidos;
+```
+
+El modelo de meta-programación de clases de informe está conformado por
+tres clases principales ubicadas en el paquete `adalid.core.jasper`:
+
+- **JasperReportClass**: clase abstracta base que define la identidad,
+  ciclo de vida, atributos, operación de informe asociada y colecciones
+  de datos y expresiones de la clase de informe.
+
+- **JasperReportDataField**: representa un dato o campo calculado
+  definido en la clase de informe mediante una expresión Java.
+
+- **JasperReportExpression**: representa una expresión de texto o
+  fragmento HTML utilizado en la clase de informe.
+
+Para generar el meta-java de las rutinas almacenadas en la base de datos
+de la aplicación, utilice la clase `RoutineWriter` del proyecto
+**meta**, como se explica en la sección [Generación de Clases de
+Informe](meta-programacion-apendices#generación-de-clases-de-informe) del [Apéndice 8: Generación
+de meta-java a partir de una base de
+datos](meta-programacion-apendices#apéndice-8-generación-de-meta-java-a-partir-de-una-base-de-datos).
+
+### JasperReportClass
+
+La clase abstracta `adalid.core.jasper.JasperReportClass` es la
+superclase que deben extender todas las clases de informe en el
+metamodelo. Toda clase de informe concreta hereda los mecanismos para
+gestionar su ciclo de vida, sus datos y sus expresiones.
+
+#### Protocolo de ciclo de vida
+
+Para definir una clase de informe, la subclase debe sobrescribir uno o
+más de los métodos protegidos que conforman su protocolo de
+inicialización y configuración de componentes. Estos métodos se ejecutan
+en el siguiente orden:
+
+- **settleAttributes**: se utiliza para establecer los atributos básicos
+  de la clase de informe: código, nombre, descripción, ajuste de tamaño
+  de fuente y operación de informe asociada. Debe comenzar ejecutando el
+  método `super.settleAttributes()`.
+
+- **settleDataFields**: se utiliza para registrar y configurar los datos
+  definidos en la clase de informe mediante invocaciones sucesivas al
+  método **addDataField**. Debe comenzar ejecutando el método
+  `super.settleDataFields()`.
+
+- **settleExpressions**: se utiliza para registrar y configurar las
+  expresiones de texto o HTML mediante invocaciones sucesivas al método
+  **addExpression**. Debe comenzar ejecutando el método
+  `super.settleExpressions()`.
+
+#### Métodos
+
+setName(String name)
+
+Establece el nombre funcional de la clase de informe. Su parámetro es:
+
+- **name**: nombre o título de la clase de informe.
+
+setCode(String code)
+
+Establece el código alfanumérico identificador de la clase de informe.
+Si no se especifica explícitamente, Adalid deriva automáticamente un
+código por defecto a partir del nombre, anteponiendo una barra diagonal
+y sustituyendo los espacios en blanco por barras (por ejemplo:
+"/Pedidos/Resumidos"). Los códigos que inician con '/' identifican a las
+clases de informe especiales del sistema; si el valor asignado no inicia
+con '/', Adalid lo antepone automáticamente. Su parámetro es:
+
+- **code**: código de la clase de informe.
+
+setDescription(String description)
+
+Establece la descripción general de la clase de informe. Su parámetro
+es:
+
+- **description**: texto descriptivo de la clase de informe.
+
+setFontSizeAdjustment(int adjustment)
+
+Establece la cantidad a restar al tamaño de la fuente para que el texto
+se imprima correctamente en el informe. Acepta valores enteros entre `0`
+y `4`; su valor predeterminado es `0`. Su parámetro es:
+
+- **adjustment**: ajuste de tamaño de fuente entre 0 y 4.
+
+setReportOperationClass(Class\<? extends ReportOperation\>
+operationClass)
+
+Asocia la operación de generación de informes a la cual pertenece esta
+clase de informe. Su parámetro es:
+
+- **operationClass**: clase que extiende `ReportOperation`.
+
+El siguiente fragmento muestra la configuración típica de atributos
+dentro de **settleAttributes**:
+
+``` java
+    @Override
+    protected void settleAttributes() {
+        super.settleAttributes();
+        setCode("/CIJ1");
+        setName("Clase de Informe Jasper #1");
+        setFontSizeAdjustment(4);
+        setReportOperationClass(EmitirInformeDinamico.class);
+    }
+```
+
+addDataField(String name)
+
+Crea y registra un nuevo dato en la clase de informe y retorna la
+instancia correspondiente de **JasperReportDataField** para permitir
+encadenamiento fluido. El nombre se normaliza automáticamente a
+minúsculas, debe comenzar por una letra seguida únicamente de caracteres
+alfanuméricos o guiones bajos, y no puede superar los 30 caracteres. Su
+parámetro es:
+
+- **name**: nombre identificador del dato dentro de la clase de informe.
+
+El siguiente ejemplo ilustra el registro de datos en
+**settleDataFields**:
+
+``` java
+    @Override
+    protected void settleDataFields() {
+        super.settleDataFields();
+        addDataField("codigo")
+            .setJavaExpression("$F{codigo}");
+        addDataField("nombre")
+            .setJavaExpression("$F{nombre}");
+    }
+```
+
+addExpression(String name)
+
+Crea y registra una nueva expresión en la clase de informe y retorna la
+instancia correspondiente de **JasperReportExpression** para permitir
+encadenamiento fluido. Al igual que **addDataField**, el nombre se
+normaliza a minúsculas, debe comenzar por una letra seguida únicamente
+de caracteres alfanuméricos o guiones bajos, y no puede superar los 30
+caracteres. Su parámetro es:
+
+- **name**: nombre identificador de la expresión dentro de la clase de
+  informe.
+
+El siguiente ejemplo ilustra el registro de expresiones en
+**settleExpressions**:
+
+``` java
+    @Override
+    protected void settleExpressions() {
+        super.settleExpressions();
+        addExpression("resumen")
+            .setTextName("@expression$resumen");
+    }
+```
+
+#### Validación e invariantes
+
+Durante la fase de resolución del proyecto, Adalid verifica que toda
+clase de informe cumpla con las siguientes reglas de consistencia:
+
+- Operación de informe obligatoria y única: toda clase de informe debe
+  asociarse a una operación `ReportOperation` no privada que pertenezca
+  exactamente a una entidad del proyecto.
+
+- Compatibilidad multi-aplicación: si una clase de informe referencia
+  una entidad perteneciente a otra aplicación (foreign entity), el
+  método `isUnavailable()` marca la clase de informe como no disponible
+  en la aplicación actual de forma preventiva, evitando errores de
+  resolución.
+
+- Unicidad de nombre de clase y código: no pueden registrarse dos clases
+  de informe con el mismo nombre simple ni con el mismo código dentro
+  del proyecto.
+
+- Unicidad y formato de datos y expresiones: dentro de una clase de
+  informe, cada dato y cada expresión debe tener un nombre único,
+  ajustado al patrón `^[a-zA-Z]\w*$` y con longitud máxima de 30
+  caracteres.
+
+- Integridad de expresiones Java y texto HTML: todo dato debe tener una
+  expresión Java no vacía y toda expresión debe especificar su texto
+  mediante **setText** o **setTextName**.
+
+- Advertencias por longitud: si el código excede 30 caracteres, el
+  nombre excede 100, la descripción excede 2000, o la expresión Java o
+  descripción de un dato excede 2000 caracteres, Adalid emite una
+  advertencia indicando que el valor será truncado al generar el código
+  SQL.
+
+### JasperReportDataField
+
+La clase `adalid.core.jasper.JasperReportDataField` representa un dato o
+campo calculado dentro de la clase de informe. Se configura utilizando
+una interfaz de construcción fluida (fluent builder), permitiendo
+especificar su expresión Java y su descripción.
+
+Por ejemplo:
+
+``` java
+    @Override
+    protected void settleDataFields() {
+        super.settleDataFields();
+        addDataField("codigo")
+            .setJavaExpression("$F{codigo}")
+            .setDescription("Código identificador del registro.");
+        addDataField("detalle")
+            .setJavaExpression("$F{codigo} + \" - \" + $F{nombre}");
+    }
+```
+
+#### Métodos
+
+setJavaExpression(String javaExpression)
+
+Establece la expresión Java que calcula o suministra el valor del dato
+en el informe; puede incluir texto, invocaciones a métodos y referencias
+a campos (`$F`), parámetros (`$P`) o variables (`$V`). Si no se
+especifica, adopta el valor predeterminado `$F{<nombre>}`. Retorna la
+misma instancia de **JasperReportDataField** para permitir
+encadenamiento fluido. Su parámetro es:
+
+- **javaExpression**: expresión Java del dato.
+
+setDescription(String description)
+
+Establece la descripción del dato del informe. Retorna la misma
+instancia de **JasperReportDataField** para permitir encadenamiento
+fluido. Su parámetro es:
+
+- **description**: texto descriptivo del dato.
+
+### JasperReportExpression
+
+La clase `adalid.core.jasper.JasperReportExpression` representa una
+expresión de texto o fragmento HTML dentro de la clase de informe. Se
+configura utilizando una interfaz de construcción fluida (fluent
+builder), estableciendo su contenido mediante **setText** o
+**setTextName**.
+
+#### Métodos
+
+setText(String text)
+
+Establece el texto o fragmento HTML en línea de la expresión. Para
+expresiones extensas o formateadas con estilos enriquecidos, se
+recomienda utilizar un archivo HTML externo mediante **setTextName**.
+Retorna la misma instancia de **JasperReportExpression** para permitir
+encadenamiento fluido. Su parámetro es:
+
+- **text**: texto o fragmento HTML de la expresión.
+
+setTextName(String textName)
+
+Establece el nombre del archivo que contiene el fragmento HTML con el
+texto enriquecido de la expresión.
+
+El archivo no debe ser un documento HTML completo sino un fragmento que
+pueda ser incluido en el informe generado. Su contenido debe ajustarse
+estrictamente a la sintaxis del marcado **styled** de JasperReports;
+dado que esta difiere del estándar HTML, no se debe utilizar el archivo
+`quill‑editor.html` del proyecto **meta** para crear o editar estos
+archivos.
+
+El archivo debe estar en el subdirectorio
+`src/main/resources/html/meta/jasper/ NombreClaseInforme` del proyecto
+**meta**, donde `NombreClaseInforme` corresponde al nombre simple de la
+clase. El parámetro **textName** no necesita tener el sufijo `.html`,
+este se añade automáticamente.
+
+Este método retorna la misma instancia de **JasperReportExpression**
+para permitir encadenamiento fluido. Su parámetro es:
+
+- **textName**: nombre del archivo HTML.
+
+El siguiente ejemplo muestra la configuración típica de expresiones
+dentro de **settleExpressions**. La ruta relativa del archivo sería
+`src/main/resources/html/meta/jasper/NombreClaseInforme/ @expression$resumen.html`:
+
+``` java
+    @Override
+    protected void settleExpressions() {
+        super.settleExpressions();
+        addExpression("titulo")
+            .setText("Resumen ejecutivo del período");
+        addExpression("resumen")
+            .setTextName("@expression$resumen");
+    }
+```
+
+## Definición de rutinas de usuario
+
+Una Rutina de Usuario es un componente que modela un procedimiento o
+guía interactiva paso-a-paso dentro de la aplicación generada. Su
+objetivo fundamental es acompañar y orientar al usuario a través de una
+secuencia ordenada de vistas (páginas) de formularios, tablas o consolas
+de procesamiento, facilitando la ejecución de tareas operativas
+complejas sin requerir la consulta de manuales externos.
+
+A diferencia de las máquinas de estado o flujos de trabajo de negocio
+(BPM), los cuales son de alcance multiusuario, asíncronos y distribuidos
+a lo largo del tiempo entre múltiples ejecutantes y supervisores, las
+rutinas de usuario son de alcance individual, estructuradas como una
+lista de verificación dinámica y enfocada. Aunque típicamente se
+ejecutan en una sola sesión de trabajo, su estado de ejecución es
+persistente, lo que permite al usuario pausar la actividad, cerrar la
+sesión y reanudar el recorrido exactamente en el punto donde lo dejó. La
+rutina mantiene el control del contexto y transfiere instancias de
+entidades entre pasos sucesivos mediante variables fuertemente
+tipificadas.
+
+Las rutinas se descubren y registran automáticamente a nivel de
+proyecto. Para incluir una rutina en la aplicación generada, basta con
+declarar un campo cuyo tipo extienda de **UserRoutine** en un módulo de
+proyecto (por ejemplo, como se hace en los módulos ConfiguracionAvanzada
+y ConfiguracionRutinas) o directamente en el proyecto maestro. El
+analizador sintáctico de Adalid inspecciona las clases mediante
+reflexión e incorpora la definición de la rutina en el modelo PIM
+(Platform Independent Model) del sistema. Por ejemplo:
+
+``` java
+    protected RutinaAgregarRutina RutinaAgregarRutina;
+```
+
+El modelo de meta-programación de rutinas de usuario está conformado por
+tres clases principales ubicadas en el paquete `adalid.core.routines`:
+
+- **UserRoutine**: clase abstracta base que define la identidad, ciclo
+  de vida, atributos y colecciones de pasos y variables de la rutina.
+
+- **UserRoutineVariable**: representa un contenedor de datos tipificado
+  que almacena y transfiere instancias de entidades entre pasos.
+
+- **UserRoutineStep**: representa cada una de las actividades operativas
+  individuales que componen la secuencia de la rutina.
+
+Adalid incluye la clase `meta.rutina.RutinaAgregarRutina`; esa clase
+define una rutina que guía al usuario de la aplicación generada en la
+creación, parametrización y activación de nuevas rutinas. Esa rutina
+está disponible en las aplicaciones que incluyen el módulo
+ConfiguracionAvanzada o el módulo ConfiguracionRutinas.
+
+Para generar el meta-java de las rutinas almacenadas en la base de datos
+de la aplicación, utilice la clase `RoutineWriter` del proyecto
+**meta**, como se explica en la sección [Generación de Rutinas de
+Usuario](meta-programacion-apendices#generación-de-rutinas-de-usuario) del [Apéndice 8: Generación
+de meta-java a partir de una base de
+datos](meta-programacion-apendices#apéndice-8-generación-de-meta-java-a-partir-de-una-base-de-datos).
+
+### UserRoutine
+
+La clase abstracta `adalid.core.routines.UserRoutine` es la superclase
+que deben extender todas las rutinas de usuario en el metamodelo. Toda
+rutina concreta hereda los mecanismos para gestionar su ciclo de vida,
+sus variables y su secuencia de pasos operativos.
+
+#### Protocolo de ciclo de vida
+
+Para definir una rutina, la subclase debe sobrescribir uno o más de los
+métodos protegidos que conforman su protocolo de inicialización y
+configuración de componentes. Estos métodos se ejecutan en el siguiente
+orden:
+
+- **settleAttributes**: se utiliza para establecer los atributos básicos
+  de la rutina: código, nombre, descripciones y referencias a recursos
+  de ayuda externa. Debe comenzar ejecutando el método
+  `super.settleAttributes()`.
+
+- **settleVariables**: se utiliza para registrar y configurar las
+  variables definidas en la rutina mediante invocaciones sucesivas al
+  método **addVariable**. Debe comenzar ejecutando el método
+  `super.settleVariables()`.
+
+- **settleSteps**: se utiliza para registrar y configurar los pasos que
+  integran el recorrido operativo mediante invocaciones sucesivas al
+  método **addStep**. Debe comenzar ejecutando el método
+  `super.settleSteps()`.
+
+#### Métodos
+
+setName(String name)
+
+Establece el nombre funcional de la rutina de usuario. Su parámetro es:
+
+- **name**: nombre o título de la rutina.
+
+setCode(String code)
+
+Establece el código alfanumérico identificador de la rutina. Si no se
+especifica explícitamente, Adalid deriva automáticamente un código por
+defecto a partir del nombre, anteponiendo una barra diagonal y
+sustituyendo los espacios en blanco por barras (por ejemplo:
+"/agregar/rutina"). Los códigos que inician con '/' identifican a las
+rutinas especiales del sistema. Su parámetro es:
+
+- **code**: código de la rutina.
+
+setDescription(String description)
+
+Establece la descripción o instrucciones operativas generales de la
+rutina mediante una cadena de texto o fragmento HTML. Retorna la misma
+instancia de **UserRoutine** para permitir encadenamiento fluido. Su
+parámetro es:
+
+- **description**: texto descriptivo o instructivo de la rutina.
+
+setDescriptionName(String descriptionName)
+
+Establece el nombre del archivo que contiene el fragmento HTML con la
+descripción o instrucciones operativas generales de la rutina.
+
+El archivo no debe ser un documento HTML completo sino un fragmento que
+pueda ser incluido en las páginas de la aplicación. Para facilitar la
+creación y edición de fragmentos HTML con la estructura requerida, en el
+subdirectorio `src/main/resources/html/tools` del proyecto **meta** se
+encuentra el archivo `quill‑editor.html`. Este archivo implementa el
+editor Quill de texto enriquecido para navegadores de escritorio. Esta
+es una herramienta web autónoma que no requiere ningún servidor para
+ejecutarse; basta con abrir el archivo directamente utilizando Chrome o
+cualquier otro navegador basado en Chromium. Tales navegadores permiten
+abrir y guardar los archivos directamente en el sistema de archivos
+local.
+
+El archivo debe estar en el subdirectorio
+`src/main/resources/meta/rutina/NombreClaseRutina` del proyecto
+**meta**, donde `NombreClaseRutina` corresponde al nombre simple de la
+clase. El parámetro **descriptionName** no necesita tener el sufijo
+`.html`, este se añade automáticamente.
+
+Este método retorna la misma instancia de **UserRoutine** para permitir
+encadenamiento fluido. Su parámetro es:
+
+- **descriptionName**: nombre del archivo HTML.
+
+El siguiente ejemplo muestra la configuración típica de atributos dentro
+de **settleAttributes**. La ruta relativa del archivo sería
+`src/main/resources/meta/rutina/NombreClaseRutina/@routine.html`.
+
+``` java
+    @Override
+    protected void settleAttributes() {
+        super.settleAttributes();
+        setName("agregar rutina");
+        setDescriptionName("@routine");
+    }
+```
+
+addVariable(Class\<? extends Entity\> entityClass, String name)
+
+Crea y registra una nueva variable de rutina tipificada con la clase de
+entidad especificada. Retorna la instancia correspondiente de
+**UserRoutineVariable** para permitir encadenamiento fluido. Sus
+parámetros son:
+
+- **entityClass**: clase Java de la meta-entidad asociada a la variable.
+
+- **name**: nombre identificador de la variable dentro de la rutina.
+
+El siguiente ejemplo ilustra la declaración y registro de variables en
+**settleVariables**.
+
+``` java
+    UserRoutineVariable rutina, primerPaso, segundoPaso, pasoAdicional;
+
+    @Override
+    protected void settleVariables() {
+        super.settleVariables();
+        rutina = addVariable(RutinaUsuario.class, "rutina");
+        primerPaso = addVariable(PasoRutina.class, "primer paso");
+        segundoPaso = addVariable(PasoRutina.class, "segundo paso");
+        pasoAdicional = addVariable(PasoRutina.class, "paso adicional");
+    }
+```
+
+addStep(Class\<? extends Entity\> entityClass)
+
+Crea, numera secuencialmente, registra y retorna un nuevo paso de rutina
+asociado a la clase de entidad especificada. Retorna la instancia
+correspondiente de **UserRoutineStep** para permitir encadenamiento
+fluido. Los pasos se numeran automáticamente de manera correlativa (10,
+20, 30...) a medida que se agregan. Su parámetro es:
+
+- **entityClass**: clase Java de la meta-entidad sobre la cual operará
+  el paso.
+
+El siguiente ejemplo ilustra el registro de pasos en **settleSteps**.
+
+``` java
+    @Override
+    protected void settleSteps() {
+        super.settleSteps();
+        addStep(RutinaUsuario.class)
+            .setName("agregar rutina")
+            .setOperationType(BasicDatabaseOperationType.INSERT)
+            .setOutput(rutina);
+        addStep(RutinaUsuario.class)
+            .setName("corregir rutina")
+            .setOperationType(BasicDatabaseOperationType.UPDATE)
+            .setInput(rutina);
+    }
+```
+
+#### Validación e invariantes
+
+Durante la fase de resolución del proyecto, Adalid verifica que toda
+rutina cumpla con las siguientes reglas de consistencia:
+
+- Cantidad mínima de pasos: una rutina debe tener al menos dos pasos
+  definidos para ser considerada válida.
+
+- Compatibilidad multi-aplicación: si una rutina referencia entidades
+  pertenecientes a otra aplicación (foreign entities), el método
+  `isUnavailable()` marca la rutina como no disponible en la aplicación
+  actual de forma preventiva, evitando errores de resolución.
+
+### UserRoutineVariable
+
+La clase `adalid.core.routines.UserRoutineVariable` representa un
+contenedor de datos fuertemente tipificado que vincula una instancia de
+una entidad con el contexto de ejecución de la rutina. Las variables
+deben definirse como campos de la clase, de modo de poder definirlas en
+el método `settleVariables` y luego utilizarlas en el método
+`settleSteps`.
+
+Por ejemplo:
+
+``` java
+    UserRoutineVariable rutina, primerPaso, segundoPaso, pasoAdicional;
+
+    @Override
+    protected void settleVariables() {
+        super.settleVariables();
+        rutina = addVariable(RutinaUsuario.class, "rutina");
+        primerPaso = addVariable(PasoRutina.class, "primer paso");
+        segundoPaso = addVariable(PasoRutina.class, "segundo paso");
+        pasoAdicional = addVariable(PasoRutina.class, "paso adicional");
+    }
+```
+
+Las variables actúan como el bus de datos del procedimiento:
+
+- Captura de resultados: la variable asignada a **setOutput** en el paso
+  N almacena la instancia producida (creada o consultada).
+
+- Alimentación de contexto: esa misma variable es asignada a
+  **setInput** en el paso N+1 para suministrar la entidad sobre la cual
+  se ejecutará la modificación, la consulta detallada o el proceso de
+  negocio.
+
+El siguiente ejemplo muestra cómo una variable (rutina) captura el
+registro creado en el primer paso y luego se reutiliza como contexto de
+entrada en los pasos subsiguientes.
+
+``` java
+    @Override
+    protected void settleSteps() {
+        super.settleSteps();
+        addStep(RutinaUsuario.class)
+            .setName("agregar rutina")
+            .setOperationType(BasicDatabaseOperationType.INSERT)
+            .setOutput(rutina);
+        addStep(RutinaUsuario.class)
+            .setName("corregir rutina")
+            .setOperationType(BasicDatabaseOperationType.UPDATE)
+            .setInput(rutina);
+    }
+```
+
+#### Métodos
+
+setDescription(String description)
+
+Establece la descripción o instrucciones operativas generales de la
+variable mediante una cadena de texto o fragmento HTML. Retorna la misma
+instancia de **UserRoutineVariable** para permitir encadenamiento
+fluido. Su parámetro es:
+
+- **description**: texto descriptivo o instructivo de la variable.
+
+setDescriptionName(String descriptionName)
+
+Establece el nombre del archivo que contiene el fragmento HTML con la
+descripción o consideraciones operativas generales de la variable.
+
+El archivo no debe ser un documento HTML completo sino un fragmento que
+pueda ser incluido en las páginas de la aplicación. Para facilitar la
+creación y edición de fragmentos HTML con la estructura requerida, en el
+subdirectorio `src/main/resources/html/tools` del proyecto **meta** se
+encuentra el archivo `quill‑editor.html`. Este archivo implementa el
+editor Quill de texto enriquecido para navegadores de escritorio. Esta
+es una herramienta web autónoma que no requiere ningún servidor para
+ejecutarse; basta con abrir el archivo directamente utilizando Chrome o
+cualquier otro navegador basado en Chromium. Tales navegadores permiten
+abrir y guardar los archivos directamente en el sistema de archivos
+local.
+
+El archivo debe estar en el subdirectorio
+`src/main/resources/meta/rutina/NombreClaseRutina` del proyecto
+**meta**, donde `NombreClaseRutina` corresponde al nombre simple de la
+clase. El parámetro **descriptionName** no necesita tener el sufijo
+`.html`, este se añade automáticamente.
+
+Este método retorna la misma instancia de **UserRoutineVariable** para
+permitir encadenamiento fluido. Su parámetro es:
+
+- **descriptionName**: nombre del archivo HTML.
+
+### UserRoutineStep
+
+La clase `adalid.core.routines.UserRoutineStep` representa una actividad
+específica dentro de la rutina. Se configura utilizando una interfaz de
+construcción fluida (fluent builder), permitiendo enlazar vistas
+(páginas), operaciones, entidades maestras, variables y controles de
+navegación.
+
+#### Métodos para identificación y documentación del paso
+
+setName(String name)
+
+Establece el nombre del paso. Si se omite, Adalid lo infiere
+automáticamente a partir de la etiqueta de la operación asociada.
+Retorna la misma instancia de **UserRoutineStep** para permitir
+encadenamiento fluido. Su parámetro es:
+
+- **name**: nombre identificador del paso dentro de la rutina.
+
+setDescription(String description)
+
+Establece la descripción o instrucciones operativas generales del paso
+mediante una cadena de texto o fragmento HTML. Retorna la misma
+instancia de **UserRoutineStep** para permitir encadenamiento fluido. Su
+parámetro es:
+
+- **description**: texto descriptivo o instructivo del paso.
+
+setDescriptionName(String descriptionName)
+
+Establece el nombre del archivo que contiene el fragmento HTML con la
+descripción o instrucciones operativas generales del paso.
+
+El archivo no debe ser un documento HTML completo sino un fragmento que
+pueda ser incluido en las páginas de la aplicación. Para facilitar la
+creación y edición de fragmentos HTML con la estructura requerida, en el
+subdirectorio `src/main/resources/html/tools` del proyecto **meta** se
+encuentra el archivo `quill‑editor.html`. Este archivo implementa el
+editor Quill de texto enriquecido para navegadores de escritorio. Esta
+es una herramienta web autónoma que no requiere ningún servidor para
+ejecutarse; basta con abrir el archivo directamente utilizando Chrome o
+cualquier otro navegador basado en Chromium. Tales navegadores permiten
+abrir y guardar los archivos directamente en el sistema de archivos
+local.
+
+El archivo debe estar en el subdirectorio
+`src/main/resources/meta/rutina/NombreClaseRutina` del proyecto
+**meta**, donde `NombreClaseRutina` corresponde al nombre simple de la
+clase. El parámetro **descriptionName** no necesita tener el sufijo
+`.html`, este se añade automáticamente.
+
+Este método retorna la misma instancia de **UserRoutineStep** para
+permitir encadenamiento fluido. Su parámetro es:
+
+- **descriptionName**: nombre del archivo HTML.
+
+#### Métodos para establecer el tipo de operación
+
+Todo paso ejecuta una operación de la aplicación. La operación puede ser
+de consulta, creación, modificación, exportación, generación de informe
+u otro proceso de negocio; la operación ejecutada por el paso se define
+ejecutando uno (y solo uno) de los cuatro métodos que se explican a
+continuación.
+
+setOperationType(BasicDatabaseOperationType type)
+
+Establece el tipo de operación básica de base de datos que se ejecutará
+en el paso. Los valores posibles son:
+
+- `SELECT`: búsqueda de un registro.
+
+- `INSERT`: inserción de un nuevo registro.
+
+- `UPDATE`: actualización de un registro existente.
+
+setProcessOperationClass(Class\<? extends ProcessOperation\>
+operationClass)
+
+Asocia una operación de negocio al paso. Retorna la misma instancia de
+**UserRoutineStep** para permitir encadenamiento fluido. Su parámetro
+es:
+
+- **operationClass**: clase que extiende `ProcessOperation`.
+
+Por ejemplo:
+
+``` java
+    addStep(RutinaUsuario.class)
+        .setName("activar la rutina")
+        .setProcessOperationClass(RutinaUsuario.Activar.class)
+        .setInput(rutina)
+        .setMandatory(false);
+```
+
+setExportOperationClass(Class\<? extends ExportOperation\>
+operationClass)
+
+Asocia una operación de exportación de archivos directamente al paso.
+Retorna la misma instancia de **UserRoutineStep** para permitir
+encadenamiento fluido. Su parámetro es:
+
+- **operationClass**: clase que extiende `ExportOperation`.
+
+setReportOperationClass(Class\<? extends ReportOperation\>
+operationClass)
+
+Asocia una operación de generación de informes directamente al paso.
+Retorna la misma instancia de **UserRoutineStep** para permitir
+encadenamiento fluido. Su parámetro es:
+
+- **operationClass**: clase que extiende `ReportOperation`.
+
+#### Métodos para el enlace de datos (variables de entrada y salida)
+
+setInput(UserRoutineVariable input)
+
+Asigna la variable de entrada de la rutina que provee la instancia
+necesaria para ejecutar el paso. Solo aplica a operaciones que utilizan
+una vista maestro-detalle (para suministrar la variable que corresponde
+al maestro), operaciones UPDATE, y operaciones de exportación,
+generación de informe u otro proceso de negocio con parámetro de
+instancia. Es requerida en operaciones UPDATE, en pasos que utilizan
+vistas maestro-detalle (donde la variable provee la instancia del
+maestro), y en procesos que demandan un registro de contexto. Retorna la
+misma instancia de **UserRoutineStep** para permitir encadenamiento
+fluido. Su parámetro es:
+
+- **input**: variable de la rutina; debe ser la variable de salida de un
+  paso anterior; es requerida en operaciones UPDATE y en pasos que
+  utilizan vistas maestro-detalle, donde la variable provee la instancia
+  del maestro.
+
+setOutput(UserRoutineVariable output)
+
+Asigna la variable de salida de la rutina donde se capturará y
+almacenará la instancia resultante tras completar la operación del paso.
+Solo aplica a operaciones SELECT e INSERT, y también en operaciones de
+negocio que agregan registros; en todos estos casos es requerida.
+Retorna la misma instancia de **UserRoutineStep** para permitir
+encadenamiento fluido. Su parámetro es:
+
+- **output**: variable de la rutina; no puede ser la variable de entrada
+  del mismo paso.
+
+#### Métodos para la configuración de vistas Maestro-Detalle
+
+setMasterClass(Class\<? extends Entity\> masterClass)
+
+Establece la clase de la entidad maestra cuando el paso utiliza una
+vista maestro-detalle (por ejemplo, registrar pasos pertenecientes a una
+rutina). La variable de entrada debe suministrar la instancia maestra.
+Solo aplica a operaciones SELECT e INSERT. Retorna la misma instancia de
+**UserRoutineStep** para permitir encadenamiento fluido. Su parámetro
+es:
+
+- **masterClass**: clase que implementa `Entity`.
+
+Por ejemplo:
+
+``` java
+    addStep(PasoRutina.class)
+        .setName("agregar el primer paso")
+        .setOperationType(BasicDatabaseOperationType.INSERT)
+        .setMasterClass(RutinaUsuario.class)
+        .setInput(rutina)
+        .setOutput(primerPaso)
+        .setReturnUponCommit(true)
+        .setMandatory(true);
+```
+
+setReference(String reference)
+
+Especifica el nombre de la propiedad que vincula la entidad del paso con
+su entidad maestra. Si se omite, Adalid la infiere automáticamente
+escaneando los campos `@ManyToOne` de la entidad que apuntan a
+**masterClass**, priorizando aquellos marcados con
+`main = Kleenean.TRUE`. Solo aplica cuando el paso utiliza una vista
+maestro-detalle. Retorna la misma instancia de **UserRoutineStep** para
+permitir encadenamiento fluido. Su parámetro es:
+
+- **reference**: nombre de la propiedad de referencia.
+
+#### Métodos para el control de flujo y navegación
+
+setMandatory(boolean mandatory)
+
+Determina si la ejecución del paso es de carácter obligatorio (`true`) o
+si el usuario tiene permitido omitirlo (`false`) dentro del flujo. Su
+valor predeterminado es `false`. La interfaz visual de la aplicación
+indica claramente el carácter obligatorio u opcional de cada paso en el
+navegador de la guía. Retorna la misma instancia de **UserRoutineStep**
+para permitir encadenamiento fluido.
+
+setUnrestricted(boolean unrestricted)
+
+Indica si el diálogo o formulario modal del paso permite el acceso
+irrestricto sin aplicar filtros de búsqueda de control de acceso en la
+consulta (`true`). Su valor predeterminado es `false`. Solo aplica si la
+operación del paso es SELECT. Retorna la misma instancia de
+**UserRoutineStep** para permitir encadenamiento fluido.
+
+setReturnUponCommit(boolean returnUponCommit)
+
+Indica si el diálogo o formulario modal del paso debe cerrarse
+automáticamente tras confirmar exitosamente la transacción (`true`),
+para avanzar de inmediato al siguiente paso. Su valor predeterminado es
+`false`. No aplica si la operación del paso es SELECT. Retorna la misma
+instancia de **UserRoutineStep** para permitir encadenamiento fluido.
+
+setDisplayType(StepDisplayType stepDisplayType)
+
+Establece explícitamente el tipo de vista que utiliza el paso. Retorna
+la misma instancia de **UserRoutineStep** para permitir encadenamiento
+fluido. Su parámetro es:
+
+- **stepDisplayType**: tipo de vista que utiliza el paso; puede ser:
+
+  - READING_TABLE, para operaciones SELECT.
+
+  - WRITING_TABLE, para operaciones SELECT e INSERT.
+
+  - WRITING_DETAIL, para operaciones INSERT y UPDATE.
+
+  - PROCESSING_CONSOLE, para operaciones de exportación, generación de
+    informe u otro proceso de negocio.
+
+Por omisión, el tipo de vista se infiere automáticamente a partir de la
+operación asignada al paso:
+
+- READING_TABLE, para operaciones SELECT.
+
+- WRITING_DETAIL, para operaciones INSERT y UPDATE.
+
+- WRITING_TABLE, para operaciones INSERT si la aplicación no dispone de
+  una vista de registro detallado para la entidad.
+
+- PROCESSING_CONSOLE, para operaciones de exportación, generación de
+  informe u otro proceso de negocio.
+
+Por lo tanto, la ejecución explícita de **setDisplayType** solo es
+requerida cuando se desea alterar este comportamiento predeterminado.
+
+Por ejemplo:
+
+``` java
+    addStep(PasoRutina.class)
+        .setName("corregir y/o agregar mas pasos")
+        .setOperationType(BasicDatabaseOperationType.SELECT)
+        .setDisplayType(StepDisplayType.WRITING_TABLE)
+        .setMasterClass(RutinaUsuario.class)
+        .setInput(rutina)
+        .setOutput(pasoAdicional)
+        .setMandatory(false);
+```
 

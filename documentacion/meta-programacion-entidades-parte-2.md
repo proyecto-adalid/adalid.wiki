@@ -1212,6 +1212,18 @@ instancia de la entidad referenciada. Los elementos de la anotación son:
   predeterminado del atributo. El valor predeterminado del atributo es
   READING.
 
+- **returnUponCommit** {<u>UNSPECIFIED</u>, TRUE, FALSE}: específica si
+  la vista (página) que se utiliza para la búsqueda y selección debe
+  retornar automáticamente después de confirmar los cambios. Este
+  elemento solo se utiliza cuando se selecciona mediante una página de
+  lectura y escritura. Su valor es uno de los elementos de la
+  enumeración **Kleenean**. Seleccione TRUE para retornar
+  automáticamente después de confirmar; seleccione FALSE para permitir
+  al usuario retornar manualmente. Alternativamente, omita el elemento o
+  seleccione UNSPECIFIED para utilizar el valor predeterminado del
+  atributo. El valor predeterminado del atributo es FALSE (retornar
+  manualmente).
+
 #### Anotación FileReference
 
 La anotación **FileReference** se utiliza para designar propiedades
@@ -1757,11 +1769,11 @@ anotación son**:**
   definida antes que la propiedad con la anotación **MasterSequence**
   que la especifica en este elemento</u>.
 
-- **start** \[<u>1</u>:100\]: especifica el primer número de la serie.
-  Debe ser un número entero del 1 al 10.000. El valor predeterminado es
-  1.
+- **start** \[<u>1</u>:10.000\]: especifica el primer número de la
+  serie. Debe ser un número entero del 1 al 10.000. El valor
+  predeterminado es 1.
 
-- **step** \[<u>1</u>:100\]: específica el operando para la regla
+- **step** \[<u>1</u>:10.000\]: específica el operando para la regla
   **nextValueRule**. Su valor debe ser un número entero entre 1 y
   10.000. El valor predeterminado es 1.
 
@@ -1976,22 +1988,21 @@ La anotación **PasswordField** se utiliza para especificar atributos de
 una propiedad **StringProperty** que contiene una contraseña. Los
 elementos de la anotación son**:**
 
-- **autoComplete** {<u>UNSPECIFIED</u>, OFF, ON, NEW_PASSWORD}:
-  especifica si los campos de entrada de la propiedad deben tener
-  habilitado, o no, el autocompletado. Cuando el usuario comienza a
-  escribir en un campo que tiene habilitado el autocompletado, el
-  navegador debe mostrar y permitir seleccionar alguna de las
-  contraseñas escritas anteriormente. El valor de **autoComplete** es
-  uno de los elementos de la enumeración **AutoComplete**. Seleccione ON
-  u OFF para habilitar o inhabilitar el autocompletado, respectivamente.
-  Seleccione NEW_PASSWORD en lugar de ON para que, además de contraseñas
-  escritas anteriormente, el navegador ofrezca a los usuarios
-  contraseñas generadas automáticamente. Alternativamente, omita el
-  atributo o seleccione UNSPECIFIED para utilizar el valor
-  predeterminado. El valor predeterminado es OFF. El valor de este
-  atributo también se puede especificar mediante el método
-  **setAutoComplete** de la propiedad. **ADVERTENCIA**: el navegador
-  podría ignorar la opción de autocompletado dada por la aplicación.
+- **autoComplete** {<u>UNSPECIFIED</u>, OFF, ON, CURRENT_PASSWORD,
+  NEW_PASSWORD, ONE_TIME_CODE}: especifica si los campos de entrada de
+  la propiedad deben tener habilitado, o no, el autocompletado. Cuando
+  el usuario comienza a escribir en un campo que tiene habilitado el
+  autocompletado, el navegador puede mostrar y/o permitir seleccionar
+  alguna de las contraseñas escritas anteriormente. El valor de
+  **autoComplete** es uno de los elementos de la enumeración
+  **AutoComplete**. Seleccione ON u OFF para habilitar o inhabilitar el
+  autocompletado, respectivamente. También puede seleccionar:
+  CURRENT_PASSWORD, NEW_PASSWORD o ONE_TIME_CODE. Alternativamente,
+  omita el atributo o seleccione UNSPECIFIED para utilizar el valor
+  predeterminado del navegador. El valor de este atributo también se
+  puede especificar mediante el método **setAutoComplete** de la
+  propiedad. **ADVERTENCIA**: el navegador podría ignorar la opción de
+  autocompletado dada por la aplicación.
 
 - **feedback** {<u>UNSPECIFIED</u>, TRUE, FALSE}: especifica si los
   campos de entrada de la propiedad deben mostrar, o no, el grado de
@@ -2611,6 +2622,22 @@ básicos de la propiedad. Los elementos de la anotación son**:**
   El valor de este elemento también se puede especificar mediante el
   método protegido **set DefaultFunction** de la meta‑propiedad.
 
+- **defaultFunction** especifica el JSON Pointer (RFC 6901)
+  predeterminado de la propiedad, utilizado para generar la operación de
+  importación de archivos JSON de la entidad.
+
+- **defaultJsonPointerType** {<u>PRIMARY</u>, HEADER, FOOTER}:
+  especifica el tipo de JSON Pointer de la propiedad. Su valor es uno de
+  los elementos de la enumeración **JsonPointerType**. Seleccione
+  PRIMARY si el pointer es relativo a la raíz de los objetos JSON del
+  Nodo Primario. Seleccione HEADER si el pointer es relativo a la raíz
+  del archivo y corresponde a un elemento anterior al Nodo Primario.
+  Seleccione FOOTER si el pointer es relativo a la raíz del archivo y
+  corresponde a un elemento posterior al Nodo Primario.
+  Alternativamente, omita el elemento para utilizar el valor
+  predeterminado del atributo. El valor predeterminado del atributo es
+  PRIMARY.
+
 - **masterHeadingSnippet**: especifica la ruta y el nombre del snippet
   de la propiedad en el encabezado del Maestro en las vistas (páginas)
   Maestro/Detalle. Los snippets se deben agregar en el subdirectorio
@@ -3021,28 +3048,60 @@ propiedades **StringProperty**. Los elementos de la anotación son**:**
   seleccione UNSPECIFIED para utilizar el valor predeterminado del
   atributo. El valor predeterminado del atributo es EAGER.
 
-- **autoComplete** {<u>UNSPECIFIED</u>, OFF, ON}: especifica si los
-  campos de entrada de la propiedad deben tener habilitado, o no, el
-  autocompletado. Cuando el usuario comienza a escribir en un campo que
-  tiene habilitado el autocompletado, el navegador debe mostrar y
-  permitir seleccionar alguno de los valores escritos anteriormente. El
-  valor de **autoComplete** es uno de los elementos de la enumeración
+- **autoComplete** {<u>UNSPECIFIED</u>, OFF, ON, NAME, GIVEN_NAME,
+  FAMILY_NAME, USERNAME, EMAIL, TEL, ORGANIZATION, STREET_ADDRESS,
+  POSTAL_CODE o COUNTRY}: especifica si los campos de entrada de la
+  propiedad deben tener habilitado, o no, el autocompletado. Cuando el
+  usuario comienza a escribir en un campo que tiene habilitado el
+  autocompletado, el navegador puede mostrar y/o permitir seleccionar
+  alguno de los valores escritos anteriormente. El valor de
+  **autoComplete** es uno de los elementos de la enumeración
   **AutoComplete**. Seleccione ON u OFF para habilitar o inhabilitar el
-  autocompletado, respectivamente. Alternativamente, omita el elemento o
-  seleccione UNSPECIFIED para utilizar el valor predeterminado del
-  navegador. El valor de este elemento también se puede especificar
-  mediante el método **setAutoComplete** de la meta‑propiedad.
+  autocompletado, respectivamente. También puede seleccionar: NAME,
+  GIVEN_NAME, FAMILY_NAME, USERNAME, EMAIL, TEL, ORGANIZATION,
+  STREET_ADDRESS, POSTAL_CODE o COUNTRY. Alternativamente, omita el
+  elemento o seleccione UNSPECIFIED para utilizar el valor
+  predeterminado del navegador. El valor de este elemento también se
+  puede especificar mediante el método **setAutoComplete** de la
+  propiedad. **ADVERTENCIA**: el navegador podría ignorar la opción de
+  autocompletado dada por la aplicación.
 
-- **letterCase** {<u>UNSPECIFIED</u>, LOWER, UPPER, CAPITALIZED}:
-  especifica la conversión que se debe realizar al almacenar valores de
-  la propiedad en la base de datos. Su valor es uno de los elementos de
-  la enumeración **LetterCase**. Seleccione LOWER, UPPER o CAPITALIZED
-  para convertir todos los caracteres a minúsculas, todos a mayúsculas,
-  o para capitalizar (convertir el primer carácter de cada palabra a
-  mayúscula y el resto a minúsculas), respectivamente. Alternativamente,
-  omita el elemento o seleccione UNSPECIFIED para no ejecutar conversión
-  alguna. El valor de este elemento también se puede especificar
-  mediante el método **setLetterCase** de la meta‑propiedad.
+- **repeatable**: especifica si el proceso puede ser ejecutado
+  repetidamente sobre el mismo recurso o contexto. Especifique `true`
+  para permitir su repetición (por ejemplo, en operaciones idempotentes,
+  recálculos, propagaciones o pasos de rutinas de usuario ya
+  completados); en caso contrario, especifique `false`. El valor
+  predeterminado de este atributo es `false`.
+
+- **speakable** {<u>UNSPECIFIED</u>, TRUE, FALSE}: especifica si la
+  propiedad permite, o no, el dictado de su valor mediante
+  reconocimiento de voz en las vistas (páginas) de la aplicación. Su
+  valor es uno de los elementos de la enumeración **Kleenean**.
+  Seleccione TRUE para habilitar el reconocimiento de voz (requiere una
+  longitud máxima superior a 15 caracteres); en caso contrario,
+  seleccione FALSE. Alternativamente, omita el elemento o seleccione
+  UNSPECIFIED para utilizar el valor predeterminado del atributo. El
+  valor predeterminado habilita el reconocimiento de voz si la propiedad
+  utiliza formato de texto enriquecido, es un objeto grande (CLOB) o
+  tiene una longitud máxima superior a 30 caracteres. Si la propiedad
+  utiliza una máscara, o es la clave de negocio, una contraseña, un
+  texto variante, un documento incrustado, una referencia a un archivo
+  cargado o una URL, este elemento no es relevante ya que tales campos
+  no admiten dictado por voz.
+
+- **letterCase** {<u>UNSPECIFIED</u>, LOWER, UPPER, CAPITALIZED,
+  CAPITALIZED_NAME}: especifica la conversión que se debe realizar al
+  almacenar valores de la propiedad en la base de datos. Su valor es uno
+  de los elementos de la enumeración **LetterCase**. Seleccione LOWER,
+  UPPER, CAPITALIZED o CAPITALIZED_NAME para convertir todos los
+  caracteres a minúsculas, todos a mayúsculas, el primer carácter de
+  cada palabra a mayúscula y el resto a minúsculas, o el primer carácter
+  de cada palabra a mayúscula, exceptuando las partículas
+  preposicionales o nobiliarias (de, del, de la, d’, l’, o’, etc.),
+  respectivamente. Alternativamente, omita el elemento o seleccione
+  UNSPECIFIED para no ejecutar conversión alguna. El valor de este
+  elemento también se puede especificar mediante el método
+  **setLetterCase** de la meta‑propiedad.
 
 - **allowDiacritics** {<u>UNSPECIFIED</u>, TRUE, FALSE}: indica si se
   permiten, o no, signos diacríticos al almacenar valores de la
